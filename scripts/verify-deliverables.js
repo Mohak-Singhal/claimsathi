@@ -58,9 +58,11 @@ for (const phrase of [
   "ClaimSathi",
   "6.01 crore",
   "M1 LOCAL DEMONSTRATION",
+  "38 synthetic cases; 229 assertions",
+  "No payable estimate; policy benefit limits remain unknown",
   "LAUNCH PLAN",
   "Kiri 0.3.0 beta built and smoke-tested on host port 3000",
-  "Hosted SIE tests ran on synthetic files",
+  "Historical hosted M2 results used synthetic files",
 ])
   assert(
     text.stdout.includes(phrase),

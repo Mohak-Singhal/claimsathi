@@ -1,7 +1,7 @@
 "use strict";
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { evaluateWorkflow } = require("./workflow-evaluator");
+const { evaluateWorkflow, normalizeExpensePhrase, getExpenseCandidates, expenseCatalog } = require("./workflow-evaluator");
 
 function src(name, kind, structured, text = "") {
   return { name, kind, source_ref: "fixture/" + name, structured, text };
@@ -31,14 +31,79 @@ test("missing schedule in a Hindi voice case asks for policy clarification and a
   assert.match(result.questions[0], /शेड्यूल/);
 });
 
-test("expense normalization preserves an exact alias and exposes ranking conflict", () => {
+test("RMO invoice shorthand maps to an RMO visit suggestion and exposes ranking conflict", () => {
   const result = evaluateWorkflow({ id: "messy", sources: [src("bill-photo.png", "hospital_bill", {}, "RMO VIS CHG")], matching: { rows: [
     { source_phrase: "RMO VIS CHG", present_in_source: true, sie: { category: "room charges", score: 0.88 } },
   ] } });
   assert.equal(result.status, "needs_human_mapping");
-  assert.equal(result.expense_mappings[0].normalized_category, "medical_records_or_visit_charges");
-  assert.equal(result.expense_mappings[0].sie_candidate, "room");
+  assert.equal(result.expense_mappings[0].normalized_category, "resident_medical_officer_visits");
+  assert.equal(result.expense_mappings[0].sie_candidate, "room_accommodation");
+  assert.equal(result.expense_mappings[0].mapping_conflict, true);
   assert.equal(result.expense_mappings[0].requires_human_confirmation, true);
+  assert.equal(result.expense_mappings[0].terminology_only, true);
+  const assessment = result.expense_assessments[0];
+  assert.equal(assessment.expense_id, "EXP-001");
+  assert.equal(assessment.original_description, "RMO VIS CHG");
+  assert.equal(assessment.assessment, "NEEDS_CLARIFICATION");
+  assert.equal(assessment.billed_amount_paise, null);
+  assert.equal(assessment.policy_reference.uin, null);
+  assert.equal(assessment.matching.conflict, true);
+  assert.equal(assessment.matching.score_kind, "raw_model_score_not_calibrated_probability");
+  assert.equal(result.submission_allowed, false);
+  assert.ok(result.expense_mappings[0].catalog_candidates[0].source_note.includes("user-provided invoice example"));
+});
+
+test("an explicit alias phrase normalizes while the original bill line stays in the evidence", () => {
+  const result = evaluateWorkflow({ id: "alias-input", sources: [src("bill.pdf", "hospital_bill", {}, "RMO VIS CHG : 2 x Rs 900")], matching: { rows: [
+    { source_phrase: "RMO VIS CHG : 2 x Rs 900", alias_phrase: "RMO VIS CHG", present_in_source: true, sie: { category: "resident_medical_officer_visits", score: 0.81 } },
+  ] } });
+  const mapping = result.expense_mappings[0];
+  assert.equal(mapping.source_phrase, "RMO VIS CHG : 2 x Rs 900");
+  assert.equal(mapping.normalized_category, "resident_medical_officer_visits");
+  assert.equal(mapping.sie_candidate, "resident_medical_officer_visits");
+  assert.equal(mapping.mapping_conflict, false);
+  assert.equal(mapping.evidence[0].value, "RMO VIS CHG : 2 x Rs 900");
+  const assessment = result.expense_assessments[0];
+  assert.equal(assessment.assessment, "REQUIRES_PROFESSIONAL_REVIEW");
+  assert.equal(assessment.billed_amount_paise, null, "do not guess unit price or quantity from the description");
+  assert.equal(assessment.policy_reference.clause, null, "do not invent a policy clause from a terminology match");
+  assert.equal(assessment.evidence[0].value, mapping.source_phrase);
+});
+
+test("expense catalog maps requested abbreviations without implying coverage", () => {
+  const cases = [
+    ["OT CHGS", "operating_theatre_charges"],
+    ["ICU BED CHG", "icu_charges"],
+    ["ATTND FOOD", "attendant_expenses"],
+    ["CBC", "diagnostics"],
+  ];
+  for (const [phrase, expected] of cases) {
+    const result = normalizeExpensePhrase(phrase);
+    assert.equal(result.normalized_category, expected);
+    assert.equal(result.requires_human_confirmation, true);
+    assert.equal(result.terminology_only, true);
+  }
+  assert.match(expenseCatalog.purpose, /does not define private-policy coverage/i);
+});
+
+test("unknown and OCR-corrupted expense text abstain while lexical candidates remain hints", () => {
+  const unknown = normalizeExpensePhrase("xq 7vv / ?");
+  assert.equal(unknown.normalized_category, null);
+  assert.equal(unknown.review_status, "unresolved");
+  assert.equal(unknown.match_method, "abstain");
+
+  const ocr = normalizeExpensePhrase("ICU BED CHG 1CU");
+  assert.equal(ocr.normalized_category, null);
+  assert.equal(ocr.review_status, "unresolved");
+  assert.ok(ocr.candidates.length > 0);
+  assert.ok(ocr.candidates.every((candidate) => candidate.score_kind === "lexical_token_overlap_not_probability"));
+});
+
+test("catalog candidates retain first-party references and do not treat rates as private benefits", () => {
+  const candidates = getExpenseCandidates("operation theatre charge");
+  assert.equal(candidates[0].category, "operating_theatre_charges");
+  assert.ok(candidates[0].source_evidence.some((ref) => ref.source_url === "https://dgehs.delhi.gov.in/sites/default/files/inline-files/cghs_rate.pdf"));
+  assert.ok(candidates[0].source_evidence[0].references.some((ref) => ref.page === 315));
 });
 
 test("exact previous invoice, hospital and settled amount produce a neutral duplicate hold", () => {

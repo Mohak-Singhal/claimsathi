@@ -1,0 +1,12 @@
+{
+  "spec": "2026-11-30-claimsathi/insurance-intelligence",
+  "baseline": "196ebe60a8a63dd54f1a82cb8c9c91aa0487a05c",
+  "tag": "m1-2026-11-30",
+  "tasks": [
+    {"id":"II-01","title":"Source-bound policy knowledge and fail-closed rules","owns":["policy-rules.js","test-policy-rules.js","data/policies/**"],"depends_on":[],"verify":"npm test -- test-policy-rules.js"},
+    {"id":"II-02","title":"Verified expense terminology and hybrid matching","owns":["workflow-evaluator.js","test-workflow.js","data/expense-catalog/**"],"depends_on":[],"verify":"npm test -- test-workflow.js"},
+    {"id":"II-03","title":"Independent synthetic evaluation split","owns":["scripts/evaluate-insurance-intelligence.js","data/evals/insurance-intelligence/**","package.json"],"depends_on":["II-01","II-02"],"verify":"npm run eval:insurance-intelligence"},
+    {"id":"II-04","title":"SIE and review UI integration","owns":["server.js","public/**"],"depends_on":["II-01","II-02"],"verify":"npm test"},
+    {"id":"II-05","title":"Pitch and documentation cleanup","owns":["README.md","GATES.md","outputs/**",".relay/specs/2026-11-30-claimsathi/insurance-intelligence/**"],"depends_on":["II-01","II-02","II-03","II-04"],"verify":"node scripts/verify-deliverables.js"}
+  ]
+}

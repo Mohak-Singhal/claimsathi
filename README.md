@@ -12,7 +12,7 @@ Action: ClaimSathi uses SIE to extract, match, verify and prepare evidence-backe
 
 Proof: Structured records, source-linked decisions, financial reconciliation, guarded messages, approval logs and reproducible end-to-end evaluations.
 
-**M1 status:** the no-key local demo remains available and the `m1-2026-11-30` tag is preserved. **M2 hosted SIE evaluation:** five synthetic cases and 15 sources were processed; all 21 measured extraction/date/arithmetic checks and all 27 workflow checks passed. The deterministic alias baseline matched 6/6 categories; SIE embedding plus reranking matched 5/6 (`RMO VIS CHG` was misranked). All five benign workflow drafts passed the guard; a separate six-call multilingual smoke blocked unsafe English, Hindi and Hinglish drafts. A hosted application API smoke verified the source-linked review flow, fail-closed guard and blocked submission. These are small synthetic results, not general accuracy claims. The reviewed HDFC ERGO legacy profile checks claimant-confirmed policy dates and member-name equality against the matching schedule UIN. It does not determine coverage, eligibility, premium status or claim outcome; all unsupported terms require human review.
+**M1 status:** the no-key local demo remains available and the `m1-2026-11-30` tag is preserved. **Historical M2 hosted SIE evaluation:** five synthetic cases and 15 sources were processed; 21 extraction/date/arithmetic checks and 27 workflow checks passed. The exact alias baseline matched 6/6 categories; SIE ranking matched 5/6 (`RMO VIS CHG` was misranked). These small synthetic results are not general accuracy claims. The M3 delta adds source-bound policy identity and terminology-only expense suggestions; only the legacy HDFC profile retains the two claimant-confirmed date/member comparisons. It does not determine coverage, eligibility, premium status or claim outcome.
 
 ## Quick start
 
@@ -61,23 +61,36 @@ The hosted catalog endpoint is `https://api.superlinked.com`; use the models lis
 
 `data/evals/m2/manifest.json` contains five fabricated scenarios and independent expected outcomes. It must not be included in model prompts. To regenerate the files on macOS, install Python 3.12 with ReportLab and Pillow, then run `python3 scripts/generate-m2-fixtures.py`; audio uses the system `say` and `afconvert` tools. The settlement panel compares amounts in integer paise and reports unexplained amounts for human review.
 
+## Insurance intelligence (bounded M3)
+
+The review layer adds a source-hash and UIN-bound policy inventory in `data/policies/manifest.json` and a terminology-only hospital expense catalog in `data/expense-catalog/catalog.json`. Identity is resolved from exactly one uploaded schedule and a matching claimant-confirmed UIN; multiple schedules/UINs or unresolved endorsements hold for review. The inventory identifies HDFC ERGO my: Optima Secure legacy (`HDFHLIP25041V062425`), its 2026 edition (`HDFHLIP26058V082526`), and Star Health Family Health Optima (`SHAHLIP26046V092526`). Only the legacy HDFC profile has two executable checks: date comparison using claimant-confirmed dates and member-name string comparison. The other two editions are identified but have no executable policy-specific rules.
+
+CGHS, PM-JAY and NRCeS sources seed terminology and document structure only. Expense categories remain suggestions requiring confirmation; aliases such as `RMO VIS CHG` do not determine coverage. Optional SIE ranking uses catalog candidates and remains a raw candidate score. Policy-clause retrieval is filtered to the resolved UIN and version, and cannot decide applicability. The UI's Hindi/English claim Q&A reads confirmed fields, missing-item records and the arithmetic audit; it does not call a generative model or calculate a payable amount. Unverified waiting periods, room limits, copays, deductibles, sublimits, exclusions, pre/post relationship, restoration and remaining balance stay unknown.
+
+The offline synthetic evaluation uses named development and held-out manifests. The recorded run has 38 scenarios and 229 assertions; 20 scenarios are measured for their declared assertions and 18 are partially measured. It reports 5/5 exact expense aliases and three independent decimal-string arithmetic oracles. SIE was not called in this offline run; no overall or held-out accuracy claim is made. Rule-specific behavior for unsupported terms remains unmeasured. See `data/evals/insurance-intelligence/results.json` and `.relay/specs/2026-11-30-claimsathi/insurance-intelligence/`.
+
 ## Safety and limitations
 
 - No insurer or TPA integration, claim submission, payment, clinical judgment, settlement estimate or coverage promise.
 - In no-key local demo mode, photos/PDFs are stored but not OCR processed. SIE suggestions are never automatically treated as claimant-confirmed facts.
-- Only two reviewed HDFC ERGO legacy-profile checks are enabled: the claimant-confirmed patient/member names match, and claimant-confirmed hospitalization dates fall within the entered schedule period. These comparisons do not verify premium receipt, medical necessity, waiting periods, exclusions, sub-limits, co-payment, deductibles or coverage balance, and do not decide eligibility or claim outcome. Unknown or unsupported policy versions are held. The insurer-form draft is limited to exact legacy UIN `HDFHLIP25041V062425`; it leaves unknown values, non-English text, bank/KYC fields, the insured's signature and hospital sections blank. It must not be used for newer UIN `HDFHLIP26058V082526`.
+- Only two reviewed HDFC ERGO legacy-profile checks are enabled: claimant-confirmed patient/member names match, and claimant-confirmed hospitalization dates fall within the entered schedule period. These comparisons do not verify premium receipt, medical necessity, waiting periods, room limits, exclusions, sub-limits, co-payment, deductibles or coverage balance, and do not decide eligibility or claim outcome. Other source-identified policy versions have no executable rule profile. Unknown or unsupported policy versions and unresolved endorsements are held. The insurer-form draft is limited to exact legacy UIN `HDFHLIP25041V062425`; it leaves unknown values, non-English text, bank/KYC fields, the insured's signature and hospital sections blank. It must not be used for newer UIN `HDFHLIP26058V082526`.
 - Data is written to the local `data/` directory in plain files with restrictive local permissions; this is a demonstration, not production-grade encrypted storage. Do not use real patient records on an exposed or shared machine. Do not bind the demo port to an untrusted network.
 - A live browser speech-recognition implementation may use browser-vendor services according to browser settings. This build does not send audio to ClaimSathi's backend for inference.
 - HDFC ERGO's official download pages expose a legacy my: Optima Secure wording and claim form that both carry UIN `HDFHLIP25041V062425` (the form prints a February 2021 version). Its newer product information statement carries UIN `HDFHLIP26058V082526`; ClaimSathi will not pair the legacy form with that newer UIN. The supported form export requires a user-uploaded, exact-hash source PDF, matching schedule UIN and package approval; it is a partial draft, not an insurer decision or submission. G4 passed with Kiri 0.3.0 beta on host port 3000; the default Docker context was unchanged. G6 pricing comparability, G13 event reuse/cross-submission eligibility and G14 form redistribution permission remain open; the official PDF is not bundled. See `GATES.md`, `.relay/specs/2026-11-30-claimsathi/landscape.md` and `assets/insurer-forms/README.md`.
 
 ## Project layout
 
-- `server.js`, `insurer-form.js` — local API, validation, persistence, redacted audit log and UIN-gated official-form draft export.
+- `server.js`, `insurer-form.js`, `policy-rules.js`, `workflow-evaluator.js` — local API, validation, persistence, source-bound policy identity checks, expense terminology review and UIN-gated official-form draft export.
 - `public/` — responsive UI, browser voice capture and export helpers.
 - `assets/insurer-forms/README.md` — provenance for the user-downloaded HDFC ERGO legacy claim form; no insurer PDF is bundled.
 - `data/` — runtime case files (ignored by Git).
 - `.relay/specs/2026-11-30-claimsathi/` — product plan, research, schemas and milestones.
+- `data/policies/` and `data/expense-catalog/` — versioned policy-source inventory and source-attributed expense vocabulary.
 - `test-e2e.js` — API lifecycle, validation, approval and isolation checks.
+
+## Insurance intelligence verification (2026-11-30)
+
+The additive insurance engine exposes source-linked nonbinary `expense_assessments` with original bill descriptions, terminology candidates, evidence and next actions. Identified terminology does **not** establish a covered item, and item amounts and policy references remain `null` when not independently verified. On 2026-11-30, local verification passed 41/41 tests and 229 offline assertions across 38 synthetic scenarios (20 measured for declared assertions and 18 partially measured). Hosted SIE and expanded clause-retrieval benchmarks were not rerun and must not be inferred from these results. See [insurance intelligence limitations](.relay/specs/2026-11-30-claimsathi/insurance-intelligence/limitations.md).
 
 ## Verification
 
@@ -86,7 +99,7 @@ npm run verify
 node scripts/check-compose.js
 ```
 
-`npm run verify` runs syntax checks, 31 local API/provider/workflow/insurer-form/policy-rule tests and deliverable validation. `node scripts/check-compose.js` validates the Compose configuration. The recorded hosted run in `data/evals/m2/results.json` includes model outputs, per-request SIE usage metadata (when returned), and the five-case extraction and workflow evaluation. Its latest run reports 2,249 credits debited across 39 metered inference requests; the account balance was not queried. `npm run sie:guard-smoke` checks benign and unsafe synthetic drafts in English, Hindi and Hinglish, and fails if unsafe text is allowed; the recorded run is `data/evals/m2/guard-smoke.json`. `npm run sie:app-smoke` exercises the real API path against hosted SIE with synthetic inputs. A Docker daemon is required to build and run the container; the smoke check is `npm run docker:smoke`.
+`npm run verify` runs syntax checks, local API/provider/workflow/insurer-form/policy-rule tests, deliverable validation, and the deterministic synthetic insurance-intelligence scorer. `npm run eval:insurance-intelligence` writes `data/evals/insurance-intelligence/results.json`; it does not call SIE. `node scripts/check-compose.js` validates Compose configuration. The historical hosted run in `data/evals/m2/results.json` reports 2,249 credits across 39 metered requests; the balance was not queried. `npm run sie:guard-smoke` and `npm run sie:app-smoke` make real hosted calls with synthetic inputs when a key is configured. A Docker daemon is required to build and run the container; the recorded smoke used Kiri 0.3.0 beta via a temporary context override, leaving the default context unchanged.
 
 To inspect API health: `curl http://localhost:3000/api/health`.
 

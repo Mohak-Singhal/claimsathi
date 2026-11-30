@@ -969,6 +969,30 @@ p {
   color: var(--muted);
   margin: 0;
 }
+.insurance-intelligence {
+  border: 1px solid #dce8e2;
+  background: #f5faf7;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 14px 0;
+}
+.insurance-intelligence h3 { font-size: 13px; margin: 0 0 8px; }
+.insurance-intelligence p, .insurance-intelligence li { font-size: 11px; line-height: 1.55; color: var(--muted); }
+.insurance-intelligence p { margin: 4px 0; }
+.insurance-intelligence ul { margin: 6px 0; padding-left: 18px; }
+.insurance-intelligence .intel-metrics { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.insurance-intelligence .intel-metric { background: white; border: 1px solid #e3ebe6; border-radius: 7px; padding: 8px 10px; min-width: 120px; }
+.insurance-intelligence .intel-metric strong { display: block; color: var(--ink); font-size: 12px; }
+.insurance-intelligence .intel-metric span { font-size: 9px; color: var(--muted); }
+.insurance-intelligence details { margin-top: 8px; }
+.insurance-intelligence summary { cursor: pointer; font-size: 10px; font-weight: 600; }
+.claim-qa { border-top: 1px solid #e8ede9; padding-top: 12px; margin-top: 14px; }
+.claim-qa h3 { font-size: 12px; margin: 0 0 4px; }
+.claim-qa p, .claim-qa label { font-size: 10px; line-height: 1.5; color: var(--muted); }
+.claim-question-row { display: flex; gap: 8px; margin-top: 5px; }
+.claim-question-row input { flex: 1; min-width: 0; border: 1px solid #dce4df; border-radius: 7px; padding: 10px; font: inherit; }
+.claim-qa .claim-answer { color: var(--ink); background: #f5faf7; border-radius: 7px; padding: 9px; }
+.claim-answer:empty { display: none; }
 .question-list {
   background: #fff8e9;
   border: 1px solid #f1e5c8;

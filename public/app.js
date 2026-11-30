@@ -21,6 +21,7 @@ const kinds = [
   ["payment_receipt", "₹", "Payment receipt", "Proof of payment"],
   ["discharge_summary", "＋", "Discharge summary", "Hospital discharge note"],
   ["policy_schedule", "▧", "Policy schedule", "Policy number & UIN"],
+  ["endorsement", "↺", "Policy endorsement", "Renewals or benefit changes"],
   ["claim_form", "☷", "Claim form", "Insurer form, if available"],
   ["settlement_statement", "≋", "Settlement statement", "Insurer reimbursement details"],
   ["prior_settlement", "↺", "Prior claim history", "Previously settled invoices"],
@@ -184,6 +185,7 @@ function renderDocuments() {
 function renderCase() {
   if (!state.claim) return;
   const c = state.claim;
+  renderInsuranceIntelligence(c);
   $("#case-eyebrow").textContent =
     `REIMBURSEMENT CLAIM · ${c.id.slice(0, 8).toUpperCase()}`;
   $("#case-title").textContent = c.intake_text
@@ -311,6 +313,78 @@ function renderReview() {
     !["USER_APPROVED", "PACKAGE_EXPORTED"].includes(c.status),
   );
   if (["USER_APPROVED", "PACKAGE_EXPORTED"].includes(c.status)) showExports();
+}
+function renderInsuranceIntelligence(c) {
+  const root = $("#insurance-intelligence");
+  if (!root) return;
+  const checks = c.policy_checks || [];
+  const resolution = checks.find((x) => x.kind === "policy_version_resolution")?.resolution || null;
+  const profile = resolution?.selected_profile || checks.map((x) => x.profile || x.policy_profile).find(Boolean) || null;
+  const workflows = c.workflow_preview?.expense_mappings || [];
+  const confirmedUin = c.confirmed?.uin || "Not confirmed";
+  const identity = resolution?.identity_status || profile?.identity_status || profile?.resolution_status || (checks.some((x) => x.status === "hold") ? "needs confirmation" : checks.length ? "reviewed checks only" : "not assessed");
+  const amount = String(c.confirmed?.total_bill_rupees || "").trim();
+  const displayAmount = /^\d+(?:\.\d{1,2})?$/.test(amount) ? `₹${amount}` : "Not confirmed";
+  const supported = checks.filter((x) => x.status === "supported").length;
+  const unknowns = resolution?.unknown_rule_categories || profile?.unsupported_conditions || profile?.unknown_conditions || [
+    "Coverage, waiting periods, room limits, co-pay, deductibles, sublimits, exclusions and remaining benefits are not assessed without applicable schedule and endorsement evidence.",
+  ];
+  const unknownList = Array.isArray(unknowns) ? unknowns : [unknowns];
+  const expenseSummary = workflows.length
+    ? `${workflows.length} expense line suggestion${workflows.length === 1 ? "" : "s"}; claimant confirmation required.`
+    : "No bill line items have been normalized yet. Add readable bill text or use consented SIE extraction.";
+  const reference = profile?.source_url || checks.flatMap((x) => x.evidence_refs || []).map((x) => x.source_url).find((x) => typeof x === "string" && x.startsWith("https://"));
+  const link = reference ? `<a href="${esc(reference)}" target="_blank" rel="noopener noreferrer">Open official policy source</a>` : "No policy wording source selected.";
+  const version = profile?.version || profile?.policy_version || checks.find((x) => x.policy_version)?.policy_version || "Not resolved";
+  const effectiveDates = profile?.effective_from ? ` · effective from ${profile.effective_from}${profile.effective_to ? ` through ${profile.effective_to}` : ""}` : "";
+  const hash = profile?.source_sha256 || checks.flatMap((x) => x.evidence_refs || []).map((x) => x.source_sha256).find(Boolean);
+  const assessments = c.workflow_preview?.expense_assessments || [];
+  const expenseDetails = workflows.map((item, index) => {
+    const assessment = assessments[index];
+    const status = assessment?.assessment || "REQUIRES_PROFESSIONAL_REVIEW";
+    return `<li><strong>${esc(item.source_phrase)}</strong> → ${esc(item.normalized_label || "category needs confirmation")} · ${esc(item.match_method || "unknown method")}<br><small>${esc(status)} · ${esc(assessment?.next_action || item.reason || "Confirm with the original bill; coverage not assessed.")}</small></li>`;
+  }).join("");
+  const clauseCandidates = c.workflow_preview?.policy_clause_candidates || [];
+  const clauseDetails = clauseCandidates.map((item) => {
+    const ref = item.evidence_refs?.[0];
+    const clauseUrl = ref?.source_url?.startsWith("https://") ? `<a href="${esc(ref.source_url)}" target="_blank" rel="noopener noreferrer">${esc(item.rule_id)} · pages ${esc((ref.policy_pages || [ref.page]).join("–"))}</a>` : esc(item.rule_id);
+    return `<li>${clauseUrl} · candidate only · raw score ${esc(item.score ?? "unavailable")}</li>`;
+  }).join("");
+  root.innerHTML = `<h3>Insurance intelligence · human review required</h3><p>Policy version: <strong>${esc(version)}</strong>${esc(effectiveDates)} · UIN: <strong>${esc(profile?.uin || confirmedUin)}</strong> · identity: ${esc(identity)}</p><div class="intel-metrics"><div class="intel-metric"><strong>${esc(displayAmount)}</strong><span>claimant-confirmed bill total</span></div><div class="intel-metric"><strong>${supported}/${checks.length || 0}</strong><span>supported source checks</span></div><div class="intel-metric"><strong>${workflows.length}</strong><span>expense suggestions</span></div></div><p>${expenseSummary}</p><p>${link}${hash ? ` · source SHA-256 ${esc(hash)}` : ""}</p>${expenseDetails ? `<details open><summary>Expense line suggestions</summary><ul>${expenseDetails}</ul></details>` : ""}${clauseDetails ? `<details><summary>Policy clause candidates (SIE)</summary><ul>${clauseDetails}</ul><p>Identity-filtered retrieval is for discovery only; applicability is not inferred.</p></details>` : ""}<details><summary>What remains unknown</summary><ul>${unknownList.map((x) => `<li>${esc(typeof x === "string" ? x : x.label || x.condition || JSON.stringify(x))}</li>`).join("")}</ul><p>A wording-level rule or category match does not establish coverage. No payable amount is calculated from unverified limits or balances.</p></details>`;
+}
+function answerClaimQuestion(question, c) {
+  const q = String(question || "").normalize("NFKC").toLocaleLowerCase("en-IN");
+  const hi = /[\u0900-\u097f]|mera|meri|kyun|kyon|kitna|kaunsa|kya/.test(q) || c.locale === "hi";
+  const amount = String(c.confirmed?.total_bill_rupees || "").trim();
+  if (/kitna|claim amount|how much|payable|claim ban/.test(q)) {
+    return hi
+      ? `Aapka confirmed bill total ${/^\d+(?:\.\d{1,2})?$/.test(amount) ? `₹${amount}` : "abhi confirm nahi hai"}. Isse payable claim nahi maana ja sakta; verified policy limits aur settlement history ke bina amount calculate nahi hota. Insurer final decision karta hai.`
+      : `The confirmed bill total is ${/^\d+(?:\.\d{1,2})?$/.test(amount) ? `₹${amount}` : "not available"}. That is not a payable estimate. Verified policy limits and settlement history are missing, so no claim amount is calculated; the insurer decides.`;
+  }
+  if (/missing|document|paper|kaunsa|कौन|दस्तावेज|कागज/.test(q)) {
+    const missing = (c.questions || []).map((item) => item.question).filter(Boolean);
+    return missing.length ? (hi ? `Abhi in baaton ki pushti chahiye: ${missing.join(" ")}` : `These items still need confirmation: ${missing.join(" ")}`)
+      : (hi ? "Abhi koi missing item record nahi hai. Original documents ko phir bhi check karein." : "No missing item is recorded. Please still check the original documents.");
+  }
+  if (/room|rent|कमरा|किराया/.test(q)) {
+    return hi
+      ? "Is policy version ke liye room-rent limit ka rule yahan reviewed nahi hai. Current schedule, endorsements aur exact room category verify karayein; koi limit assume nahi ki gayi."
+      : "A room-rent limit has not been reviewed for this policy version here. Verify the current schedule, endorsements and exact room category; no limit is assumed.";
+  }
+  if (/deduction|settlement|कटौती|काटा|kyun|why/.test(q)) {
+    const audit = c.reconciliation;
+    if (!audit) return hi ? "Settlement statement abhi compare nahi hua. Amounts aur source documents add karke human review karein." : "The settlement has not been compared yet. Add the amounts and source documents for review.";
+    const paise = String(audit.unexplained_paise ?? audit.difference_paise ?? "0");
+    const money = /^-?\d+$/.test(paise) ? `₹${paise.slice(0, -2) || "0"}.${paise.slice(-2).padStart(2, "0")}` : "an amount";
+    return hi ? `${money} ka arithmetic difference ${audit.status === "reconciled" ? "documented adjustment se match karta hai" : "abhi unexplained hai"}. Isse policy ke hisaab se valid ya invalid nahi kaha gaya; itemized reason maangein.` : `The arithmetic difference is ${money} and ${audit.status === "reconciled" ? "matches a documented adjustment" : "remains unexplained"}. This does not establish whether the deduction follows the policy; request an itemized reason.`;
+  }
+  if (/expense|item|खर्च|बिल/.test(q)) {
+    const items = c.workflow_preview?.expense_mappings || [];
+    if (items.length) return items.map((item) => `${item.source_phrase}: ${item.normalized_label || "category needs confirmation"}. ${item.reason || "Terminology only; coverage not assessed."}`).join(" ");
+  }
+  return hi
+    ? "Is sawaal ka jawab confirmed claim records ya reviewed rule mein nahi mila. Relevant document add karein ya advisor/insurer se confirm karein."
+    : "The confirmed claim records and reviewed rules do not answer that question. Add the relevant document or ask an advisor or insurer to confirm.";
 }
 async function reconcileSettlement() {
   if (!state.claim) return;
@@ -739,6 +813,10 @@ function bind() {
     ($("#approve-btn").disabled =
       !e.target.checked || state.claim?.status !== "READY_FOR_REVIEW");
   $("#approve-btn").onclick = approve;
+  $("#claim-question-form").onsubmit = (event) => {
+    event.preventDefault();
+    $("#claim-answer").textContent = answerClaimQuestion($("#claim-question").value, state.claim || {});
+  };
   $("#help-btn").onclick = () => $("#info-dialog").showModal();
   $("#trust-more").onclick = () => $("#info-dialog").showModal();
   $("#privacy-link").onclick = (e) => {

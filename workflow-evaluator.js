@@ -1,21 +1,112 @@
 "use strict";
 
-const aliases = new Map([
-  ["RMO VIS CHG", "medical_records_or_visit_charges"],
-  ["OR / PROC", "procedure_or_operation"],
-  ["CONS FEE", "consultation_fee"],
-  ["LAB", "laboratory"],
-  ["ROOM", "room"],
-  ["MEDS", "medicines"],
-]);
+const expenseCatalog = require("./data/expense-catalog/catalog.json");
+const sourceById = new Map(expenseCatalog.sources.map((source) => [source.id, source]));
+const catalogCategoryIds = new Set(expenseCatalog.categories.map((category) => category.id));
+const aliasIndex = new Map();
+for (const category of expenseCatalog.categories) {
+  for (const alias of [category.label, ...category.aliases]) {
+    const key = normalizeExpenseText(alias);
+    if (key && !aliasIndex.has(key)) aliasIndex.set(key, category);
+  }
+}
 const categoryNames = {
-  "medical records or visit charges": "medical_records_or_visit_charges",
-  "operation or procedure": "procedure_or_operation",
-  "consultation fee": "consultation_fee",
-  laboratory: "laboratory",
-  "room charges": "room",
+  "operation or procedure": "surgery_charges",
+  "procedure or operation": "surgery_charges",
+  "consultation fee": "medical_practitioner_fees",
+  "medical practitioner fees": "medical_practitioner_fees",
+  laboratory: "diagnostics",
+  "laboratory investigation": "diagnostics",
+  "room charges": "room_accommodation",
+  room: "room_accommodation",
   medicines: "medicines",
+  "icu charges": "icu_charges",
+  "operating theatre": "operating_theatre_charges",
+  "operating theatre charges": "operating_theatre_charges",
+  "attendant food": "attendant_expenses",
+  diagnostics: "diagnostics",
 };
+
+function normalizeExpenseText(value) {
+  return String(value ?? "")
+    .normalize("NFKC")
+    .toLocaleLowerCase("en-IN")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function sourceEvidence(category) {
+  return (category.source_ids || []).map((id) => {
+    const source = sourceById.get(id);
+    return source ? {
+      source_id: source.id,
+      title: source.title,
+      publisher: source.publisher,
+      source_url: source.url,
+      verified_on: source.verified_on,
+      references: source.references,
+      note: category.source_note,
+    } : null;
+  }).filter(Boolean);
+}
+
+function getExpenseCandidates(value, limit = 5) {
+  const query = normalizeExpenseText(value);
+  if (!query) return [];
+  const exact = aliasIndex.get(query);
+  if (exact) return [{
+    category: exact.id,
+    label: exact.label,
+    score: 1,
+    score_kind: "exact_normalized_alias_match_not_probability",
+    source_ids: exact.source_ids,
+    source_evidence: sourceEvidence(exact),
+    source_note: exact.source_note,
+  }];
+
+  const queryTokens = new Set(query.split(" ").filter((token) => token.length > 1));
+  if (!queryTokens.size) return [];
+  const ranked = [];
+  for (const category of expenseCatalog.categories) {
+    let best = 0;
+    for (const alias of [category.label, ...category.aliases]) {
+      const tokens = new Set(normalizeExpenseText(alias).split(" ").filter((token) => token.length > 1));
+      const intersection = [...queryTokens].filter((token) => tokens.has(token)).length;
+      const union = new Set([...queryTokens, ...tokens]).size;
+      if (union) best = Math.max(best, intersection / union);
+    }
+    if (best >= 0.25) ranked.push({
+      category: category.id,
+      label: category.label,
+      score: Number(best.toFixed(3)),
+      score_kind: "lexical_token_overlap_not_probability",
+      source_ids: category.source_ids,
+      source_evidence: sourceEvidence(category),
+      source_note: category.source_note,
+    });
+  }
+  return ranked.sort((a, b) => b.score - a.score || a.category.localeCompare(b.category)).slice(0, Math.max(1, limit));
+}
+
+function normalizeExpensePhrase(value) {
+  const original = String(value ?? "");
+  const normalizedText = normalizeExpenseText(original);
+  const exact = aliasIndex.get(normalizedText);
+  const candidates = getExpenseCandidates(value);
+  return {
+    original_text: original,
+    normalized_text: normalizedText,
+    normalized_category: exact?.id || null,
+    category_label: exact?.label || null,
+    match_method: exact ? "exact_catalog_alias" : (candidates.length ? "lexical_candidate_discovery" : "abstain"),
+    confidence_label: exact ? "exact_normalized_alias" : (candidates.length ? "candidate_only" : "unknown"),
+    review_status: exact ? "suggested_requires_human_confirmation" : "unresolved",
+    requires_human_confirmation: true,
+    candidates,
+    terminology_only: true,
+  };
+}
 
 function amountPaise(value) {
   const match = String(value ?? "").match(/(\d[\d,]*(?:\.\d{1,2})?)/);
@@ -60,6 +151,7 @@ function evaluateWorkflow(row, locale = "en") {
     },
     rule_results: [],
     expense_mappings: [],
+    expense_assessments: [],
     questions: [],
     outgoing_message: null,
     query_draft: null,
@@ -91,27 +183,68 @@ function evaluateWorkflow(row, locale = "en") {
 
   if (row.matching?.rows?.length) {
     for (const match of row.matching.rows.filter((r) => r.present_in_source)) {
-      const normalized = aliases.get(match.source_phrase) || null;
-      const semantic = categoryNames[match.sie?.category] || null;
+      const normalization = normalizeExpensePhrase(match.alias_phrase || match.source_phrase);
+      const normalized = normalization.normalized_category;
+      const sieLabel = normalizeExpenseText(match.sie?.category);
+      const semantic = catalogCategoryIds.has(match.sie?.category)
+        ? match.sie.category
+        : (categoryNames[sieLabel] || null);
       output.expense_mappings.push({
         source_phrase: match.source_phrase,
         normalized_category: normalized,
-        exact_alias_match: Boolean(normalized),
+        normalized_label: normalization.category_label,
+        exact_alias_match: normalization.match_method === "exact_catalog_alias",
+        match_method: normalization.match_method,
+        confidence_label: normalization.confidence_label,
+        review_status: normalization.review_status,
+        terminology_only: true,
+        catalog_candidates: normalization.candidates,
         sie_candidate: semantic,
+        sie_candidate_label: match.sie?.category ?? null,
         sie_score: match.sie?.score ?? null,
         score_kind: "raw_model_score_not_calibrated_probability",
-        requires_human_confirmation: !normalized || Boolean(semantic && semantic !== normalized),
+        requires_human_confirmation: true,
+        mapping_conflict: Boolean(semantic && normalized && semantic !== normalized),
+        reason: normalized
+          ? "Expense wording was mapped as a terminology suggestion only; policy coverage remains unassessed."
+          : "No exact catalog alias was verified; lexical candidates are discovery hints and require confirmation.",
         evidence: bill ? [evidence(bill, "expense_description", match.source_phrase)] : [],
       });
+      const mapping = output.expense_mappings.at(-1);
+      const uncertain = !mapping.normalized_category || mapping.mapping_conflict;
+      output.expense_assessments.push({
+        expense_id: `EXP-${String(output.expense_assessments.length + 1).padStart(3, "0")}`,
+        original_description: match.source_phrase,
+        normalized_category: mapping.normalized_category,
+        billed_amount_paise: null, // No verified item amount was supplied by the matcher.
+        assessment: uncertain ? "NEEDS_CLARIFICATION" : "REQUIRES_PROFESSIONAL_REVIEW",
+        policy_reference: { uin: null, clause: null, page: null, source_url: null },
+        matching: {
+          method: mapping.match_method,
+          review_status: mapping.review_status,
+          candidates: mapping.catalog_candidates,
+          sie_candidate: mapping.sie_candidate,
+          sie_raw_score: mapping.sie_score,
+          score_kind: mapping.score_kind,
+          conflict: mapping.mapping_conflict,
+        },
+        evidence: mapping.evidence,
+        reason: uncertain
+          ? "The expense description is ambiguous or retrieval methods disagree; coverage has not been evaluated."
+          : "Expense terminology is identified, but the applicable policy conditions and verified item amount remain unknown.",
+        next_action: uncertain
+          ? "Confirm this bill line against the original invoice and resolve the category with a human reviewer."
+          : "Verify the item amount, exact policy schedule and applicable wording before assessing admissibility.",
+      });
     }
-    const conflict = output.expense_mappings.some((m) => m.requires_human_confirmation);
+    const conflict = output.expense_mappings.some((m) => !m.normalized_category || m.mapping_conflict);
     output.status = conflict ? "needs_human_mapping" : "ready_for_human_review";
     output.outgoing_message = "The bill categories are suggestions. Please confirm each category against the photographed bill; no coverage decision was made.";
     output.rule_results.push({
-      rule_id: "EXPENSE-ALIAS-REVIEW-01",
+      rule_id: "EXPENSE-CATALOG-REVIEW-01",
       status: conflict ? "review_required" : "matched",
-      explanation: "Exact aliases provide deterministic suggestions; a conflicting semantic ranking remains visible for claimant confirmation.",
-      evidence: output.expense_mappings.flatMap((m) => m.evidence),
+      explanation: "The source-attributed catalog identifies terminology only. Every category requires claimant confirmation; a conflicting SIE suggestion remains visible and no coverage decision is made.",
+      evidence: output.expense_mappings.flatMap((m) => [...m.evidence, ...m.catalog_candidates.flatMap((c) => c.source_evidence)]),
     });
     return output;
   }
@@ -209,4 +342,4 @@ function evaluateWorkflow(row, locale = "en") {
   return output;
 }
 
-module.exports = { evaluateWorkflow, amountPaise };
+module.exports = { evaluateWorkflow, amountPaise, normalizeExpensePhrase, getExpenseCandidates, expenseCatalog };

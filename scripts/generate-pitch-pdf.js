@@ -24,8 +24,8 @@ const { PDFDocument, StandardFonts, rgb } = require("pdf-lib");
   rect(0, 0, 960, 540, C.bg);
   text("CLAIMSATHI", 54, 520, 8, bold, C.teal);
   text("TECHNOLOGY · COST · FALLBACK", 773, 520, 8, regular, C.muted);
-  text("Useful on day one without an AI key", 54, 472, 28, regular);
-  text("M1 runs locally; the hosted SIE integration has now been exercised on synthetic M2 cases.", 54, 449, 11, regular, C.muted);
+  text("Local claim preparation, with bounded insurance checks", 54, 472, 25, regular);
+  text("Policy identity, expense terms and settlement arithmetic are review aids; no payable amount is estimated.", 54, 449, 10.5, regular, C.muted);
 
   rect(54, 204, 405, 218, C.white, C.border);
   rect(480, 204, 426, 218, C.white, C.border);
@@ -39,21 +39,21 @@ const { PDFDocument, StandardFonts, rgb } = require("pdf-lib");
   ];
   local.forEach((line, i) => { rect(76, 363 - i * 30, 5, 5, C.teal); text(line, 90, 361 - i * 30, 9.3); });
 
-  text("HOSTED SUPERLINKED SIE · OPTIONAL", 500, 393, 12, bold);
+  text("INSURANCE INTELLIGENCE · BOUNDED", 500, 393, 11.2, bold);
   const hosted = [
-    "Explicit-consent OCR, transcription, extraction and retrieval",
-    "39 metered requests; 2,249 credits reported ($0.02249)",
-    "Five synthetic cases: 21/21 field checks; 27/27 workflow checks",
-    "Alias match: deterministic 6/6; SIE ranker 5/6 (one error)",
-    "Guard smoke blocked unsafe English, Hindi and Hinglish drafts",
-    "Latest metered run only; account balance not checked",
+    "Three policy UINs identified; one legacy profile has two checks",
+    "38 synthetic cases; 229 assertions; 18 partial measurements",
+    "5/5 exact expense aliases; every mapping needs human confirmation",
+    "Historical M2 SIE ranker: 5/6 on six alias rows",
+    "No payable estimate; policy benefit limits remain unknown",
+    "No new SIE inference in this offline evaluation",
   ];
   hosted.forEach((line, i) => { rect(502, 363 - i * 27, 5, 5, C.teal); text(line, 516, 361 - i * 27, 8.7); });
 
   rect(54, 90, 852, 83, C.panel, C.border);
   text("PRIVACY & LIMITS", 72, 150, 9, bold, C.teal);
-  text("Local mode keeps files on this machine. Hosted inference is opt-in and uses a server-side key.", 190, 150, 9.5);
-  text("Synthetic measurements are small and do not establish production accuracy or coverage decisions.", 190, 133, 9.5);
+  text("Local mode keeps files on this machine. Hosted inference remains opt-in.", 190, 150, 9.5);
+  text("No overall accuracy or insurance-domain validation claim is made.", 190, 133, 9.5);
   text("Kiri 0.3.0 beta built and smoke-tested on host port 3000; default Docker context unchanged.", 190, 116, 9.5);
   text("Before real use: consent, encryption, access controls, retention and legal/domain review.", 190, 99, 9.5);
   page.drawLine({ start: { x: 54, y: 62 }, end: { x: 906, y: 62 }, thickness: 0.6, color: C.border });
@@ -90,16 +90,16 @@ const { PDFDocument, StandardFonts, rgb } = require("pdf-lib");
     card.lines.forEach((line, i) => et(line, card.x + 18, 337 - i * 15, 10.2));
   });
 
-  et("Distribution hypothesis", 54, 225, 16);
-  et("Work with insurance advisors and consumer-help groups; publish plain-language multilingual reimbursement", 54, 198, 11.8, regular, C.muted);
-  et("checklists; invite families to test after discharge with their own trusted advisor present.", 54, 181, 11.8, regular, C.muted);
+  et("Next steps (not performed)", 54, 225, 16);
+  et("Seek advisor and consumer-help feedback after eligibility and content review; use synthetic cases for testing.", 54, 198, 11.8, regular, C.muted);
+  et("Any pilot would require separate user consent, privacy controls and qualified policy review.", 54, 181, 11.8, regular, C.muted);
   et("Sources checked 30 Nov 2026", 54, 151, 12);
   const sources = [
     "Govt. of India, Rajya Sabha Starred Q. 256 (17 Mar 2026): sansad.in/getFile/annex/270/AS256_JGO5Wv.pdf?source=pqars",
     "HDFC ERGO reimbursement process: hdfcergo.com/claim/register-health-insurance-claim/reimbursement",
     "HDFC ERGO document checklist: hdfcergo.com/claim/track-health-insurance-claim/document-check-list",
     "IRDAI Health Insurance Business Master Circular (29 May 2024): irda.gov.in; confirm current amendments before production.",
-    "Superlinked SIE docs: superlinked.com/docs · Hosted SIE tests ran on synthetic files; results on slide 4.",
+    "Superlinked SIE docs: superlinked.com/docs · Historical hosted M2 results used synthetic files; see slide 4.",
   ];
   sources.forEach((line, i) => {
     evidence.drawCircle({ x: 58, y: 136 - i * 14, size: 1.8, color: C.teal });

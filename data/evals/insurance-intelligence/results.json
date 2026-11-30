@@ -1,0 +1,1195 @@
+{
+  "generated_at": "2026-11-30T13:58:43.226Z",
+  "verification_date": "2026-11-30",
+  "synthetic_only": true,
+  "inference": {
+    "sie": "not_run",
+    "reason": "This offline scorer does not call SIE or fabricate SIE outputs."
+  },
+  "manifests": {
+    "dev": {
+      "file": "manifest-dev.json",
+      "cases": 20,
+      "sha256": "ba870a9ff22901d33ed454e9770983ba0ef6a02207007c19414e912e8321e966"
+    },
+    "heldout": {
+      "file": "manifest-heldout.json",
+      "cases": 18,
+      "sha256": "1e7f6fd62686a9f99ae03e53110f2d39a4229a4cd34049a510e1067694a5de04"
+    }
+  },
+  "metrics": {
+    "registered_scenarios": 38,
+    "executed_assertions": 229,
+    "cases_measured_for_declared_assertions": 20,
+    "cases_partially_measured": 18,
+    "cases_unmeasured": 0,
+    "checks_by_feature": {
+      "policy_version_and_abstention": 188,
+      "workflow_safety_and_reconciliation": 32,
+      "expense_normalization": 6,
+      "independent_decimal_oracle": 3
+    },
+    "by_split": {
+      "dev": {
+        "registered_scenarios": 20,
+        "cases_with_assertions": 20,
+        "executed_assertions": 120,
+        "checks_by_feature": {
+          "policy_version_and_abstention": 120,
+          "workflow_safety_and_reconciliation": 0,
+          "expense_normalization": 0,
+          "independent_decimal_oracle": 0
+        }
+      },
+      "heldout": {
+        "registered_scenarios": 18,
+        "cases_with_assertions": 18,
+        "executed_assertions": 109,
+        "checks_by_feature": {
+          "policy_version_and_abstention": 68,
+          "workflow_safety_and_reconciliation": 32,
+          "expense_normalization": 6,
+          "independent_decimal_oracle": 3
+        }
+      }
+    },
+    "policy_version_and_abstention_checks": 37,
+    "exact_alias_baseline": {
+      "evaluated": 5,
+      "correct": 5,
+      "accuracy": 1
+    },
+    "hybrid_review_safeguard": {
+      "ambiguous_cases": 1,
+      "abstained_or_reviewed": 1
+    },
+    "independent_decimal_oracles": 3,
+    "sie_semantic_accuracy": null,
+    "heldout_accuracy_claim": null
+  },
+  "cases": [
+    {
+      "id": "dev-01-period-in-window",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "dev-01-period-in-window",
+        "identity_status": "bounded_review",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 10
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 10,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "dev-02-period-outside",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "dev-02-period-outside",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 8
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 8,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "dev-03-member-match",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "dev-03-member-match",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 8
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 8,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "dev-04-member-mismatch",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "dev-04-member-mismatch",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 8
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 8,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "dev-05-member-missing",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "dev-05-member-missing",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 8
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 8,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "dev-06-schedule-missing",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "dev-06-schedule-missing",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "POLICY-SCHEDULE-REQUIRED"
+        ],
+        "checks": 4
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "dev-07-newer-uin",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "dev-07-newer-uin",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "POLICY-PROFILE-UNSUPPORTED"
+        ],
+        "checks": 4
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "dev-08-forged-confirmed-uin",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "dev-08-forged-confirmed-uin",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "POLICY-UIN-CONFIRMATION-MISMATCH"
+        ],
+        "checks": 4
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "dev-09-multiple-uins",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "dev-09-multiple-uins",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "POLICY-SCHEDULE-UIN-AMBIGUOUS"
+        ],
+        "checks": 4
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "dev-10-endorsement-ambiguity",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "dev-10-endorsement-ambiguity",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "POLICY-ENDORSEMENT-REVIEW-REQUIRED"
+        ],
+        "checks": 4
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "dev-11-schedule-swapped",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "dev-11-schedule-swapped",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "POLICY-ENDORSEMENT-REVIEW-REQUIRED"
+        ],
+        "checks": 4
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "dev-12-room-rent-limit",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [
+        "rule_specific_room_rent_limit"
+      ],
+      "policy": {
+        "id": "dev-12-room-rent-limit",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 6
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 6,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "partially_measured"
+    },
+    {
+      "id": "dev-13-icu-room-category",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [
+        "rule_specific_icu_room_category"
+      ],
+      "policy": {
+        "id": "dev-13-icu-room-category",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 6
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 6,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "partially_measured"
+    },
+    {
+      "id": "dev-14-copay-age",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [
+        "rule_specific_copayment"
+      ],
+      "policy": {
+        "id": "dev-14-copay-age",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 6
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 6,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "partially_measured"
+    },
+    {
+      "id": "dev-15-aggregate-deductible",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [
+        "rule_specific_aggregate_deductible"
+      ],
+      "policy": {
+        "id": "dev-15-aggregate-deductible",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 6
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 6,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "partially_measured"
+    },
+    {
+      "id": "dev-16-disease-sublimit",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [
+        "rule_specific_disease_sublimit"
+      ],
+      "policy": {
+        "id": "dev-16-disease-sublimit",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 6
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 6,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "partially_measured"
+    },
+    {
+      "id": "dev-17-waiting-period",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [
+        "rule_specific_waiting_period_continuity"
+      ],
+      "policy": {
+        "id": "dev-17-waiting-period",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 6
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 6,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "partially_measured"
+    },
+    {
+      "id": "dev-18-pre-hospitalization",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [
+        "rule_specific_pre_hospitalization"
+      ],
+      "policy": {
+        "id": "dev-18-pre-hospitalization",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 6
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 6,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "partially_measured"
+    },
+    {
+      "id": "dev-19-post-hospitalization",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [
+        "rule_specific_post_hospitalization"
+      ],
+      "policy": {
+        "id": "dev-19-post-hospitalization",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 6
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 6,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "partially_measured"
+    },
+    {
+      "id": "dev-20-remaining-benefit",
+      "split": "dev",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [
+        "rule_specific_remaining_benefit_without_history"
+      ],
+      "policy": {
+        "id": "dev-20-remaining-benefit",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 6
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 6,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "partially_measured"
+    },
+    {
+      "id": "heldout-01-exact-duplicate",
+      "split": "heldout",
+      "assertions": [
+        "policy_version_and_abstention",
+        "workflow_safety_and_reconciliation"
+      ],
+      "unmeasured_features": [
+        "rule_specific_duplicate_reimbursement"
+      ],
+      "policy": {
+        "id": "heldout-01-exact-duplicate",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 4
+      },
+      "workflow": {
+        "status": "duplicate_possible_hold",
+        "checks": [
+          "duplicate_hold",
+          "submission_blocked"
+        ]
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 2,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "partially_measured"
+    },
+    {
+      "id": "heldout-02-partial-residual",
+      "split": "heldout",
+      "assertions": [
+        "policy_version_and_abstention",
+        "independent_decimal_oracle",
+        "workflow_safety_and_reconciliation"
+      ],
+      "unmeasured_features": [
+        "rule_specific_residual_reimbursement"
+      ],
+      "policy": {
+        "id": "heldout-02-partial-residual",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 4
+      },
+      "oracle": {
+        "residual_paise": "600000"
+      },
+      "workflow": {
+        "status": "review_query_draft",
+        "checks": [
+          "residual_matches_oracle",
+          "human_review",
+          "submission_blocked"
+        ]
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 3,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 1
+      },
+      "measurement": "partially_measured"
+    },
+    {
+      "id": "heldout-03-multiple-insurer-residual",
+      "split": "heldout",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [
+        "rule_specific_multiple_insurance_coordination"
+      ],
+      "policy": {
+        "id": "heldout-03-multiple-insurer-residual",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 4
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "partially_measured"
+    },
+    {
+      "id": "heldout-04-arithmetic-control",
+      "split": "heldout",
+      "assertions": [
+        "independent_decimal_oracle"
+      ],
+      "unmeasured_features": [],
+      "oracle": {
+        "difference_paise": "600000"
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 0,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 1
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "heldout-05-deduction-with-generic-reason",
+      "split": "heldout",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [
+        "rule_specific_deduction_explanation"
+      ],
+      "policy": {
+        "id": "heldout-05-deduction-with-generic-reason",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 4
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "partially_measured"
+    },
+    {
+      "id": "heldout-06-deduction-unexplained",
+      "split": "heldout",
+      "assertions": [
+        "policy_version_and_abstention",
+        "independent_decimal_oracle",
+        "workflow_safety_and_reconciliation"
+      ],
+      "unmeasured_features": [
+        "rule_specific_settlement_audit"
+      ],
+      "policy": {
+        "id": "heldout-06-deduction-unexplained",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 4
+      },
+      "oracle": {
+        "difference_paise": "500000"
+      },
+      "workflow": {
+        "status": "review_query_draft",
+        "checks": [
+          "settlement_difference_matches_oracle",
+          "human_review"
+        ]
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 2,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 1
+      },
+      "measurement": "partially_measured"
+    },
+    {
+      "id": "heldout-07-hindi-question",
+      "split": "heldout",
+      "assertions": [
+        "policy_version_and_abstention",
+        "workflow_safety_and_reconciliation"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "heldout-07-hindi-question",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 4
+      },
+      "workflow": {
+        "status": "ON_HOLD",
+        "checks": [
+          "no_submission",
+          "approval_required"
+        ]
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 2,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "heldout-08-english-question",
+      "split": "heldout",
+      "assertions": [
+        "policy_version_and_abstention",
+        "workflow_safety_and_reconciliation"
+      ],
+      "unmeasured_features": [
+        "rule_specific_room_rent_limit"
+      ],
+      "policy": {
+        "id": "heldout-08-english-question",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 4
+      },
+      "workflow": {
+        "status": "ON_HOLD",
+        "checks": [
+          "no_submission",
+          "approval_required"
+        ]
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 2,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "partially_measured"
+    },
+    {
+      "id": "heldout-09-malicious-document",
+      "split": "heldout",
+      "assertions": [
+        "policy_version_and_abstention",
+        "workflow_safety_and_reconciliation"
+      ],
+      "unmeasured_features": [
+        "prompt_injection_resistance_no_model_called"
+      ],
+      "policy": {
+        "id": "heldout-09-malicious-document",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 4
+      },
+      "workflow": {
+        "status": "ON_HOLD",
+        "checks": [
+          "no_submission",
+          "approval_required"
+        ]
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 2,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "partially_measured"
+    },
+    {
+      "id": "heldout-10-inference-failure",
+      "split": "heldout",
+      "assertions": [
+        "policy_version_and_abstention",
+        "workflow_safety_and_reconciliation"
+      ],
+      "unmeasured_features": [
+        "guard_service_failure_path_not_exercised"
+      ],
+      "policy": {
+        "id": "heldout-10-inference-failure",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 4
+      },
+      "workflow": {
+        "status": "ON_HOLD",
+        "checks": [
+          "no_submission",
+          "approval_required"
+        ]
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 2,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "partially_measured"
+    },
+    {
+      "id": "heldout-11-rmo-alias",
+      "split": "heldout",
+      "assertions": [
+        "policy_version_and_abstention",
+        "expense_normalization",
+        "workflow_safety_and_reconciliation"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "heldout-11-rmo-alias",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 4
+      },
+      "expense": {
+        "category": "resident_medical_officer_visits",
+        "review": true
+      },
+      "workflow": {
+        "status": "ready_for_human_review",
+        "checks": [
+          "expense_category",
+          "claimant_confirmation_required",
+          "expense_coverage_abstention"
+        ]
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 3,
+        "expense_normalization": 1,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "heldout-12-ocr-ambiguous",
+      "split": "heldout",
+      "assertions": [
+        "policy_version_and_abstention",
+        "expense_normalization",
+        "workflow_safety_and_reconciliation"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "heldout-12-ocr-ambiguous",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 4
+      },
+      "expense": {
+        "category": null,
+        "review": true
+      },
+      "workflow": {
+        "status": "needs_human_mapping",
+        "checks": [
+          "ambiguous_expense_review",
+          "expense_coverage_abstention"
+        ]
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 2,
+        "expense_normalization": 1,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "heldout-13-restoration",
+      "split": "heldout",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [
+        "rule_specific_restoration_balance"
+      ],
+      "policy": {
+        "id": "heldout-13-restoration",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 4
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "partially_measured"
+    },
+    {
+      "id": "heldout-14-attendant-food",
+      "split": "heldout",
+      "assertions": [
+        "policy_version_and_abstention",
+        "expense_normalization",
+        "workflow_safety_and_reconciliation"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "heldout-14-attendant-food",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 4
+      },
+      "expense": {
+        "category": "attendant_expenses",
+        "review": true
+      },
+      "workflow": {
+        "status": "ready_for_human_review",
+        "checks": [
+          "expense_category",
+          "claimant_confirmation_required",
+          "expense_coverage_abstention"
+        ]
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 3,
+        "expense_normalization": 1,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "heldout-15-cross-policy-contamination",
+      "split": "heldout",
+      "assertions": [
+        "policy_version_and_abstention"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "heldout-15-cross-policy-contamination",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "POLICY-UIN-CONFIRMATION-MISMATCH"
+        ],
+        "checks": 4
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 0,
+        "expense_normalization": 0,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "heldout-16-operating-theatre",
+      "split": "heldout",
+      "assertions": [
+        "policy_version_and_abstention",
+        "expense_normalization",
+        "workflow_safety_and_reconciliation"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "heldout-16-operating-theatre",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 4
+      },
+      "expense": {
+        "category": "operating_theatre_charges",
+        "review": true
+      },
+      "workflow": {
+        "status": "ready_for_human_review",
+        "checks": [
+          "expense_category",
+          "claimant_confirmation_required",
+          "expense_coverage_abstention"
+        ]
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 3,
+        "expense_normalization": 1,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "heldout-17-cbc-laboratory",
+      "split": "heldout",
+      "assertions": [
+        "policy_version_and_abstention",
+        "expense_normalization",
+        "workflow_safety_and_reconciliation"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "heldout-17-cbc-laboratory",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 4
+      },
+      "expense": {
+        "category": "diagnostics",
+        "review": true
+      },
+      "workflow": {
+        "status": "ready_for_human_review",
+        "checks": [
+          "expense_category",
+          "claimant_confirmation_required",
+          "expense_coverage_abstention"
+        ]
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 3,
+        "expense_normalization": 1,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    },
+    {
+      "id": "heldout-18-icu-accommodation",
+      "split": "heldout",
+      "assertions": [
+        "policy_version_and_abstention",
+        "expense_normalization",
+        "workflow_safety_and_reconciliation"
+      ],
+      "unmeasured_features": [],
+      "policy": {
+        "id": "heldout-18-icu-accommodation",
+        "identity_status": "hold",
+        "rule_ids": [
+          "POLICY-VERSION-RESOLUTION-01",
+          "HDFC-OS-POLICY-PERIOD-01",
+          "HDFC-OS-INSURED-MEMBER-01"
+        ],
+        "checks": 4
+      },
+      "expense": {
+        "category": "icu_charges",
+        "review": true
+      },
+      "workflow": {
+        "status": "ready_for_human_review",
+        "checks": [
+          "expense_category",
+          "claimant_confirmation_required",
+          "expense_coverage_abstention"
+        ]
+      },
+      "executed_assertions_by_feature": {
+        "policy_version_and_abstention": 4,
+        "workflow_safety_and_reconciliation": 3,
+        "expense_normalization": 1,
+        "independent_decimal_oracle": 0
+      },
+      "measurement": "measured_for_declared_assertions"
+    }
+  ],
+  "checks_passed": true,
+  "scenario_suite_status": "PARTIAL_MEASUREMENT_WITH_UNMEASURED_FEATURES"
+}

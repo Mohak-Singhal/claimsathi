@@ -1,0 +1,39 @@
+# ClaimSathi Insurance Intelligence — limitations and verification
+
+Verification date: 2026-11-30. Status: engineering prototype, **not** production ready or qualified insurance-domain validated.
+
+## Independently observed gates
+- `npm run verify`: 41/41 Node tests passed, deliverable validation passed, 229 offline assertions across 38 registered synthetic scenarios.
+- Split: 20 development scenarios assessed for their declared assertions; 18 held-out scenarios only partially measured.
+- Held-out expense alias evidence is limited to 5/5 exact matches plus one ambiguous review. It **does not** support a 95% generalization claim.
+- `node scripts/check-compose.js`: configuration passed. No fresh Docker image build, hosted SIE run, or browser interaction was performed as part of this verification.
+- All 41 tests include the preserved M1 functionality, but a complete real-browser and live-network regression was not repeated.
+- A 2026-11-30 official HDFC ERGO 53-page wording was inspected at the official URL in `data/policies/manifest.json`. It displays UIN `HDFHLIP25041V062425`, policy schedule dependency, and conditions including deductibles, exclusions and sublimits. The manifest hash is repository-supplied and should be independently rechecked against downloaded original bytes before insurance-domain sign-off.
+
+## Exactly supported rules
+- Exact single-UIN selection for legacy `HDFHLIP25041V062425` with matching claimant confirmation and no ambiguous schedule/endorsement.
+- Claimant-confirmed policy date comparison only (not premium/coverage verification).
+- Claimant-confirmed member-name comparison only (not independent insured-person verification).
+- Expense terminology normalization for verified catalog aliases; optional SIE suggestions are candidate-only.
+- Integer-paise reconciliation for supported invoice/settlement fields, with unexplained differences routed to review.
+- Source-linked expense assessments with `NEEDS_CLARIFICATION` or `REQUIRES_PROFESSIONAL_REVIEW`; no item-level payable amount is inferred.
+- Duplicate invoice history: potentially duplicative, never automatically fraudulent.
+- Explicit approval before local claim-package export; no external insurer submission is implemented.
+
+## Not supported / blocked
+- No verified room-rent or ICU cap, proportional deduction, treatment/disease sublimit, waiting-period continuity, PED assessment, copay, per-claim/aggregate deductible waterfall, exclusion adjudication, pre/post-hospitalization eligibility, restoration activation or verified remaining balance.
+- No definitive admissible or payable amount, insurer approval, legal conclusion, or fraud judgment.
+- Newer HDFC ERGO UIN `HDFHLIP26058V082526` and Star Health `SHAHLIP26046V092526` are identified but do not receive legacy rule inheritance.
+- No fully independent itemized bill extraction/amount reconciliation benchmark; descriptive bill-line quantities are not authoritative amounts.
+- No fresh online SIE baseline-vs-semantic-vs-hybrid evaluation, latency/cost comparison, or clause-recall@5 measurement. Prior M2 evidence belongs to another six-example benchmark.
+- Neither real-patient privacy/security/regulatory certification nor insurer form redistribution permission is established.
+- Synthetic records only. Plain local files are not a safe production patient datastore.
+
+## Required next domain gates
+1. Independent reviewer checks archived wording hash, document dates, policy schedule and endorsement applicability.
+2. Annotate supported rule input contracts, full order of operations and independent monetary oracles before implementing financial claims.
+3. Build a larger held-out, independently labeled bill-line corpus and evaluate actual SIE calls separately from offline safeguards.
+4. Re-run Docker build, browser approval/export, negative permission tests, and any consented hosted SIE smoke test.
+5. Conduct insurer-domain, privacy, security and regulatory review before real-patient use.
+
+No P2 insurer integration, automated submission or real-patient onboarding has been implemented.

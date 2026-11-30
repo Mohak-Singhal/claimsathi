@@ -55,3 +55,39 @@ Scope: implement and verify a local voice-first reimbursement-preparation demo a
   EVIDENCE: Official HDFC ERGO terms, disclaimer and claim-form download page checked 2026-11-30. General terms permit personal, noncommercial downloads but prohibit copying, redistribution and publication of site materials; the form page supplies no separate reuse license. This does not authorize hosting the PDF in a repository. The form is not bundled in the repository or image; the app links the user to the insurer's download page and accepts a user-provided exact-hash file. No form-specific license or written permission found. Whether blank functional form fields have separate copyright treatment is outside this evidence; do not redistribute the PDF absent permission. No insurer contacted and nothing published. Sources: https://www.hdfcergo.com/terms-conditions, https://www.hdfcergo.com/disclaimer-and-privacy-policy/dpp/, https://www.hdfcergo.com/download/claim-form/health
 - [x] G15: source-versioned preliminary policy checks are narrow, evidenced and abstain outside supported facts
   EVIDENCE: two claimant-confirmed checks compare policy dates to entered schedule period and patient/member name equality for exact legacy UIN `HDFHLIP25041V062425`. Each finding contains official wording URL, page/clause, source hash and schedule source reference. Unsupported UIN, conflict or missing facts hold for clarification. This does not determine coverage, eligibility, premium status or claim outcome. `test-policy-rules.js` and workflow tests cover matching and mismatch behavior.
+
+## Insurance intelligence delta gates
+
+- [x] G16: policy identity is exact-UIN and schedule-version bound
+  CHECK: node --test test-policy-rules.js && node -e "console.log('G16_POLICY_VERSION_PASS')"
+  EXPECT: G16_POLICY_VERSION_PASS
+  EVIDENCE: 11 policy tests passed on 2026-11-30. Tests cover source-identified legacy/new HDFC and Star versions, UIN mismatch, forged claimant UIN, missing/multiple UINs, multiple schedules, endorsements, and unsupported policy rules. Only the HDFC legacy period and member-name comparisons execute.
+
+- [x] G17: expense catalog retains source text and requires human confirmation
+  CHECK: node --test test-workflow.js && node -e "console.log('G17_EXPENSE_REVIEW_PASS')"
+  EXPECT: G17_EXPENSE_REVIEW_PASS
+  EVIDENCE: 10 workflow tests passed on 2026-11-30. Exact and lexical catalog candidates cite official terminology sources; RMO VIS CHG is a reviewable resident-medical-officer suggestion; OCR ambiguity stays unresolved. Catalog mappings never determine private-policy coverage.
+
+- [x] G18: synthetic development and held-out evaluation runs independent checks
+  CHECK: npm run eval:insurance-intelligence
+  EXPECT: Insurance intelligence offline evaluation passed
+  EVIDENCE: Latest run recorded 38 synthetic scenarios and 229 assertions (dev 20/120, held-out 18/109); 20 fully measured for declared assertions, 18 partially measured, 0 unmeasured. 5/5 exact aliases and three independent arithmetic oracles passed. SIE was not called; held-out or overall accuracy is not claimed. See `data/evals/insurance-intelligence/results.json`.
+
+- [x] G19: application and deliverable regression suite passes without SIE credentials
+  CHECK: env -u SIE_API_KEY -u SIE_BASE_URL npm run verify && node scripts/check-compose.js && node -e "console.log('G19_REGRESSION_PASS')"
+  EXPECT: G19_REGRESSION_PASS
+  EVIDENCE: Pending final integrated verification.
+
+- [ ] G20: browser review screen exposes policy evidence and bounded claim Q&A
+  EVIDENCE: Pending local browser smoke after integration. Must verify source/profile display, unknown rule disclosure, Hindi/English question paths, human approval gate, and no payable estimate.
+
+## Insurance intelligence continuation — 2026-11-30
+
+- [x] II-1: `npm run verify` exits 0: 41/41 automated tests and 229 offline assertions across 38 registered synthetic scenarios.
+- [x] II-2: `node scripts/check-compose.js` passes.
+- [x] II-3: expense assessments preserve original descriptions, candidate evidence, explicit clarification/review states, and unknown item amount/policy reference rather than fabricating payable values.
+- [ ] II-4: 95% held-out expense accuracy and 95% clause recall@5: not established; offline scorer measured only five exact aliases and one ambiguous case, and no fresh SIE calls.
+- [ ] II-5: verified policy-specific financial calculations beyond identity, dates and member-string comparison: not implemented; requires qualified wording/schedule and calculation-order review.
+- [ ] II-6: fresh Docker build plus real-browser and live SIE end-to-end regression: not rerun in this continuation.
+
+Evidence and unresolved constraints: `.relay/specs/2026-11-30-claimsathi/insurance-intelligence/limitations.md`. The prior G6, G13 and G14 gates remain open; do not consider the prototype production-ready.

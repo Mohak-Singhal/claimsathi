@@ -13,7 +13,7 @@ Add a hospital bill, payment receipt, discharge summary and policy schedule. Poi
 Leave out the policy UIN or a required document and select **Check what’s ready**. Read the targeted question. Explain that the demo pauses instead of choosing a policy version or inventing a coverage balance.
 
 **2:05–2:35 — Review and approve**  
-Use **Try a synthetic sample** if a complete case is needed. Show source IDs, the completeness-only finding and the explicit statement that the insurer decides coverage. Tick the approval box and approve package preparation.
+Use **Try a synthetic sample** if a complete case is needed. Show the exact policy UIN/version resolution, the legacy-only date/member comparisons, unknown benefits, and the expense terminology suggestions that still need confirmation. Ask “Mera kitna claim ban sakta hai?” and show that the app returns the confirmed bill total without estimating payment. Tick the approval box and approve package preparation.
 
 **2:35–3:00 — Export**  
 Download the JSON, supporting-document index, printable preparation sheet and manual submission checklist. The repository does not bundle the HDFC ERGO form: for the supported legacy UIN, download it from HDFC ERGO and upload the exact PDF before approval to enable a partial draft. “This is a review package, not an insurer submission. No external submission took place.”

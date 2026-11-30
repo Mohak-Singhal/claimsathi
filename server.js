@@ -5,6 +5,8 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const { createSIEProvider } = require("./sie-provider");
 const { evaluateWorkflow } = require("./workflow-evaluator");
+const expenseCatalog = require("./data/expense-catalog/catalog.json");
+const { getExpenseCandidates, normalizeExpensePhrase } = require("./workflow-evaluator");
 const { PROFILE: HDFC_FORM_PROFILE, prepareInsurerClaimForm } = require("./insurer-form");
 const { evaluatePolicyRules } = require("./policy-rules");
 const root = __dirname;
@@ -45,6 +47,7 @@ const kinds = [
   "payment_receipt",
   "discharge_summary",
   "policy_schedule",
+  "endorsement",
   "claim_form",
   "settlement_statement",
   "prior_settlement",
@@ -57,6 +60,26 @@ function safeText(value, max = 4000) {
     .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "")
     .slice(0, max)
     .trim();
+}
+function normalizeExpenseLookup(value) {
+  return String(value ?? "").normalize("NFKC").toLocaleLowerCase("en-IN")
+    .replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/\s+/g, " ");
+}
+function findExpenseMentions(text) {
+  const rows = new Map();
+  for (const line of String(text ?? "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean)) {
+    const normalized = ` ${normalizeExpenseLookup(line)} `;
+    let best = null;
+    for (const category of expenseCatalog.categories) {
+      for (const alias of [category.label, ...category.aliases]) {
+        const key = normalizeExpenseLookup(alias);
+        if (!key || !normalized.includes(` ${key} `)) continue;
+        if (!best || key.length > best.alias.length) best = { alias, key };
+      }
+    }
+    if (best) rows.set(line, { source_phrase: line, alias_phrase: best.alias });
+  }
+  return [...rows.values()];
 }
 function now() {
   return new Date().toISOString();
@@ -254,6 +277,27 @@ function processCase(c, persist = true) {
     (uin) => uin.toUpperCase() !== String(c.confirmed.uin || "").toUpperCase(),
   );
   c.policy_checks = evaluatePolicyRules(c);
+  const localWorkflowSources = c.documents.map((doc) => ({
+    name: doc.name, source_ref: doc.id, kind: doc.kind,
+    text: doc.extraction?.text || doc.text_content || "",
+    structured: doc.kind === "hospital_bill" ? {
+      patient_name: c.confirmed.patient_name,
+      total_bill_rupees: c.confirmed.total_bill_rupees,
+      invoice_number: c.confirmed.bill_number,
+    } : doc.kind === "policy_schedule" ? {
+      patient_name: c.confirmed.insured_person_name,
+      policy_number: c.confirmed.policy_number,
+      uin: c.confirmed.uin,
+    } : null,
+    model: doc.mime_type === "text/plain" ? "plain-text" : null,
+  }));
+  const localExpenseRows = c.documents
+    .filter((doc) => doc.kind === "hospital_bill")
+    .flatMap((doc) => findExpenseMentions(doc.extraction?.text || doc.text_content || ""))
+    .map((row) => ({ ...row, present_in_source: true, sie: null }));
+  c.workflow_preview = localExpenseRows.length
+    ? evaluateWorkflow({ id: c.id, sources: localWorkflowSources, matching: { rows: localExpenseRows } }, c.locale)
+    : null;
   const policyChecksHold = c.policy_checks.some((check) => check.status !== "supported");
   for (const check of c.policy_checks) {
     if (check.question && !c.questions.some((q) => q.field === check.rule_id))
@@ -498,28 +542,58 @@ async function route(req, res) {
         c.inference_runs.push({ id: crypto.randomUUID(), operation: doc.mime_type.startsWith("audio/") ? "transcription_and_extraction" : "document_ocr_and_extraction", document_id: doc.id, models: [extraction.model, structured.model], latency_ms: extraction.latency_ms + structured.latency_ms, usage: { input: extraction.usage || null, extraction: structured.usage || null }, status: text && structured.data ? "success" : "needs_review", at: now() });
       }
       const workflowSources = c.documents.map((doc) => ({ name: doc.name, source_ref: doc.id, kind: doc.kind, text: doc.extraction?.text || doc.text_content || "", structured: doc.extraction?.structured || null, model: doc.extraction?.model || (doc.mime_type === "text/plain" ? "plain-text" : null), extraction_model: doc.extraction?.extraction_model || null, latency_ms: doc.extraction?.latency_ms || 0, extraction_latency_ms: doc.extraction?.extraction_latency_ms || 0 }));
-      const aliases = [
-        ["RMO VIS CHG", "medical records or visit charges", "medical_records_or_visit_charges"],
-        ["OR / PROC", "operation or procedure", "procedure_or_operation"],
-        ["CONS FEE", "consultation fee", "consultation_fee"],
-        ["LAB", "laboratory", "laboratory"],
-        ["ROOM", "room charges", "room"],
-        ["MEDS", "medicines", "medicines"],
-      ];
       const matching = { rows: [] };
       for (const source of workflowSources) {
-        const sourceText = source.text.toUpperCase();
-        for (const [alias, baseline, expected] of aliases) {
-          if (!sourceText.includes(alias)) continue;
+        for (const mention of findExpenseMentions(source.text)) {
+          const baseline = normalizeExpensePhrase(mention.alias_phrase);
+          const candidates = getExpenseCandidates(mention.source_phrase, 5);
+          if (baseline.normalized_category && !candidates.some((candidate) => candidate.category === baseline.normalized_category)) {
+            candidates.unshift(getExpenseCandidates(mention.alias_phrase, 1)[0]);
+          }
           let ranked = null;
-          try { ranked = await sie.embedAndRank(alias, ["medical records or visit charges", "operation or procedure", "consultation fee", "laboratory", "room charges", "medicines"]); }
-          catch { /* Exact aliases remain as reviewable baseline suggestions. */ }
+          try { if (candidates.length > 1) ranked = await sie.embedAndRank(mention.source_phrase, candidates.map((candidate) => candidate.label)); }
+          catch { /* Catalog suggestions remain reviewable when SIE is unavailable. */ }
           const top = [...(ranked?.scores || [])].sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999))[0];
-          matching.rows.push({ source_phrase: alias, present_in_source: true, baseline: { category: baseline, score: 1 }, sie: ranked ? { category: ["medical records or visit charges", "operation or procedure", "consultation fee", "laboratory", "room charges", "medicines"][Number(top?.itemId)] || null, score: top?.score ?? null } : null, expected_category: expected });
+          matching.rows.push({
+            source_phrase: mention.source_phrase,
+            alias_phrase: mention.alias_phrase,
+            present_in_source: true,
+            baseline: baseline.normalized_category ? { category: baseline.normalized_category, method: baseline.match_method } : null,
+            sie: ranked ? { category: candidates[Number(top?.itemId)]?.category || null, score: top?.score ?? null } : null,
+          });
           if (ranked) c.inference_runs.push({ id: crypto.randomUUID(), operation: "expense_alias_ranking", document_id: source.source_ref, models: ranked.models, latency_ms: ranked.latency_ms, usage: ranked.usage || null, status: "success", at: now() });
         }
       }
       c.workflow_preview = evaluateWorkflow({ id: c.id, sources: workflowSources, matching: matching.rows.length ? matching : null }, c.locale);
+      const versionResolution = c.policy_checks.find((item) => item.kind === "policy_version_resolution")?.resolution;
+      const selectedProfile = versionResolution?.selected_profile;
+      const clausePool = selectedProfile
+        ? c.policy_checks.filter((item) => item.policy_uin === selectedProfile.uin && item.policy_version === selectedProfile.version && item.rule_id !== "POLICY-VERSION-RESOLUTION-01" && item.evidence_refs?.length)
+        : [];
+      if (clausePool.length) {
+        try {
+          const rankedClauses = await sie.embedAndRank(c.intake_text || "policy period and insured member comparison", clausePool.map((item) => `${item.rule_id}: ${item.condition}`));
+          const scores = [...(rankedClauses.scores || [])].sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
+          c.workflow_preview.policy_clause_candidates = scores.map((score) => {
+            const item = clausePool[Number(score.itemId)];
+            return item ? {
+              rule_id: item.rule_id,
+              policy_uin: selectedProfile.uin,
+              policy_version: selectedProfile.version,
+              score: score.score ?? null,
+              score_kind: "raw_model_rank_not_probability_or_applicability",
+              applicability: "candidate_only_requires_human_review",
+              evidence_refs: item.evidence_refs,
+            } : null;
+          }).filter(Boolean);
+          c.inference_runs.push({ id: crypto.randomUUID(), operation: "policy_clause_candidate_retrieval", document_id: versionResolution.schedule_document_id, models: rankedClauses.models, latency_ms: rankedClauses.latency_ms, usage: rankedClauses.usage || null, status: "success", at: now() });
+        } catch {
+          c.workflow_preview.policy_clause_candidates = [];
+          c.inference_runs.push({ id: crypto.randomUUID(), operation: "policy_clause_candidate_retrieval", document_id: versionResolution.schedule_document_id, models: [sie.models.embedding, sie.models.reranker], latency_ms: 0, usage: null, status: "unavailable", at: now() });
+        }
+      } else {
+        c.workflow_preview.policy_clause_candidates = [];
+      }
       const guarded = await sie.guard(c.workflow_preview.outgoing_message || "", c.locale);
       c.inference_runs.push({ id: crypto.randomUUID(), operation: "message_guard", model: guarded.model, latency_ms: guarded.latency_ms, usage: guarded.usage || null, status: guarded.allowed ? "safe" : "held", at: now() });
       c.workflow_preview.guard = { verdict: guarded.verdict, reason: guarded.reason, model: guarded.model, latency_ms: guarded.latency_ms, held_for_review: !guarded.allowed };
@@ -570,7 +644,7 @@ async function route(req, res) {
         if (amount === null || !c.documents.some((doc) => doc.id === sourceId))
           return error(res, 422, "UNSUPPORTED_DEDUCTION_EVIDENCE", "Each deduction needs a valid amount and an uploaded source document reference.");
         supported += amount;
-        reviewed.push({ amount_paise: amount.toString(), source_document_id: sourceId, label: safeText(d.label || "Documented adjustment", 120) });
+        reviewed.push({ amount_paise: amount.toString(), source_document_id: sourceId, label: safeText(d.label || "Documented adjustment", 120), classification: "requires_policy_interpretation", policy_basis_status: "not_verified" });
       }
       const difference = bill - reimbursed;
       const unexplained = difference - supported;
@@ -581,7 +655,9 @@ async function route(req, res) {
         evidence: [{ role: "bill_total", document_id: billSourceId }, { role: "settlement_statement", document_id: settlementSourceId }, ...reviewed.map((d) => ({ role: "supported_deduction", document_id: d.source_document_id }))],
         difference_paise: difference.toString(), supported_deductions: reviewed,
         supported_deductions_paise: supported.toString(), unexplained_paise: unexplained.toString(),
-        status, conclusion: status === "reconciled" ? "Supplied amounts reconcile arithmetically; this does not establish policy coverage." : status === "review_required" ? "An amount remains unexplained in the supplied documents. Ask the insurer for an itemized explanation; no fault or wrongful denial is inferred." : "Documented adjustments exceed the bill-to-reimbursement difference. Hold for human review.",
+        deduction_assessments: reviewed.map((item) => ({ ...item, assessment: "insufficiently_documented", reason: "A source document was supplied, but the bill item and applicable policy clause were not linked or interpreted." })),
+        classification: status === "reconciled" ? "arithmetically_reconciled_policy_basis_unverified" : status === "review_required" ? "unexplained_difference_requires_clarification" : "arithmetically_inconsistent_hold",
+        status, conclusion: status === "reconciled" ? "Supplied amounts reconcile arithmetically. The policy basis and admissibility of each documented adjustment remain unverified." : status === "review_required" ? "An amount remains unexplained in the supplied documents. Ask the insurer for an itemized explanation; no fault or wrongful denial is inferred." : "Documented adjustments exceed the bill-to-reimbursement difference. Hold for human review.",
         suggested_query: status === "review_required" ? `Could you please provide an itemized explanation for the INR ${formatPaise(unexplained)} difference between the bill and the settlement statement?` : null,
         at: now(),
       };

@@ -117,8 +117,12 @@ test("complete synthetic case can be explicitly approved and exported", async ()
   assert.equal(res.status, 201);
   assert.equal(c.status, "READY_FOR_REVIEW");
   assert.equal(c.documents.length, 4);
-  assert.equal(c.policy_checks.length, 2);
-  assert.ok(c.policy_checks.every((check) => check.status === "supported"));
+  const resolution = c.policy_checks.find((check) => check.rule_id === "POLICY-VERSION-RESOLUTION-01");
+  assert.equal(resolution?.status, "supported");
+  assert.equal(resolution?.resolution.identity_status, "verified_exact_uin");
+  const substantiveChecks = c.policy_checks.filter((check) => check.rule_id !== "POLICY-VERSION-RESOLUTION-01");
+  assert.equal(substantiveChecks.length, 2);
+  assert.ok(substantiveChecks.every((check) => check.status === "supported"));
   assert.ok(c.policy_checks.every((check) => check.evidence_refs[0].document_id));
   const approval = await request(`/api/claims/${c.id}/approval`, {
     method: "POST",
@@ -148,7 +152,11 @@ test("policy date or member mismatches hold for clarification without deciding c
   assert.equal(processed.body.status, "NEEDS_CLARIFICATION");
   assert.ok(processed.body.questions.some((question) => question.field === "HDFC-OS-POLICY-PERIOD-01"));
   assert.ok(processed.body.questions.some((question) => question.field === "HDFC-OS-INSURED-MEMBER-01"));
-  assert.ok(processed.body.policy_checks.every((check) => check.status === "hold"));
+  const resolution = processed.body.policy_checks.find((check) => check.rule_id === "POLICY-VERSION-RESOLUTION-01");
+  assert.equal(resolution?.status, "supported", "version identity remains verified even when case facts conflict");
+  const substantiveChecks = processed.body.policy_checks.filter((check) => check.rule_id !== "POLICY-VERSION-RESOLUTION-01");
+  assert.deepEqual(substantiveChecks.map((check) => check.rule_id).sort(), ["HDFC-OS-INSURED-MEMBER-01", "HDFC-OS-POLICY-PERIOD-01"]);
+  assert.ok(substantiveChecks.every((check) => check.status === "hold"));
   assert.doesNotMatch(JSON.stringify(processed.body.policy_checks), /eligible|ineligible|denied/i);
 });
 
@@ -359,6 +367,9 @@ test("settlement reconciliation uses paise and leaves unexplained differences fo
   assert.equal(documented.body.unexplained_paise, "0");
   assert.equal(documented.body.status, "reconciled");
   assert.equal(documented.body.suggested_query, null);
+  assert.equal(documented.body.deduction_assessments[0].classification, "requires_policy_interpretation");
+  assert.equal(documented.body.deduction_assessments[0].policy_basis_status, "not_verified");
+  assert.match(documented.body.conclusion, /policy basis.*remain unverified/i);
   assert.match(r.body.conclusion, /no fault or wrongful denial is inferred/);
   const invalid = await request(`/api/claims/${c.id}/reconcile`, {
     method: "POST",
