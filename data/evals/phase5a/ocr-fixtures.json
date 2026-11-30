@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "synthetic_only": true,
+  "status": "engineering_fixture_not_independently_annotated",
+  "evaluation_id": "phase5a-synthetic-raster-bill-v1",
+  "fixtures": [
+    {
+      "id": "scan-pdf-clean",
+      "path": "synthetic-scan.pdf",
+      "mime_type": "application/pdf",
+      "sha256": "0ab6fda8d206157009037cc6e1df676bc6ab772175fdc3353d025df18adef27f",
+      "expected_pages": 1,
+      "quality_stratum": "clean_rasterized_pdf",
+      "ground_truth": {
+        "items": [
+          { "description": "Ward bed", "quantity": "2", "unit_price_paise": "100000", "discount_paise": "0", "tax_paise": "10000", "reported_total_paise": "210000" },
+          { "description": "Lab test", "quantity": "1", "unit_price_paise": "50000", "discount_paise": "0", "tax_paise": "0", "reported_total_paise": "50000" }
+        ],
+        "stated_total_paise": "260000",
+        "expected_reconciliation": "RECONCILED"
+      }
+    },
+    {
+      "id": "photo-clean",
+      "path": "synthetic-photo.png",
+      "mime_type": "image/png",
+      "sha256": "d1dfa633a04aecfa5498874bf20f5deac80ff698e0b575fcb273470ce6c08838",
+      "expected_pages": 1,
+      "quality_stratum": "clean_photo",
+      "ground_truth": {
+        "items": [
+          { "description": "Ward bed", "quantity": "2", "unit_price_paise": "100000", "discount_paise": "0", "tax_paise": "10000", "reported_total_paise": "210000" },
+          { "description": "Lab test", "quantity": "1", "unit_price_paise": "50000", "discount_paise": "0", "tax_paise": "0", "reported_total_paise": "50000" }
+        ],
+        "stated_total_paise": "260000",
+        "expected_reconciliation": "RECONCILED"
+      }
+    },
+    {
+      "id": "photo-rotated-90",
+      "path": "synthetic-photo-rotated.png",
+      "mime_type": "image/png",
+      "sha256": "6f82264bfd2d62b4b7b39982e0937d265dd205dd22268ae7aef49ec5adfb3c38",
+      "expected_pages": 1,
+      "quality_stratum": "rotated_90_degrees",
+      "ground_truth": {
+        "items": [
+          { "description": "Ward bed", "quantity": "2", "unit_price_paise": "100000", "discount_paise": "0", "tax_paise": "10000", "reported_total_paise": "210000" },
+          { "description": "Lab test", "quantity": "1", "unit_price_paise": "50000", "discount_paise": "0", "tax_paise": "0", "reported_total_paise": "50000" }
+        ],
+        "stated_total_paise": "260000",
+        "expected_reconciliation": "RECONCILED"
+      }
+    },
+    {
+      "id": "photo-low-resolution",
+      "path": "synthetic-photo-low-quality.png",
+      "mime_type": "image/png",
+      "sha256": "e13b8b820bd4bfa7cd780d7dffd9aec6c49338680823da9b28a6c177199c22d4",
+      "expected_pages": 1,
+      "quality_stratum": "low_resolution_260px",
+      "ground_truth": {
+        "items": [
+          { "description": "Ward bed", "quantity": "2", "unit_price_paise": "100000", "discount_paise": "0", "tax_paise": "10000", "reported_total_paise": "210000" },
+          { "description": "Lab test", "quantity": "1", "unit_price_paise": "50000", "discount_paise": "0", "tax_paise": "0", "reported_total_paise": "50000" }
+        ],
+        "stated_total_paise": "260000",
+        "expected_reconciliation": "RECONCILED"
+      }
+    }
+  ]
+}

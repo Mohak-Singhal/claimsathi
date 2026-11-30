@@ -1,0 +1,5 @@
+SYNTHETIC HOSPITAL BILL — NOT A REAL PATIENT RECORD
+ITEM | Ward bed occupancy | qty=2 | unit=1250.00 | discount=0.00 | tax=0.00 | total=2500.00
+ITEM | CBC test | qty=1 | unit=650.50 | discount=50.50 | tax=0.00 | total=600.00
+ITEM | Pharmacy supplies | qty=1 | unit=1000.00 | discount=0.00 | tax=180.00 | total=1180.00
+GRAND TOTAL 4280.00

@@ -1,0 +1,111 @@
+# Phase 5A — Document Intelligence Foundation
+
+**Current status (2026-11-30): engineering verified with canonical temporary directories; real hosted synthetic OCR accuracy FAILED the provisional numerical gate; independent production validation OPEN.** Synthetic text bill uploads now produce source-linked line-item review suggestions, and consented SIE OCR output for a hospital bill is routed through the same review model. Upload itself never invokes OCR or sends a file to SIE. Corrections and claimant confirmations are stored separately from original upload bytes and extracted text. Hosted calls used synthetic-only documents; no patient documents were sent.
+
+## Measured hosted OCR update (2026-11-30)
+
+Authenticated hosted model discovery returned HTTP 200 and 54 catalog models. Pinned PDF model: **docling:ocr**; image model: **lightonai/LightOnOCR-2-1B**, image task OCR. Inputs are synthetic only; credentials from .env.local were never printed or included in stored artifacts. Provider usage, request IDs, raw returned text, input hashes, latencies and full per-field results are saved in ignored work/phase5a/. Initial entire corpus attempt timed out at 180 seconds; isolated image probe then succeeded in 2,659 ms. Bounded hosted corpus runs completed.
+
+**Development corpus** (manifest SHA-256 2935f19bc2563745e994e7f5c12398c74c70a3271cbd40785a8a3e148e5a3901): 4/4 actual hosted responses, zero provider errors. Description, quantity, unit price, tax, line total each precision 80%, recall 50%, F1 61.5%; discount precision 100%, recall 62.5%, F1 76.9%. Line item TP=4 FP=1 FN=4, precision 80%, recall 50%, F1 61.5%. Exact item sums 2/4, stated totals 4/4, reconciliation statuses 2/4, page count 4/4. PDF OCR joined two rows on one line; clean and rotated images parsed correctly; degraded image changed words and amounts. Latencies 911, 1756, 1801, 1249 ms. All required review; source traceability and no-silent-correction invariants passed.
+
+**Improvements after development inspection:** joined explicitly terminated ITEM rows are separated at original physical source line with distinct segment anchors, without changing original extracted text. Evaluation now retains unmodified hosted text, per-stratum line detection, review/failure rates and regression tests. Review correction records include server-derived actor identity and an audit event. No OCR misread values were guessed or silently repaired.
+
+**New unseen synthetic holdout** generated *after* development inspection, with new wording, services, amounts, scan images, raster PDF and frozen engineering labels; manifest SHA-256 1fa49bbc0e5d44476c09abad2f8ede3276f787fd33cd7b7aa6dcbd43143509e0. Hosted calls succeeded 4/4 (zero provider errors); strict line detection TP=1 FP=1 FN=7, precision 50%, recall 12.5%, F1 20%. All six position-based exact field precision, recall and F1 were **0%**; item count 1/4, item sums 0/4, stated totals 1/4, reconciliation statuses 0/4, page count 4/4. Review-required 4/4. Per-fixture latency PDF 4182ms, clean 2116ms, rotated 1952ms, low-resolution 27110ms. Clean/rotated hosted output used HTML table markup that the strict parser could not segment; PDF included a leading bullet and damaged GRANDT0TAL; low-resolution output contained extensive repeated nonsense. Original OCR responses are retained. Positional field scoring penalizes row shifts; this is a conservative exact metric, not normalized accuracy.
+
+**Provisional engineering thresholds (not an expert-endorsed release bar):** per-field description, quantity and monetary F1 at least 95%; exact line-item detection precision and recall at least 95%; exact document item sum and stated total on at least 99%; page detection, source traceability, no silent correction 100%. Unknown-confidence results always require claimant review. The unseen holdout **fails** numerical field, line and money gates; page and provenance controls pass. Zero request failures does not equal correct OCR extraction.
+
+**Acceptance distinctions:** (1) test harness correctness and engineering workflow pass regression checks; (2) actual hosted OCR synthetic performance is measured and **numerically NOT accepted**; (3) independent production-representative accuracy is **NOT formally validated** without an external annotated corpus and qualified reviewers, appropriate processing basis, privacy and security approvals. No insurer coverage or payable amount is inferred.
+
+**Reproduction:** ignored work/phase5a/run-hosted.js loads local credentials, authenticates model catalog, pins model IDs and evaluates with 30-second per-request deadlines. It writes create-only development.json/csv/md and unseen-holdout.json/csv/md plus exact generated holdout/manifest.json, source images, logs and make-holdout.py. Regenerate in work/ and invoke the runner with a new output prefix, holdout manifest path and holdout root. This uses actual hosted calls and incurs credits. Malformed-PDF regression rejects a corrupt signature before invoking a provider. Previous sections below describe the earlier pre-hosted engineering snapshot and must not be read as current inference status.
+
+## Implemented
+
+- PDF and JPEG/PNG/TIFF intake validation, size limit (20 MiB), content signature checks for PDF/PNG/JPEG, SHA-256 provenance, page references, and item-level bounding-box retention when an OCR block exactly matches the parsed source line. Page rotation metadata supplied by an extractor is normalized and retained.
+- Explicit PDF/image OCR adapter boundary, per-call model/latency/usage capture, page splitting and expected-page-count discrepancy reporting. Missing/un-calibrated OCR confidence always requires human correction.
+- Strictly structured bill-row parsing for description, quantity (fixed three decimal places), unit price, discount, tax and reported total. All rupee arithmetic is represented as integer paise (`BigInt`); no monetary discrepancy is silently repaired.
+- Exact duplicate-line flags, low-confidence review state, source document/page/line anchors, and a correction-required state for unstructured candidate amounts.
+- A synthetic-only bill fixture and regression coverage for malformed types, signatures, page counts, uncertain OCR, duplicate rows, exact money, source provenance and reconciliation discrepancies.
+- Upload/API/UI integration: local-demo plain-text hospital bills create line suggestions; in OIDC mode, local parsing waits for recorded claim-preparation consent. After separate explicit SIE processing consent, a scanned hospital bill's OCR text produces the same suggestions. Every row displays the exact source quote, uploaded document ID/hash and page/line reference, extraction confidence state, and claimant review state.
+- Claimant can confirm or separately correct a line description/amount. Original uploaded text/hash and original extracted line values are retained. Source bytes are rechecked before accepting review changes. Reviewed item amounts are summed in integer paise and compared with the extracted stated total; missing totals and mismatches remain explicit holds.
+- In OIDC mode, the existing authenticated owner authorization and CSRF middleware protects bill review; the existing processing-consent/version checks still guard SIE OCR. The claimant UI labels results as untrusted suggestions, not a coverage decision.
+
+## Verification performed
+
+`node --test test-document-intelligence.js test-bill-review.js test-phase5a-upload-review.js test-phase5a-ocr-evaluation.js` — 22/22 tests passed at the latest Phase5A run. Coverage includes the live upload/review API, source hash and excerpt display, immutable extraction values, claimant corrections, exact-paise discrepancy holds, review validation and the static claimant UI.
+
+## Synthetic OCR evaluation harness
+
+`phase5a-ocr-evaluation.js` and `scripts/evaluate-phase5a-ocr.js` add a SHA-256-verified corpus runner that records the model ID and non-secret configuration hash and emits JSON, CSV, and Markdown under ignored `work/`. `data/evals/phase5a/ocr-fixtures.json` pins four synthetic scans: rasterized PDF, clean photo, 90-degree rotated photo, and low-resolution photo. The fixture truth is engineering-authored and **not independently reviewed**. A malformed PDF is covered as a runtime error case.
+
+The scorer reports per-field exact-value TP/FP/FN, precision, recall and F1 for description, quantity, unit price, discount, tax and line total; per-document item count, item sum, stated total, reconciliation status, page count and source-provenance results; and whether any reported-versus-calculated discrepancy was retained. It does not repair totals. The evaluation function was exercised with an explicitly labeled deterministic test double that returns the expected synthetic OCR text; that validates the harness only and is **not OCR quality evidence**.
+
+The deterministic test double yields 8/8 exact values for each of the six fields (TP=8, FP=0, FN=0; precision/recall/F1=100%) and exact item count, item sum, stated total and reconciliation status on 4/4 fixtures. These are harness-control values only, **not OCR quality evidence**. All four fixtures still require review because OCR confidence is absent. A malformed-PDF test records one extraction failure before provider invocation; a deliberately changed item total remains a 10,000-paise discrepancy and is not repaired. The UI integration also keeps the original extraction mismatch visible after claimant confirmation; an explicit correction is a separate review value and does not overwrite the captured OCR value.
+
+Combined Phase 5A tests: `node --test test-document-intelligence.js test-phase5a-ocr-evaluation.js` — 15/15 passed.
+
+To run with hosted SIE after selecting and recording the exact models/configuration:
+
+```sh
+SIE_BASE_URL=https://api.superlinked.com \
+SIE_OCR_PDF_MODEL='<pinned PDF model>' \
+SIE_OCR_IMAGE_MODEL='<pinned image model>' \
+PHASE5A_OCR_CONFIG_JSON='{"preprocessing":"none","language":"eng"}' \
+node scripts/evaluate-phase5a-ocr.js work/phase5a/run-001
+```
+
+The command requires hosted credentials already present in the environment, refuses missing model/configuration before any OCR call, stores outputs only under ignored `work/`, and never logs credential values. No SIE OCR call was made in this implementation. The actual model-level per-field accuracy is therefore **not measured**; it remains blocked on an approved pinned model/configuration and hosted evaluation authorization.
+
+The separate parser fixture reconciles three structured text rows to ₹4,280.00. A deliberately inconsistent parser fixture returns a ₹1.00 discrepancy and `DISCREPANCY_REVIEW_REQUIRED`; the extracted values remain unchanged.
+
+## Limitations and next steps
+
+- The claimant line-review path is integrated, but there is no authenticated qualified-reviewer sign-off workflow in this phase; claimant confirmation is self-attested only.
+- The parser deliberately accepts a narrow explicit row grammar. It does not claim general hospital-invoice layout coverage or robust Hindi/Hinglish OCR.
+- OCR coordinates and calibrated word-level confidence depend on provider support; current SIE OCR adapter returns plain text and does not provide calibrated confidence/coordinates. Such pages are held for review.
+- Rotation, skew and degraded-scan quality require a real, synthetic-only OCR corpus and measured benchmark; this package does not transform images.
+- Rotation and resolution strata now exist in synthetic raster fixtures, but no deskew/rotation correction is implemented and no real OCR model was run. The fixture proves evaluation mechanics and arithmetic controls, not extraction quality. Future evaluation should measure field exact-match, line-item precision/recall, page detection and reconciliation outcomes across more layouts.
+- Hosted OCR is **not measured**. At the integration check, `SIE_API_KEY`, `SIE_BASE_URL`, `SIE_OCR_PDF_MODEL`, and `SIE_OCR_IMAGE_MODEL` were absent from the server process environment. No network OCR request was made. The code defaults are PDF `docling:ocr` and image `lightonai/LightOnOCR-2-1B`, but no exact model/configuration run, latency, usage or credits were recorded. Local Whisper was not used. Configure a pinned hosted model and non-secret preprocessing/language config before a synthetic-only OCR run; do not store or log credentials.
+- No Phase5A quality threshold was agreed. Current synthetic controls do not justify an OCR quality claim; threshold agreement and independent annotation are pending.
+- Before production use, keep access control, encrypted storage, retention/deletion and qualified privacy/security review gates. Do not submit real patient data to a hosted OCR service without an approved processing basis and user-facing consent.
+
+## Final verification record
+
+On 2026-11-30, the updated focused Phase 5A suite passed **24/24** tests; the full npm verification passed **209/209** automated tests, deliverable checks, and 229 offline assertions across 38 scenarios. Browser acceptance passed real Chrome synthetic review, approval toggle, four local downloads, reload persistence, incomplete-case rejection, and locked-case edit hold. The Docker context and operating system were both confirmed as **OrbStack**. One final OrbStack smoke attempt reported a waiting-period evidence-screen assertion failure; an immediate repeat **passed** the complete container smoke checks. Preserve both logs: work/phase5a/final-orbstack.log and work/phase5a/orbstack-retry.log. All synthetic-only, no insurance payable estimate, no external insurer submission. OIDC consent, owner authorization and data separation are covered by the full automated security/integration suite, but these are not equivalent to an independently audited production deployment.
+
+The blocked quality work is not to be marked complete merely because extraction requests returned responses: safe normalization of OCR-produced HTML tables, line-boundary reconstruction and adversarial degraded image handling require new development tests, followed by another independent unseen synthetic evaluation. Qualified external annotation is still required for formal validation.
+
+## Final post-HTML-normalization unseen benchmark — supersedes earlier acceptance figures
+
+After the first unseen set exposed HTML table returns, a strict HTML row parser was added. It accepts only complete seven-cell structured bill rows or one-cell rows containing the full explicit ITEM grammar. It retains original unmodified table snippets as reviewer quotes and original physical line references, holds all unknown-confidence rows, and never guesses missing amounts. A regression test covers exact paise, source quotes, line provenance, and review holds.
+
+Because this additional change followed evaluation inspection, a **second fresh unseen synthetic set** was generated with different services, amounts, dates and PDF/image bytes, separately frozen before the next hosted calls. Final manifest SHA-256: **2cef5d7ad1e69755c28627117b637f648dc11d93ddbc6e00d27a6f19faed8663**. Its images/PDF, engineering labels and generator are in ignored work/phase5a/holdout-v2 and make-holdout-v2.py. Actual hosted results: work/phase5a/final-unseen-v2.json, .csv and .md; run log work/phase5a/hosted-final-v2.log. The earlier runs remain immutable development evidence, not the final acceptance result.
+
+**Final measured hosted OCR and parsing: 4/4 responses, no transport errors; 4/4 review-required.** Strict description line detection TP=5 FP=1 FN=3: **precision 83.3%, recall 62.5%, F1 71.4%**. Strict field accuracy is:
+
+| Field | Precision | Recall | F1 |
+|---|---:|---:|---:|
+| Description | 66.7% | 50.0% | 57.1% |
+| Quantity | 80.0% | 50.0% | 61.5% |
+| Unit price | 80.0% | 50.0% | 61.5% |
+| Discount | 100.0% | 62.5% | 76.9% |
+| Tax | 80.0% | 50.0% | 61.5% |
+| Line total | 66.7% | 50.0% | 57.1% |
+
+Exact item counts 3/4; exact item sums 2/4; exact stated totals 2/4; reconciliation status exact 2/4. PDF page-count detection matched 4/4 (all were one-page documents). Provenance and no-silent-correction invariants passed for parsed rows. Latencies: raster PDF 4047 ms; clean image 2035 ms; 90-degree rotated image 1900 ms; low-resolution image 27329 ms. Clean and rotated images parsed both rows; PDF OCR lost the first row and read GRAND TOTAL as GRANDT0TAL; low-resolution image was unusable. The damaged TOTAL token must remain untrusted, not reinterpreted as a valid financial total. The provisional ≥95% field and item-recall / ≥99% exact financial acceptance thresholds remain FAILED. No formal independent validation or production OCR accuracy claim is permitted.
+
+**Final verification after this change:** 25/25 focused Phase 5A tests, 210/210 full automated tests under npm run verify, 229 offline synthetic insurance assertions, real Chrome acceptance PASS, and Docker smoke PASS under verified OrbStack context. Logs: work/phase5a/v2-focused.log, v2-verify.log, v2-browser.log and v2-orbstack.log. One earlier OrbStack smoke attempt failed a waiting-period assertion before passing on retry; both prior logs are preserved. There is no external insurer submission or payable estimate.
+
+
+## Third unseen hosted benchmark and current acceptance (2026-11-30)
+
+After the second holdout, parser improvements accepted an explicitly identified ITEM row preceded by a standalone PDF OCR bullet, without changing the original OCR line or source references. A damaged GRANDT0TAL label now causes an explicit missing-total review hold instead of becoming a false line item or being silently corrected. The exact-field scorer aligns rows by exact, multiplicity-aware descriptions; missing and extra rows still count as errors. Additional tests cover these cases.
+
+Alternative low-resolution development probes: hosted lightonai/LightOnOCR-3-4B timed out at 30 seconds; hosted zai-org/GLM-OCR returned in 1649 ms but the image was badly misread. These were not substituted for the pinned models. Evidence: ignored work/phase5a/alt-model-development.log.
+
+A **third genuinely unseen** synthetic corpus with different items, monetary amounts and dates was generated and frozen after the changes. Manifest SHA-256: **b522112be996878e4823a41689243d2b5e9b753971f4a9b9416bf7dc205f749a**. Generated synthetic sources, independent-from-development but engineering-authored labels, hashes and code are at work/phase5a/holdout-v3/ and work/phase5a/make-holdout-v3.py; actual hosted measurements and raw responses are at work/phase5a/final-unseen-v3.json, .csv, .md and hosted-final-v3.log.
+
+The pinned models stayed **docling:ocr** (PDF) and **lightonai/LightOnOCR-2-1B** (images). Hosted requests: **4/4 actual responses**, zero provider errors. Exact-description line detection: **TP=5, FP=0, FN=3; precision 100%, recall 62.5%, F1 76.9%**. All six description-aligned exact fields (description, quantity, unit price, discount, tax and line total): **precision 100%, recall 62.5%, F1 76.9% each**. High precision reflects only successfully detected rows; it does not establish complete extraction. Exact item counts, item sums, stated totals and reconciliation statuses: **2/4 each**; expected single-page counts **4/4**. Source provenance valid; no silent financial correction; all **4/4** required human review. PDF latency 4031ms, clean image 1493ms, rotated image 1894ms, degraded image 27241ms. Both clean and rotated images extracted all fields; the PDF lost a row and damaged its total, while the degraded image yielded no structured rows. Numerical accuracy threshold remains **FAILED**.
+
+New Phase 5B persistent corpus path verification rejects macOS symlink path components, including the default /var-based temporary directory used by test servers. The first plain npm run verify and focused HTTP tests consequently failed with POLICY_CORPUS_PATH_UNSAFE. Without editing the concurrent Phase 5B implementation, using a canonical TMPDIR via python3 realpath(tempfile.gettempdir()) made the tests work: **27/27 Phase 5A focused**, **218/218 full npm run verify**, plus 229 offline synthetic insurance assertions. Real Chrome acceptance also passed. The initial failures and corrected-environment passes are preserved in ignored work/phase5a/ logs. This does not qualify as an unmodified-environment pass.
+
+Acceptance status: **engineering controls verified, real hosted OCR synthetic accuracy numerically NOT accepted, formal production OCR accuracy NOT validated**. The provisional field/line 95% and financial 99% thresholds are unmet. An independent expert-annotated, production-representative benchmark and qualified privacy/security signoff remain external prerequisites; none can be replaced by synthetic generator labels. No insurer coverage or payable amount was inferred from OCR.
