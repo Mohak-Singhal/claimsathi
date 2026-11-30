@@ -5,6 +5,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { extractionMetrics } = require('../phase5a-ocr-evaluation');
 const CATEGORIES = Object.freeze(['real_clinical','medical_ocr','indian_invoice','synthetic_hospital_bill']);
+const INVOICE_FIELDS = Object.freeze(['description','reported_total_paise']);
 const sha256 = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const safeId = s => typeof s === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/.test(s);
 function validMetric(tp,fp,fn) {
@@ -45,9 +46,9 @@ function validateManifest(manifest, root) {
     if (doc.annotation_status === 'labelled') {
       if (!doc.reference || typeof doc.reference !== 'object' || Array.isArray(doc.reference)) throw Error('Missing reference labels');
       if (manifest.benchmark === 'medical_ocr' && typeof doc.reference.text !== 'string') throw Error('Missing OCR transcript');
-      if (manifest.benchmark === 'real_clinical' && (!doc.reference.fields || typeof doc.reference.fields !== 'object' || Array.isArray(doc.reference.fields))) throw Error('Missing clinical field labels');
+      if (manifest.benchmark === 'real_clinical' && (!doc.reference.fields || typeof doc.reference.fields !== 'object' || Array.isArray(doc.reference.fields) || !Object.keys(doc.reference.fields).length || Object.values(doc.reference.fields).some(v=>v===null || !['string','number','boolean'].includes(typeof v)))) throw Error('Missing clinical field labels');
       if (['indian_invoice','synthetic_hospital_bill'].includes(manifest.benchmark)) {
-        if (!Array.isArray(doc.reference.items) || !doc.reference.items.every(x => typeof x.description === 'string' && money(x.reported_total_paise))) throw Error('Missing invoice row annotations');
+        if (!Array.isArray(doc.reference.items) || !doc.reference.items.every(x => x && typeof x.description === 'string' && x.description.trim() && money(x.reported_total_paise))) throw Error('Missing invoice row annotations');
         if (!money(doc.reference.stated_total_paise)) throw Error('Missing integer-paise document total');
       }
     }
@@ -84,6 +85,9 @@ function evaluate(manifest, predictions, {split='development'}={}) {
     const pred=predictions[doc.id], status=pred?.status || 'MISSING_PREDICTION';
     if(!['MEASURED','PROVIDER_ERROR','QUALITY_HOLD','MISSING_PREDICTION'].includes(status))throw Error('Invalid prediction status');
     if(status==='MEASURED' && (!pred || typeof pred.output!=='object' || pred.output===null || Array.isArray(pred.output))) throw Error('Measured result requires structured output');
+    if(status==='MEASURED' && manifest.benchmark==='medical_ocr' && typeof pred.output.text!=='string') throw Error('Measured OCR requires string text');
+    if(status==='MEASURED' && manifest.benchmark==='real_clinical' && (!pred.output.fields || typeof pred.output.fields!=='object' || Array.isArray(pred.output.fields))) throw Error('Measured clinical extraction requires field map');
+    if(status==='MEASURED' && ['indian_invoice','synthetic_hospital_bill'].includes(manifest.benchmark) && (!Array.isArray(pred.output.items) || pred.output.items.some(x=>!x || typeof x.description!=='string' || (x.reported_total_paise!==undefined && !money(x.reported_total_paise))))) throw Error('Measured invoice requires typed rows');
     if(pred?.latency_ms != null && (!Number.isFinite(pred.latency_ms) || pred.latency_ms<0))throw Error('Invalid latency');
     const row={ id:doc.id,split,status,annotation_status:doc.annotation_status,source_sha256:doc.sha256,model_id:typeof pred?.model_id==='string'?pred.model_id:null,request_id:typeof pred?.request_id==='string'?pred.request_id:null,latency_ms:pred?.latency_ms??null,error_category:['recognition','layout','table_reconstruction','structured_extraction','arithmetic','provider','unknown'].includes(pred?.error_category)?pred.error_category:null};
     if(doc.annotation_status==='labelled') totals.labelled++; else totals[doc.annotation_status]++;
@@ -101,11 +105,11 @@ function evaluate(manifest, predictions, {split='development'}={}) {
       } else {
         const actual=status==='MEASURED'&&Array.isArray(pred.output.items)?pred.output.items:[];
         const m=extractionMetrics(doc.reference.items,actual);
-        row.fields=m;
-        for(const field of Object.values(m))for(const k of ['true_positive','false_positive','false_negative'])aggregates[k==='true_positive'?'tp':k==='false_positive'?'fp':'fn']+=field[k];
+        row.fields=Object.fromEntries(INVOICE_FIELDS.map(field=>[field,m[field]]));
+        for(const field of Object.values(row.fields))for(const k of ['true_positive','false_positive','false_negative'])aggregates[k==='true_positive'?'tp':k==='false_positive'?'fp':'fn']+=field[k];
         const stated=status==='MEASURED' ? pred.output.stated_total_paise : null;
         row.stated_total_exact=stated===doc.reference.stated_total_paise;
-        const sum=actual.length && actual.every(i=>money(i.reported_total_paise))?actual.reduce((a,i)=>a+BigInt(i.reported_total_paise),0n).toString():null;
+        const sum=status==='MEASURED' && actual.every(i=>money(i.reported_total_paise))?actual.reduce((a,i)=>a+BigInt(i.reported_total_paise),0n).toString():null;
         const expectedSum=doc.reference.items.reduce((a,i)=>a+BigInt(i.reported_total_paise),0n).toString();
         row.item_sum_exact=sum===expectedSum;
         if(row.stated_total_exact)totals.exact_financial_totals++;
@@ -115,6 +119,6 @@ function evaluate(manifest, predictions, {split='development'}={}) {
     rows.push(row);
   }
   const ordered=latencies.sort((a,b)=>a-b),pct=p=>ordered.length?ordered[Math.ceil(p*ordered.length)-1]:null;
-  return { schema_version:'1.0',benchmark:manifest.benchmark,dataset_id:manifest.dataset_id,source_revision:manifest.source_revision,split,population:totals,document_coverage:docs.length?totals.measured/docs.length:null,labelled_coverage:totals.labelled?rows.filter(x=>x.annotation_status==='labelled'&&x.status==='MEASURED').length/totals.labelled:null,fields:manifest.benchmark==='medical_ocr'?null:validMetric(aggregates.tp,aggregates.fp,aggregates.fn),ocr:manifest.benchmark==='medical_ocr'?{...ocr,cer:ocr.reference_characters?ocr.character_errors/ocr.reference_characters:null,wer:ocr.reference_words?ocr.word_errors/ocr.reference_words:null}:null,latency_ms:{p50:pct(.5),p95:pct(.95),max:ordered.at(-1)??null},rows};
+  return { schema_version:'1.0',benchmark:manifest.benchmark,dataset_id:manifest.dataset_id,source_revision:manifest.source_revision,split,population:totals,document_coverage:docs.length?totals.measured/docs.length:null,labelled_coverage:totals.labelled?rows.filter(x=>x.annotation_status==='labelled'&&x.status==='MEASURED').length/totals.labelled:null,fields:manifest.benchmark==='medical_ocr'?null:validMetric(aggregates.tp,aggregates.fp,aggregates.fn),evaluated_field_names: ['indian_invoice','synthetic_hospital_bill'].includes(manifest.benchmark)?INVOICE_FIELDS:manifest.benchmark==='real_clinical'?'per-document-explicit-fields':[],ocr:manifest.benchmark==='medical_ocr'?{...ocr,cer:ocr.reference_characters?ocr.character_errors/ocr.reference_characters:null,wer:ocr.reference_words?ocr.word_errors/ocr.reference_words:null}:null,latency_ms:{p50:pct(.5),p95:pct(.95),max:ordered.at(-1)??null},rows};
 }
-module.exports={CATEGORIES,sha256,validateManifest,evaluate,editDistance,relativeFile};
+module.exports={CATEGORIES,INVOICE_FIELDS,sha256,validateManifest,evaluate,editDistance,relativeFile};

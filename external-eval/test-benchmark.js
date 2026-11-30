@@ -50,3 +50,68 @@ test('explicit source annotation adapters reject unlabelled or guessed money',()
  assert.throws(()=>adapt('indian_invoice',{...row,bill_total:'12.34'},map),/integer-paise/);
  assert.throws(()=>adapt('real_clinical',{}, {hospital:'hospital'}),/Missing source annotation/);
 });
+test('invoice accuracy counts only explicitly annotated fields',t=>{
+ const {root,manifest}=sample('indian_invoice');t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ const predictions={one:{status:'MEASURED',output:{items:[{description:'Test',reported_total_paise:'1234',quantity:77,unit_price_paise:'999999'}],stated_total_paise:'1234'}}};
+ const r=evaluate(manifest,predictions);
+ assert.deepEqual(r.evaluated_field_names,['description','reported_total_paise']);
+ assert.equal(r.fields.tp,2);assert.equal(r.fields.fp,0);assert.equal(r.fields.fn,0);
+ assert.deepEqual(Object.keys(r.rows[0].fields),['description','reported_total_paise']);
+});
+test('malformed measured OCR and invoice outputs fail closed',t=>{
+ const x=sample('medical_ocr');t.after(()=>fs.rmSync(x.root,{recursive:true,force:true}));
+ assert.throws(()=>evaluate(x.manifest,{one:{status:'MEASURED',output:{text:123}}}),/string text/);
+ const y=sample('indian_invoice');t.after(()=>fs.rmSync(y.root,{recursive:true,force:true}));
+ assert.throws(()=>evaluate(y.manifest,{one:{status:'MEASURED',output:{items:[{description:'Test',reported_total_paise:12.34}]}}}),/typed rows/);
+});
+test('zero-item annotated invoice has a valid exact zero sum without inventing totals',t=>{
+ const {root,manifest}=sample('synthetic_hospital_bill');t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ manifest.documents[0].reference={items:[],stated_total_paise:'0'};
+ const r=evaluate(manifest,{one:{status:'MEASURED',output:{items:[],stated_total_paise:'0'}}});
+ assert.equal(r.population.exact_item_sums,1);assert.equal(r.population.exact_financial_totals,1);
+});
+test('publisher synthetic invoice importer uses exact INR decimals, rejects unknowns',t=>{
+ const {rupeesToPaise,normalizeRecord,buildManifest}=require('./hyperbots');
+ assert.equal(rupeesToPaise('1.20'),'120');assert.equal(rupeesToPaise(116.26),'11626');
+ assert.throws(()=>rupeesToPaise('₹ 1,20.00'),/explicit INR/);
+ assert.throws(()=>rupeesToPaise('1.239'),/explicit INR/);
+ const row={id:'hi-0001',file_name:'hi-0001.jpg',doc_type:'tax_invoice',labels:JSON.stringify({grand_total:12.5,line_items:[{description:'Synthetic',taxable_value:10.5}]}),fields:[{key:'grand_total',value_normalized:'12.50'}]};
+ const mapped=normalizeRecord(row);
+ assert.equal(mapped.reference.items[0].reported_total_paise,'1050');
+ assert.equal(mapped.reference.stated_total_paise,'1250');
+ assert.match(mapped.financial_label_semantics,/excludes_GST/);
+ assert.throws(()=>normalizeRecord({...row,labels:JSON.stringify({grand_total:12.51,line_items:[{description:'Synthetic',taxable_value:10.5}]})}),/disagree/);
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'claimsathi-hyperbots-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ fs.writeFileSync(path.join(root,'hi-0001.jpg'),'synthetic fixture image placeholder');
+ assert.equal(buildManifest({rows:[row],imageRoot:root,selected:['hi-0001'],splitById:{'hi-0001':'development'}}).documents.length,1);
+ assert.throws(()=>buildManifest({rows:[row],imageRoot:root,selected:['hi-0001','hi-0001'],splitById:{'hi-0001':'development'}}),/Duplicate selected/);
+});
+test('hosted synthetic inference allowlist refuses arbitrary/patient-source manifests',t=>{
+ const {ALLOWLIST,verifyApproved}=require('./infer-hyperbots');
+ const {root,manifest}=sample('indian_invoice');t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ assert.equal(Object.keys(ALLOWLIST).length,4);
+ assert.throws(()=>verifyApproved(manifest,root),/approved pinned synthetic/);
+});
+test('Hindi invoice evidence parser recognizes labelled 8-column table and printed total only',()=>{
+ const {parsePrintedAmount,parseHindiInvoiceOcr}=require('./hindi-invoice-parser');
+ assert.equal(parsePrintedAmount('₹ २,१७,७८४.००'),'21778400');
+ assert.throws(()=>parsePrintedAmount('2,17,78,4.00'),/grouping/);
+ assert.throws(()=>parsePrintedAmount('about ₹ 1000'),/Unverifiable/);
+ const markup='<table><thead><tr><th>क्र.सं.</th><th>विवरण</th><th>एचएसएन</th><th>मात्रा</th><th>इकाई</th><th>दर</th><th>जीएसटी %</th><th>कर योग्य मूल्य</th></tr></thead><tbody><tr><td>१</td><td>सिंथेटिक टेस्ट</td><td>1000</td><td>२</td><td>नग</td><td>50.00</td><td>5%</td><td>१००.००</td></tr></tbody></table>\nकुल देय राशि: **₹ १०५.००**';
+ const parsed=parseHindiInvoiceOcr(markup);
+ assert.deepEqual(parsed.items,[{description:'सिंथेटिक टेस्ट',reported_total_paise:'10000'}]);
+ assert.equal(parsed.stated_total_paise,'10500');assert.equal(parsed.review_required,true);
+ assert.equal(parsed.source,'original_hosted_ocr_text');
+});
+test('Hindi invoice parser refuses contradictory or inferred financial totals',()=>{
+ const {parseHindiInvoiceOcr}=require('./hindi-invoice-parser');
+ const x=parseHindiInvoiceOcr('Grand Total: 100.00\nGrand Total: 200.00');
+ assert.equal(x.stated_total_paise,null);assert.ok(x.holds.includes('conflicting_printed_totals'));
+ const y=parseHindiInvoiceOcr('Taxable Value: 100.00');
+ assert.equal(y.stated_total_paise,null);assert.ok(y.holds.includes('printed_total_missing'));
+});
+test('evidence-only reparse enforces work/ output paths and immutable artifacts',()=>{
+ const {main}=require('./reparse-hyperbots');
+ assert.throws(()=>main([]),/Usage/);
+ assert.throws(()=>main(['a','b','c','d','/tmp/outside.json']),/Output must stay in work/);
+});

@@ -2,10 +2,106 @@
   "schema_version": "1.0",
   "audit_date": "2026-12-01",
   "sources": [
-    {"id":"ekacare", "url":"https://huggingface.co/datasets/ekacare/medical_records_parsing_validation_set", "declared_license":"MIT", "claimed_origin":"EkaCare PHR users and internal users, redacted by publisher", "annotation_schema":{"image":"image","checksum":"md5_image","evaluation":"rubrics","document_type":"document_type","prompt":"sample_prompt"}, "benchmark":"real_clinical", "access":"public metadata", "processing_decision":"METADATA_ONLY", "blocker":"No documented patient-data processing authority, third-party hosted permission or independent annotation verification; rubric labels are not a flat clinical field ground truth"},
-    {"id":"medocr_vision", "url":"https://huggingface.co/datasets/naazimsnh02/medocr-vision-dataset", "declared_license":"MIT", "claimed_origin":"Mixed upstream medical and other OCR datasets; some machine-generated annotations", "annotation_schema":{"image":"image","reference_text":"text"}, "benchmark":"medical_ocr", "access":"public metadata", "processing_decision":"METADATA_ONLY", "blocker":"Upstream rights, patient-data permissions and independently validated references not established"},
-    {"id":"hyperbots_hindi", "url":"https://huggingface.co/datasets/hyperbots-inc/synthetic-hindi-business-documents", "declared_license":"CC-BY-4.0 (data), MIT (generator code), per publisher", "claimed_origin":"Publisher-generated synthetic Hindi business documents with clean/copy pairs", "annotation_schema":{"id":"id","group_id":"pair_id","fields":"fields","tables":"tables","labels":"labels","text":"ocr_text","lines":"lines"}, "benchmark":"indian_invoice", "access":"public metadata", "processing_decision":"SYNTHETIC_OFFLINE_CONDITIONAL", "blocker":"Exact dataset revision, local file access, field-specific mapping and provenance checks required; financial labels cannot be inferred from rendered text"},
-    {"id":"noisy_medical", "url":"https://huggingface.co/datasets/hmnshudhmn24/noisy-medical-document-images-ocr", "declared_license":"UNVERIFIED", "claimed_origin":"Publisher describes synthetic medical documents with simulated noisy scans", "annotation_schema":{"file":"filename","document_type":"document_type","reference_json":"json_data"}, "benchmark":"synthetic_hospital_bill", "access":"public metadata", "processing_decision":"SYNTHETIC_OFFLINE_CONDITIONAL", "blocker":"Exact license, generator provenance, image checksums and financial JSON mappings must be verified; CPT-style records not Indian hospital billing"},
-    {"id":"artivatic", "url":"https://github.com/artivaticai/av-hackathon-2", "declared_license":"UNVERIFIED_DATA_RIGHTS", "claimed_origin":"Hackathon hospital-bill extractor and QA examples", "annotation_schema":{"documents":"UNVERIFIED","questions":"UNVERIFIED","amounts":"UNVERIFIED"}, "benchmark":"real_clinical", "access":"public repository metadata", "processing_decision":"METADATA_ONLY", "blocker":"Competition terms, original bill provenance, annotation export and authorization to process hospital records not established"}
+    {
+      "id": "ekacare",
+      "url": "https://huggingface.co/datasets/ekacare/medical_records_parsing_validation_set",
+      "declared_license": "MIT",
+      "claimed_origin": "EkaCare PHR users and internal users, redacted by publisher",
+      "annotation_schema": {
+        "image": "image",
+        "checksum": "md5_image",
+        "evaluation": "rubrics",
+        "document_type": "document_type",
+        "prompt": "sample_prompt"
+      },
+      "benchmark": "real_clinical",
+      "access": "public metadata",
+      "processing_decision": "METADATA_ONLY",
+      "blocker": "No documented patient-data processing authority, third-party hosted permission or independent annotation verification; rubric labels are not a flat clinical field ground truth"
+    },
+    {
+      "id": "medocr_vision",
+      "url": "https://huggingface.co/datasets/naazimsnh02/medocr-vision-dataset",
+      "declared_license": "MIT",
+      "claimed_origin": "Mixed upstream medical and other OCR datasets; some machine-generated annotations",
+      "annotation_schema": {
+        "image": "image",
+        "reference_text": "text"
+      },
+      "benchmark": "medical_ocr",
+      "access": "public metadata",
+      "processing_decision": "METADATA_ONLY",
+      "blocker": "Upstream rights, patient-data permissions and independently validated references not established"
+    },
+    {
+      "id": "hyperbots_hindi",
+      "url": "https://huggingface.co/datasets/hyperbots-inc/synthetic-hindi-business-documents",
+      "declared_license": "CC-BY-4.0 (data), MIT (generator code), per publisher",
+      "claimed_origin": "Publisher-generated synthetic Hindi business documents with clean/copy pairs",
+      "annotation_schema": {
+        "id": "id",
+        "group_id": "pair_id",
+        "fields": "fields",
+        "tables": "tables",
+        "labels": "labels",
+        "text": "ocr_text",
+        "lines": "lines",
+        "image": "image",
+        "normalized_fields": "fields[].value_normalized",
+        "printed_fields": "fields[].value",
+        "labels_json": "labels (JSON-encoded string)",
+        "ocr_transcript": "ocr_text",
+        "table_rows": "tables[].rows",
+        "printed_table_rows": "tables[].display_rows"
+      },
+      "benchmark": "indian_invoice",
+      "access": "Pinned public metadata and four 1240x1754 JPEG source files accessed; no other dataset payloads evaluated",
+      "processing_decision": "FOUR_PINNED_PUBLISHER_SYNTHETIC_IMAGES_HOSTED_ONLY",
+      "blocker": "Remaining corpus, independent labels and all real-world invoices not evaluated; only four exact-hash synthetic files are approved by this limited benchmark runner; source is not healthcare data",
+      "publisher_revision": "a4e1ae227ca8044a7269680239ed8a359f417a14",
+      "publisher_revision_checked": "2026-12-01",
+      "publisher_scope": "Default 130 test rows; clean_source 30 paired rows; license publisher CC BY 4.0. Invoice rows must be selected using doc_type, not all document types have line items.",
+      "hosted_benchmark_document_ids": [
+        "hi-0001",
+        "hi-0008",
+        "hi-0106",
+        "hi-0120"
+      ],
+      "hosted_model_id": "lightonai/LightOnOCR-2-1B"
+    },
+    {
+      "id": "noisy_medical",
+      "url": "https://huggingface.co/datasets/hmnshudhmn24/noisy-medical-document-images-ocr",
+      "declared_license": "UNVERIFIED",
+      "claimed_origin": "Publisher describes synthetic medical documents with simulated noisy scans",
+      "annotation_schema": {
+        "file": "filename",
+        "document_type": "document_type",
+        "reference_json": "json_data"
+      },
+      "benchmark": "synthetic_hospital_bill",
+      "access": "public metadata",
+      "processing_decision": "SYNTHETIC_OFFLINE_CONDITIONAL",
+      "blocker": "Exact license, generator provenance, image checksums and financial JSON mappings must be verified; CPT-style records not Indian hospital billing",
+      "publisher_revision": "7d46d732969b8a6afd3aa395f9b5c85d44b338c5",
+      "publisher_revision_checked": "2026-12-01",
+      "publisher_license_api_value": null,
+      "publisher_scope": "1000 synthetic images reported; 500 hospital bills, 500 discharge summaries; license not supplied in the inspected API cardData."
+    },
+    {
+      "id": "artivatic",
+      "url": "https://github.com/artivaticai/av-hackathon-2",
+      "declared_license": "UNVERIFIED_DATA_RIGHTS",
+      "claimed_origin": "Hackathon hospital-bill extractor and QA examples",
+      "annotation_schema": {
+        "documents": "UNVERIFIED",
+        "questions": "UNVERIFIED",
+        "amounts": "UNVERIFIED"
+      },
+      "benchmark": "real_clinical",
+      "access": "public repository metadata",
+      "processing_decision": "METADATA_ONLY",
+      "blocker": "Competition terms, original bill provenance, annotation export and authorization to process hospital records not established"
+    }
   ]
 }

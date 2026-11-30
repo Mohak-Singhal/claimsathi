@@ -1,0 +1,49 @@
+"use strict";
+// Benchmark-only parser: strict, evidenced Hindi/English GST table layout.
+// Does not infer GST, amount payable, insurer coverage, or missing line totals.
+const {rupeesToPaise}=require('./hyperbots');
+function asciiDigits(value){return String(value).replace(/[०-९]/g,d=>String(d.codePointAt(0)-0x0966));}
+function literalText(value){return String(value).replace(/<[^>]*>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/\s+/g,' ').trim();}
+function parsePrintedAmount(value){
+ const plain=asciiDigits(literalText(value)).replace(/\*\*/g,'').replace(/^₹\s*/, '').trim();
+ const token=plain.replace(/\s+/g,'');
+ const parts=token.match(/^([0-9][0-9,]*)(?:\.([0-9]{1,2}))?$/);
+ if(!parts)throw Error('Unverifiable printed amount');
+ const whole=parts[1];
+ if(whole.includes(',')&&!/^\d{1,3}(?:,\d{2})*,\d{3}$/.test(whole)&&!/^\d{1,3}(?:,\d{3})+$/.test(whole))throw Error('Invalid monetary grouping');
+ return rupeesToPaise(whole.replaceAll(',','')+(parts[2]!==undefined?'.'+parts[2]:''));
+}
+function parseHindiInvoiceOcr(input){
+ const text=String(input||'');
+ const rows=[],holds=[],evidence=[];
+ for(const table of text.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)){
+  const body=table[1],heads=[...body.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)].map(m=>literalText(m[1]));
+  if(heads.length!==8||!/विवरण|description/i.test(heads[1])||!/कर योग्य मूल्य|taxable value/i.test(heads[7]))continue;
+  for(const item of body.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)){
+   const cells=[...item[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(m=>literalText(m[1]));
+   if(!cells.length)continue;
+   if(cells.length!==8){holds.push('incomplete_table_row');continue;}
+   const description=cells[1];
+   if(!description||!/^[0-9]+$/.test(asciiDigits(cells[0]).trim())){holds.push('row_index_or_description_unverifiable');continue;}
+   try{
+    const amount=parsePrintedAmount(cells[7]);
+    rows.push({description,reported_total_paise:amount});
+    evidence.push({kind:'table_cell',column_header:heads[7],ocr_cell_text:cells[7],source_row:cells[0]});
+   }catch{holds.push('taxable_value_unverifiable');}
+  }
+ }
+ let stated_total_paise=null,totalEvidence=null;
+ const matches=[];
+ for(const line of text.split(/\r?\n/)){
+  const clean=line.replace(/\*\*/g,'').trim();
+  const match=clean.match(/^(?:Grand\s+Total(?:\s*\/\s*कुल\s+देय\s+राशि)?|कुल\s+देय\s+राशि)\s*:\s*(.+?)\s*$/i);
+  if(!match)continue;
+  try{matches.push({value:parsePrintedAmount(match[1]),source:line});}
+  catch{holds.push('printed_total_unverifiable');}
+ }
+ if(matches.length===1){stated_total_paise=matches[0].value;totalEvidence={kind:'printed_total',ocr_line:matches[0].source};}
+ else if(matches.length>1){const distinct=new Set(matches.map(x=>x.value));if(distinct.size===1){stated_total_paise=matches[0].value;totalEvidence={kind:'duplicate_matching_total',ocr_lines:matches.map(x=>x.source)};}else holds.push('conflicting_printed_totals');}
+ else holds.push('printed_total_missing');
+ return {items:rows,stated_total_paise,holds,evidence,totalEvidence,review_required:true,source:'original_hosted_ocr_text'};
+}
+module.exports={asciiDigits,literalText,parsePrintedAmount,parseHindiInvoiceOcr};
