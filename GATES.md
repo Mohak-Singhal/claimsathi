@@ -84,7 +84,7 @@ Scope: implement and verify a local voice-first reimbursement-preparation demo a
 - [x] G21: updated no-key image builds and smoke-tests on Kiri
   CHECK: DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 env -u SIE_API_KEY -u SIE_BASE_URL npm run docker:smoke && node -e "console.log('G21_KIRI_SMOKE_PASS')"
   EXPECT: G21_KIRI_SMOKE_PASS
-  EVIDENCE: Passed 2026-11-30 with Kiri server 27.5.1, Compose v5.8.0 and buildx. The image loaded policy/catalog manifests and the arithmetic ledger, then health and home-page checks passed on port 3001. Port 3000 was occupied by the pre-existing local Node server. The smoke resources were cleaned up; default context stayed `colima-swe-bench-x86`. No SIE key was used.
+  EVIDENCE: Final fresh build/smoke passed 2026-11-30 with Kiri server 27.5.1, Compose v5.8.0 and buildx. On host port 3001 the image loaded policy/catalog manifests, returned the non-adjudicative waiting-period screen, reconciled a synthetic arithmetic-ledger request, and passed health/home checks. Manifest-list digest: `sha256:8f134cb0da77a9d07ae2c9457c45e0dc253fa802c105ff6e721c8f456d7f5908`. Port 3000 remained occupied by the pre-existing local Node server. Smoke resources were cleaned up; default context remained `colima-swe-bench-x86`. No SIE key was used.
 
 ## Insurance intelligence continuation — 2026-11-30
 
