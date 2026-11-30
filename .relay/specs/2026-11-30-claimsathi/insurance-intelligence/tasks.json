@@ -58,7 +58,7 @@
       ],
       "verify": "npm test",
       "status": "verified_bounded",
-      "evidence": "92/92 integrated tests pass; browser confirms review and package-prepared screens; hosted SIE expense pilot reports 88.1% held-out top-1. Actual downloaded bytes were not independently checked in this continuation."
+      "evidence": "104/104 integrated tests pass; hosted Chrome acceptance inspected four downloaded files, verified persistence and incomplete/locked case holds; hosted SIE expense pilot reports 88.1% held-out top-1."
     },
     {
       "id": "II-05",
@@ -190,6 +190,42 @@
       "verify": "env -u SIE_API_KEY -u SIE_BASE_URL npm run browser:acceptance && npm run verify && node scripts/check-compose.js && DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke",
       "status": "browser_acceptance_verified_synthetic_only",
       "evidence": "Real Chrome via CDP, source excerpt and crosscheck, approval checkbox twice toggled, package export, 4 downloaded files read, browser reload and locked/incomplete cases. No insurer submission or payable."
+    },
+    {
+      "id": "II-16",
+      "title": "Version-isolated hosted synthetic HDFC clause-contract retrieval benchmark",
+      "owns": [
+        "policy-clause-retrieval.js",
+        "scripts/evaluate-sie-clauses.js",
+        "test-policy-clause-retrieval.js",
+        "test-sie-clause-dataset.js",
+        "data/evals/insurance-intelligence/clause-dev.json",
+        "data/evals/insurance-intelligence/clause-heldout.json",
+        "data/evals/insurance-intelligence/sie-clause-results.json"
+      ],
+      "depends_on": [
+        "II-10"
+      ],
+      "verify": "npm run verify && npm run eval:sie-clauses -- --heldout-only (hosted SIE credentials required)",
+      "status": "synthetic_contract_retrieval_36_of_36_recall_at5_domain_signoff_pending",
+      "evidence": "36/36 source-bound contract IDs in SIE top-five, 32/36 top1; gold labels fixed before inference and not sent, but not qualified insurance annotation or full-text applicability."
+    },
+    {
+      "id": "II-17",
+      "title": "Development-only safe expense normalization and conservative ranker disagreement holds",
+      "owns": [
+        "expense-selection.js",
+        "workflow-evaluator.js",
+        "scripts/audit-expense-selection.js",
+        "test-expense-selection.js",
+        "data/evals/insurance-intelligence/expense-selection-audit.json"
+      ],
+      "depends_on": [
+        "II-10"
+      ],
+      "verify": "node --test test-expense-selection.js && npm run audit:expense-selection && npm run verify",
+      "status": "engineering_verified_unbiased_95_percent_accuracy_gate_pending",
+      "evidence": "Invoice row/terminal money removal; exact catalog alias or dual-ranker agreement only. Historical posthoc replay of exposed 42 cases: 34/37 suggestions correct, 5 holds; NOT an unbiased improvement; hosted baseline remains 37/42 top1."
     }
   ]
 }

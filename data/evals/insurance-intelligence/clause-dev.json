@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "split": "dev",
+  "synthetic_only": true,
+  "annotation_policy": "Nine synthetic questions, one per exact legacy financial rule contract. Labels were fixed from the source-checked clause map before inference; labels are terminology/retrieval targets only, not coverage or applicability decisions.",
+  "source_uin": "HDFHLIP25041V062425",
+  "source_sha256": "79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5",
+  "cases": [
+    {"id":"dev-clause-01","query":"What room rent limit and associated bill charges should be checked?","expected_rule_ids":["HDFC-OS-FIN-ROOM-01"],"clause":"B.1.1 Hospitalization Expenses, note iii","printed_pages":[11,12]},
+    {"id":"dev-clause-02","query":"What ICU or ICCU daily room limit applies to this stay?","expected_rule_ids":["HDFC-OS-FIN-ICU-01"],"clause":"B.1.1 note iii; B.2.13","printed_pages":[11,12,25]},
+    {"id":"dev-clause-03","query":"How does an aggregate deductible work across the policy year?","expected_rule_ids":["HDFC-OS-FIN-AGG-DED-01"],"clause":"B.2.7 Aggregate Deductible","printed_pages":[18,19]},
+    {"id":"dev-clause-04","query":"Which co-payment rate and admissible amount should be considered?","expected_rule_ids":["HDFC-OS-FIN-COPAY-01"],"clause":"A.1.1 Definition 8; D.1.24 Premium Tier","printed_pages":[3,40,41]},
+    {"id":"dev-clause-05","query":"Does this benefit have a separate schedule sublimit?","expected_rule_ids":["HDFC-OS-FIN-SUBLIMIT-01"],"clause":"A.1.2 Specific Definition 28; B.1","printed_pages":[10,11]},
+    {"id":"dev-clause-06","query":"Can restoration replenish the available sum insured after a prior paid claim?","expected_rule_ids":["HDFC-OS-FIN-RESTORE-01"],"clause":"B.2.5 Secure Benefit; B.2.6 Automatic Restore Benefit","printed_pages":[17,18]},
+    {"id":"dev-clause-07","query":"What date windows apply to pre-hospitalization and post-hospitalization expenses?","expected_rule_ids":["HDFC-OS-FIN-PREPOST-01"],"clause":"B.1.5-B.1.6; B.2.14-B.2.15","printed_pages":[12,13,26]},
+    {"id":"dev-clause-08","query":"What continuity and medical-history facts affect the pre-existing disease waiting period?","expected_rule_ids":["HDFC-OS-FIN-PED-WAIT-01"],"clause":"C.1.a; B.2.12","printed_pages":[25,28]},
+    {"id":"dev-clause-09","query":"Which exclusion wording and personal schedule exclusions need review?","expected_rule_ids":["HDFC-OS-FIN-EXCL-01"],"clause":"C.2-C.3; B.1.1","printed_pages":[11,30,32]}
+  ]
+}

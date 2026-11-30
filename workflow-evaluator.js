@@ -36,6 +36,17 @@ function normalizeExpenseText(value) {
     .replace(/\s+/g, " ");
 }
 
+// Remove only explicit invoice row prefixes and terminal numeric bill amounts.
+// Do not expand medical abbreviations or convert ambiguous natural-language text.
+function stripInvoiceFraming(text) {
+  let value = String(text ?? "").normalize("NFKC").trim();
+  // Unmarked integers can be room numbers, device models or medicine doses.
+  // Strip only explicit currency-marked amounts or decimal-formatted money.
+  value = value.replace(/\s+(?:(?:INR|Rs\.?|₹)\s*\d[\d,]*(?:\.\d{1,2})?|\d[\d,]*\.\d{1,2})\s*$/iu, "");
+  value = value.replace(/^\s*\d{1,3}[.)-]\s+/, "");
+  return value.trim();
+}
+
 function sourceEvidence(category) {
   return (category.source_ids || []).map((id) => {
     const source = sourceById.get(id);
@@ -54,7 +65,7 @@ function sourceEvidence(category) {
 function getExpenseCandidates(value, limit = 5) {
   const query = normalizeExpenseText(value);
   if (!query) return [];
-  const exact = aliasIndex.get(query);
+  const exact = aliasIndex.get(query) || aliasIndex.get(normalizeExpenseText(stripInvoiceFraming(value)));
   if (exact) return [{
     category: exact.id,
     label: exact.label,
@@ -93,15 +104,19 @@ function normalizeExpensePhrase(value) {
   const original = String(value ?? "");
   const normalizedText = normalizeExpenseText(original);
   const exact = aliasIndex.get(normalizedText);
+  const framed = !exact ? stripInvoiceFraming(original) : original;
+  const framedText = normalizeExpenseText(framed);
+  const normalizedCategory = exact || (framed !== original.trim() ? aliasIndex.get(framedText) : null);
+  const matchMethod = exact ? "exact_catalog_alias" : normalizedCategory ? "invoice_framed_catalog_alias" : null;
   const candidates = getExpenseCandidates(value);
   return {
     original_text: original,
     normalized_text: normalizedText,
-    normalized_category: exact?.id || null,
-    category_label: exact?.label || null,
-    match_method: exact ? "exact_catalog_alias" : (candidates.length ? "lexical_candidate_discovery" : "abstain"),
-    confidence_label: exact ? "exact_normalized_alias" : (candidates.length ? "candidate_only" : "unknown"),
-    review_status: exact ? "suggested_requires_human_confirmation" : "unresolved",
+    normalized_category: normalizedCategory?.id || null,
+    category_label: normalizedCategory?.label || null,
+    match_method: matchMethod || (candidates.length ? "lexical_candidate_discovery" : "abstain"),
+    confidence_label: normalizedCategory ? "exact_normalized_alias_not_probability" : (candidates.length ? "candidate_only" : "unknown"),
+    review_status: normalizedCategory ? "suggested_requires_human_confirmation" : "unresolved",
     requires_human_confirmation: true,
     candidates,
     terminology_only: true,
@@ -202,9 +217,11 @@ function evaluateWorkflow(row, locale = "en") {
         sie_candidate: semantic,
         sie_candidate_label: match.sie?.category ?? null,
         sie_score: match.sie?.score ?? null,
+        terminology_selection: match.terminology_selection || null,
         score_kind: "raw_model_score_not_calibrated_probability",
         requires_human_confirmation: true,
-        mapping_conflict: Boolean(semantic && normalized && semantic !== normalized),
+        mapping_conflict: Boolean((semantic && normalized && semantic !== normalized) ||
+          match.terminology_selection?.status === "NEEDS_HUMAN_TERMINOLOGY_REVIEW"),
         reason: normalized
           ? "Expense wording was mapped as a terminology suggestion only; policy coverage remains unassessed."
           : "No exact catalog alias was verified; lexical candidates are discovery hints and require confirmation.",
@@ -342,4 +359,4 @@ function evaluateWorkflow(row, locale = "en") {
   return output;
 }
 
-module.exports = { evaluateWorkflow, amountPaise, normalizeExpensePhrase, getExpenseCandidates, expenseCatalog };
+module.exports = { evaluateWorkflow, amountPaise, normalizeExpensePhrase, getExpenseCandidates, stripInvoiceFraming, expenseCatalog };

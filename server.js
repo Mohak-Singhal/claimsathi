@@ -7,11 +7,13 @@ const { createSIEProvider } = require("./sie-provider");
 const { evaluateWorkflow } = require("./workflow-evaluator");
 const expenseCatalog = require("./data/expense-catalog/catalog.json");
 const { getExpenseCandidates, normalizeExpensePhrase } = require("./workflow-evaluator");
+const { selectExpenseTerm } = require("./expense-selection");
 const { PROFILE: HDFC_FORM_PROFILE, prepareInsurerClaimForm } = require("./insurer-form");
 const { evaluatePolicyRules } = require("./policy-rules");
 const { ledger: createFinancialLedger } = require("./financial-ledger");
 const { screenInitialWaitingPeriod } = require("./waiting-period");
 const { assessFinancialRuleReadiness } = require("./financial-rule-definitions");
+const { buildPolicyClausePool } = require("./policy-clause-retrieval");
 const { simulate: simulateFinancialScenario } = require("./financial-scenario");
 const { recordFact, crosscheckFact, summarizeEvidence } = require("./source-evidence");
 const root = __dirname;
@@ -575,11 +577,21 @@ async function route(req, res) {
           let ranked = null;
           try { if (candidates.length > 1) ranked = await sie.embedAndRank(mention.source_phrase, candidates.map((candidate) => candidate.label)); }
           catch { /* Catalog suggestions remain reviewable when SIE is unavailable. */ }
+          const denseRanked = [...(ranked?.candidates || [])]
+            .sort((a, b) => (b.score ?? -Infinity) - (a.score ?? -Infinity))
+            .map((item) => ({ category: candidates[Number(item.id)]?.category || null }));
+          const rerankRanked = [...(ranked?.scores || [])]
+            .sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999))
+            .map((item) => ({ category: candidates[Number(item.itemId)]?.category || null }));
+          const terminologySelection = selectExpenseTerm(mention.source_phrase, {
+            rankedDense: denseRanked, rankedRerank: rerankRanked,
+          });
           const top = [...(ranked?.scores || [])].sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999))[0];
           matching.rows.push({
             source_phrase: mention.source_phrase,
             alias_phrase: mention.alias_phrase,
             present_in_source: true,
+            terminology_selection: terminologySelection,
             baseline: baseline.normalized_category ? { category: baseline.normalized_category, method: baseline.match_method } : null,
             sie: ranked ? { category: candidates[Number(top?.itemId)]?.category || null, score: top?.score ?? null } : null,
           });
@@ -589,12 +601,10 @@ async function route(req, res) {
       c.workflow_preview = evaluateWorkflow({ id: c.id, sources: workflowSources, matching: matching.rows.length ? matching : null }, c.locale);
       const versionResolution = c.policy_checks.find((item) => item.kind === "policy_version_resolution")?.resolution;
       const selectedProfile = versionResolution?.selected_profile;
-      const clausePool = selectedProfile
-        ? c.policy_checks.filter((item) => item.policy_uin === selectedProfile.uin && item.policy_version === selectedProfile.version && item.rule_id !== "POLICY-VERSION-RESOLUTION-01" && item.evidence_refs?.length)
-        : [];
+      const clausePool = buildPolicyClausePool(c.policy_checks, selectedProfile);
       if (clausePool.length) {
         try {
-          const rankedClauses = await sie.embedAndRank(c.intake_text || "policy period and insured member comparison", clausePool.map((item) => `${item.rule_id}: ${item.condition}`));
+          const rankedClauses = await sie.embedAndRank(c.intake_text || "policy period and insured member comparison", clausePool.map((item) => item.candidate_text));
           const scores = [...(rankedClauses.scores || [])].sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
           c.workflow_preview.policy_clause_candidates = scores.map((score) => {
             const item = clausePool[Number(score.itemId)];
