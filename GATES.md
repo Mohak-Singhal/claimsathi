@@ -83,11 +83,14 @@ Scope: implement and verify a local voice-first reimbursement-preparation demo a
 
 ## Insurance intelligence continuation — 2026-11-30
 
-- [x] II-1: `npm run verify` exits 0: 41/41 automated tests and 229 offline assertions across 38 registered synthetic scenarios.
+- [x] II-1: `npm run verify` exits 0: 50/50 automated tests and 229 offline assertions across 38 registered synthetic scenarios.
 - [x] II-2: `node scripts/check-compose.js` passes.
 - [x] II-3: expense assessments preserve original descriptions, candidate evidence, explicit clarification/review states, and unknown item amount/policy reference rather than fabricating payable values.
 - [ ] II-4: 95% held-out expense accuracy and 95% clause recall@5: not established; offline scorer measured only five exact aliases and one ambiguous case, and no fresh SIE calls.
 - [ ] II-5: verified policy-specific financial calculations beyond identity, dates and member-string comparison: not implemented; requires qualified wording/schedule and calculation-order review.
-- [ ] II-6: fresh Docker build plus real-browser and live SIE end-to-end regression: not rerun in this continuation.
+- [x] II-6A: fresh Docker build and synthetic no-key HTTP smoke pass with Kiri context and host port 3001; verifies health, home, exact-UIN demo and live financial-ledger API, with cleanup.
+- [ ] II-6B: real-browser end-to-end approval/export and live hosted SIE regression remain unrun in this continuation.
+- [x] II-7: policy wording official PDF SHA-256 independently verified against the versioned manifest (`79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5`).
+- [x] II-8: claimant-confirmed itemized ledger reconciles exact paise and never turns arithmetic into an insurer settlement; negative/unsupported amounts and immutable approved cases tested.
 
 Evidence and unresolved constraints: `.relay/specs/2026-11-30-claimsathi/insurance-intelligence/limitations.md`. The prior G6, G13 and G14 gates remain open; do not consider the prototype production-ready.

@@ -109,6 +109,57 @@ test("uploads validate type and signature", async () => {
   assert.equal(ok.res.status, 201);
   assert.match(ok.body.sha256, /^[a-f0-9]{64}$/);
 });
+test("financial ledger reconciles claimant-confirmed bill lines without policy settlement", async () => {
+  const { body: c } = await request("/api/demo", { method: "POST", body: "{}" });
+  const bill = c.documents.find((d) => d.kind === "hospital_bill");
+  const lineItems = [
+    { id: "EXP-1", description: "OT CHGS", amount_rupees: "45000.00", source_document_id: bill.id },
+    { id: "EXP-2", description: "RMO VIS CHG", amount_rupees: "3500.00", source_document_id: bill.id },
+  ];
+  const response = await request(`/api/claims/${c.id}/financial-ledger`, {
+    method: "POST",
+    body: JSON.stringify({ confirmed_line_items: lineItems, prior_reimbursement_rupees: "1000.01" }),
+  });
+  assert.equal(response.res.status, 200);
+  assert.equal(response.body.line_item_reconciliation, "exact");
+  assert.equal(response.body.confirmed_line_item_sum_paise, "4850000");
+  assert.equal(response.body.arithmetical_balance_after_prior_reimbursement_paise, "4749999");
+  assert.equal(response.body.preliminary_estimated_payable_paise, null);
+  assert.equal(response.body.verified_remaining_coverage_paise, null);
+  const persisted = await request(`/api/claims/${c.id}`);
+  assert.equal(persisted.body.financial_ledger.entries.length, 2);
+
+  const missing = await request(`/api/claims/${c.id}/financial-ledger`, {
+    method: "POST",
+    body: JSON.stringify({ confirmed_line_items: [{ ...lineItems[0], source_document_id: "not-an-upload" }] }),
+  });
+  assert.equal(missing.res.status, 422);
+  assert.equal(missing.body.error.code, "BILL_SOURCE_REQUIRED");
+
+  const conflict = await request(`/api/claims/${c.id}/financial-ledger`, {
+    method: "POST",
+    body: JSON.stringify({ confirmed_line_items: [lineItems[0], { ...lineItems[1], amount_rupees: "3500.001" }] }),
+  });
+  assert.equal(conflict.res.status, 200);
+  assert.equal(conflict.body.line_item_reconciliation, "incomplete_or_mismatch");
+  assert.equal(conflict.body.preliminary_estimated_payable_paise, null);
+});
+
+test("financial ledger cannot modify an approved claim", async () => {
+  const { body: c } = await request("/api/demo", { method: "POST", body: "{}" });
+  const bill = c.documents.find((d) => d.kind === "hospital_bill");
+  const approved = await request(`/api/claims/${c.id}/approval`, {
+    method: "POST", body: JSON.stringify({ confirmed: true }),
+  });
+  assert.equal(approved.res.status, 200);
+  const response = await request(`/api/claims/${c.id}/financial-ledger`, {
+    method: "POST",
+    body: JSON.stringify({ confirmed_line_items: [{ id: "EXP-1", description: "OT", amount_rupees: "1.00", source_document_id: bill.id }] }),
+  });
+  assert.equal(response.res.status, 409);
+  assert.equal(response.body.error.code, "CLAIM_LOCKED");
+});
+
 test("complete synthetic case can be explicitly approved and exported", async () => {
   const { res, body: c } = await request("/api/demo", {
     method: "POST",
@@ -368,8 +419,10 @@ test("settlement reconciliation uses paise and leaves unexplained differences fo
   assert.equal(documented.body.status, "reconciled");
   assert.equal(documented.body.suggested_query, null);
   assert.equal(documented.body.deduction_assessments[0].classification, "requires_policy_interpretation");
+  assert.equal(documented.body.deduction_assessments[0].assessment, "insufficiently_documented");
   assert.equal(documented.body.deduction_assessments[0].policy_basis_status, "not_verified");
   assert.match(documented.body.conclusion, /policy basis.*remain unverified/i);
+  assert.match(r.body.suggested_query || "", /not assert that the deduction was incorrect/);
   assert.match(r.body.conclusion, /no fault or wrongful denial is inferred/);
   const invalid = await request(`/api/claims/${c.id}/reconcile`, {
     method: "POST",
@@ -381,4 +434,23 @@ test("settlement reconciliation uses paise and leaves unexplained differences fo
     body: JSON.stringify({ bill_total_rupees: "64000", reimbursed_rupees: "58000", supported_deductions: [{ amount_rupees: "1000", source_document_id: "not-a-document" }] }),
   });
   assert.equal(unsupported.res.status, 422);
+});
+
+test("local text bill shows terminology suggestions without a coverage decision", async () => {
+  const { body: c } = await request("/api/claims", { method: "POST", body: JSON.stringify({ locale: "en" }) });
+  const uploaded = await request(`/api/claims/${c.id}/documents`, {
+    method: "POST",
+    body: JSON.stringify({
+      name: "hospital-bill.txt", mime_type: "text/plain", kind: "hospital_bill",
+      data_base64: Buffer.from("RMO VIS CHG - INR 2,000.00\nOT CHGS - INR 8,000.00").toString("base64"),
+    }),
+  });
+  assert.equal(uploaded.res.status, 201);
+  const processed = await request(`/api/claims/${c.id}/process`, { method: "POST", body: "{}" });
+  assert.equal(processed.res.status, 200);
+  assert.equal(processed.body.workflow_preview.policy_decision, null);
+  assert.equal(processed.body.workflow_preview.submission_allowed, false);
+  assert.equal(processed.body.workflow_preview.expense_mappings[0].normalized_category, "resident_medical_officer_visits");
+  assert.equal(processed.body.workflow_preview.expense_mappings[0].source_phrase, "RMO VIS CHG - INR 2,000.00");
+  assert.equal(processed.body.workflow_preview.expense_mappings[0].requires_human_confirmation, true);
 });

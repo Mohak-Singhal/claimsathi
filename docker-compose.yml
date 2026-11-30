@@ -4,10 +4,10 @@ services:
     ports:
       - "${CLAIMSATHI_HOST_PORT:-3000}:3000"
     volumes:
-      - claimsathi_data:/app/data
+      - claimsathi_data:/app/runtime
     environment:
       PORT: 3000
-      DATA_DIR: /app/data
+      DATA_DIR: /app/runtime
     restart: unless-stopped
 volumes:
   claimsathi_data:

@@ -5,7 +5,11 @@
 node_modules
 work
 tmp
-data
+data/cases
+data/files
+data/evals
+data/demo
+data/.DS_Store
 assets
 outputs
 .relay

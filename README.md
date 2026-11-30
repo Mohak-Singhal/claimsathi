@@ -88,9 +88,28 @@ The offline synthetic evaluation uses named development and held-out manifests. 
 - `data/policies/` and `data/expense-catalog/` — versioned policy-source inventory and source-attributed expense vocabulary.
 - `test-e2e.js` — API lifecycle, validation, approval and isolation checks.
 
+## Confirmed line-item ledger (arithmetic only)
+
+The additive `POST /api/claims/:id/financial-ledger` endpoint accepts claimant-confirmed, source-linked hospital bill lines and checks their sum against the claimant-confirmed bill total. It does **not** extract or independently verify the entered item prices against the uploaded document, establish eligible expenses, determine claim settlement, or infer remaining insurance benefits. Only previously uploaded `hospital_bill` document IDs can be referenced; an approved case cannot be changed.
+
+Example JSON body, after creating a case and uploading its bill (replace `<uploaded-bill-document-id>` with the response's actual ID):
+
+```json
+{
+  "confirmed_line_items": [
+    { "id": "EXP-001", "description": "OT CHGS", "amount_rupees": "1200.00", "source_document_id": "<uploaded-bill-document-id>" },
+    { "id": "EXP-002", "description": "RMO VIS CHG", "amount_rupees": "300.00", "source_document_id": "<uploaded-bill-document-id>" }
+  ],
+  "requested_reimbursement_rupees": "1500.00",
+  "prior_reimbursement_rupees": "100.01"
+}
+```
+
+All calculations use integer paise. The response includes reconciliation issues, explicit nulls for unknown coverage/admissibility/remaining benefits and `preliminary_estimated_payable_paise: null`. A matching total means **only** that the submitted line amounts add up; it is not a verified hospital invoice or reimbursement outcome. The insurance panel displays this arithmetic separately from expense terminology and policy clauses.
+
 ## Insurance intelligence verification (2026-11-30)
 
-The additive insurance engine exposes source-linked nonbinary `expense_assessments` with original bill descriptions, terminology candidates, evidence and next actions. Identified terminology does **not** establish a covered item, and item amounts and policy references remain `null` when not independently verified. On 2026-11-30, local verification passed 41/41 tests and 229 offline assertions across 38 synthetic scenarios (20 measured for declared assertions and 18 partially measured). Hosted SIE and expanded clause-retrieval benchmarks were not rerun and must not be inferred from these results. See [insurance intelligence limitations](.relay/specs/2026-11-30-claimsathi/insurance-intelligence/limitations.md).
+The additive insurance engine exposes source-linked nonbinary `expense_assessments` with original bill descriptions, terminology candidates, evidence and next actions. Identified terminology does **not** establish a covered item, and item amounts and policy references remain `null` when not independently verified. On 2026-11-30, local verification passed 50/50 tests and 229 offline assertions across 38 synthetic scenarios (20 measured for declared assertions and 18 partially measured). Hosted SIE and expanded clause-retrieval benchmarks were not rerun and must not be inferred from these results. See [insurance intelligence limitations](.relay/specs/2026-11-30-claimsathi/insurance-intelligence/limitations.md).
 
 ## Verification
 
@@ -99,7 +118,7 @@ npm run verify
 node scripts/check-compose.js
 ```
 
-`npm run verify` runs syntax checks, local API/provider/workflow/insurer-form/policy-rule tests, deliverable validation, and the deterministic synthetic insurance-intelligence scorer. `npm run eval:insurance-intelligence` writes `data/evals/insurance-intelligence/results.json`; it does not call SIE. `node scripts/check-compose.js` validates Compose configuration. The historical hosted run in `data/evals/m2/results.json` reports 2,249 credits across 39 metered requests; the balance was not queried. `npm run sie:guard-smoke` and `npm run sie:app-smoke` make real hosted calls with synthetic inputs when a key is configured. A Docker daemon is required to build and run the container; the recorded smoke used Kiri 0.3.0 beta via a temporary context override, leaving the default context unchanged.
+`npm run verify` runs syntax checks, local API/provider/workflow/insurer-form/policy-rule tests, deliverable validation, and the deterministic synthetic insurance-intelligence scorer. `npm run eval:insurance-intelligence` writes `data/evals/insurance-intelligence/results.json`; it does not call SIE. `node scripts/check-compose.js` validates Compose configuration. The historical hosted run in `data/evals/m2/results.json` reports 2,249 credits across 39 metered requests; the balance was not queried. `npm run sie:guard-smoke` and `npm run sie:app-smoke` make real hosted calls with synthetic inputs when a key is configured. A Docker daemon is required to build and run the container. The 2026-11-30 no-key smoke passed with `DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke`; it exercised `/api/health`, homepage, `/api/demo` and `/financial-ledger`, and removed the temporary Docker project. Static policy and expense catalogue manifests are baked into `/app/data`; case storage is a separate volume at `/app/runtime`. This prevents a runtime volume from hiding verified source manifests. The default Docker context was unchanged.
 
 To inspect API health: `curl http://localhost:3000/api/health`.
 

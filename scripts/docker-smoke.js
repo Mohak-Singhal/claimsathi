@@ -40,7 +40,24 @@ function run(args, quiet = false) {
     }
     if (!healthy)
       throw Error(`ClaimSathi health endpoint and home page did not become ready on port ${port}`);
-    console.log("docker smoke verification passed");
+    const demoResponse = await fetch(`http://127.0.0.1:${port}/api/demo`, {
+      method: "POST", headers: { "content-type": "application/json" }, body: "{}",
+    });
+    if (!demoResponse.ok) throw Error("Container failed to load the policy profile for a synthetic demo");
+    const demo = await demoResponse.json();
+    const bill = demo.documents.find((doc) => doc.kind === "hospital_bill");
+    if (!bill?.id) throw Error("Container synthetic demo had no hospital bill source");
+    const ledgerResponse = await fetch(`http://127.0.0.1:${port}/api/claims/${demo.id}/financial-ledger`, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        confirmed_line_items: [{ id: "EXP-001", description: "Synthetic entire bill", amount_rupees: "48500.00", source_document_id: bill.id }],
+      }),
+    });
+    if (!ledgerResponse.ok) throw Error("Container financial ledger endpoint failed");
+    const ledger = await ledgerResponse.json();
+    if (ledger.confirmed_line_item_sum_paise !== "4850000" || ledger.preliminary_estimated_payable_paise !== null)
+      throw Error("Container financial ledger did not reconcile safely");
+    console.log("docker smoke verification passed (policy manifest, catalog, ledger, health and home)");
   } catch (e) {
     console.error(e.message);
     process.exitCode = 1;

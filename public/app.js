@@ -297,8 +297,9 @@ function renderReview() {
     .join("");
   const policyChecks = (c.policy_checks || []).map((check) => {
     const ref = check.evidence_refs?.[0];
-    const sourceLink = ref?.source_url?.startsWith("https://customer-portal-assets.hdfcergo.com/")
-      ? ` · <a href="${esc(ref.source_url)}" target="_blank" rel="noopener noreferrer">official policy wording §${esc(ref.clause)} (PDF p. ${esc((ref.policy_pages || [ref.page]).join("–"))})</a>`
+    const pages = ref?.policy_pages || (ref?.page ? [ref.page] : []);
+    const sourceLink = ref?.source_url?.startsWith("https://")
+      ? ` · <a href="${esc(ref.source_url)}" target="_blank" rel="noopener noreferrer">${check.kind === "policy_version_resolution" ? "official policy source identity" : `official policy wording §${esc(ref.clause)}${pages.length ? ` (PDF p. ${esc(pages.join("–"))})` : ""}`}</a>`
       : "";
     const scheduleRef = ref?.document_id
       ? ` · schedule source ${esc(ref.document_id.slice(0, 8))}`
@@ -307,7 +308,7 @@ function renderReview() {
   }).join("");
   $("#findings-box").innerHTML = `${findings}${policyChecks ? `<section aria-label="Preliminary policy checks"><h3>Preliminary policy checks</h3><p>These compare claimant-confirmed details with a versioned policy profile. They do not decide coverage or eligibility.</p>${policyChecks}</section>` : ""}`;
   $("#approve-check").checked = false;
-  $("#approve-btn").disabled = c.status !== "READY_FOR_REVIEW";
+  $("#approve-btn").disabled = !$("#approve-check").checked || c.status !== "READY_FOR_REVIEW";
   $("#export-links").classList.toggle(
     "hidden",
     !["USER_APPROVED", "PACKAGE_EXPORTED"].includes(c.status),
@@ -325,7 +326,8 @@ function renderInsuranceIntelligence(c) {
   const identity = resolution?.identity_status || profile?.identity_status || profile?.resolution_status || (checks.some((x) => x.status === "hold") ? "needs confirmation" : checks.length ? "reviewed checks only" : "not assessed");
   const amount = String(c.confirmed?.total_bill_rupees || "").trim();
   const displayAmount = /^\d+(?:\.\d{1,2})?$/.test(amount) ? `₹${amount}` : "Not confirmed";
-  const supported = checks.filter((x) => x.status === "supported").length;
+  const ruleChecks = checks.filter((x) => x.kind !== "policy_version_resolution");
+  const supported = ruleChecks.filter((x) => x.status === "supported").length;
   const unknowns = resolution?.unknown_rule_categories || profile?.unsupported_conditions || profile?.unknown_conditions || [
     "Coverage, waiting periods, room limits, co-pay, deductibles, sublimits, exclusions and remaining benefits are not assessed without applicable schedule and endorsement evidence.",
   ];
@@ -344,13 +346,17 @@ function renderInsuranceIntelligence(c) {
     const status = assessment?.assessment || "REQUIRES_PROFESSIONAL_REVIEW";
     return `<li><strong>${esc(item.source_phrase)}</strong> → ${esc(item.normalized_label || "category needs confirmation")} · ${esc(item.match_method || "unknown method")}<br><small>${esc(status)} · ${esc(assessment?.next_action || item.reason || "Confirm with the original bill; coverage not assessed.")}</small></li>`;
   }).join("");
+  const ledger = c.financial_ledger || null;
+  const ledgerText = ledger
+    ? `<details open><summary>Confirmed bill-line arithmetic · ${esc(ledger.line_item_reconciliation)}</summary><p>${esc(ledger.entries?.length || 0)} claimant-confirmed lines; arithmetic bill-line sum: ${ledger.confirmed_line_item_sum_paise == null ? "unknown" : "₹" + esc((BigInt(ledger.confirmed_line_item_sum_paise) / 100n).toString()) + "." + esc((BigInt(ledger.confirmed_line_item_sum_paise) % 100n).toString().padStart(2, "0"))}.</p><p>Prior reimbursement balance is arithmetic only, not remaining insurance coverage or a payable amount.</p><p>Estimated reimbursement: not calculated · ${esc(ledger.issues?.length || 0)} review condition(s).</p></details>`
+    : "";
   const clauseCandidates = c.workflow_preview?.policy_clause_candidates || [];
   const clauseDetails = clauseCandidates.map((item) => {
     const ref = item.evidence_refs?.[0];
     const clauseUrl = ref?.source_url?.startsWith("https://") ? `<a href="${esc(ref.source_url)}" target="_blank" rel="noopener noreferrer">${esc(item.rule_id)} · pages ${esc((ref.policy_pages || [ref.page]).join("–"))}</a>` : esc(item.rule_id);
     return `<li>${clauseUrl} · candidate only · raw score ${esc(item.score ?? "unavailable")}</li>`;
   }).join("");
-  root.innerHTML = `<h3>Insurance intelligence · human review required</h3><p>Policy version: <strong>${esc(version)}</strong>${esc(effectiveDates)} · UIN: <strong>${esc(profile?.uin || confirmedUin)}</strong> · identity: ${esc(identity)}</p><div class="intel-metrics"><div class="intel-metric"><strong>${esc(displayAmount)}</strong><span>claimant-confirmed bill total</span></div><div class="intel-metric"><strong>${supported}/${checks.length || 0}</strong><span>supported source checks</span></div><div class="intel-metric"><strong>${workflows.length}</strong><span>expense suggestions</span></div></div><p>${expenseSummary}</p><p>${link}${hash ? ` · source SHA-256 ${esc(hash)}` : ""}</p>${expenseDetails ? `<details open><summary>Expense line suggestions</summary><ul>${expenseDetails}</ul></details>` : ""}${clauseDetails ? `<details><summary>Policy clause candidates (SIE)</summary><ul>${clauseDetails}</ul><p>Identity-filtered retrieval is for discovery only; applicability is not inferred.</p></details>` : ""}<details><summary>What remains unknown</summary><ul>${unknownList.map((x) => `<li>${esc(typeof x === "string" ? x : x.label || x.condition || JSON.stringify(x))}</li>`).join("")}</ul><p>A wording-level rule or category match does not establish coverage. No payable amount is calculated from unverified limits or balances.</p></details>`;
+  root.innerHTML = `<h3>Insurance intelligence · human review required</h3><p>Policy version: <strong>${esc(version)}</strong>${esc(effectiveDates)} · UIN: <strong>${esc(profile?.uin || confirmedUin)}</strong> · identity: ${esc(identity)}</p><div class="intel-metrics"><div class="intel-metric"><strong>${esc(displayAmount)}</strong><span>claimant-confirmed bill total</span></div><div class="intel-metric"><strong>${supported}/${ruleChecks.length}</strong><span>supported policy checks</span></div><div class="intel-metric"><strong>${workflows.length}</strong><span>expense suggestions</span></div></div><p>${expenseSummary}</p><p>${link}${hash ? ` · source SHA-256 ${esc(hash)}` : ""}</p>${expenseDetails ? `<details open><summary>Expense line suggestions</summary><ul>${expenseDetails}</ul></details>` : ""}${ledgerText}${clauseDetails ? `<details><summary>Policy clause candidates (SIE)</summary><ul>${clauseDetails}</ul><p>Identity-filtered retrieval is for discovery only; applicability is not inferred.</p></details>` : ""}<details><summary>What remains unknown</summary><ul>${unknownList.map((x) => `<li>${esc(typeof x === "string" ? x : x.label || x.condition || JSON.stringify(x))}</li>`).join("")}</ul><p>A wording-level rule or category match does not establish coverage. No payable amount is calculated from unverified limits or balances.</p></details>`;
 }
 function answerClaimQuestion(question, c) {
   const q = String(question || "").normalize("NFKC").toLocaleLowerCase("en-IN");

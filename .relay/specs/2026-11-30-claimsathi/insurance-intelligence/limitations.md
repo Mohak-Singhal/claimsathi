@@ -3,12 +3,12 @@
 Verification date: 2026-11-30. Status: engineering prototype, **not** production ready or qualified insurance-domain validated.
 
 ## Independently observed gates
-- `npm run verify`: 41/41 Node tests passed, deliverable validation passed, 229 offline assertions across 38 registered synthetic scenarios.
+- `npm run verify`: 50/50 Node tests passed, deliverable validation passed, 229 offline assertions across 38 registered synthetic scenarios.
 - Split: 20 development scenarios assessed for their declared assertions; 18 held-out scenarios only partially measured.
 - Held-out expense alias evidence is limited to 5/5 exact matches plus one ambiguous review. It **does not** support a 95% generalization claim.
-- `node scripts/check-compose.js`: configuration passed. No fresh Docker image build, hosted SIE run, or browser interaction was performed as part of this verification.
-- All 41 tests include the preserved M1 functionality, but a complete real-browser and live-network regression was not repeated.
-- A 2026-11-30 official HDFC ERGO 53-page wording was inspected at the official URL in `data/policies/manifest.json`. It displays UIN `HDFHLIP25041V062425`, policy schedule dependency, and conditions including deductibles, exclusions and sublimits. The manifest hash is repository-supplied and should be independently rechecked against downloaded original bytes before insurance-domain sign-off.
+- `node scripts/check-compose.js`: configuration passed. `DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke`: freshly built container passed health, homepage, synthetic policy manifest loading and real financial-ledger API arithmetic without keys; smoke project/volumes were cleaned up. No fresh hosted SIE run or interactive browser test was performed.
+- All 50 tests include the preserved M1 functionality, but a complete real-browser and live-network regression was not repeated.
+- A 2026-11-30 official HDFC ERGO 53-page wording was inspected at the official URL in `data/policies/manifest.json`. It displays UIN `HDFHLIP25041V062425`, policy schedule dependency, and conditions including deductibles, exclusions and sublimits. The official PDF was independently downloaded on the connected computer on 2026-11-30, then SHA-256 checked as `79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5`, matching the manifest; the temporary PDF was removed. Document source integrity is confirmed for this download, not individual policy applicability or domain sign-off.
 
 ## Exactly supported rules
 - Exact single-UIN selection for legacy `HDFHLIP25041V062425` with matching claimant confirmation and no ambiguous schedule/endorsement.
@@ -16,6 +16,7 @@ Verification date: 2026-11-30. Status: engineering prototype, **not** production
 - Claimant-confirmed member-name comparison only (not independent insured-person verification).
 - Expense terminology normalization for verified catalog aliases; optional SIE suggestions are candidate-only.
 - Integer-paise reconciliation for supported invoice/settlement fields, with unexplained differences routed to review.
+- Claimant-confirmed, source-referenced line-item ledger via `POST /api/claims/:id/financial-ledger`: exact paise sums, amount-format validation, duplicate item IDs, prior-payment arithmetic, immutable approved-case control, and explicit null payable/coverage fields. This does not independently extract or verify entered amounts against the original document.
 - Source-linked expense assessments with `NEEDS_CLARIFICATION` or `REQUIRES_PROFESSIONAL_REVIEW`; no item-level payable amount is inferred.
 - Duplicate invoice history: potentially duplicative, never automatically fraudulent.
 - Explicit approval before local claim-package export; no external insurer submission is implemented.
@@ -33,7 +34,7 @@ Verification date: 2026-11-30. Status: engineering prototype, **not** production
 1. Independent reviewer checks archived wording hash, document dates, policy schedule and endorsement applicability.
 2. Annotate supported rule input contracts, full order of operations and independent monetary oracles before implementing financial claims.
 3. Build a larger held-out, independently labeled bill-line corpus and evaluate actual SIE calls separately from offline safeguards.
-4. Re-run Docker build, browser approval/export, negative permission tests, and any consented hosted SIE smoke test.
+4. Docker build and synthetic ledger API smoke passed; real-browser approval/export and any consented hosted SIE regression are still required.
 5. Conduct insurer-domain, privacy, security and regulatory review before real-patient use.
 
 No P2 insurer integration, automated submission or real-patient onboarding has been implemented.

@@ -9,6 +9,7 @@ const expenseCatalog = require("./data/expense-catalog/catalog.json");
 const { getExpenseCandidates, normalizeExpensePhrase } = require("./workflow-evaluator");
 const { PROFILE: HDFC_FORM_PROFILE, prepareInsurerClaimForm } = require("./insurer-form");
 const { evaluatePolicyRules } = require("./policy-rules");
+const { ledger: createFinancialLedger } = require("./financial-ledger");
 const root = __dirname;
 const dataDir = path.resolve(process.env.DATA_DIR || path.join(root, "data"));
 const casesDir = path.join(dataDir, "cases");
@@ -493,7 +494,7 @@ async function route(req, res) {
     return json(res, 201, c);
   }
   const m = u.pathname.match(
-    /^\/api\/claims\/([a-f0-9-]{36})(?:\/(documents|process|answers|approval|package|sie-analyze|sie-guard|reconcile|insurer-form))?$/,
+    /^\/api\/claims\/([a-f0-9-]{36})(?:\/(documents|process|answers|approval|package|sie-analyze|sie-guard|reconcile|financial-ledger|insurer-form))?$/,
   );
   if (m) {
     const [, id, action] = m;
@@ -620,6 +621,36 @@ async function route(req, res) {
       writeCase(c);
       return json(res, 200, { ...result, message: result.allowed ? safeText(b.text, 6000) : null, held_for_review: !result.allowed });
     }
+    if (req.method === "POST" && action === "financial-ledger") {
+      if (c.approved_at)
+        return error(res, 409, "CLAIM_LOCKED", "This approved package is locked.");
+      const b = await bodyJson(req, res);
+      if (!b) return;
+      if (!Array.isArray(b.confirmed_line_items) || b.confirmed_line_items.length < 1 || b.confirmed_line_items.length > 200)
+        return error(res, 422, "LINE_ITEMS_REQUIRED", "Provide 1 to 200 claimant-confirmed bill line items.");
+      const billIds = new Set(c.documents.filter((doc) => doc.kind === "hospital_bill").map((doc) => doc.id));
+      if (b.confirmed_line_items.some((line) => !billIds.has(line?.source_document_id)))
+        return error(res, 422, "BILL_SOURCE_REQUIRED", "Each item must reference an uploaded hospital bill document.");
+      const confirmed = {
+        ...c.confirmed,
+        requested_reimbursement_rupees: b.requested_reimbursement_rupees ?? null,
+        prior_reimbursement_rupees: b.prior_reimbursement_rupees ?? null,
+      };
+      const lineItems = b.confirmed_line_items.map((line) => ({
+        id: safeText(line.id, 90),
+        description: safeText(line.description, 400),
+        amount_rupees: line.amount_rupees,
+        source_document_id: line.source_document_id,
+      }));
+      c.financial_ledger = createFinancialLedger({ ...c, confirmed }, lineItems);
+      event(c, "financial_ledger_reviewed", {
+        status: c.financial_ledger.status,
+        line_count: lineItems.length,
+        issue_count: c.financial_ledger.issues.length,
+      });
+      writeCase(c);
+      return json(res, 200, c.financial_ledger);
+    }
     if (req.method === "POST" && action === "reconcile") {
       if (c.approved_at)
         return error(res, 409, "CLAIM_LOCKED", "This approved package is locked.");
@@ -644,21 +675,30 @@ async function route(req, res) {
         if (amount === null || !c.documents.some((doc) => doc.id === sourceId))
           return error(res, 422, "UNSUPPORTED_DEDUCTION_EVIDENCE", "Each deduction needs a valid amount and an uploaded source document reference.");
         supported += amount;
-        reviewed.push({ amount_paise: amount.toString(), source_document_id: sourceId, label: safeText(d.label || "Documented adjustment", 120), classification: "requires_policy_interpretation", policy_basis_status: "not_verified" });
+        reviewed.push({
+          amount_paise: amount.toString(), source_document_id: sourceId,
+          label: safeText(d.label || "Documented adjustment", 120),
+          deduction_reason: safeText(d.reason || "", 500) || null,
+          bill_item_reference: safeText(d.bill_item_reference || "", 120) || null,
+          policy_rule_id: safeText(d.policy_rule_id || "", 80) || null,
+          classification: "requires_policy_interpretation",
+          policy_basis_status: "not_verified",
+        });
       }
       const difference = bill - reimbursed;
       const unexplained = difference - supported;
       const status = unexplained === 0n ? "reconciled" : unexplained > 0n ? "review_required" : "inconsistent_values_hold";
       const formatPaise = (amount) => `${amount < 0n ? "-" : ""}${(amount < 0n ? -amount : amount) / 100n}.${String((amount < 0n ? -amount : amount) % 100n).padStart(2, "0")}`;
       c.reconciliation = {
+        claim_id: c.id,
         bill_total_paise: bill.toString(), reimbursed_paise: reimbursed.toString(),
         evidence: [{ role: "bill_total", document_id: billSourceId }, { role: "settlement_statement", document_id: settlementSourceId }, ...reviewed.map((d) => ({ role: "supported_deduction", document_id: d.source_document_id }))],
         difference_paise: difference.toString(), supported_deductions: reviewed,
         supported_deductions_paise: supported.toString(), unexplained_paise: unexplained.toString(),
-        deduction_assessments: reviewed.map((item) => ({ ...item, assessment: "insufficiently_documented", reason: "A source document was supplied, but the bill item and applicable policy clause were not linked or interpreted." })),
+        deduction_assessments: reviewed.map((item) => ({ ...item, assessment: item.deduction_reason && item.bill_item_reference ? "requires_policy_interpretation" : "insufficiently_documented", policy_reference: null, explanation: item.deduction_reason || "No deduction reason was supplied; an itemized explanation is needed." })),
         classification: status === "reconciled" ? "arithmetically_reconciled_policy_basis_unverified" : status === "review_required" ? "unexplained_difference_requires_clarification" : "arithmetically_inconsistent_hold",
         status, conclusion: status === "reconciled" ? "Supplied amounts reconcile arithmetically. The policy basis and admissibility of each documented adjustment remain unverified." : status === "review_required" ? "An amount remains unexplained in the supplied documents. Ask the insurer for an itemized explanation; no fault or wrongful denial is inferred." : "Documented adjustments exceed the bill-to-reimbursement difference. Hold for human review.",
-        suggested_query: status === "review_required" ? `Could you please provide an itemized explanation for the INR ${formatPaise(unexplained)} difference between the bill and the settlement statement?` : null,
+        suggested_query: status === "review_required" ? `For claim ${c.id.slice(0, 8)}, could you provide an itemized explanation for the INR ${formatPaise(unexplained)} difference between the bill total of INR ${formatPaise(bill)} and settlement amount of INR ${formatPaise(reimbursed)}? Please identify each affected bill item, the policy clause relied on, and the calculation. This request does not assert that the deduction was incorrect.` : null,
         at: now(),
       };
       event(c, "settlement_reconciled", { status, difference_paise: difference.toString(), unexplained_paise: unexplained.toString() });
