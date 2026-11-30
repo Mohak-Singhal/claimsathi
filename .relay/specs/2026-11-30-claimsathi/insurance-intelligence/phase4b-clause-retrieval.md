@@ -19,7 +19,7 @@ Verification date: 2026-11-30. Status: synthetic retrieval benchmark passed its 
 
 Hosted run: 36 queries, 0 request failures, median 867 ms, p95 1,341 ms, 36 reported credits. Held-out dataset SHA-256: `72493e95e390d7fca5fb471258d37dac245944a2b00a5a815dacba944900be5a`.
 
-Detailed request-level evidence is in `data/evals/insurance-intelligence/sie-clause-results.json`; frozen labels are in `clause-heldout.json`; dev labels are in `clause-dev.json`. Reproduce with `npm run eval:sie-clauses -- --heldout-only` and hosted SIE credentials.
+Detailed request-level evidence is in `data/evals/insurance-intelligence/sie-clause-results.json`; frozen labels are in `clause-heldout.json`; dev labels are in `clause-dev.json`. `test-sie-clause-results.js` independently recomputes saved recall@5/top-1, verifies the pinned dataset SHA, policy UIN/source hash, 11 distinct candidates and each frozen query, and does not rerun inference. Reproduce with `npm run eval:sie-clauses -- --heldout-only` and hosted SIE credentials.
 
 ## Limits and follow-up
 

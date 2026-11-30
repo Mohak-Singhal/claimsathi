@@ -3,7 +3,7 @@
 Verification date: 2026-11-30. Status: engineering prototype, **not** production ready or qualified insurance-domain validated.
 
 ## Independently observed gates
-- `npm run verify` (2026-11-30): 104/104 Node tests passed, syntax and deliverable checks passed, and 229 offline assertions ran across 38 registered synthetic scenarios.
+- `npm run verify` (2026-11-30): 105/105 Node tests passed, syntax and deliverable checks passed, and 229 offline assertions ran across 38 registered synthetic scenarios.
 - Split: 20 development scenarios assessed for their declared assertions; 18 held-out scenarios only partially measured.
 - Offline alias evidence remains limited and is not a generalization claim. In a separate hosted SIE pilot on 42 synthetic held-out expense phrases, dense top-1 reached 36/42 (85.7%), reranker top-1 37/42 (88.1%), and reranker recall@5 42/42 (100%). The 95% top-1 target was not met; no policy clause recall@5 was measured. 52 synthetic calls (42 held-out, 10 dev) had 0 request failures, median latency 895 ms, p95 1640 ms, and 52 reported credits. The pilot makes no coverage or clause accuracy claim.
 - Hosted SIE rule-contract retrieval was separately evaluated on 36 held-out synthetic source-mapped queries on 2026-11-30: reranker recall@5 36/36 (100%), top-1 32/36 (88.9%), zero failures, median 867 ms, p95 1341 ms, and 36 reported credits. Candidates are paraphrased title/scope contracts linked to cited official clauses, not full policy wording. Labels have not been independently qualified; this result does not establish clause interpretation, applicability, coverage accuracy, or policy benefit accuracy. See `phase4b-clause-retrieval.md`.
