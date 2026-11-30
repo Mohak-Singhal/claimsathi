@@ -3,11 +3,11 @@
 Verification date: 2026-11-30. Status: engineering prototype, **not** production ready or qualified insurance-domain validated.
 
 ## Independently observed gates
-- `npm run verify`: 78/78 Node tests passed, deliverable validation passed, 229 offline assertions across 38 registered synthetic scenarios.
+- `npm run verify` (2026-11-30): 92/92 Node tests passed, syntax and deliverable checks passed, and 229 offline assertions ran across 38 registered synthetic scenarios.
 - Split: 20 development scenarios assessed for their declared assertions; 18 held-out scenarios only partially measured.
-- Held-out expense alias evidence is limited to 5/5 exact matches plus one ambiguous review. It **does not** support a 95% generalization claim.
-- `node scripts/check-compose.js`: configuration passed. `DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke`: freshly built container passed health, homepage, policy/catalog loading and financial-ledger API smoke without keys; smoke project/volumes were cleaned up. The default context remained `colima-swe-bench-x86`.
-- Manual local browser checks verified the legacy policy evidence/unknowns display, Hindi and English record-backed Q&A, and the approval checkbox gate. No approval or export was performed. A complete browser end-to-end approval/export regression and fresh hosted SIE baseline-vs-semantic evaluation were not run.
+- Offline alias evidence remains limited and is not a generalization claim. In a separate hosted SIE pilot on 42 synthetic held-out expense phrases, dense top-1 reached 36/42 (85.7%), reranker top-1 37/42 (88.1%), and reranker recall@5 42/42 (100%). The 95% top-1 target was not met; no policy clause recall@5 was measured. 52 synthetic calls (42 held-out, 10 dev) had 0 request failures, median latency 895 ms, p95 1640 ms, and 52 reported credits. The pilot makes no coverage or clause accuracy claim.
+- `node scripts/check-compose.js`: configuration passed. Latest `DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3317 npm run docker:smoke`: rebuilt container passed health/home, policy/catalog loading, exact-paise ledger, source quote/hash and self-declared crosscheck, and non-adjudicative arithmetic API smoke without keys. The default context remained `colima-swe-bench-x86`; Compose cleanup passed. Initial build lacked cached `node:22-alpine`; pulling that public base image fixed the retry.
+- Manual local browser checks verified the legacy policy evidence/unknowns display, Hindi and English record-backed Q&A, and approval checkbox gate. A synthetic case was approved and the package-prepared state displayed; actual downloaded bytes were not verified in the latest continuation. No insurer submission was made.
 - A 2026-11-30 official HDFC ERGO 53-page wording was inspected at the official URL in `data/policies/manifest.json`. It displays UIN `HDFHLIP25041V062425`, policy schedule dependency, and conditions including deductibles, exclusions and sublimits. The official PDF was independently downloaded on the connected computer on 2026-11-30, then SHA-256 checked as `79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5`, matching the manifest; the temporary PDF was removed. Document source integrity is confirmed for this download, not individual policy applicability or domain sign-off.
 
 ## Exactly supported rules
@@ -29,15 +29,15 @@ Verification date: 2026-11-30. Status: engineering prototype, **not** production
 - No definitive admissible or payable amount, insurer approval, legal conclusion, or fraud judgment.
 - Newer HDFC ERGO UIN `HDFHLIP26058V082526` and Star Health `SHAHLIP26046V092526` are identified but do not receive legacy rule inheritance.
 - No fully independent itemized bill extraction/amount reconciliation benchmark; descriptive bill-line quantities are not authoritative amounts.
-- No fresh online SIE baseline-vs-semantic-vs-hybrid evaluation, latency/cost comparison, or clause-recall@5 measurement. Prior M2 evidence belongs to another six-example benchmark.
+- The fresh hosted SIE reranker top-1 misses the 95% expense target; a new independent holdout is required after any model/matching changes. No policy clause-recall@5 measurement exists. Prior M2 evidence belongs to another six-example benchmark.
 - Neither real-patient privacy/security/regulatory certification nor insurer form redistribution permission is established.
 - Synthetic records only. Plain local files are not a safe production patient datastore.
 
 ## Required next domain gates
 1. Independent reviewer checks archived wording hash, document dates, policy schedule and endorsement applicability.
 2. Nine preliminary rule input contracts have been inventoried and source-checked; a qualified reviewer must now approve applicability and ordering and independent monetary oracles before any financial adjudication implementation.
-3. Build a larger held-out, independently labeled bill-line corpus and evaluate actual SIE calls separately from offline safeguards.
-4. Docker build and synthetic ledger API smoke passed; real-browser approval/export and any consented hosted SIE regression are still required.
+3. Improve expense matching and evaluate it on a new independently labeled holdout; test policy clause recall separately.
+4. Run a browser automation that captures and validates actual approval/export downloads; prior manual checks reached package preparation.
 5. Conduct insurer-domain, privacy, security and regulatory review before real-patient use.
 
 No P2 insurer integration, automated submission or real-patient onboarding has been implemented.

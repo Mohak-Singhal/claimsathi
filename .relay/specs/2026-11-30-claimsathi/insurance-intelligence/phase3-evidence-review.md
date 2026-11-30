@@ -12,7 +12,7 @@ The working tree before Phase 3 contained uncommitted modifications to:
 - `data/evals/insurance-intelligence/results.json`: regenerated timestamp.
 - During the implementation, separate untracked expense and SIE evaluation files also appeared. They are not Phase 3 deliverables.
 
-The legacy HDFC my: Optima Secure PDF was fetched from its official manifest URL again; its SHA-256 matched `79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5`. The co-pay exception **is present** in D.1.24; the section heading and explanatory introduction appear on PDF page 40, but the exact exception sentence (Tier 2 person treated in Tier 1, no co-payment) appears on **PDF page 41**. The concurrent change that cites only page 40 for that exception needs its page reference corrected or expanded to [40, 41] before separate acceptance. No affected financial rule is executable; the exception must not automatically waive any actual charge. The exclusion edits distinguish source kinds and have defensive tests, but their applicability remains an expert-review question.
+The legacy HDFC my: Optima Secure PDF was fetched from its official manifest URL again; its SHA-256 matched `79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5`. The co-pay exception **is present** in D.1.24; the section heading and explanatory introduction appear on printed page 40, and the exact exception sentence (Tier 2 person treated in Tier 1, no co-payment) appears on **printed page 41**. The registry now cites pages [3, 40, 41]. No affected financial rule is executable; the exception must not automatically waive any actual charge. The exclusion edits distinguish source kinds and have defensive tests, but their applicability remains an expert-review question.
 
 This Phase 3 commit does **not** include any of those independently modified Phase 1 or SIE files.
 
@@ -32,12 +32,12 @@ This Phase 3 commit does **not** include any of those independently modified Pha
 - Unit tests cover source quote containment and value-in-quote, document kind and hash mismatch, unreadable scan hold, OCR source origin, stale revision, explicit human crosscheck/dispute, unsupported UINs and endorsements, unqualified reviewer claim, and null payable fields.
 - API tests cover end-to-end source record, reviewer acknowledgment, audit persistence, document matching, UIN collision, tampered hashes and approved-claim immutability.
 - Docker smoke uses a synthetic bill excerpt plus a self-declared crosscheck and confirms no payable or professional sign-off.
-- The independently isolated staged Phase 3 patch passed 89/89 tests. The wider working tree, also containing two concurrent Phase 1 tests and one SIE expense-dataset test, passed 92/92; those three non-Phase-3 tests and the associated unstaged changes are not included in this commit. The new Docker HTTP smoke for source recording/crosscheck and the existing arithmetic scenarios passed.
-- Tests run without SIE keys or real patient documents. No real insurer adjudication, source authentication, professional review, payment estimate, claim submission, live SIE benchmark, held-out accuracy or privacy/regulatory approval has been performed.
+- The latest `npm run verify` passed 92/92 tests, syntax and deliverable checks, and 229 offline assertions across 38 synthetic scenarios. The no-key Kiri Docker rebuild and HTTP smoke passed on host port 3317 after the missing public `node:22-alpine` base image was pulled. The default Docker context stayed `colima-swe-bench-x86`.
+- A separate hosted SIE terminology pilot was run on synthetic text: held-out expense top-1 was 37/42 (88.1%) with 42/42 recall@5; it fails the 95% top-1 gate. No clause recall@5 was measured. No real insurer adjudication, source authentication, professional review, payment estimate, claim submission, or privacy/regulatory approval has been performed.
 
 ## Safe next work
 
-1. Resolve the pending Phase 1 co-pay citation to PDF page 41 and independently approve the source-kind changes.
+1. Obtain independent qualified approval of the source-kind changes and non-executable rule contracts.
 2. Add secure reviewer authentication and authorization with an externally validated insurance-domain review process before any qualified review can be marked complete.
 3. Verify schedule terms, hospital billing and prior settlements against authoritative documents in a controlled, consented workflow; independent OCR accuracy and clinical validation still need evaluation.
 4. Develop policy-adjudication monetary oracles only after external insurance-domain interpretation and endorsement validation.

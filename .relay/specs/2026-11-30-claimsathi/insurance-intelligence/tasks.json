@@ -58,7 +58,7 @@
       ],
       "verify": "npm test",
       "status": "verified_bounded",
-      "evidence": "58/58 tests passed; manual Hindi and English Q&A, source identity, unknowns, and approval checkbox checks passed. Full approve/export browser path was not run."
+      "evidence": "92/92 integrated tests pass; browser confirms review and package-prepared screens; hosted SIE expense pilot reports 88.1% held-out top-1. Actual downloaded bytes were not independently checked in this continuation."
     },
     {
       "id": "II-05",
@@ -97,7 +97,7 @@
       ],
       "verify": "npm test && DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke",
       "status": "verified_arithmetic_only",
-      "evidence": "Ledger tests and API safeguards pass; Kiri smoke loaded manifest/catalog/ledger and passed health/home on port 3001; no payable amount produced."
+      "evidence": "Latest Kiri rebuild and synthetic smoke passed on host port 3317: health/home, policy/catalog, exact-paise ledger, source evidence, and hypothetical arithmetic; default context stayed colima-swe-bench-x86."
     },
     {
       "id": "II-07",
@@ -116,7 +116,7 @@
       ],
       "verify": "node --test test-waiting-period.js test-e2e.js && DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke",
       "status": "verified_screen_only",
-      "evidence": "58/58 tests passed globally; legacy UIN Excl03 calendar window, accident exception, continuity and sum-insured enhancements remain review-only. No exclusion or payable decision."
+      "evidence": "91/91 integrated tests pass; legacy UIN Excl03 calendar window, accident exception, continuity and sum-insured enhancements remain review-only. No exclusion or payable decision."
     },
     {
       "id": "II-08",
@@ -175,7 +175,7 @@
       ],
       "verify": "node --test test-source-evidence.js test-e2e.js && npm run verify && DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke",
       "status": "engineering_verified_no_domain_signoff",
-      "evidence": "Exact uploaded document ID/kind/hash and literal quote/value checks; explicit claimant acknowledgment and reviewer crosscheck/dispute with stale-revision controls; all payable and insurance signoff fields null. Pending isolated commit verification."
+      "evidence": "Exact uploaded document ID/kind/hash and literal quote/value checks; explicit claimant acknowledgment and reviewer crosscheck/dispute with stale-revision controls; all payable and insurance signoff fields null. Latest full suite 92/92; Kiri HTTP smoke passed. Qualified domain signoff remains open."
     }
   ]
 }
