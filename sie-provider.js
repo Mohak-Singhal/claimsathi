@@ -65,6 +65,9 @@ function createSIEProvider(options = {}) {
   const client = options.client || (configured
     ? new SIEClient(baseUrl, { apiKey: env.SIE_API_KEY || undefined })
     : null);
+  const rankedShortlistSize = options.rankedShortlistSize ?? 5;
+  if (!Number.isSafeInteger(rankedShortlistSize) || rankedShortlistSize < 1 || rankedShortlistSize > 64)
+    throw Error("Ranked shortlist must be 1–64 candidates");
   const models = {
     extraction: env.SIE_EXTRACTION_MODEL || DEFAULTS.extractionModel,
     embedding: env.SIE_EMBEDDING_MODEL || (hosted ? DEFAULTS.embeddingModel : "intfloat/multilingual-e5-small"),
@@ -134,7 +137,7 @@ function createSIEProvider(options = {}) {
         return an && bn ? dot / Math.sqrt(an * bn) : -1;
       };
       const dense = candidates.map((text, i) => ({ id: String(i), text, score: cosine(vectors[0], vectors[i + 1]) }));
-      const shortlisted = [...dense].sort((a, b) => b.score - a.score).slice(0, 5);
+      const shortlisted = [...dense].sort((a, b) => b.score - a.score).slice(0, rankedShortlistSize);
       const reranked = await client.score(models.reranker, { text: query }, shortlisted.map(({ id, text }) => ({ id, text })));
       return { candidates: dense, scores: reranked.scores || [], models: [models.embedding, models.reranker], latency_ms: Date.now() - started, usage: { embedding: usageMetadata(encoded), reranker: usageMetadata(reranked) } };
     },
