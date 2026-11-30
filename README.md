@@ -136,7 +136,7 @@ The `POST /api/claims/:id/source-evidence` endpoint accepts a single claimant-ac
 
 The separate `POST /api/claims/:id/source-evidence-review` route requires `fact_key`, current `record_id`, a `decision` of `matches_source` or `disputed`, a self-declared `reviewer_role` and a meaningful `reviewer_note`. These are explicit **human crosschecks**, not independent expert/insurer validation. The review UI supports both steps and shows matched/uploaded/OCR evidence origin and remaining missing inputs. Uploaded document changes and policy identity changes refresh readiness; a changed UIN revokes the previous source-fact context. Source edits invalidate earlier hypothetical financial arithmetic.
 
-**No user can mark qualified insurance sign-off via these endpoints.** All coverage, admissible and payable fields remain unknown; a source match merely locates a string in an uploaded file. See [Phase 3 evidence and code audit](.relay/specs/2026-11-30-claimsathi/insurance-intelligence/phase3-evidence-review.md) for tests, provenance limitations and the pending Phase 1 co-payment page correction.
+**No user can mark qualified insurance sign-off via these endpoints.** All coverage, admissible and payable fields remain unknown; a source match merely locates a string in an uploaded file. See [Phase 3 evidence and code audit](.relay/specs/2026-11-30-claimsathi/insurance-intelligence/phase3-evidence-review.md) for tests and provenance limitations. The separate Phase 1 co-payment page reference was subsequently corrected and committed.
 
 ## Legacy waiting-period evidence screen
 
@@ -151,7 +151,10 @@ The additive insurance engine exposes source-linked nonbinary `expense_assessmen
 ```sh
 npm run verify
 node scripts/check-compose.js
+npm run browser:acceptance  # requires installed Google Chrome, synthetic cases only
 ```
+
+The browser acceptance test uses **actual headless Google Chrome** and the real local ClaimSathi UI. It checks claimant source-quote recording and crosscheck, explicit approval-checkbox gating, four downloaded local package files and their contents, reload persistence, and blocked approval/export for an incomplete claim. It launches its own local server and isolated temporary claim folder and does not call hosted SIE or insurer systems. The optional insurer-specific PDF form, browser microphone, and Safari/Firefox/mobile flows are not covered by this Chrome acceptance test. The test exits nonzero if Chrome is absent; set `CLAIMSATHI_CHROME` to a Chrome executable path if needed. See [Phase 4A browser evidence](.relay/specs/2026-11-30-claimsathi/insurance-intelligence/phase4a-browser-acceptance.md).
 
 `npm run verify` runs syntax checks, local API/provider/workflow/insurer-form/policy-rule tests, deliverable validation, and the deterministic synthetic insurance-intelligence scorer. `npm run eval:insurance-intelligence` writes `data/evals/insurance-intelligence/results.json`; it does not call SIE. `node scripts/check-compose.js` validates Compose configuration. The historical hosted run in `data/evals/m2/results.json` reports 2,249 credits across 39 metered requests; the balance was not queried. `npm run sie:guard-smoke` and `npm run sie:app-smoke` make real hosted calls with synthetic inputs when a key is configured. A Docker daemon is required to build and run the container. The 2026-11-30 no-key smoke passed with `DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke`; it exercised `/api/health`, homepage, `/api/demo` and `/financial-ledger`, and removed the temporary Docker project. Static policy and expense catalogue manifests are baked into `/app/data`; case storage is a separate volume at `/app/runtime`. This prevents a runtime volume from hiding verified source manifests. The default Docker context was unchanged.
 

@@ -176,6 +176,20 @@
       "verify": "node --test test-source-evidence.js test-e2e.js && npm run verify && DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke",
       "status": "engineering_verified_no_domain_signoff",
       "evidence": "Exact uploaded document ID/kind/hash and literal quote/value checks; explicit claimant acknowledgment and reviewer crosscheck/dispute with stale-revision controls; all payable and insurance signoff fields null. Latest full suite 92/92; Kiri HTTP smoke passed. Qualified domain signoff remains open."
+    },
+    {
+      "id": "II-11",
+      "title": "Actual headless Chrome approval and four-download browser acceptance",
+      "owns": [
+        "scripts/browser-acceptance.js",
+        ".relay/specs/2026-11-30-claimsathi/insurance-intelligence/phase4a-browser-acceptance.md"
+      ],
+      "depends_on": [
+        "II-10"
+      ],
+      "verify": "env -u SIE_API_KEY -u SIE_BASE_URL npm run browser:acceptance && npm run verify && node scripts/check-compose.js && DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke",
+      "status": "browser_acceptance_verified_synthetic_only",
+      "evidence": "Real Chrome via CDP, source excerpt and crosscheck, approval checkbox twice toggled, package export, 4 downloaded files read, browser reload and locked/incomplete cases. No insurer submission or payable."
     }
   ]
 }
