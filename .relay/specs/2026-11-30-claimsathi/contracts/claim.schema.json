@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://claimsathi.local/schemas/claim.schema.json",
+  "type": "object",
+  "required": ["id", "status", "locale", "created_at", "facts", "documents", "findings"],
+  "properties": {
+    "id": {"type":"string"},
+    "status": {"enum":["INTAKE","COLLECTING_DOCUMENTS","EXTRACTING","MATCHING","VALIDATING","NEEDS_CLARIFICATION","ON_HOLD","READY_FOR_REVIEW","USER_APPROVED","PACKAGE_EXPORTED"]},
+    "locale": {"enum":["hi","en","hinglish"]},
+    "created_at": {"type":"string","format":"date-time"},
+    "facts": {"type":"array","items":{"type":"object","required":["field","state"],"properties":{"field":{"type":"string"},"value":{},"state":{"enum":["observed","confirmed","unknown","conflict"]},"source_document_id":{"type":["string","null"]},"page":{"type":["integer","null"]},"confidence":{"type":["number","null"],"minimum":0,"maximum":1}}}},
+    "documents": {"type":"array","items":{"type":"object","required":["id","kind","sha256"],"properties":{"id":{"type":"string"},"kind":{"type":"string"},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}}}},
+    "findings": {"type":"array","items":{"type":"object","required":["rule_id","status","evidence"],"properties":{"rule_id":{"type":"string"},"status":{"enum":["supported","missing","uncertain","hold"]},"amount_paise":{"type":["integer","null"]},"evidence":{"type":"array","items":{"type":"object","required":["document_id","page","reference"],"properties":{"document_id":{"type":"string"},"page":{"type":["integer","null"]},"reference":{"type":"string"}}}}}}}
+  }
+}

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8f7" />
+    <meta
+      name="description"
+      content="Voice-first reimbursement claim preparation with evidence you can review."
+    />
+    <title>ClaimSathi — Your claim, clearly prepared</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="ClaimSathi home"
+          ><span class="brand-mark">✳</span
+          ><span>claim<span class="brand-sathi">sathi</span></span></a
+        >
+        <div class="workspace-label">YOUR WORKSPACE</div>
+        <nav>
+          <button class="nav-item active" id="nav-home">
+            <span class="nav-icon">⌂</span> My claims
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-card">
+            <span class="privacy-icon">♧</span>
+            <div>
+              <strong>Your documents stay here</strong>
+              <p>Local demo · files stored on this device</p>
+            </div>
+          </div>
+          <div class="user-chip">
+            <div class="avatar">AS</div>
+            <div>
+              <strong>Demo account</strong><span>Personal workspace</span>
+            </div>
+            <span class="more">···</span>
+          </div>
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-brand" aria-label="ClaimSathi">
+            ✳ <b>claimsathi</b>
+          </button>
+          <div class="crumb" id="breadcrumb">My claims</div>
+          <div class="top-actions">
+            <span class="local-badge"><i></i> Local demo</span
+            ><button
+              class="help-btn"
+              id="help-btn"
+              aria-label="About this demo"
+            >
+              ?
+            </button>
+          </div>
+        </header>
+        <section id="home-screen" class="screen">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">MONDAY, NOVEMBER 30</p>
+              <h1>Your claim, one step at a time.</h1>
+              <p class="subhead">
+                Gather the paperwork. We’ll help you make sense of it.
+              </p>
+            </div>
+            <div class="heading-actions">
+              <button class="secondary-btn" id="sample-claim">
+                Try a synthetic sample</button
+              ><button class="primary-btn" id="start-claim">
+                <span class="mic-icon">♩</span> Start a claim
+                <span class="btn-arrow">→</span>
+              </button>
+            </div>
+          </div>
+          <div class="trust-strip">
+            <span class="shield">✓</span
+            ><span
+              ><strong>You stay in control.</strong> ClaimSathi prepares
+              paperwork for your review. Only your insurer decides whether a
+              claim is covered.</span
+            ><button class="text-button" id="trust-more">How it works</button>
+          </div>
+          <div class="section-head">
+            <div>
+              <h2>Your claims</h2>
+              <p>Pick up where you left off.</p>
+            </div>
+            <span id="claim-count" class="count-label">0 claims</span>
+          </div>
+          <div id="claim-list" class="claim-list"></div>
+          <div id="empty-state" class="empty-card">
+            <div class="empty-illustration">
+              <div class="paper paper-back"></div>
+              <div class="paper paper-front"><span>✓</span><i></i><i></i></div>
+              <div class="sparkle">✦</div>
+            </div>
+            <h3>A little help when you need it most.</h3>
+            <p>
+              Start with your story. Add the documents you have. We’ll help you
+              spot what’s missing.
+            </p>
+            <button class="secondary-btn" id="empty-start">
+              Tell us what happened <span>→</span></button
+            ><button class="sample-link" id="empty-sample">
+              Or explore a synthetic example
+            </button>
+          </div>
+          <footer class="disclaimer">
+            ClaimSathi is an independent claim preparation assistant. It does
+            not decide coverage or guarantee reimbursement.<a
+              href="#"
+              id="privacy-link"
+              >Privacy & limitations</a
+            >
+          </footer>
+        </section>
+        <section id="case-screen" class="screen hidden">
+          <div class="case-title-row">
+            <button class="back-link" id="back-home">
+              ← <span>All claims</span></button
+            ><span class="case-mode">LOCAL DEMO</span>
+          </div>
+          <div class="case-layout">
+            <div class="case-main">
+              <div class="case-heading">
+                <div>
+                  <p class="eyebrow" id="case-eyebrow">
+                    NEW REIMBURSEMENT CLAIM
+                  </p>
+                  <h1 id="case-title">Let’s start with your story.</h1>
+                  <p class="subhead">
+                    You can speak naturally in Hindi, Hinglish or English.
+                  </p>
+                </div>
+                <span class="status-pill" id="status-pill"
+                  >Getting started</span
+                >
+              </div>
+              <div class="stepper" aria-label="Claim steps">
+                <div class="step active"><span>1</span> Your story</div>
+                <div class="step-line"></div>
+                <div class="step"><span>2</span> Documents</div>
+                <div class="step-line"></div>
+                <div class="step"><span>3</span> Review</div>
+              </div>
+              <article class="panel voice-panel">
+                <div class="panel-heading">
+                  <div>
+                    <span class="panel-kicker">FIRST, TELL US</span>
+                    <h2>What happened?</h2>
+                  </div>
+                  <span class="voice-wave">◖)))</span>
+                </div>
+                <p class="panel-copy">
+                  For example: “My father was admitted to City Hospital last
+                  Tuesday. We paid the bill ourselves.”
+                </p>
+                <div class="voice-controls">
+                  <button
+                    class="record-button"
+                    id="record-btn"
+                    aria-label="Start voice recording"
+                  >
+                    <span class="record-dot"></span
+                    ><span id="record-label">Tap to speak</span>
+                  </button>
+                  <div class="language-control">
+                    <label for="language-select">I’ll speak in</label
+                    ><select id="language-select">
+                      <option value="hi">हिन्दी</option>
+                      <option value="hinglish">Hinglish</option>
+                      <option value="en">English</option>
+                    </select>
+                  </div>
+                </div>
+                <div
+                  id="recording-state"
+                  class="recording-state hidden"
+                  aria-live="polite"
+                >
+                  <span class="live-dot"></span
+                  ><span>Listening… speak naturally</span
+                  ><span id="record-timer">00:00</span
+                  ><button id="stop-record" class="text-button">Done</button>
+                </div>
+                <label class="field-label" for="story-input"
+                  >Or type your story</label
+                ><textarea
+                  id="story-input"
+                  rows="3"
+                  placeholder="Share anything you remember — we’ll ask if something is unclear."
+                ></textarea>
+                <div class="voice-footer">
+                  <label class="speech-consent"
+                    ><input id="speech-consent" type="checkbox" /><span
+                      >Use browser live transcription (may process audio through
+                      your browser provider).</span
+                    ></label
+                  ><button class="primary-btn small" id="save-story">
+                    Save and continue <span>→</span>
+                  </button>
+                </div>
+              </article>
+              <article class="panel documents-panel">
+                <div class="panel-heading">
+                  <div>
+                    <span class="panel-kicker">YOUR PAPERWORK</span>
+                    <h2>Documents & details</h2>
+                  </div>
+                  <span class="doc-count" id="doc-count">0 added</span>
+                </div>
+                <p class="panel-copy">
+                  A photo is fine. Add what you have — you can come back to the
+                  rest.
+                </p>
+                <div class="upload-grid" id="upload-grid"></div>
+                <input
+                  id="file-input"
+                  type="file"
+                  accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.webm,.wav,.mp3,application/pdf,image/*,audio/*,text/plain"
+                  multiple
+                  hidden
+                />
+                <div class="confirmed-fields">
+                  <div class="field-heading">
+                    <div>
+                      <h3>What you know so far</h3>
+                      <p>
+                        Check these details against your documents. Leave
+                        anything unknown blank.
+                      </p>
+                    </div>
+                    <span class="manual-tag">YOU CONFIRM</span>
+                  </div>
+                  <div class="fields-grid">
+                    <label
+                      >Patient name<input
+                        data-field="patient_name"
+                        placeholder="As on the policy" /></label
+                    ><label
+                      >Policy number<input
+                        data-field="policy_number"
+                        placeholder="From your policy schedule" /></label
+                    ><label
+                      >Policy UIN<input
+                        data-field="uin"
+                        placeholder="Product code, if visible" /></label
+                    ><label
+                      >Hospital<input
+                        data-field="hospital"
+                        placeholder="Hospital name" /></label
+                    ><label
+                      >Admission date<input
+                        data-field="admission_date"
+                        placeholder="DD / MM / YYYY" /></label
+                    ><label
+                      >Discharge date<input
+                        data-field="discharge_date"
+                        placeholder="DD / MM / YYYY" /></label
+                    ><label
+                      >Final bill total (₹)<input
+                        data-field="total_bill_rupees"
+                        inputmode="decimal"
+                        placeholder="0.00" /></label
+                    ><label
+                      >Amount paid (₹)<input
+                        data-field="paid_rupees"
+                        inputmode="decimal"
+                        placeholder="0.00"
+                    /></label>
+                  </div>
+                </div>
+                <div class="doc-actions">
+                  <button class="secondary-btn" id="add-docs">
+                    ＋ Add documents</button
+                  ><button class="primary-btn small" id="process-btn">
+                    Check what’s ready <span>→</span>
+                  </button>
+                </div>
+              </article>
+              <article id="review-panel" class="panel review-panel hidden">
+                <div class="panel-heading">
+                  <div>
+                    <span class="panel-kicker">YOUR REVIEW</span>
+                    <h2>Here’s what we found.</h2>
+                  </div>
+                  <span class="review-mark">✓</span>
+                </div>
+                <div id="questions-box"></div>
+                <div id="findings-box"></div>
+                <div class="review-note">
+                  <span>ⓘ</span>
+                  <p>
+                    This is a document completeness check only. It is
+                    <strong>not</strong> a coverage decision. Your insurer
+                    reviews and decides your claim.
+                  </p>
+                </div>
+                <div class="approval-row">
+                  <label class="approval-check"
+                    ><input type="checkbox" id="approve-check" /><span
+                      >I’ve reviewed these details and want to prepare my claim
+                      documents.</span
+                    ></label
+                  ><button class="primary-btn" id="approve-btn" disabled>
+                    Approve & prepare package <span>→</span>
+                  </button>
+                </div>
+                <div id="export-links" class="export-links hidden"></div>
+              </article>
+            </div>
+            <aside class="case-aside">
+              <div class="aside-card">
+                <span class="aside-icon">✦</span>
+                <h3>We’ll take this one step at a time.</h3>
+                <p>
+                  Share what you know. You don’t need to have every answer right
+                  now.
+                </p>
+                <div class="aside-divider"></div>
+                <ul>
+                  <li><span>01</span> Tell us what happened</li>
+                  <li><span>02</span> Gather your documents</li>
+                  <li><span>03</span> Review before anything is prepared</li>
+                </ul>
+              </div>
+              <div class="aside-help">
+                <span>Need a hand?</span
+                ><button id="ask-help">See what to look for →</button>
+              </div>
+              <div class="aside-safety">
+                <span>♧</span>
+                <p>
+                  Your documents stay on this device in local demo mode. Don’t
+                  use real patient information in this public demonstration.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </section>
+        <div
+          id="toast"
+          class="toast hidden"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </main>
+    </div>
+    <dialog id="info-dialog">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="Close">×</button
+        ><span class="panel-kicker">A NOTE ABOUT CLAIMSATHI</span>
+        <h2>Helpful preparation. No promises.</h2>
+        <p>
+          ClaimSathi helps organize claim documents and prepare a package for
+          your review. In this local demo, files stay in the app’s local data
+          folder. The demo does not OCR scans, interpret coverage, submit
+          claims, or contact an insurer.
+        </p>
+        <p>
+          Only your insurer or its authorized TPA can decide a claim under your
+          specific policy wording. Please check all information and get
+          qualified help for decisions about your coverage.
+        </p>
+        <button class="primary-btn" value="close">Got it</button>
+      </form>
+    </dialog>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

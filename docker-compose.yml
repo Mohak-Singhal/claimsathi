@@ -1,0 +1,13 @@
+services:
+  claimsathi:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - claimsathi_data:/app/data
+    environment:
+      PORT: 3000
+      DATA_DIR: /app/data
+    restart: unless-stopped
+volumes:
+  claimsathi_data:

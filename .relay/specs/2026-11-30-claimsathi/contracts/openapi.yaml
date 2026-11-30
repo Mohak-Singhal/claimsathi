@@ -1,0 +1,42 @@
+openapi: 3.1.0
+info:
+  title: ClaimSathi local API
+  version: 1.0.0
+servers: [{url: /api}]
+paths:
+  /claims:
+    post:
+      summary: Create a reimbursement case
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [locale], properties: {locale: {type: string, enum: [hi, en, hinglish]}, intake_text: {type: [string, 'null']}}}
+      responses:
+        '201': {description: Created}
+        '422': {description: Invalid request}
+    get:
+      summary: List cases
+      parameters: [{name: cursor, in: query, schema: {type: string}}]
+      responses: {'200': {description: Case list}}
+  /claims/{claim_id}:
+    get:
+      parameters: [{name: claim_id, in: path, required: true, schema: {type: string}}]
+      responses: {'200': {description: Case}, '404': {description: Not found}}
+  /claims/{claim_id}/documents:
+    post:
+      parameters: [{name: claim_id, in: path, required: true, schema: {type: string}}]
+      requestBody: {required: true, content: {multipart/form-data: {schema: {type: object, required: [file], properties: {file: {type: string, format: binary}}}}}}
+      responses: {'201': {description: Stored}, '413': {description: Too large}, '415': {description: Unsupported media}}
+  /claims/{claim_id}/process:
+    post:
+      parameters: [{name: claim_id, in: path, required: true, schema: {type: string}}]
+      responses: {'200': {description: Processed or held}, '503': {description: Provider unavailable}}
+  /claims/{claim_id}/approval:
+    post:
+      parameters: [{name: claim_id, in: path, required: true, schema: {type: string}}]
+      responses: {'200': {description: Approval receipt}, '409': {description: Not review-ready}}
+  /claims/{claim_id}/package:
+    get:
+      parameters: [{name: claim_id, in: path, required: true, schema: {type: string}}]
+      responses: {'200': {description: Approved package}, '409': {description: Approval required}}

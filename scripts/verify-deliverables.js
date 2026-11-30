@@ -1,0 +1,78 @@
+"use strict";
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+const root = path.resolve(__dirname, "..");
+const specDir = path.join(root, ".relay/specs/2026-11-30-claimsathi");
+const required = [
+  "intent.md",
+  "landscape.md",
+  "spec.md",
+  "plan.md",
+  "tasks.json",
+  "quality.md",
+  "data.md",
+  "evals.md",
+  "milestones.md",
+  "execution.md",
+  "submission.md",
+  "contracts/openapi.yaml",
+  "contracts/claim.schema.json",
+  "contracts/policy-rule.schema.json",
+  "contracts/agent-state.schema.json",
+];
+function assert(condition, message) {
+  if (!condition) throw Error(message);
+}
+for (const file of required)
+  assert(
+    fs.existsSync(path.join(specDir, file)),
+    `missing spec artifact: ${file}`,
+  );
+for (const file of [
+  "tasks.json",
+  "contracts/claim.schema.json",
+  "contracts/policy-rule.schema.json",
+  "contracts/agent-state.schema.json",
+])
+  JSON.parse(fs.readFileSync(path.join(specDir, file), "utf8"));
+const tasks = JSON.parse(
+  fs.readFileSync(path.join(specDir, "tasks.json"), "utf8"),
+);
+const taskReqs = new Set(tasks.tasks.flatMap((t) => t.requirement));
+const spec = fs.readFileSync(path.join(specDir, "spec.md"), "utf8");
+const p0 = [...spec.matchAll(/^\| (FR-\d+) \|.*\| P0 \|/gm)].map((m) => m[1]);
+const missing = p0.filter((id) => !taskReqs.has(id));
+assert(
+  missing.length === 0,
+  `P0 requirement not mapped to task: ${missing.join(", ")}`,
+);
+const pdf = path.join(root, "outputs/ClaimSathi-Pitch.pdf");
+const info = spawnSync("pdfinfo", [pdf], { encoding: "utf8" });
+assert(info.status === 0, "pdfinfo could not read pitch PDF");
+assert(/Pages:\s+5\b/.test(info.stdout), "pitch PDF must contain 5 pages");
+const text = spawnSync("pdftotext", [pdf, "-"], { encoding: "utf8" });
+assert(text.status === 0, "pdftotext could not read pitch PDF");
+for (const phrase of [
+  "ClaimSathi",
+  "6.01 crore",
+  "M1 LOCAL DEMONSTRATION",
+  "LAUNCH PLAN",
+])
+  assert(
+    text.stdout.includes(phrase),
+    `pitch PDF is missing readable text: ${phrase}`,
+  );
+for (const file of [
+  "README.md",
+  "docker-compose.yml",
+  ".env.example",
+  "outputs/ClaimSathi-3-minute-demo.md",
+])
+  assert(
+    fs.existsSync(path.join(root, file)),
+    `missing M1 deliverable: ${file}`,
+  );
+console.log(
+  `deliverable verification passed: ${required.length} spec files, ${p0.length} P0 mappings, 5 readable PDF pages`,
+);
