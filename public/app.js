@@ -71,7 +71,7 @@ async function api(path, options = {}) {
     throw Error("The local app returned an unreadable response.");
   }
   if (!r.ok)
-    throw Error(data?.error?.message || "Something went wrong. Try again.");
+    throw Error(data?.error?.message || data?.reason || data?.code || "Something went wrong. Try again.");
   return data;
 }
 function showScreen(which) {
@@ -359,13 +359,80 @@ function renderInsuranceIntelligence(c) {
   const scenarioHtml = scenario && scenario.status === "ILLUSTRATIVE_ONLY_REQUIRES_QUALIFIED_REVIEW"
     ? `<details><summary>Assumption-only arithmetic · NOT a claim estimate</summary><p>${esc(scenario.explanation)}</p><ul>${(scenario.steps || []).map((step) => `<li>${esc(step.operation)} (assumed order ${esc(step.assumed_order)}): before ${esc(step.before_paise)} paise, adjustment ${esc(step.adjustment_paise)} paise, after ${esc(step.after_paise)} paise. Contract applicability has NOT been verified.</li>`).join("")}</ul><p>Illustrative remainder ${esc(scenario.illustrative_remaining_paise)} paise; NOT a coverage amount or payable estimate. Official reimbursement remains unknown.</p></details>`
     : "";
+  const evidence = c.source_evidence_review || null;
+  const sourceFacts = [...new Map((finance?.rules || []).flatMap((rule) => rule.required_facts || [])
+    .filter((item) => !item.key.startsWith("review.") && !((item.source_kinds || [item.source_kind]).includes("qualified_review")))
+    .map((item) => [item.key, item])).values()];
+  const evidenceItems = evidence?.items || [];
+  const evidenceHtml = evidence ? `<details><summary>Source-evidence review · ${esc(evidenceItems.length)} recorded facts</summary>
+  <p>${esc(evidence.explanation || "No source-evidence review has been run.")}</p>
+  <ul>${evidenceItems.map((item) => `<li><strong>${esc(item.fact_key)}</strong> = ${esc(item.value)} · ${esc(item.status)} · ${esc(item.source_text_origin)} · uploaded source ${esc(item.source_document_id)}. <small>Exact text match does not authenticate the file or prove insurance applicability.</small></li>`).join("")}</ul>
+  ${!c.approved_at && evidence.status !== "POLICY_IDENTITY_HOLD" && sourceFacts.length ? `
+  <form id="evidence-entry-form"><strong>Record a claimant-checked excerpt</strong>
+  <p><label>Input contract <select name="fact_key" required>${sourceFacts.map((item) => `<option value="${esc(item.key)}">${esc(item.key)}</option>`).join("")}</select></label></p>
+  <p><label>Uploaded source <select name="source_document_id" required>${(c.documents || []).map((doc) => `<option value="${esc(doc.id)}">${esc(doc.kind)} · ${esc(doc.name || doc.id)}</option>`).join("")}</select></label></p>
+  <p><label>Value exactly appearing in source <input name="value" maxlength="160" required></label></p>
+  <p><label>Exact supporting quotation <textarea name="source_quote" maxlength="600" required></textarea></label></p>
+  <p><label><input type="checkbox" name="claimant_acknowledged" required> I checked this text against the uploaded document. This is not insurer validation.</label></p>
+  <button type="submit">Record for human crosscheck</button></form>
+  ${evidenceItems.some((item) => item.status === "AWAITING_HUMAN_CROSSCHECK") ? `
+  <form id="evidence-crosscheck-form"><strong>Human source crosscheck — self-declared only</strong>
+  <p><label>Pending record <select name="record_id">${evidenceItems.filter((item) => item.status === "AWAITING_HUMAN_CROSSCHECK").map((item) => `<option value="${esc(item.record_id)}">${esc(item.fact_key)} · ${esc(item.value)}</option>`).join("")}</select></label></p>
+  <p><label>Your role <select name="reviewer_role"><option value="claimant">Claimant</option><option value="advisor">Advisor</option><option value="other">Other</option></select></label></p>
+  <p><label>Source check <select name="decision"><option value="matches_source">Quote matches uploaded text</option><option value="disputed">Disputed — needs correction</option></select></label></p>
+  <p><label>Crosscheck note <textarea name="reviewer_note" minlength="8" maxlength="500" required></textarea></label></p>
+  <button type="submit">Record source crosscheck</button><p>Role and credentials are not independently verified. Qualified insurance review is still required.</p></form>` : ""}` : "<p>Evidence entry is unavailable until the exact eligible policy schedule is resolved, or the case is unlocked.</p>"}
+  <p>Qualified insurance sign-off: not established. Payable amount: not calculated.</p></details>` : "";
   const clauseCandidates = c.workflow_preview?.policy_clause_candidates || [];
   const clauseDetails = clauseCandidates.map((item) => {
     const ref = item.evidence_refs?.[0];
     const clauseUrl = ref?.source_url?.startsWith("https://") ? `<a href="${esc(ref.source_url)}" target="_blank" rel="noopener noreferrer">${esc(item.rule_id)} · pages ${esc((ref.policy_pages || [ref.page]).join("–"))}</a>` : esc(item.rule_id);
     return `<li>${clauseUrl} · candidate only · raw score ${esc(item.score ?? "unavailable")}</li>`;
   }).join("");
-  root.innerHTML = `<h3>Insurance intelligence · human review required</h3><p>Policy version: <strong>${esc(version)}</strong>${esc(effectiveDates)} · UIN: <strong>${esc(profile?.uin || confirmedUin)}</strong> · identity: ${esc(identity)}</p><div class="intel-metrics"><div class="intel-metric"><strong>${esc(displayAmount)}</strong><span>claimant-confirmed bill total</span></div><div class="intel-metric"><strong>${supported}/${ruleChecks.length}</strong><span>supported policy checks</span></div><div class="intel-metric"><strong>${workflows.length}</strong><span>expense suggestions</span></div></div><p>${expenseSummary}</p><p>${link}${hash ? ` · source SHA-256 ${esc(hash)}` : ""}</p>${expenseDetails ? `<details open><summary>Expense line suggestions</summary><ul>${expenseDetails}</ul></details>` : ""}${ledgerText}${waitingHtml}${financeHtml}${scenarioHtml}${clauseDetails ? `<details><summary>Policy clause candidates (SIE)</summary><ul>${clauseDetails}</ul><p>Identity-filtered retrieval is for discovery only; applicability is not inferred.</p></details>` : ""}<details><summary>What remains unknown</summary><ul>${unknownList.map((x) => `<li>${esc(typeof x === "string" ? x : x.label || x.condition || JSON.stringify(x))}</li>`).join("")}</ul><p>A wording-level rule or category match does not establish coverage. No payable amount is calculated from unverified limits or balances.</p></details>`;
+  root.innerHTML = `<h3>Insurance intelligence · human review required</h3><p>Policy version: <strong>${esc(version)}</strong>${esc(effectiveDates)} · UIN: <strong>${esc(profile?.uin || confirmedUin)}</strong> · identity: ${esc(identity)}</p><div class="intel-metrics"><div class="intel-metric"><strong>${esc(displayAmount)}</strong><span>claimant-confirmed bill total</span></div><div class="intel-metric"><strong>${supported}/${ruleChecks.length}</strong><span>supported policy checks</span></div><div class="intel-metric"><strong>${workflows.length}</strong><span>expense suggestions</span></div></div><p>${expenseSummary}</p><p>${link}${hash ? ` · source SHA-256 ${esc(hash)}` : ""}</p>${expenseDetails ? `<details open><summary>Expense line suggestions</summary><ul>${expenseDetails}</ul></details>` : ""}${ledgerText}${waitingHtml}${financeHtml}${evidenceHtml}${scenarioHtml}${clauseDetails ? `<details><summary>Policy clause candidates (SIE)</summary><ul>${clauseDetails}</ul><p>Identity-filtered retrieval is for discovery only; applicability is not inferred.</p></details>` : ""}<details><summary>What remains unknown</summary><ul>${unknownList.map((x) => `<li>${esc(typeof x === "string" ? x : x.label || x.condition || JSON.stringify(x))}</li>`).join("")}</ul><p>A wording-level rule or category match does not establish coverage. No payable amount is calculated from unverified limits or balances.</p></details>`;
+  const entryForm = $("#evidence-entry-form", root);
+  entryForm?.addEventListener("submit", async (evt) => {
+    evt.preventDefault();
+    const data = new FormData(entryForm);
+    const document = (c.documents || []).find((doc) => doc.id === data.get("source_document_id"));
+    try {
+      await api(`/claims/${c.id}/source-evidence`, {
+        method: "POST",
+        body: JSON.stringify({
+          fact_key: data.get("fact_key"),
+          value: data.get("value"),
+          source_quote: data.get("source_quote"),
+          source_document_id: document?.id,
+          source_sha256: document?.sha256,
+          claimant_acknowledged: data.get("claimant_acknowledged") === "on",
+        }),
+      });
+      state.claim = await api(`/claims/${c.id}`);
+      renderCase();
+      toast("Quoted text recorded for human crosscheck, not insurance validation.");
+    } catch (err) { toast(err.message, true); }
+  });
+  const checkForm = $("#evidence-crosscheck-form", root);
+  checkForm?.addEventListener("submit", async (evt) => {
+    evt.preventDefault();
+    const data = new FormData(checkForm);
+    const selected = evidenceItems.find((item) => item.record_id === data.get("record_id"));
+    try {
+      await api(`/claims/${c.id}/source-evidence-review`, {
+        method: "POST",
+        body: JSON.stringify({
+          fact_key: selected?.fact_key,
+          record_id: selected?.record_id,
+          decision: data.get("decision"),
+          reviewer_role: data.get("reviewer_role"),
+          reviewer_note: data.get("reviewer_note"),
+        }),
+      });
+      state.claim = await api(`/claims/${c.id}`);
+      renderCase();
+      toast("Human source crosscheck recorded; professional review remains required.");
+    } catch (err) { toast(err.message, true); }
+  });
 }
 function answerClaimQuestion(question, c) {
   const q = String(question || "").normalize("NFKC").toLocaleLowerCase("en-IN");

@@ -155,6 +155,27 @@
       "verify": "npm run verify && node scripts/check-compose.js && DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke",
       "status": "engineering_verified_hypothetical_only_domain_signoff_pending",
       "evidence": "15 synthetic fixed-point amount/rounding oracles; API validates exact legacy policy identity, uploaded source-ID/SHA-256, explicit acknowledgment, operation sequence and immutable approved cases; all payable fields null. No domain rule execution."
+    },
+    {
+      "id": "II-10",
+      "title": "Phase 3 exact source-text input review with separate self-declared human crosscheck",
+      "owns": [
+        "source-evidence.js",
+        "test-source-evidence.js",
+        "server.js",
+        "test-e2e.js",
+        "scripts/docker-smoke.js",
+        "Dockerfile",
+        "public/app.js",
+        ".relay/specs/2026-11-30-claimsathi/insurance-intelligence/phase3-evidence-review.md"
+      ],
+      "depends_on": [
+        "II-08",
+        "II-09"
+      ],
+      "verify": "node --test test-source-evidence.js test-e2e.js && npm run verify && DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke",
+      "status": "engineering_verified_no_domain_signoff",
+      "evidence": "Exact uploaded document ID/kind/hash and literal quote/value checks; explicit claimant acknowledgment and reviewer crosscheck/dispute with stale-revision controls; all payable and insurance signoff fields null. Pending isolated commit verification."
     }
   ]
 }

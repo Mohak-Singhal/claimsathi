@@ -109,6 +109,134 @@ test("uploads validate type and signature", async () => {
   assert.equal(ok.res.status, 201);
   assert.match(ok.body.sha256, /^[a-f0-9]{64}$/);
 });
+test("source evidence API anchors literal bill/schedule excerpts and requires a separate human crosscheck", async () => {
+  const { body: c } = await request("/api/demo", { method: "POST", body: "{}" });
+  const bill = c.documents.find((d) => d.kind === "hospital_bill");
+  const schedule = c.documents.find((d) => d.kind === "policy_schedule");
+  const entry = {
+    fact_key: "hospital.actual_room_daily_rate",
+    value: "48500.00", source_quote: "Total: INR 48500.00",
+    source_document_id: bill.id, source_sha256: bill.sha256,
+    claimant_acknowledged: true,
+  };
+  const recorded = await request(`/api/claims/${c.id}/source-evidence`, {
+    method: "POST", body: JSON.stringify(entry),
+  });
+  assert.equal(recorded.res.status, 200);
+  assert.equal(recorded.body.status, "AWAITING_HUMAN_CROSSCHECK");
+  assert.equal(recorded.body.record.source_text_anchor, "EXACT_TEXT_MATCHED_NOT_AUTHENTICATED");
+  assert.equal(recorded.body.review.estimated_payable_paise, null);
+  assert.equal(recorded.body.review.qualified_insurance_signoff, false);
+  const stale = await request(`/api/claims/${c.id}/source-evidence-review`, {
+    method: "POST", body: JSON.stringify({
+      fact_key: entry.fact_key, record_id: "outdated", reviewer_role: "claimant",
+      decision: "matches_source", reviewer_note: "The quoted bill amount appears in the original text.",
+    }),
+  });
+  assert.equal(stale.res.status, 422);
+  assert.equal(stale.body.code, "STALE_FACT_REVISION");
+  const checked = await request(`/api/claims/${c.id}/source-evidence-review`, {
+    method: "POST", body: JSON.stringify({
+      fact_key: entry.fact_key, record_id: recorded.body.record.record_id,
+      reviewer_role: "claimant", decision: "matches_source",
+      reviewer_note: "Compared the amount against the uploaded text line.",
+    }),
+  });
+  assert.equal(checked.res.status, 200);
+  assert.equal(checked.body.status, "HUMAN_CROSSCHECK_ATTESTED_UNVERIFIED");
+  assert.equal(checked.body.record.reviewer.credential_verified, false);
+  assert.equal(checked.body.review.qualified_insurance_signoff, false);
+  assert.equal(checked.body.review.estimated_payable_paise, null);
+  const source = await request(`/api/claims/${c.id}/source-evidence`, {
+    method: "POST", body: JSON.stringify({
+      fact_key: "schedule.room_limit", value: "2026-12-31",
+      source_quote: "Policy Period: 2026-01-01 to 2026-12-31",
+      source_document_id: schedule.id, source_sha256: schedule.sha256,
+      claimant_acknowledged: true,
+    }),
+  });
+  assert.equal(source.res.status, 200);
+  assert.equal(source.body.status, "AWAITING_HUMAN_CROSSCHECK");
+  const persisted = await request(`/api/claims/${c.id}`);
+  assert.equal(persisted.body.source_evidence_review.items.length, 2);
+  assert.ok(persisted.body.audit.some((x) => x.action === "source_evidence_human_crosschecked"));
+  assert.equal(persisted.body.financial_rule_readiness.estimated_payable_paise, null);
+  const changed = await request(`/api/claims/${c.id}/answers`, {
+    method: "POST", body: JSON.stringify({ uin: "HDFHLIP26058V082526" }),
+  });
+  assert.equal(changed.res.status, 200);
+  assert.equal(changed.body.financial_context, undefined, "UIN changes revoke any prior source-fact crosscheck");
+  assert.equal(changed.body.source_evidence_review.status, "POLICY_IDENTITY_HOLD");
+  const blocked = await request(`/api/claims/${c.id}/source-evidence`, {
+    method: "POST", body: JSON.stringify(entry),
+  });
+  assert.equal(blocked.res.status, 422);
+  assert.equal(blocked.body.code, "POLICY_IDENTITY_HOLD");
+});
+test("source evidence API blocks tampering, unqualified reviewer claims, and approved cases", async () => {
+  const { body: c } = await request("/api/demo", { method: "POST", body: "{}" });
+  const bill = c.documents.find((d) => d.kind === "hospital_bill");
+  const base = {
+    fact_key: "hospital.actual_room_daily_rate",value: "48500.00",
+    source_quote: "Total: INR 48500.00",source_document_id: bill.id,
+    source_sha256: "f".repeat(64),claimant_acknowledged:true,
+  };
+  const tampered = await request(`/api/claims/${c.id}/source-evidence`, {
+    method: "POST", body: JSON.stringify(base),
+  });
+  assert.equal(tampered.res.status, 422);
+  assert.equal(tampered.body.code, "SOURCE_ID_KIND_OR_HASH_MISMATCH");
+  const qualified = await request(`/api/claims/${c.id}/source-evidence`, {
+    method: "POST", body: JSON.stringify({
+      ...base,source_sha256:bill.sha256,fact_key:"review.human_applicability_opinion",
+    }),
+  });
+  assert.equal(qualified.res.status, 422);
+  assert.equal(qualified.body.code, "QUALIFIED_REVIEW_NOT_SUPPORTED");
+  const { body: ready } = await request("/api/demo", { method: "POST", body: "{}" });
+  const approval = await request(`/api/claims/${ready.id}/approval`, {
+    method: "POST", body: JSON.stringify({ confirmed: true }),
+  });
+  assert.equal(approval.res.status, 200);
+  const locked = await request(`/api/claims/${ready.id}/source-evidence`, {
+    method: "POST", body: JSON.stringify(base),
+  });
+  assert.equal(locked.res.status, 409);
+  assert.equal(locked.body.error.code, "CLAIM_LOCKED");
+});
+
+test("source evidence detects tampered original uploaded bytes, not just stale SHA metadata", async () => {
+  const { body: c } = await request("/api/demo", { method: "POST", body: "{}" });
+  const bill = c.documents.find((d) => d.kind === "hospital_bill");
+  const entry = {
+    fact_key:"hospital.actual_room_daily_rate", value:"48500.00",
+    source_quote:"Total: INR 48500.00", source_document_id:bill.id,
+    source_sha256:bill.sha256, claimant_acknowledged:true,
+  };
+  const initial = await request(`/api/claims/${c.id}/source-evidence`, {
+    method:"POST",body:JSON.stringify(entry),
+  });
+  assert.equal(initial.res.status,200);
+  fs.writeFileSync(path.join(temp,"files",c.id,bill.id), "TAMPERED SYNTHETIC FILE");
+  const tampered = await request(`/api/claims/${c.id}/source-evidence`, {
+    method:"POST",body:JSON.stringify(entry),
+  });
+  assert.equal(tampered.res.status,422);
+  assert.equal(tampered.body.code,"SOURCE_FILE_INTEGRITY_HOLD");
+  const cross = await request(`/api/claims/${c.id}/source-evidence-review`, {
+    method:"POST",body:JSON.stringify({
+      fact_key:entry.fact_key, record_id:initial.body.record.record_id,
+      decision:"matches_source", reviewer_role:"claimant",
+      reviewer_note:"Matched to the original uploaded text before it was changed.",
+    }),
+  });
+  assert.equal(cross.res.status,422);
+  assert.equal(cross.body.code,"SOURCE_FILE_INTEGRITY_HOLD");
+  const stored = await request(`/api/claims/${c.id}`);
+  assert.equal(stored.body.financial_context.facts[entry.fact_key].status,"AWAITING_HUMAN_CROSSCHECK");
+  assert.equal(stored.body.source_evidence_review.estimated_payable_paise,null);
+});
+
 test("financial scenario API computes hypothetical paise arithmetic but never a payable amount", async () => {
   const { body: c } = await request("/api/demo", { method: "POST", body: "{}" });
   const bill = c.documents.find((d) => d.kind === "hospital_bill");

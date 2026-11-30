@@ -63,6 +63,35 @@ function run(args, quiet = false) {
     const ledger = await ledgerResponse.json();
     if (ledger.confirmed_line_item_sum_paise !== "4850000" || ledger.preliminary_estimated_payable_paise !== null)
       throw Error("Container financial ledger did not reconcile safely");
+    const sourceRecord = await fetch(`http://127.0.0.1:${port}/api/claims/${demo.id}/source-evidence`, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        fact_key: "hospital.actual_room_daily_rate",
+        value: "48500.00", source_quote: "Total: INR 48500.00",
+        source_document_id: bill.id, source_sha256: bill.sha256,
+        claimant_acknowledged: true,
+      }),
+    });
+    if (!sourceRecord.ok) throw Error("Container source anchor API failed");
+    const recorded = await sourceRecord.json();
+    if (recorded.status !== "AWAITING_HUMAN_CROSSCHECK" ||
+        recorded.review.estimated_payable_paise !== null ||
+        recorded.review.qualified_insurance_signoff !== false)
+      throw Error("Container source anchor unsafe status");
+    const sourceReview = await fetch(`http://127.0.0.1:${port}/api/claims/${demo.id}/source-evidence-review`, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        fact_key: recorded.fact_key, record_id: recorded.record.record_id,
+        decision: "matches_source", reviewer_role: "claimant",
+        reviewer_note: "The synthetic bill includes the same text and the value.",
+      }),
+    });
+    if (!sourceReview.ok) throw Error("Container source human crosscheck API failed");
+    const checked = await sourceReview.json();
+    if (checked.status !== "HUMAN_CROSSCHECK_ATTESTED_UNVERIFIED" ||
+        checked.record.reviewer.credential_verified !== false ||
+        checked.review.estimated_payable_paise !== null)
+      throw Error("Container source review presented false qualified verification");
     const schedule = demo.documents.find((doc) => doc.kind === "policy_schedule");
     const scenarioResponse = await fetch(`http://127.0.0.1:${port}/api/claims/${demo.id}/financial-scenario`, {
       method: "POST", headers: { "content-type": "application/json" },

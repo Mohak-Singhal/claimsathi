@@ -13,6 +13,7 @@ const { ledger: createFinancialLedger } = require("./financial-ledger");
 const { screenInitialWaitingPeriod } = require("./waiting-period");
 const { assessFinancialRuleReadiness } = require("./financial-rule-definitions");
 const { simulate: simulateFinancialScenario } = require("./financial-scenario");
+const { recordFact, crosscheckFact, summarizeEvidence } = require("./source-evidence");
 const root = __dirname;
 const dataDir = path.resolve(process.env.DATA_DIR || path.join(root, "data"));
 const casesDir = path.join(dataDir, "cases");
@@ -108,6 +109,15 @@ function writeCase(c) {
 }
 function event(c, action, detail = {}) {
   c.audit.push({ id: crypto.randomUUID(), action, at: now(), detail });
+}
+function uploadedSourceBytesIntact(c, documentId) {
+  const doc = (c.documents || []).find((d) => d.id === documentId);
+  if (!doc || !/^[a-f0-9-]{36}$/.test(doc.id) ||
+      !/^[a-f0-9]{64}$/.test(doc.sha256 || "")) return false;
+  try {
+    const bytes = fs.readFileSync(path.join(filesDir, c.id, doc.id));
+    return crypto.createHash("sha256").update(bytes).digest("hex") === doc.sha256;
+  } catch { return false; }
 }
 function json(res, status, value) {
   const body = JSON.stringify(value);
@@ -288,6 +298,7 @@ function processCase(c, persist = true) {
   c.policy_checks = evaluatePolicyRules(c);
   c.waiting_period_screen = screenInitialWaitingPeriod(c);
   c.financial_rule_readiness = assessFinancialRuleReadiness(c);
+  c.source_evidence_review = summarizeEvidence(c);
   const localWorkflowSources = c.documents.map((doc) => ({
     name: doc.name, source_ref: doc.id, kind: doc.kind,
     text: doc.extraction?.text || doc.text_content || "",
@@ -504,7 +515,7 @@ async function route(req, res) {
     return json(res, 201, c);
   }
   const m = u.pathname.match(
-    /^\/api\/claims\/([a-f0-9-]{36})(?:\/(documents|process|answers|approval|package|sie-analyze|sie-guard|reconcile|financial-ledger|financial-scenario|insurer-form))?$/,
+    /^\/api\/claims\/([a-f0-9-]{36})(?:\/(documents|process|answers|approval|package|sie-analyze|sie-guard|reconcile|financial-ledger|financial-scenario|source-evidence|source-evidence-review|insurer-form))?$/,
   );
   if (m) {
     const [, id, action] = m;
@@ -615,6 +626,12 @@ async function route(req, res) {
         c.workflow_preview.message_held_for_review = true;
       }
       delete c.financial_scenario;
+      if (c.financial_context?.facts) {
+        delete c.financial_context;
+        event(c, "source_evidence_invalidated_after_reextraction", { reason: "model_extraction_replaced_source_text" });
+      }
+      c.financial_rule_readiness = assessFinancialRuleReadiness(c);
+      c.source_evidence_review = summarizeEvidence(c);
       event(c, "sie_document_processing_completed", { count: results.length, duration_ms: Date.now() - started, mode: "configured_sie" });
       writeCase(c);
       return json(res, 200, { claim_id: c.id, status: c.status, inference_runs: c.inference_runs, documents: results, workflow_preview: c.workflow_preview, note: "SIE results are model suggestions. Verify every value against the original file before using it. No policy coverage decision is made." });
@@ -631,6 +648,55 @@ async function route(req, res) {
       event(c, "sie_message_guard_completed", { verdict: result.verdict, model: result.model, latency_ms: result.latency_ms });
       writeCase(c);
       return json(res, 200, { ...result, message: result.allowed ? safeText(b.text, 6000) : null, held_for_review: !result.allowed });
+    }
+    if (req.method === "POST" && action === "source-evidence") {
+      if (c.approved_at)
+        return error(res, 409, "CLAIM_LOCKED", "Approved claims are immutable.");
+      const submitted = await bodyJson(req, res);
+      if (!submitted) return;
+      if (!uploadedSourceBytesIntact(c, submitted.source_document_id))
+        return json(res, 422, {
+          status: "HOLD", code: "SOURCE_FILE_INTEGRITY_HOLD",
+          reason: "Original uploaded file bytes are missing or differ from the recorded SHA-256.",
+          insurer_decision: null, estimated_payable_paise: null,
+        });
+      const eventId = crypto.randomUUID(), timestamp = now();
+      const result = recordFact(c, submitted, eventId, timestamp);
+      if (!result.submitted) return json(res, 422, result);
+      delete c.financial_scenario;
+      c.financial_rule_readiness = assessFinancialRuleReadiness(c);
+      c.source_evidence_review = summarizeEvidence(c);
+      event(c, "source_evidence_recorded_for_review", {
+        fact_key: result.fact_key, source_document_id: result.record.source_document_id,
+        record_id: eventId, status: result.status, coverage_decision: null,
+      });
+      writeCase(c);
+      return json(res, 200, { ...result, review: c.source_evidence_review });
+    }
+    if (req.method === "POST" && action === "source-evidence-review") {
+      if (c.approved_at)
+        return error(res, 409, "CLAIM_LOCKED", "Approved claims are immutable.");
+      const input = await bodyJson(req, res);
+      if (!input) return;
+      const sourceId = c.financial_context?.facts?.[input.fact_key]?.source_document_id;
+      if (sourceId && !uploadedSourceBytesIntact(c, sourceId))
+        return json(res, 422, {
+          status: "HOLD", code: "SOURCE_FILE_INTEGRITY_HOLD",
+          reason: "The uploaded file no longer matches the source record; human review is blocked.",
+          insurer_decision: null, estimated_payable_paise: null,
+        });
+      const eventId = crypto.randomUUID(), timestamp = now();
+      const result = crosscheckFact(c, input, eventId, timestamp);
+      if (!result.submitted) return json(res, 422, result);
+      delete c.financial_scenario;
+      c.financial_rule_readiness = assessFinancialRuleReadiness(c);
+      c.source_evidence_review = summarizeEvidence(c);
+      event(c, "source_evidence_human_crosschecked", {
+        fact_key: result.fact_key, record_id: result.record.record_id,
+        review_event_id: eventId, status: result.status, qualified_signoff: false,
+      });
+      writeCase(c);
+      return json(res, 200, { ...result, review: c.source_evidence_review });
     }
     if (req.method === "POST" && action === "financial-scenario") {
       if (c.approved_at)
@@ -800,6 +866,8 @@ async function route(req, res) {
       };
       c.documents.push(doc);
       delete c.financial_scenario;
+      c.financial_rule_readiness = assessFinancialRuleReadiness(c);
+      c.source_evidence_review = summarizeEvidence(c);
       c.status = "COLLECTING_DOCUMENTS";
       event(c, "document_added", {
         document_id: docId,
@@ -837,6 +905,8 @@ async function route(req, res) {
         "first_policy_commencement_date",
         "treatment_cause",
       ];
+      const policyIdentityChanged = Object.hasOwn(b, "uin") &&
+        safeText(b.uin, 80) !== c.confirmed.uin;
       for (const f of fields)
         if (Object.hasOwn(b, f))
           c.confirmed[f] = safeText(
@@ -845,6 +915,12 @@ async function route(req, res) {
           );
       c.intake_text = safeText(b.intake_text || c.intake_text);
       delete c.financial_scenario;
+      if (policyIdentityChanged) {
+        delete c.financial_context;
+        event(c, "source_evidence_identity_invalidated", { reason: "claimant_confirmed_uin_changed" });
+      }
+      c.financial_rule_readiness = assessFinancialRuleReadiness(c);
+      c.source_evidence_review = summarizeEvidence(c);
       event(c, "claimant_fields_saved", {
         fields: Object.keys(b).filter((k) => fields.includes(k)),
       });

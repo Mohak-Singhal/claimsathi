@@ -16,6 +16,10 @@ Nine clause-linked legacy HDFC financial review contracts are recorded in `data/
 
 `financial-scenario.js` implements explicitly user-supplied assumptions for CAP, DEDUCTIBLE and COPAY in exact integer paise, with a fixed half-up rounding rule, immutable policy-ID isolation, source document hash matching and a non-insurer outcome. The `financial-scenario` endpoint rejects missing acknowledgment, ambiguous UIN, missing/tampered evidence or unsupported operations and cannot modify an approved claim. It exposes `illustrative_remaining_paise` only; real admissible/payable/settled fields remain `null`. Details, independent 15 synthetic arithmetic oracles and remaining policy-domain gates: `phase2-arithmetic-verification.md`.
 
+## Phase 3 literal source-evidence and human review gate
+
+`source-evidence.js` adds quote/value matching against uploaded text and document ID/kind/hash checks for a registered input contract. Source text can be claimant-authored or model-extracted; neither authenticates the file. `source-evidence` and `source-evidence-review` routes require explicit claimant acknowledgment and a separate self-declared reviewer note/decision. Disputed and stale source records are held; role/credentials are not independently authenticated. Status cannot become qualified insurance sign-off or a payable estimate. The UI exposes source capture and crosscheck forms. See `phase3-evidence-review.md`.
+
 ## Policy and financial rules
 
 Profiles are source-hash/UIN/version bound and distinguish wording from schedule, endorsements, members, period, add-ons and utilization. Only exact supported facts (currently schedule identity, claimant-entered period comparison, and name equality) may return supported results. Waiting periods, room caps, copay, deductible, sublimits, exclusions, pre/post relationship, restoration and remaining balance stay `unknown` unless the full applicable source and required facts are present. Amounts use integer paise. No definitive payable amount is emitted while any material unknown remains.
