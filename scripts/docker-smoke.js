@@ -47,6 +47,10 @@ function run(args, quiet = false) {
     const demo = await demoResponse.json();
     if (!demo.waiting_period_screen || demo.waiting_period_screen.policy_decision !== null)
       throw Error("Container did not preserve the initial waiting-period evidence screen and abstention");
+    if (demo.financial_rule_readiness?.rules?.length !== 9 ||
+        demo.financial_rule_readiness?.estimated_payable_paise !== null ||
+        demo.financial_rule_readiness?.rules?.some((r) => r.rule_execution_allowed))
+      throw Error("Container financial rule registry failed exact-UIN review/abstention checks");
     const bill = demo.documents.find((doc) => doc.kind === "hospital_bill");
     if (!bill?.id) throw Error("Container synthetic demo had no hospital bill source");
     const ledgerResponse = await fetch(`http://127.0.0.1:${port}/api/claims/${demo.id}/financial-ledger`, {

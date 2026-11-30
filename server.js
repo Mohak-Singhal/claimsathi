@@ -11,6 +11,7 @@ const { PROFILE: HDFC_FORM_PROFILE, prepareInsurerClaimForm } = require("./insur
 const { evaluatePolicyRules } = require("./policy-rules");
 const { ledger: createFinancialLedger } = require("./financial-ledger");
 const { screenInitialWaitingPeriod } = require("./waiting-period");
+const { assessFinancialRuleReadiness } = require("./financial-rule-definitions");
 const root = __dirname;
 const dataDir = path.resolve(process.env.DATA_DIR || path.join(root, "data"));
 const casesDir = path.join(dataDir, "cases");
@@ -282,6 +283,7 @@ function processCase(c, persist = true) {
   );
   c.policy_checks = evaluatePolicyRules(c);
   c.waiting_period_screen = screenInitialWaitingPeriod(c);
+  c.financial_rule_readiness = assessFinancialRuleReadiness(c);
   const localWorkflowSources = c.documents.map((doc) => ({
     name: doc.name, source_ref: doc.id, kind: doc.kind,
     text: doc.extraction?.text || doc.text_content || "",

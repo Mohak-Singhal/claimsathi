@@ -109,6 +109,29 @@ test("uploads validate type and signature", async () => {
   assert.equal(ok.res.status, 201);
   assert.match(ok.body.sha256, /^[a-f0-9]{64}$/);
 });
+test("legacy financial rule contracts are version-isolated and abstain from claim payments", async () => {
+  const { body: c } = await request("/api/demo", { method: "POST", body: "{}" });
+  const readiness = c.financial_rule_readiness;
+  assert.equal(readiness.status, "REVIEW_CONTRACTS_AVAILABLE_NOT_ADJUDICATED");
+  assert.equal(readiness.policy_uin, "HDFHLIP25041V062425");
+  assert.equal(readiness.rules.length, 9);
+  assert.equal(readiness.estimated_payable_paise, null);
+  assert.ok(readiness.rules.every((r) => r.rule_execution_allowed === false && r.approved_amount_paise === null));
+  const verifiedSource = readiness.rules.find((r) => r.rule_id === "HDFC-OS-FIN-ROOM-01").source_reference;
+  assert.equal(verifiedSource.policy_schedule_document_id, c.documents.find((d) => d.kind === "policy_schedule").id);
+  assert.match(verifiedSource.source_sha256, /^[a-f0-9]{64}$/);
+  const changed = await request(`/api/claims/${c.id}/answers`, {
+    method: "POST", body: JSON.stringify({ uin: "HDFHLIP26058V082526" }),
+  });
+  assert.equal(changed.res.status, 200);
+  const processed = await request(`/api/claims/${c.id}/process`, {
+    method: "POST", body: "{}",
+  });
+  assert.equal(processed.body.financial_rule_readiness.status, "POLICY_IDENTITY_HOLD");
+  assert.deepEqual(processed.body.financial_rule_readiness.rules, []);
+  assert.equal(processed.body.financial_rule_readiness.source_url, null);
+});
+
 test("initial waiting period is source-backed and never issues a denial", async () => {
   const { body: c } = await request("/api/demo", { method: "POST", body: "{}" });
   assert.equal(c.waiting_period_screen.assessment, "NEEDS_CLARIFICATION");

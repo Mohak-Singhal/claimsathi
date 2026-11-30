@@ -8,6 +8,10 @@ Claim SIE extracts and semantic retrieval provide candidates only. Exact insurer
 
 Return original line text, canonical candidate, matching method, source evidence, confidence/review state, and SIE candidate/raw score when actually observed. Government schedules are terminology references, not private policy benefits/tariffs. Unsupported abbreviations, OCR corruption, mixed-language ambiguity and model disagreement remain reviewable or abstain. RMO expansion is resident medical officer visit only when validated by the reviewed alias; never “medical records.”
 
+## Phase 1 policy financial input contracts
+
+Nine clause-linked legacy HDFC financial review contracts are recorded in `data/policies/financial-rules-legacy.json`. They are validated against `manifest.json` (exact source hash, URL, edition and UIN). `assessFinancialRuleReadiness()` filters unsupported/ambiguous/endorsed versions before listing contracts, requires source-kind/document-hash links for candidate inputs, and never treats these references as content verification. Their calculation status remains `not_implemented_requires_review`, and all amount fields stay `null`. Evidence and unresolved review issues are documented in `phase1-rule-audit.md`.
+
 ## Policy and financial rules
 
 Profiles are source-hash/UIN/version bound and distinguish wording from schedule, endorsements, members, period, add-ons and utilization. Only exact supported facts (currently schedule identity, claimant-entered period comparison, and name equality) may return supported results. Waiting periods, room caps, copay, deductible, sublimits, exclusions, pre/post relationship, restoration and remaining balance stay `unknown` unless the full applicable source and required facts are present. Amounts use integer paise. No definitive payable amount is emitted while any material unknown remains.

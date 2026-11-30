@@ -3,7 +3,7 @@
 Verification date: 2026-11-30. Status: engineering prototype, **not** production ready or qualified insurance-domain validated.
 
 ## Independently observed gates
-- `npm run verify`: 58/58 Node tests passed, deliverable validation passed, 229 offline assertions across 38 registered synthetic scenarios.
+- `npm run verify`: 67/67 Node tests passed, deliverable validation passed, 229 offline assertions across 38 registered synthetic scenarios.
 - Split: 20 development scenarios assessed for their declared assertions; 18 held-out scenarios only partially measured.
 - Held-out expense alias evidence is limited to 5/5 exact matches plus one ambiguous review. It **does not** support a 95% generalization claim.
 - `node scripts/check-compose.js`: configuration passed. `DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke`: freshly built container passed health, homepage, policy/catalog loading and financial-ledger API smoke without keys; smoke project/volumes were cleaned up. The default context remained `colima-swe-bench-x86`.
@@ -19,6 +19,7 @@ Verification date: 2026-11-30. Status: engineering prototype, **not** production
 - Integer-paise reconciliation for supported invoice/settlement fields, with unexplained differences routed to review.
 - Claimant-confirmed, source-referenced line-item ledger via `POST /api/claims/:id/financial-ledger`: exact paise sums, amount-format validation, duplicate item IDs, prior-payment arithmetic, immutable approved-case control, and explicit null payable/coverage fields. This does not independently extract or verify entered amounts against the original document.
 - Source-linked expense assessments with `NEEDS_CLARIFICATION` or `REQUIRES_PROFESSIONAL_REVIEW`; no item-level payable amount is inferred.
+- Nine source-hash/UIN/version-bound, **non-executable** HDFC legacy financial rule input contracts; they enumerate sources and missing facts for room rent, ICU, aggregate deductible, copay, sublimits, restoration, pre/post expenses, PED wait and exclusions. Version conflicts expose no legacy clauses; even complete claimant-supplied references still require qualified review. See `phase1-rule-audit.md`.
 - Duplicate invoice history: potentially duplicative, never automatically fraudulent.
 - Explicit approval before local claim-package export; no external insurer submission is implemented.
 
@@ -33,7 +34,7 @@ Verification date: 2026-11-30. Status: engineering prototype, **not** production
 
 ## Required next domain gates
 1. Independent reviewer checks archived wording hash, document dates, policy schedule and endorsement applicability.
-2. Annotate supported rule input contracts, full order of operations and independent monetary oracles before implementing financial claims.
+2. Nine preliminary rule input contracts have been inventoried and source-checked; a qualified reviewer must now approve applicability and ordering and independent monetary oracles before any financial adjudication implementation.
 3. Build a larger held-out, independently labeled bill-line corpus and evaluate actual SIE calls separately from offline safeguards.
 4. Docker build and synthetic ledger API smoke passed; real-browser approval/export and any consented hosted SIE regression are still required.
 5. Conduct insurer-domain, privacy, security and regulatory review before real-patient use.

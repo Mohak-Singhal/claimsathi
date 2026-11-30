@@ -16,6 +16,9 @@
       "source_pages": 53,
       "checked_on": "2026-11-30",
       "rule_profile_supported": true,
+      "financial_review_contracts_file": "data/policies/financial-rules-legacy.json",
+      "financial_review_contracts_count": 9,
+      "financial_review_contracts_executable": false,
       "supported_rules": [
         {
           "rule_id": "HDFC-OS-POLICY-PERIOD-01",
