@@ -109,6 +109,27 @@ test("uploads validate type and signature", async () => {
   assert.equal(ok.res.status, 201);
   assert.match(ok.body.sha256, /^[a-f0-9]{64}$/);
 });
+test("initial waiting period is source-backed and never issues a denial", async () => {
+  const { body: c } = await request("/api/demo", { method: "POST", body: "{}" });
+  assert.equal(c.waiting_period_screen.assessment, "NEEDS_CLARIFICATION");
+  assert.equal(c.waiting_period_screen.policy_decision, null);
+  const saved = await request(`/api/claims/${c.id}/answers`, {
+    method: "POST", body: JSON.stringify({
+      first_policy_commencement_date: "2026-01-01", admission_date: "2026-01-20", discharge_date: "2026-01-24", treatment_cause: "illness",
+    }),
+  });
+  assert.equal(saved.res.status, 200);
+  const processed = await request(`/api/claims/${c.id}/process`, { method: "POST", body: "{}" });
+  assert.equal(processed.res.status, 200);
+  assert.equal(processed.body.waiting_period_screen.date_window, "within_first_30_calendar_days");
+  assert.equal(processed.body.waiting_period_screen.elapsed_days, 19);
+  assert.equal(processed.body.waiting_period_screen.assessment, "REQUIRES_PROFESSIONAL_REVIEW");
+  assert.equal(processed.body.waiting_period_screen.policy_decision, null);
+  assert.equal(processed.body.waiting_period_screen.estimated_payable_paise, null);
+  assert.equal(processed.body.waiting_period_screen.clause_reference.page, 30);
+  assert.equal(processed.body.status, "READY_FOR_REVIEW", "review screen does not convert M1 document completeness into insurance adjudication");
+});
+
 test("financial ledger reconciles claimant-confirmed bill lines without policy settlement", async () => {
   const { body: c } = await request("/api/demo", { method: "POST", body: "{}" });
   const bill = c.documents.find((d) => d.kind === "hospital_bill");

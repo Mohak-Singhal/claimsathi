@@ -10,6 +10,7 @@ const { getExpenseCandidates, normalizeExpensePhrase } = require("./workflow-eva
 const { PROFILE: HDFC_FORM_PROFILE, prepareInsurerClaimForm } = require("./insurer-form");
 const { evaluatePolicyRules } = require("./policy-rules");
 const { ledger: createFinancialLedger } = require("./financial-ledger");
+const { screenInitialWaitingPeriod } = require("./waiting-period");
 const root = __dirname;
 const dataDir = path.resolve(process.env.DATA_DIR || path.join(root, "data"));
 const casesDir = path.join(dataDir, "cases");
@@ -189,6 +190,8 @@ function createCase(input = {}) {
       insured_person_name: "",
       policy_start_date: "",
       policy_end_date: "",
+      first_policy_commencement_date: "",
+      treatment_cause: "",
     },
     documents: [],
     facts: [],
@@ -278,6 +281,7 @@ function processCase(c, persist = true) {
     (uin) => uin.toUpperCase() !== String(c.confirmed.uin || "").toUpperCase(),
   );
   c.policy_checks = evaluatePolicyRules(c);
+  c.waiting_period_screen = screenInitialWaitingPeriod(c);
   const localWorkflowSources = c.documents.map((doc) => ({
     name: doc.name, source_ref: doc.id, kind: doc.kind,
     text: doc.extraction?.text || doc.text_content || "",
@@ -805,6 +809,8 @@ async function route(req, res) {
         "insured_person_name",
         "policy_start_date",
         "policy_end_date",
+        "first_policy_commencement_date",
+        "treatment_cause",
       ];
       for (const f of fields)
         if (Object.hasOwn(b, f))

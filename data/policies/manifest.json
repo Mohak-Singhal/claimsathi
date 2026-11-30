@@ -28,9 +28,15 @@
           "clause": "A.1.2 Definition 15; Policy Schedule definition 22",
           "pages": [9, 10],
           "scope": "Name string comparison only; source schedule values remain claimant-confirmed and schedule/premium status needs human verification."
+        },
+        {
+          "rule_id": "HDFC-OS-INITIAL-WAIT-EXCL03-SCREEN",
+          "clause": "C.1.c Excl03, subclauses i–iii",
+          "pages": [30],
+          "scope": "Calendar-day screening of the initial 30-day illness waiting provision and possible accident, continuity and enhancement exceptions; never a coverage/exclusion determination. First policy inception and cause are claimant-entered and not independently confirmed."
         }
       ],
-      "unsupported_conditions": ["coverage/admissibility", "premium status", "waiting periods", "room limits", "co-payment", "deductibles", "sub-limits", "exclusions", "benefit balances", "restoration", "endorsements", "continuity", "medical necessity"],
+      "unsupported_conditions": ["coverage/admissibility", "premium status", "waiting-period adjudication", "room limits", "co-payment", "deductibles", "sub-limits", "exclusions", "benefit balances", "restoration", "endorsements", "continuity", "medical necessity"],
       "selection_requirements": ["exact single UIN in attached schedule", "same claimant-confirmed UIN", "exactly one schedule", "no unresolved endorsement or renewal ambiguity"]
     },
     {

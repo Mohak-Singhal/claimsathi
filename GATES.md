@@ -76,14 +76,19 @@ Scope: implement and verify a local voice-first reimbursement-preparation demo a
 - [x] G19: application and deliverable regression suite passes without SIE credentials
   CHECK: env -u SIE_API_KEY -u SIE_BASE_URL npm run verify && node scripts/check-compose.js && node -e "console.log('G19_REGRESSION_PASS')"
   EXPECT: G19_REGRESSION_PASS
-  EVIDENCE: Pending final integrated verification.
+  EVIDENCE: Passed 2026-11-30: 58/58 tests; syntax checks; 16-spec deliverable validation; 229 assertions across 38 synthetic cases; Compose configuration check. No SIE credential was used.
 
-- [ ] G20: browser review screen exposes policy evidence and bounded claim Q&A
-  EVIDENCE: Pending local browser smoke after integration. Must verify source/profile display, unknown rule disclosure, Hindi/English question paths, human approval gate, and no payable estimate.
+- [x] G20: browser review screen exposes policy evidence and bounded claim Q&A
+  EVIDENCE: Manual local browser checks on 2026-11-30 showed the legacy HDFC UIN/version, exact source hash, two supported checks, unknown conditions, and Hindi Q&A returning the confirmed INR 48,500 bill total without a payable estimate. A separate English case with no bill total returned that no payable estimate could be calculated. The approval button stayed disabled until the checkbox was selected and disabled again when cleared. No approval or export was performed.
+
+- [x] G21: updated no-key image builds and smoke-tests on Kiri
+  CHECK: DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 env -u SIE_API_KEY -u SIE_BASE_URL npm run docker:smoke && node -e "console.log('G21_KIRI_SMOKE_PASS')"
+  EXPECT: G21_KIRI_SMOKE_PASS
+  EVIDENCE: Passed 2026-11-30 with Kiri server 27.5.1, Compose v5.8.0 and buildx. The image loaded policy/catalog manifests and the arithmetic ledger, then health and home-page checks passed on port 3001. Port 3000 was occupied by the pre-existing local Node server. The smoke resources were cleaned up; default context stayed `colima-swe-bench-x86`. No SIE key was used.
 
 ## Insurance intelligence continuation — 2026-11-30
 
-- [x] II-1: `npm run verify` exits 0: 50/50 automated tests and 229 offline assertions across 38 registered synthetic scenarios.
+- [x] II-1: `npm run verify` exits 0: 58/58 automated tests and 229 offline assertions across 38 registered synthetic scenarios.
 - [x] II-2: `node scripts/check-compose.js` passes.
 - [x] II-3: expense assessments preserve original descriptions, candidate evidence, explicit clarification/review states, and unknown item amount/policy reference rather than fabricating payable values.
 - [ ] II-4: 95% held-out expense accuracy and 95% clause recall@5: not established; offline scorer measured only five exact aliases and one ambiguous case, and no fresh SIE calls.
@@ -92,5 +97,6 @@ Scope: implement and verify a local voice-first reimbursement-preparation demo a
 - [ ] II-6B: real-browser end-to-end approval/export and live hosted SIE regression remain unrun in this continuation.
 - [x] II-7: policy wording official PDF SHA-256 independently verified against the versioned manifest (`79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5`).
 - [x] II-8: claimant-confirmed itemized ledger reconciles exact paise and never turns arithmetic into an insurer settlement; negative/unsupported amounts and immutable approved cases tested.
+- [x] II-9: official legacy UIN Excl03 30-day waiting-period *screen* references printed page 30 and retains unknown accident, continuity and enhanced sum-insured exceptions; it makes no exclusion/coverage decision. Unit, API and Docker smoke coverage added.
 
 Evidence and unresolved constraints: `.relay/specs/2026-11-30-claimsathi/insurance-intelligence/limitations.md`. The prior G6, G13 and G14 gates remain open; do not consider the prototype production-ready.

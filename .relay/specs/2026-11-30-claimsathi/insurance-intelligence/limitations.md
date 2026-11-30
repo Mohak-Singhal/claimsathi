@@ -3,16 +3,17 @@
 Verification date: 2026-11-30. Status: engineering prototype, **not** production ready or qualified insurance-domain validated.
 
 ## Independently observed gates
-- `npm run verify`: 50/50 Node tests passed, deliverable validation passed, 229 offline assertions across 38 registered synthetic scenarios.
+- `npm run verify`: 58/58 Node tests passed, deliverable validation passed, 229 offline assertions across 38 registered synthetic scenarios.
 - Split: 20 development scenarios assessed for their declared assertions; 18 held-out scenarios only partially measured.
 - Held-out expense alias evidence is limited to 5/5 exact matches plus one ambiguous review. It **does not** support a 95% generalization claim.
-- `node scripts/check-compose.js`: configuration passed. `DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke`: freshly built container passed health, homepage, synthetic policy manifest loading and real financial-ledger API arithmetic without keys; smoke project/volumes were cleaned up. No fresh hosted SIE run or interactive browser test was performed.
-- All 50 tests include the preserved M1 functionality, but a complete real-browser and live-network regression was not repeated.
+- `node scripts/check-compose.js`: configuration passed. `DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke`: freshly built container passed health, homepage, policy/catalog loading and financial-ledger API smoke without keys; smoke project/volumes were cleaned up. The default context remained `colima-swe-bench-x86`.
+- Manual local browser checks verified the legacy policy evidence/unknowns display, Hindi and English record-backed Q&A, and the approval checkbox gate. No approval or export was performed. A complete browser end-to-end approval/export regression and fresh hosted SIE baseline-vs-semantic evaluation were not run.
 - A 2026-11-30 official HDFC ERGO 53-page wording was inspected at the official URL in `data/policies/manifest.json`. It displays UIN `HDFHLIP25041V062425`, policy schedule dependency, and conditions including deductibles, exclusions and sublimits. The official PDF was independently downloaded on the connected computer on 2026-11-30, then SHA-256 checked as `79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5`, matching the manifest; the temporary PDF was removed. Document source integrity is confirmed for this download, not individual policy applicability or domain sign-off.
 
 ## Exactly supported rules
 - Exact single-UIN selection for legacy `HDFHLIP25041V062425` with matching claimant confirmation and no ambiguous schedule/endorsement.
 - Claimant-confirmed policy date comparison only (not premium/coverage verification).
+- Official HDFC ERGO legacy UIN Excl03 initial 30-day window screening only: references printed page 30, preserves accident/continuity/enhanced-sum-insured exceptions as review requirements, and returns no claim rejection or reimbursement estimate.
 - Claimant-confirmed member-name comparison only (not independent insured-person verification).
 - Expense terminology normalization for verified catalog aliases; optional SIE suggestions are candidate-only.
 - Integer-paise reconciliation for supported invoice/settlement fields, with unexplained differences routed to review.
@@ -22,7 +23,7 @@ Verification date: 2026-11-30. Status: engineering prototype, **not** production
 - Explicit approval before local claim-package export; no external insurer submission is implemented.
 
 ## Not supported / blocked
-- No verified room-rent or ICU cap, proportional deduction, treatment/disease sublimit, waiting-period continuity, PED assessment, copay, per-claim/aggregate deductible waterfall, exclusion adjudication, pre/post-hospitalization eligibility, restoration activation or verified remaining balance.
+- No verified room-rent or ICU cap, proportional deduction, treatment/disease sublimit, definitive waiting-period adjudication/continuity, PED assessment, copay, per-claim/aggregate deductible waterfall, exclusion adjudication, pre/post-hospitalization eligibility, restoration activation or verified remaining balance.
 - No definitive admissible or payable amount, insurer approval, legal conclusion, or fraud judgment.
 - Newer HDFC ERGO UIN `HDFHLIP26058V082526` and Star Health `SHAHLIP26046V092526` are identified but do not receive legacy rule inheritance.
 - No fully independent itemized bill extraction/amount reconciliation benchmark; descriptive bill-line quantities are not authoritative amounts.
