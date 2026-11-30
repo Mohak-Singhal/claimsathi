@@ -3,6 +3,10 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
+const { createSIEProvider } = require("./sie-provider");
+const { evaluateWorkflow } = require("./workflow-evaluator");
+const { PROFILE: HDFC_FORM_PROFILE, prepareInsurerClaimForm } = require("./insurer-form");
+const { evaluatePolicyRules } = require("./policy-rules");
 const root = __dirname;
 const dataDir = path.resolve(process.env.DATA_DIR || path.join(root, "data"));
 const casesDir = path.join(dataDir, "cases");
@@ -10,6 +14,7 @@ const filesDir = path.join(dataDir, "files");
 for (const dir of [casesDir, filesDir])
   fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
 const PORT = Number(process.env.PORT || 3000);
+const sie = createSIEProvider();
 const MAX_FILE = 20 * 1024 * 1024;
 const MAX_BODY = 28 * 1024 * 1024;
 const MIME = new Set([
@@ -41,6 +46,10 @@ const kinds = [
   "discharge_summary",
   "policy_schedule",
   "claim_form",
+  "settlement_statement",
+  "prior_settlement",
+  "insurer_query",
+  "prescription",
   "other",
 ];
 function safeText(value, max = 4000) {
@@ -151,12 +160,19 @@ function createCase(input = {}) {
       discharge_date: "",
       total_bill_rupees: "",
       paid_rupees: "",
+      bill_number: "",
+      bill_issue_date: "",
+      insured_person_name: "",
+      policy_start_date: "",
+      policy_end_date: "",
     },
     documents: [],
     facts: [],
     findings: [],
+    policy_checks: [],
     questions: [],
     approved_at: null,
+    inference_runs: [],
     audit: [],
   };
   event(c, "claim_created", { mode: "local" });
@@ -195,7 +211,14 @@ function extractTextFile(buf, mime) {
   if (mime !== "text/plain") return "";
   return buf.toString("utf8").slice(0, 50000);
 }
-function processCase(c) {
+function amountPaise(value) {
+  const s = String(value ?? "").trim();
+  if (!/^\d+(?:\.\d{1,2})?$/.test(s)) return null;
+  const [whole, frac = ""] = s.split(".");
+  try { return BigInt(whole) * 100n + BigInt((frac + "00").slice(0, 2)); }
+  catch { return null; }
+}
+function processCase(c, persist = true) {
   c.status = "EXTRACTING";
   c.questions = [];
   c.facts = [];
@@ -222,6 +245,20 @@ function processCase(c) {
     (k) => !c.documents.some((d) => d.kind === k),
   );
   const policyKnown = Boolean(c.confirmed.policy_number && c.confirmed.uin);
+  const schedule = c.documents.find((d) => d.kind === "policy_schedule");
+  const scheduleText = [schedule?.text_content, schedule?.extraction?.text]
+    .filter(Boolean)
+    .join("\n");
+  const scheduleUins = [...new Set(scheduleText.match(/\b[A-Z]{4,}\d{5}V\d{6}\b/gi) || [])];
+  const policyUinConflict = scheduleUins.some(
+    (uin) => uin.toUpperCase() !== String(c.confirmed.uin || "").toUpperCase(),
+  );
+  c.policy_checks = evaluatePolicyRules(c);
+  const policyChecksHold = c.policy_checks.some((check) => check.status !== "supported");
+  for (const check of c.policy_checks) {
+    if (check.question && !c.questions.some((q) => q.field === check.rule_id))
+      c.questions.push({ field: check.rule_id, locale: c.locale, question: check.question });
+  }
   if (!policyKnown)
     c.questions.push({
       field: "policy_number_and_uin",
@@ -231,6 +268,13 @@ function processCase(c) {
           ? "कृपया पॉलिसी शेड्यूल से पॉलिसी नंबर और UIN बताएं।"
           : "Please confirm the policy number and UIN from your policy schedule.",
     });
+  if (policyUinConflict)
+    c.questions.push({
+      field: "policy_uin_conflict",
+      locale: c.locale,
+      question:
+        "The UIN in the uploaded policy schedule differs from the UIN you entered. Please review the schedule and correct the confirmed UIN before preparing a form.",
+    });
   if (missing.length)
     c.questions.push({
       field: "missing_documents",
@@ -238,7 +282,7 @@ function processCase(c) {
       question: `Please add or confirm: ${missing.map((x) => x.replaceAll("_", " ")).join(", ")}.`,
     });
   if (
-    c.documents.some((d) =>
+    c.documents.some((d) => d.kind !== "claim_form" &&
       ["application/pdf", "image/jpeg", "image/png", "image/webp"].includes(
         d.mime_type,
       ),
@@ -281,7 +325,8 @@ function processCase(c) {
     !missing.length &&
     policyKnown &&
     validAmounts &&
-    !c.questions.some((q) => q.field === "review_extracted_fields")
+    c.policy_checks.every((check) => check.status === "supported") &&
+    !c.questions.some((q) => ["review_extracted_fields", "policy_uin_conflict"].includes(q.field))
   ) {
     c.status = "READY_FOR_REVIEW";
     c.findings.push({
@@ -294,7 +339,7 @@ function processCase(c) {
     });
   } else {
     c.status =
-      missing.length || !policyKnown || !validAmounts
+      missing.length || !policyKnown || !validAmounts || policyUinConflict || policyChecksHold
         ? "NEEDS_CLARIFICATION"
         : "ON_HOLD";
     c.findings.push({
@@ -303,7 +348,7 @@ function processCase(c) {
       amount_paise: null,
       evidence: baseEvidence,
       summary:
-        "Manual review required. Local demo does not interpret policy coverage or OCR scanned documents.",
+        "Manual review required. The supported policy checks are preliminary source comparisons only; no policy coverage is decided. Local demo does not OCR scanned documents.",
     });
   }
   event(c, "local_validation_completed", {
@@ -311,7 +356,7 @@ function processCase(c) {
     documents: c.documents.length,
     question_count: c.questions.length,
   });
-  writeCase(c);
+  if (persist) writeCase(c);
   return c;
 }
 async function route(req, res) {
@@ -322,6 +367,8 @@ async function route(req, res) {
       mode: "local-demo",
       external_submission: false,
     });
+  if (req.method === "GET" && u.pathname === "/api/sie/status")
+    return json(res, 200, await sie.status());
   if (req.method === "GET" && u.pathname === "/api/claims")
     return json(res, 200, {
       items: listCases().map((c) => ({
@@ -346,12 +393,17 @@ async function route(req, res) {
     c.confirmed = {
       patient_name: "Ravi Kumar",
       policy_number: "DEMO-HI-2026-0042",
-      uin: "SYNTHETIC-UIN-NOT-A-REAL-POLICY",
+      uin: HDFC_FORM_PROFILE.uin,
+      insured_person_name: "Ravi Kumar",
+      policy_start_date: "2026-01-01",
+      policy_end_date: "2026-12-31",
       hospital: "City Care Hospital",
       admission_date: "2026-11-20",
       discharge_date: "2026-11-24",
       total_bill_rupees: "48500.00",
       paid_rupees: "48500.00",
+      bill_number: "SYN-BILL-042",
+      bill_issue_date: "",
     };
     for (const [kind, name, text] of [
       [
@@ -372,7 +424,7 @@ async function route(req, res) {
       [
         "policy_schedule",
         "demo-policy-schedule.txt",
-        "SYNTHETIC POLICY SCHEDULE\nPolicy: DEMO-HI-2026-0042\nUIN: SYNTHETIC-UIN-NOT-A-REAL-POLICY\nThis is not an insurance contract.",
+        `SYNTHETIC POLICY REFERENCE\nPolicy: DEMO-HI-2026-0042\nProduct: ${HDFC_FORM_PROFILE.product}\nUIN: ${HDFC_FORM_PROFILE.uin}\nInsured Person: Ravi Kumar\nPolicy Period: 2026-01-01 to 2026-12-31\nThis fictional reference matches a public legacy product UIN for form demonstration only. It is not an issued policy or evidence of coverage.`,
       ],
     ]) {
       const docId = crypto.randomUUID(),
@@ -397,13 +449,146 @@ async function route(req, res) {
     return json(res, 201, c);
   }
   const m = u.pathname.match(
-    /^\/api\/claims\/([a-f0-9-]{36})(?:\/(documents|process|answers|approval|package))?$/,
+    /^\/api\/claims\/([a-f0-9-]{36})(?:\/(documents|process|answers|approval|package|sie-analyze|sie-guard|reconcile|insurer-form))?$/,
   );
   if (m) {
     const [, id, action] = m;
     const c = readCase(id);
     if (!c) return error(res, 404, "CLAIM_NOT_FOUND", "Claim not found.");
     if (req.method === "GET" && !action) return json(res, 200, c);
+    if (req.method === "POST" && action === "sie-analyze") {
+      if (c.approved_at)
+        return error(res, 409, "CLAIM_LOCKED", "This approved package is locked.");
+      const b = await bodyJson(req, res);
+      if (!b) return;
+      if (b.processing_consent !== true)
+        return error(res, 422, "PROCESSING_CONSENT_REQUIRED", "Confirm that these files may be processed by the configured SIE service.");
+      const status = await sie.status();
+      if (!status.ready)
+        return error(res, 503, "SIE_UNAVAILABLE", "SIE is not configured or not ready. No document was sent.");
+      const started = Date.now();
+      const results = [];
+      for (const doc of c.documents) {
+        const filePath = path.join(filesDir, id, doc.id);
+        const bytes = fs.readFileSync(filePath);
+        let extraction;
+        if (doc.mime_type === "text/plain") extraction = { text: doc.text_content || bytes.toString("utf8"), model: "text/plain-local", latency_ms: 0 };
+        else if (doc.mime_type === "application/pdf") extraction = await sie.ocrPdf(bytes);
+        else if (doc.mime_type.startsWith("image/")) extraction = await sie.ocrImage(bytes, doc.mime_type.slice(6));
+        else if (doc.mime_type.startsWith("audio/")) extraction = await sie.transcribe(bytes, doc.mime_type.slice(6));
+        else continue;
+        const text = String(extraction.text || "").slice(0, 30000);
+        const structured = text ? await sie.extract(text, {
+          type: "object",
+          properties: {
+            patient_name: { type: "string", description: "Patient or insured person name" },
+            policy_number: { type: "string", description: "Policy number" },
+            uin: { type: "string", description: "Insurance product UIN" },
+            hospital: { type: "string", description: "Hospital name" },
+            admission_date: { type: "string", description: "Hospital admission date exactly as printed" },
+            discharge_date: { type: "string", description: "Hospital discharge date exactly as printed" },
+            invoice_number: { type: "string", description: "Invoice or receipt number" },
+            total_bill_rupees: { type: "string", description: "Final grand or bill total payable, labeled total; ignore individual line item amounts" },
+            paid_rupees: { type: "string", description: "Amount explicitly paid by the claimant, distinct from billed total" },
+            reimbursed_rupees: { type: "string", description: "Amount explicitly reimbursed or settled by the insurer, distinct from bill total" },
+          },
+        }) : { data: null, model: sie.models.extraction, latency_ms: 0 };
+        doc.extraction = { text, model: extraction.model, latency_ms: extraction.latency_ms, usage: extraction.usage || null, structured: structured.data, extraction_model: structured.model, extraction_latency_ms: structured.latency_ms, extraction_usage: structured.usage || null, processed_at: now() };
+        results.push({ document_id: doc.id, kind: doc.kind, text: doc.extraction.text, structured: doc.extraction.structured, models: [extraction.model, structured.model], latency_ms: extraction.latency_ms + structured.latency_ms });
+        c.inference_runs.push({ id: crypto.randomUUID(), operation: doc.mime_type.startsWith("audio/") ? "transcription_and_extraction" : "document_ocr_and_extraction", document_id: doc.id, models: [extraction.model, structured.model], latency_ms: extraction.latency_ms + structured.latency_ms, usage: { input: extraction.usage || null, extraction: structured.usage || null }, status: text && structured.data ? "success" : "needs_review", at: now() });
+      }
+      const workflowSources = c.documents.map((doc) => ({ name: doc.name, source_ref: doc.id, kind: doc.kind, text: doc.extraction?.text || doc.text_content || "", structured: doc.extraction?.structured || null, model: doc.extraction?.model || (doc.mime_type === "text/plain" ? "plain-text" : null), extraction_model: doc.extraction?.extraction_model || null, latency_ms: doc.extraction?.latency_ms || 0, extraction_latency_ms: doc.extraction?.extraction_latency_ms || 0 }));
+      const aliases = [
+        ["RMO VIS CHG", "medical records or visit charges", "medical_records_or_visit_charges"],
+        ["OR / PROC", "operation or procedure", "procedure_or_operation"],
+        ["CONS FEE", "consultation fee", "consultation_fee"],
+        ["LAB", "laboratory", "laboratory"],
+        ["ROOM", "room charges", "room"],
+        ["MEDS", "medicines", "medicines"],
+      ];
+      const matching = { rows: [] };
+      for (const source of workflowSources) {
+        const sourceText = source.text.toUpperCase();
+        for (const [alias, baseline, expected] of aliases) {
+          if (!sourceText.includes(alias)) continue;
+          let ranked = null;
+          try { ranked = await sie.embedAndRank(alias, ["medical records or visit charges", "operation or procedure", "consultation fee", "laboratory", "room charges", "medicines"]); }
+          catch { /* Exact aliases remain as reviewable baseline suggestions. */ }
+          const top = [...(ranked?.scores || [])].sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999))[0];
+          matching.rows.push({ source_phrase: alias, present_in_source: true, baseline: { category: baseline, score: 1 }, sie: ranked ? { category: ["medical records or visit charges", "operation or procedure", "consultation fee", "laboratory", "room charges", "medicines"][Number(top?.itemId)] || null, score: top?.score ?? null } : null, expected_category: expected });
+          if (ranked) c.inference_runs.push({ id: crypto.randomUUID(), operation: "expense_alias_ranking", document_id: source.source_ref, models: ranked.models, latency_ms: ranked.latency_ms, usage: ranked.usage || null, status: "success", at: now() });
+        }
+      }
+      c.workflow_preview = evaluateWorkflow({ id: c.id, sources: workflowSources, matching: matching.rows.length ? matching : null }, c.locale);
+      const guarded = await sie.guard(c.workflow_preview.outgoing_message || "", c.locale);
+      c.inference_runs.push({ id: crypto.randomUUID(), operation: "message_guard", model: guarded.model, latency_ms: guarded.latency_ms, usage: guarded.usage || null, status: guarded.allowed ? "safe" : "held", at: now() });
+      c.workflow_preview.guard = { verdict: guarded.verdict, reason: guarded.reason, model: guarded.model, latency_ms: guarded.latency_ms, held_for_review: !guarded.allowed };
+      if (!guarded.allowed) {
+        c.workflow_preview.status = "ON_HOLD";
+        c.workflow_preview.outgoing_message = null;
+        c.workflow_preview.query_draft = null;
+        c.workflow_preview.message_held_for_review = true;
+      }
+      event(c, "sie_document_processing_completed", { count: results.length, duration_ms: Date.now() - started, mode: "configured_sie" });
+      writeCase(c);
+      return json(res, 200, { claim_id: c.id, status: c.status, inference_runs: c.inference_runs, documents: results, workflow_preview: c.workflow_preview, note: "SIE results are model suggestions. Verify every value against the original file before using it. No policy coverage decision is made." });
+    }
+    if (req.method === "POST" && action === "sie-guard") {
+      const b = await bodyJson(req, res);
+      if (!b) return;
+      if (b.processing_consent !== true)
+        return error(res, 422, "PROCESSING_CONSENT_REQUIRED", "Confirm that this text may be processed by the configured SIE service.");
+      const result = await sie.guard(safeText(b.text, 6000), c.locale);
+      if (result.verdict === "unavailable")
+        return error(res, 503, "SIE_GUARD_UNAVAILABLE", "The guard did not return a valid safety classification; hold this message for human review.");
+      c.inference_runs.push({ id: crypto.randomUUID(), operation: "message_guard", model: result.model, latency_ms: result.latency_ms, status: result.allowed ? "safe" : "held", at: now() });
+      event(c, "sie_message_guard_completed", { verdict: result.verdict, model: result.model, latency_ms: result.latency_ms });
+      writeCase(c);
+      return json(res, 200, { ...result, message: result.allowed ? safeText(b.text, 6000) : null, held_for_review: !result.allowed });
+    }
+    if (req.method === "POST" && action === "reconcile") {
+      if (c.approved_at)
+        return error(res, 409, "CLAIM_LOCKED", "This approved package is locked.");
+      const b = await bodyJson(req, res);
+      if (!b) return;
+      const bill = amountPaise(b.bill_total_rupees);
+      const reimbursed = amountPaise(b.reimbursed_rupees);
+      if (bill === null || reimbursed === null || reimbursed > bill)
+        return error(res, 422, "INVALID_SETTLEMENT_AMOUNTS", "Provide valid rupee amounts with at most two decimal places; reimbursement must not exceed the bill.");
+      const billSourceId = String(b.bill_source_document_id || "");
+      const settlementSourceId = String(b.settlement_source_document_id || "");
+      if (!c.documents.some((doc) => doc.id === billSourceId) || !c.documents.some((doc) => doc.id === settlementSourceId))
+        return error(res, 422, "SETTLEMENT_SOURCES_REQUIRED", "Select the uploaded bill and settlement statement that support these amounts.");
+      const deductions = Array.isArray(b.supported_deductions) ? b.supported_deductions : [];
+      if (deductions.length > 100)
+        return error(res, 422, "TOO_MANY_DEDUCTIONS", "Review deductions in smaller groups.");
+      let supported = 0n;
+      const reviewed = [];
+      for (const d of deductions) {
+        const amount = amountPaise(d.amount_rupees);
+        const sourceId = String(d.source_document_id || "");
+        if (amount === null || !c.documents.some((doc) => doc.id === sourceId))
+          return error(res, 422, "UNSUPPORTED_DEDUCTION_EVIDENCE", "Each deduction needs a valid amount and an uploaded source document reference.");
+        supported += amount;
+        reviewed.push({ amount_paise: amount.toString(), source_document_id: sourceId, label: safeText(d.label || "Documented adjustment", 120) });
+      }
+      const difference = bill - reimbursed;
+      const unexplained = difference - supported;
+      const status = unexplained === 0n ? "reconciled" : unexplained > 0n ? "review_required" : "inconsistent_values_hold";
+      const formatPaise = (amount) => `${amount < 0n ? "-" : ""}${(amount < 0n ? -amount : amount) / 100n}.${String((amount < 0n ? -amount : amount) % 100n).padStart(2, "0")}`;
+      c.reconciliation = {
+        bill_total_paise: bill.toString(), reimbursed_paise: reimbursed.toString(),
+        evidence: [{ role: "bill_total", document_id: billSourceId }, { role: "settlement_statement", document_id: settlementSourceId }, ...reviewed.map((d) => ({ role: "supported_deduction", document_id: d.source_document_id }))],
+        difference_paise: difference.toString(), supported_deductions: reviewed,
+        supported_deductions_paise: supported.toString(), unexplained_paise: unexplained.toString(),
+        status, conclusion: status === "reconciled" ? "Supplied amounts reconcile arithmetically; this does not establish policy coverage." : status === "review_required" ? "An amount remains unexplained in the supplied documents. Ask the insurer for an itemized explanation; no fault or wrongful denial is inferred." : "Documented adjustments exceed the bill-to-reimbursement difference. Hold for human review.",
+        suggested_query: status === "review_required" ? `Could you please provide an itemized explanation for the INR ${formatPaise(unexplained)} difference between the bill and the settlement statement?` : null,
+        at: now(),
+      };
+      event(c, "settlement_reconciled", { status, difference_paise: difference.toString(), unexplained_paise: unexplained.toString() });
+      writeCase(c);
+      return json(res, 200, c.reconciliation);
+    }
     if (req.method === "POST" && action === "documents") {
       if (c.approved_at)
         return error(
@@ -499,6 +684,11 @@ async function route(req, res) {
         "discharge_date",
         "total_bill_rupees",
         "paid_rupees",
+        "bill_number",
+        "bill_issue_date",
+        "insured_person_name",
+        "policy_start_date",
+        "policy_end_date",
       ];
       for (const f of fields)
         if (Object.hasOwn(b, f))
@@ -521,7 +711,32 @@ async function route(req, res) {
           "CLAIM_LOCKED",
           "This approved package is locked. Start a new claim to make changes.",
         );
-      const out = processCase(c);
+      const b = await bodyJson(req, res);
+      if (!b) return;
+      if (sie.configured) {
+        if (b.processing_consent !== true)
+          return error(res, 422, "PROCESSING_CONSENT_REQUIRED", "Confirm that claim details may be processed by the configured SIE service.");
+        const status = await sie.status();
+        if (!status.ready)
+          return error(res, 503, "SIE_UNAVAILABLE", "SIE is not ready. No claim messages were generated.");
+      }
+      const out = processCase(c, !sie.configured);
+      if (sie.configured) {
+        const targets = [
+          ...c.questions.map((item) => ({ item, field: "question" })),
+          ...c.findings.map((item) => ({ item, field: "summary" })),
+        ];
+        for (const { item, field } of targets) {
+          const result = await sie.guard(item[field], c.locale);
+          c.inference_runs.push({ id: crypto.randomUUID(), operation: "message_guard", model: result.model, latency_ms: result.latency_ms, status: result.allowed ? "safe" : "held", at: now() });
+          if (!result.allowed) {
+            c.status = "ON_HOLD";
+            item[field] = "This item is held for human review.";
+          }
+        }
+        event(c, "sie_outgoing_messages_guarded", { count: targets.length, held: c.inference_runs.filter((run) => run.operation === "message_guard" && run.status === "held").length });
+        writeCase(c);
+      }
       return json(res, 200, out);
     }
     if (req.method === "POST" && action === "approval") {
@@ -548,6 +763,37 @@ async function route(req, res) {
       event(c, "user_approved", { scope: "local_package_only" });
       writeCase(c);
       return json(res, 200, { status: c.status, approved_at: c.approved_at });
+    }
+    if (req.method === "GET" && action === "insurer-form") {
+      let result;
+      try {
+        const formSource = c.documents.find((doc) => doc.kind === "claim_form");
+        const sourceBytes = formSource
+          ? fs.readFileSync(path.join(filesDir, id, formSource.id))
+          : null;
+        result = await prepareInsurerClaimForm(c, sourceBytes);
+      } catch (e) {
+        const status = e.code === "APPROVAL_REQUIRED" ? 409 : e.code ? 422 : 500;
+        return error(res, status, e.code || "FORM_EXPORT_FAILED", e.message || "The insurer form could not be prepared.");
+      }
+      event(c, "insurer_form_exported", {
+        profile_id: result.profile.id,
+        uin: result.profile.uin,
+        form_version: result.profile.formVersion,
+        populated_field_keys: result.fields.map((field) => field.key),
+        unfilled_field_keys: result.unfilled_fields.map((field) => field.key),
+        source_document_ids: result.source_document_ids,
+      });
+      writeCase(c);
+      res.writeHead(200, {
+        "content-type": "application/pdf",
+        "content-length": result.bytes.length,
+        "content-disposition": `attachment; filename=\"claimsathi-hdfc-ergo-${id.slice(0, 8)}-draft.pdf\"`,
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff",
+        "x-unfilled-field-keys": result.unfilled_fields.map((field) => field.key).join(","),
+      });
+      return res.end(result.bytes);
     }
     if (req.method === "GET" && action === "package") {
       if (!["USER_APPROVED", "PACKAGE_EXPORTED"].includes(c.status))

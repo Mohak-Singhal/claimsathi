@@ -1,4 +1,6 @@
-# ClaimSathi implementation plan (new project)
+# ClaimSathi implementation plan (existing project)
+
+Repository evidence and the exact first task/verification pair are recorded in `recon.md`. Planning mode ended before implementation began; the current task state is recorded in `execution.md` and `tasks.json`.
 
 ## Architecture and trust boundaries
 ```text
@@ -87,11 +89,12 @@ claimsathi/
 ## UX pattern references and screen decisions
 | Screen | Pattern | Reference | Detail | Source |
 |---|---|---|---|---|
-| Intake | Staged claim registration | HDFC ERGO | intake → documents → query upload → status | https://www.hdfcergo.com/claim/register-health-insurance-claim/reimbursement |
-| Documents | Checklist tied to insurer process | HDFC ERGO | explicit required-document checklist | https://www.hdfcergo.com/claim/register-health-insurance-claim/document-check-list |
-| Review | Evidence before action | ClaimSathi proposal | each value opens source page; no external reference verified | UNVERIFIED |
-| Export | Confirmation before irreversible step | GitHub | explicit review/approval gate; exact pattern reference needs verification | UNVERIFIED |
+| Home | One clear route into an unfinished claim | ClaimSeva | Its policyholder journey is organized by claim stage; ClaimSathi keeps the next action visible and shows synthetic case history. | https://www.d3code.health/claimseva |
+| Intake | Staged reimbursement registration | HDFC ERGO | Claim registration precedes evidence upload, query response and status tracking. | https://www.hdfcergo.com/claim/register-health-insurance-claim/reimbursement |
+| Documents | Required-document checklist | HDFC ERGO | Keep the insurer's document categories visible during upload and flag claimant confirmation. | https://www.hdfcergo.com/claim/register-health-insurance-claim/document-check-list |
+| Review | Specialist checks forms and documents before filing | BimaHaq | Put the policy, source files, missing items and uncertainty before the approval action. | https://bimahaq.com/pricing |
+| Approval/export | Form separates insured and hospital-completed parts | HDFC ERGO official claim form | Use a user-downloaded official form; verify exact hash and UIN before draft overlay; leave certifications and signatures to their owners. | https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/claim-forms/myoptima-secure---cf-58675432702.pdf |
 
-Screen skeleton: (1) Home: claim list, one primary “Start by voice” action, demo mode badge. (2) Intake: recording controls, transcript, language choice, text alternative. (3) Case workspace: step status, upload/checklist, questions, extracted facts. (4) Review: findings, evidence drawer, missing items, uncertainty. (5) Approval/export: package contents, explicit confirmation, download. Every screen defines empty/loading/partial/error/success/offline presentation; no decorative inactive control.
+Screen skeleton and states: (1) Home: synthetic claim list, one primary “Start by voice” action, local/hosted mode, empty/loading/error/success/offline. (2) Intake: recording controls, editable transcript, language choice, text alternative, partial/error/success/offline. (3) Case workspace: step status, upload/checklist, questions, confirmed facts, empty/uploading/partial/error/success/offline. (4) Review: findings, policy profile checks, source links, missing items and uncertainty, empty/loading/partial/error/success/offline. (5) Approval/export: package contents, explicit confirmation, PDF/JSON/evidence/submission-guide downloads, locked/unavailable/error/success/offline. Empty and error states always keep a text path; no decorative inactive control.
 
 Keyboard: Tab/Shift-Tab focus; Enter activate; Space toggle/record; Escape close drawer; Ctrl/Cmd+Enter submit answer; arrow keys navigate transcript only. Typography system font with Noto Sans Devanagari fallback; 4/8/12/16/24/32 spacing; one teal accent for primary action; light theme M1. Accessibility: visible focus, 4.5:1 text contrast, labels and status announcements, reduced-motion support, logical order.

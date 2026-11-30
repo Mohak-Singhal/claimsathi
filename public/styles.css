@@ -1025,6 +1025,13 @@ p {
 .export-links a:hover {
   background: #f1f7f3;
 }
+.export-links .form-draft-note {
+  flex-basis: 100%;
+  margin: 2px 0 4px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
 .toast {
   position: fixed;
   bottom: 22px;
@@ -1266,6 +1273,29 @@ dialog p {
   margin: 1px 0 0;
   flex: none;
 }
+.sie-controls {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid #d6e4df;
+  border-radius: 12px;
+  background: #f8fbfa;
+}
+.sie-controls > p { color: #66776f; font-size: 12px; line-height: 1.5; }
+.sie-consent { max-width: 100%; font-size: 11px; margin: 12px 0; }
+.sie-results { margin-top: 14px; display: grid; gap: 10px; }
+.sie-results article { border-top: 1px solid #dce7e3; padding-top: 10px; }
+.sie-results article p { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+.sie-results small { color: #6f8078; font-size: 10px; }
+.workflow-preview { border: 1px solid #cadbd4; border-radius: 12px; padding: 14px; background: #f5faf7; }
+.workflow-preview > p { line-height: 1.5; font-size: 14px; }
+.workflow-preview > small { display: block; margin-top: 10px; line-height: 1.5; }
+.settlement-panel { margin: 20px 0; padding: 18px; border: 1px solid #dce7e3; border-radius: 12px; background: #f8fbfa; }
+.settlement-panel h3 { margin: 5px 0; }
+.settlement-panel p { color: #66776f; font-size: 13px; line-height: 1.5; }
+.settlement-fields { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; }
+.settlement-fields label { display: grid; gap: 5px; font-size: 12px; color: #66776f; }
+.settlement-fields input { width: 150px; padding: 10px; border: 1px solid #dce7e3; border-radius: 8px; font: inherit; }
+.settlement-result { margin-top: 12px; padding: 12px; background: #eef6f2; border-radius: 8px; line-height: 1.5; font-size: 13px; }
 @media (max-width: 480px) {
   .speech-consent {
     max-width: 100%;

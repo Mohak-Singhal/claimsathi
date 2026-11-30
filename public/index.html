@@ -28,8 +28,8 @@
           <div class="privacy-card">
             <span class="privacy-icon">♧</span>
             <div>
-              <strong>Your documents stay here</strong>
-              <p>Local demo · files stored on this device</p>
+              <strong id="privacy-heading">Your documents stay here</strong>
+              <p id="privacy-copy">Local demo · files stored on this device</p>
             </div>
           </div>
           <div class="user-chip">
@@ -48,7 +48,7 @@
           </button>
           <div class="crumb" id="breadcrumb">My claims</div>
           <div class="top-actions">
-            <span class="local-badge"><i></i> Local demo</span
+            <span class="local-badge" id="runtime-badge"><i></i> Local demo</span
             ><button
               class="help-btn"
               id="help-btn"
@@ -122,7 +122,7 @@
           <div class="case-title-row">
             <button class="back-link" id="back-home">
               ← <span>All claims</span></button
-            ><span class="case-mode">LOCAL DEMO</span>
+            ><span class="case-mode" id="case-mode">LOCAL DEMO</span>
           </div>
           <div class="case-layout">
             <div class="case-main">
@@ -218,6 +218,7 @@
                   rest.
                 </p>
                 <div class="upload-grid" id="upload-grid"></div>
+                <p class="form-draft-note">For a matched HDFC ERGO form draft, download the insurer’s PDF from its official site and attach it under “Claim form” before approving. The PDF is not bundled with ClaimSathi; only the source-verified legacy version is accepted.</p>
                 <input
                   id="file-input"
                   type="file"
@@ -225,13 +226,25 @@
                   multiple
                   hidden
                 />
+                <div id="sie-controls" class="sie-controls hidden">
+                  <span class="panel-kicker">OPTIONAL SIE INFERENCE</span>
+                  <p id="sie-status-copy">SIE is not connected.</p>
+                  <label class="speech-consent sie-consent"
+                    ><input id="sie-consent" type="checkbox" /><span
+                      >I agree to send claim details and files to the configured SIE service for processing. It may be self-hosted or remote; confirm its location before sharing patient information.</span
+                    ></label
+                  ><button class="secondary-btn" id="sie-analyze" disabled
+                    >Extract with SIE</button
+                  ><div id="sie-results" class="sie-results hidden" aria-live="polite"></div>
+                </div>
                 <div class="confirmed-fields">
                   <div class="field-heading">
                     <div>
                       <h3>What you know so far</h3>
                       <p>
-                        Check these details against your documents. Leave
-                        anything unknown blank.
+                        Check these details against your documents. The policy
+                        dates and member checks are preliminary; leave unknowns
+                        blank.
                       </p>
                     </div>
                     <span class="manual-tag">YOU CONFIRM</span>
@@ -249,6 +262,18 @@
                       >Policy UIN<input
                         data-field="uin"
                         placeholder="Product code, if visible" /></label
+                    ><label
+                      >Insured member name<input
+                        data-field="insured_person_name"
+                        placeholder="As printed on the policy schedule" /></label
+                    ><label
+                      >Policy starts<input
+                        type="date"
+                        data-field="policy_start_date" /></label
+                    ><label
+                      >Policy ends<input
+                        type="date"
+                        data-field="policy_end_date" /></label
                     ><label
                       >Hospital<input
                         data-field="hospital"
@@ -271,6 +296,15 @@
                         data-field="paid_rupees"
                         inputmode="decimal"
                         placeholder="0.00"
+                    /></label
+                    ><label
+                      >Hospital bill number<input
+                        data-field="bill_number"
+                        placeholder="As printed on the bill" /></label
+                    ><label
+                      >Bill issue date<input
+                        type="date"
+                        data-field="bill_issue_date"
                     /></label>
                   </div>
                 </div>
@@ -300,6 +334,21 @@
                     reviews and decides your claim.
                   </p>
                 </div>
+                <div class="settlement-panel">
+                  <div>
+                    <span class="panel-kicker">SETTLEMENT CHECK</span>
+                    <h3>Compare the bill with the settlement</h3>
+                    <p>Enter amounts from the documents. Any remaining difference needs an explanation; this check does not decide whether a deduction was valid.</p>
+                  </div>
+                  <div class="settlement-fields">
+                    <label>Bill total (₹)<input id="settlement-bill" inputmode="decimal" placeholder="0.00"></label>
+                    <label>Amount reimbursed (₹)<input id="settlement-paid" inputmode="decimal" placeholder="0.00"></label>
+                    <label>Bill source<select id="settlement-bill-source"></select></label>
+                    <label>Settlement source<select id="settlement-paid-source"></select></label>
+                    <button class="secondary-btn" id="settlement-check">Check amounts</button>
+                  </div>
+                  <div id="settlement-result" class="settlement-result hidden" aria-live="polite"></div>
+                </div>
                 <div class="approval-row">
                   <label class="approval-check"
                     ><input type="checkbox" id="approve-check" /><span
@@ -317,7 +366,7 @@
               <div class="aside-card">
                 <span class="aside-icon">✦</span>
                 <h3>We’ll take this one step at a time.</h3>
-                <p>
+                <p id="aside-safety-text">
                   Share what you know. You don’t need to have every answer right
                   now.
                 </p>
@@ -355,7 +404,7 @@
         <button class="dialog-close" aria-label="Close">×</button
         ><span class="panel-kicker">A NOTE ABOUT CLAIMSATHI</span>
         <h2>Helpful preparation. No promises.</h2>
-        <p>
+        <p id="privacy-dialog-copy">
           ClaimSathi helps organize claim documents and prepare a package for
           your review. In this local demo, files stay in the app’s local data
           folder. The demo does not OCR scans, interpret coverage, submit

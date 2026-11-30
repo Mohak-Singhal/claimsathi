@@ -32,10 +32,46 @@ paths:
     post:
       parameters: [{name: claim_id, in: path, required: true, schema: {type: string}}]
       responses: {'200': {description: Processed or held}, '503': {description: Provider unavailable}}
+  /claims/{claim_id}/sie-analyze:
+    post:
+      summary: Consent-gated OCR, transcription and extraction suggestions
+      parameters: [{name: claim_id, in: path, required: true, schema: {type: string}}]
+      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [processing_consent], properties: {processing_consent: {type: boolean, const: true}}}}}}
+      responses: {'200': {description: Source-linked model suggestions}, '422': {description: Consent required}, '503': {description: SIE unavailable}}
+  /claims/{claim_id}/sie-guard:
+    post:
+      summary: Guard candidate outgoing text; held text is never returned
+      parameters: [{name: claim_id, in: path, required: true, schema: {type: string}}]
+      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [text, processing_consent], properties: {text: {type: string}, processing_consent: {type: boolean, const: true}}}}}}
+      responses: {'200': {description: Safe text or held verdict}, '422': {description: Consent required}, '503': {description: Guard unavailable}}
+  /claims/{claim_id}/reconcile:
+    post:
+      summary: Compare claimant-reviewed settlement amounts using integer paise
+      parameters: [{name: claim_id, in: path, required: true, schema: {type: string}}]
+      requestBody: {required: true, content: {application/json: {schema: {type: object, required: [bill_total_rupees, reimbursed_rupees, bill_source_document_id, settlement_source_document_id], properties: {bill_total_rupees: {type: string, pattern: '^\\d+(?:\\.\\d{1,2})?$'}, reimbursed_rupees: {type: string, pattern: '^\\d+(?:\\.\\d{1,2})?$'}, bill_source_document_id: {type: string}, settlement_source_document_id: {type: string}, supported_deductions: {type: array, items: {type: object, required: [amount_rupees, source_document_id]}}}}}}}
+      responses: {'200': {description: Arithmetic reconciliation; differences are not coverage or fault findings}, '422': {description: Invalid amount or missing source reference}}
   /claims/{claim_id}/approval:
     post:
       parameters: [{name: claim_id, in: path, required: true, schema: {type: string}}]
       responses: {'200': {description: Approval receipt}, '409': {description: Not review-ready}}
+  /claims/{claim_id}/answers:
+    post:
+      summary: Save claimant-confirmed values; unknowns remain blank
+      parameters: [{name: claim_id, in: path, required: true, schema: {type: string}}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, properties: {patient_name: {type: string}, insured_person_name: {type: string}, policy_number: {type: string}, uin: {type: string}, policy_start_date: {type: string, format: date}, policy_end_date: {type: string, format: date}, hospital: {type: string}, admission_date: {type: string}, discharge_date: {type: string}, total_bill_rupees: {type: string}, paid_rupees: {type: string}, bill_number: {type: string}, bill_issue_date: {type: string, format: date}}}
+      responses: {'200': {description: Saved confirmed values}, '409': {description: Approved claims are immutable}}
+  /claims/{claim_id}/insurer-form:
+    get:
+      summary: Export a partial HDFC ERGO form draft only for exact verified legacy UIN, approved package and user-uploaded exact-hash official PDF
+      parameters: [{name: claim_id, in: path, required: true, schema: {type: string}}]
+      responses:
+        '200': {description: Source-preserving 11-page PDF with selected claimant-confirmed fields overlaid, content: {application/pdf: {schema: {type: string, format: binary}}}}
+        '409': {description: Explicit package approval is required}
+        '422': {description: Missing, modified or invalid user-uploaded source PDF; UIN mismatch, unsupported form version or conflicting policy schedule}
   /claims/{claim_id}/package:
     get:
       parameters: [{name: claim_id, in: path, required: true, schema: {type: string}}]

@@ -1,29 +1,57 @@
-# Gates: ClaimSathi M1 delivery
+# Gates: ClaimSathi M1 and M2 delivery
 
 OWNS: server.js, public/**, test-e2e.js, scripts/**, .relay/specs/2026-11-30-claimsathi/**, outputs/**, Dockerfile, docker-compose.yml, README.md, .github/**
 
-Scope: implement and verify a local voice-first reimbursement-preparation demo and its M1 submission package.
+Scope: implement and verify a local voice-first reimbursement-preparation demo and its M1 submission package. Status: 12/15 gates passed; G6, G13 and G14 remain open.
 
-- [x] G1: syntax checks and local API safety tests pass
-  CHECK: npm run verify
-  EXPECT: deliverable verification passed
-  EVIDENCE: passed locally; syntax checks, five API lifecycle/validation tests and 15 spec-file / 9 P0-mapping / 5-page PDF checks all passed.
+- [x] G1: syntax checks and local API/provider/workflow tests pass
+  CHECK: env -u SIE_API_KEY -u SIE_BASE_URL npm run verify && node -e "console.log('G1_VERIFY_PASS')"
+  EXPECT: G1_VERIFY_PASS
+  EVIDENCE: automatic-evidence=v1; definition-sha256=ba503add4f596393a755fb2eb6ed5233863bcecaa5eed4645f370e0155af9e24; exit=0; EXPECT=matched; output-sha256=c981cc3e7e397e88948a5e537be5ecc61cf9009212d877dcb7a3844194af45aa; output-bytes=4108; shell=/bin/sh; cwd=/Users/mohaksinghal/Documents/Codex/2026-11-30/new-chat; path=f07b3162e09f/63 entries
 
 - [x] G2: Docker Compose configuration is valid without a .env file
   CHECK: node scripts/check-compose.js
   EXPECT: compose configuration verification passed
-  EVIDENCE: passed locally; `docker compose config --quiet` also passed earlier.
+  EVIDENCE: automatic-evidence=v1; definition-sha256=6e9e1ed111b024aea3560d20d7695995b78f0906da2c69c2a458016f8fa1116a; exit=0; EXPECT=matched; output-sha256=3cefe2fb5a31279732b41a140a84ad033777a264eff9aa6e9785d55cbc04b212; output-bytes=42; shell=/bin/sh; cwd=/Users/mohaksinghal/Documents/Codex/2026-11-30/new-chat; path=f07b3162e09f/63 entries
 
 - [x] G3: the visible browser workflow reaches an approved package and downloadable JSON
   EVIDENCE: ego-browser on localhost:3000 showed the synthetic case, completeness-only finding, explicit approval, package-prepared state and downloaded claim JSON.
 
-- [ ] G4: Compose builds and serves the application on port 3000
-  CHECK: node scripts/docker-smoke.js
+- [x] G4: Compose builds and serves the application on the required host port 3000
+  CHECK: DOCKER_CONTEXT=kiri npm run docker:smoke
   EXPECT: docker smoke verification passed
-  EVIDENCE: pending; current Docker context points to missing Colima socket and other daemon sockets are unavailable
+  EVIDENCE: Passed 2026-11-30 on the exact required host port. Kiri 0.3.0 beta was installed from its official signed/notarized distribution; official requirements are macOS 14 Sonoma or later on Apple silicon or Intel (host: macOS 15.6.1 arm64). Official setup docs: [Install](https://docs.runkiri.com/install/) and [Mac quick start](https://docs.runkiri.com/quick-start/). Setup used `--no-agent --no-domains --no-profiles`. `DOCKER_CONTEXT=kiri docker info` returned `engine=kiri server=27.5.1`; Compose v5.8.0 and buildx v0.37.1. `docker context show` remained `colima-swe-bench-x86` throughout. After temporarily stopping the workspace's own local server on port 3000, `DOCKER_CONTEXT=kiri npm run docker:smoke` passed on host port 3000; health returned `mode=local-demo` and `/` served the ClaimSathi home page title. After adding `.dockerignore`, a fresh no-key Compose build and startup also passed on port 3001 while the workspace server retained port 3000; health reported `external_submission=false`. Final image manifest list digest: `sha256:24875ee1fd3922df2f7fb28b2b34f3e91bd0733a4108b15ea81b238a3f07afa4`. Both isolated Compose projects and their test volumes/networks were removed. The pre-existing local server remained healthy. Kiri remains installed; no default context change, publish or submission occurred.
 
-- [ ] G5: approved insurer-specific official claim form is populated only against a matching policy UIN/version
-  EVIDENCE: unmet; HDFC ERGO's current wording page lists UIN HDFHLIP26058V082526, while its currently listed my: Optima Secure claim form still contains HDFHLIP25041V062425. Generic preparation sheet is exported; no insurer form is populated.
+- [x] G5: insurer form export requires user-uploaded, source-hash-matched PDF, exact matching schedule UIN, and approval
+  EVIDENCE: Official HDFC ERGO legacy form SHA-256 is recorded in `assets/insurer-forms/README.md`; the PDF itself is not bundled. Export rejects missing or modified uploads, schedule UIN conflicts, mismatched policy UINs and unapproved cases. The actual official 11-page PDF was uploaded to an isolated local synthetic case; export returned HTTP 200 and an 11-page PDF with the verified SHA-256. The temporary case and form copy were removed. No insurer submission or redistribution occurred.
 
 - [ ] G6: market landscape meets the planning skill's verified pricing gate
-  EVIDENCE: unmet; ten candidates are documented, but most public pricing tiers were not verified and are labeled unverified. Research exact paid tiers before using competitor claims externally.
+  EVIDENCE: landscape includes ten candidate rows, fifteen India-focused supplemental price observations, and five separated cross-market/bundled observations, with direct vendor links checked 2026-11-30. The closest India comparison set has five providers (ClaimSeva, BimaHaq, Susasthya, fairClaims and Legal Space Services), but fee bases and service scope vary; Legal Space is not health-only and fairClaims includes a contingent fee. Raksharishtey is recorded separately as a partial blended-fee service with unspecified unit, tax and success-fee basis. U.S. outpatient superbill tools, dispute-only services, broad advisory subscriptions, quote-based providers and conflicting terms remain explicitly separate. Ten genuinely comparable, fully specified paid prices could not be verified. See `.relay/specs/2026-11-30-claimsathi/landscape.md`; do not present the mixed observations as a ten-price comparison.
+
+- [x] G7: hosted SIE PDF, image and audio inference return synthetic source text
+  EVIDENCE: Hosted SIE processed 15 synthetic sources including Hindi/Hinglish audio, PDF, image and schedule inputs. OCR, transcription, extraction, retrieval and multilingual Qwen3Guard models are recorded with per-call metadata in `data/evals/m2/results.json`.
+
+- [x] G8: five-case multimodal evaluation and lexical-vs-SIE baseline are complete
+  EVIDENCE: Hosted run covered five cases / 15 sources. Exact extraction/date/arithmetic checks passed 21/21 and workflow checks passed 27/27. Deterministic alias mapping matched 6/6 line categories; SIE embedding+reranking matched 5/6. `RMO VIS CHG` was misranked and remains claimant-reviewed. Workflow outcomes are source-linked and abstain from policy decisions; this is not coverage adjudication.
+
+- [x] G9: deterministic settlement difference is surfaced for human review
+  EVIDENCE: API validation confirms INR 64,000.00 less INR 58,000.00 is 600,000 paise unexplained and produces `review_required`; a documented INR 6,000 adjustment reconciles to zero. Excess precision and unsupported document references are rejected. Source document IDs are required and the suggested query is neutral; no insurer-fault inference is made.
+
+- [x] G10: all five M2 fixtures produce source-backed workflow outcomes
+  CHECK: npm run eval:m2
+  EXPECT: M2 workflow evaluation passed
+  EVIDENCE: automatic-evidence=v1; definition-sha256=308ce634c3a1b757cbc16f2b98e642f12efed2a8b026c624519131d5de818864; exit=0; EXPECT=matched; output-sha256=a42c96cbae80b9f7b03d7318cb2da7caf8ea7ca7836316afc44ce818587becd6; output-bytes=12999; shell=/bin/sh; cwd=/Users/mohaksinghal/Documents/Codex/2026-11-30/new-chat; path=f07b3162e09f/63 entries
+
+- [x] G11: hosted multilingual response guard blocks unsafe English, Hindi and Hinglish drafts
+  EVIDENCE: `data/evals/m2/guard-smoke.json` records six real hosted Qwen3Guard calls, one safe and one unsafe sample per locale. Safe samples passed; unsafe samples were blocked. Reported usage was 13 credits ($0.00013 at the published $0.00001/credit conversion). Five additional benign workflow drafts were safe in `results.json`.
+
+- [x] G12: hosted application API workflow smoke passes with synthetic documents
+  EVIDENCE: `npm run sie:app-smoke` passed against the real local API configured with hosted SIE. Five synthetic files produced a source-linked review-ready preview; policy decision remained null, external submission was blocked, the Hindi message guard was safe, and inference/tool runs were recorded.
+
+- [ ] G13: official cross-submission/reused-work eligibility confirmed
+  EVIDENCE: Official event pages and Geek Room terms checked 2026-11-30. Luma says the full problem brief, technical requirements and judging criteria will be released Dec 5; it encourages Cookbook exploration but says not to reproduce examples and to make meaningful original improvements. Geek Room terms defer program-specific eligibility to each program's rules and prohibit plagiarized work. No published rule found on continuing one's own pre-existing project/code or cross-submitting the same project to another event. Recheck the Dec 5 rules before entry and disclose M1 reuse if permitted. No organizer was contacted and nothing was submitted. Sources: https://luma.com/f7ef30j2, https://www.geekroom.co.in/event/infer-a-thon, https://spaces.geekroom.co.in/legal/terms-and-conditions
+
+- [ ] G14: written permission to redistribute the insurer PDF is not established
+  EVIDENCE: Official HDFC ERGO terms, disclaimer and claim-form download page checked 2026-11-30. General terms permit personal, noncommercial downloads but prohibit copying, redistribution and publication of site materials; the form page supplies no separate reuse license. This does not authorize hosting the PDF in a repository. The form is not bundled in the repository or image; the app links the user to the insurer's download page and accepts a user-provided exact-hash file. No form-specific license or written permission found. Whether blank functional form fields have separate copyright treatment is outside this evidence; do not redistribute the PDF absent permission. No insurer contacted and nothing published. Sources: https://www.hdfcergo.com/terms-conditions, https://www.hdfcergo.com/disclaimer-and-privacy-policy/dpp/, https://www.hdfcergo.com/download/claim-form/health
+- [x] G15: source-versioned preliminary policy checks are narrow, evidenced and abstain outside supported facts
+  EVIDENCE: two claimant-confirmed checks compare policy dates to entered schedule period and patient/member name equality for exact legacy UIN `HDFHLIP25041V062425`. Each finding contains official wording URL, page/clause, source hash and schedule source reference. Unsupported UIN, conflict or missing facts hold for clarification. This does not determine coverage, eligibility, premium status or claim outcome. `test-policy-rules.js` and workflow tests cover matching and mismatch behavior.

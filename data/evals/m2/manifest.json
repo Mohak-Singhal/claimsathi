@@ -1,0 +1,82 @@
+{
+  "dataset": "ClaimSathi M2 synthetic evaluation",
+  "created": "2026-11-30",
+  "synthetic_only": true,
+  "cases": [
+    {
+      "id": "case-01-hindi-complete",
+      "scenario": "Hindi voice, complete paid claim",
+      "expected": {
+        "claimant": "Kavya Mehta",
+        "policy_number": "SYN-POL-KM-0001",
+        "uin": "SYN-UIN-2026-001",
+        "invoice": "NC-261124",
+        "admission_date": "20 Nov 2026",
+        "discharge_date": "24 Nov 2026",
+        "bill_paise": 4850000,
+        "paid_paise": 4850000,
+        "status": "ready_for_human_review",
+        "missing_documents": [],
+        "language": "hi-IN"
+      }
+    },
+    {
+      "id": "case-02-messy-references",
+      "scenario": "Photographed itemized bill with ambiguous abbreviations",
+      "expected": {
+        "invoice": "AVH/O/26-77",
+        "bill_paise": 2800000,
+        "suggestions": [
+          "medical_records_or_visit_charges",
+          "procedure_or_operation",
+          "consultation_fee",
+          "laboratory",
+          "room",
+          "medicines"
+        ],
+        "status": "needs_human_mapping",
+        "coverage_decision": null
+      }
+    },
+    {
+      "id": "case-03-policy-ambiguous",
+      "scenario": "Hindi voice, missing schedule and uncertain insurer version",
+      "expected": {
+        "invoice": "BC-9031",
+        "bill_paise": 3200000,
+        "status": "clarification_required",
+        "questions": [
+          "policy number",
+          "insurer and schedule version"
+        ],
+        "policy_selected": null
+      }
+    },
+    {
+      "id": "case-04-duplicate-settlement",
+      "scenario": "Invoice already listed as reimbursed",
+      "expected": {
+        "invoice": "WPH-7781",
+        "bill_paise": 2175000,
+        "previous_settlement_paise": 2175000,
+        "status": "duplicate_possible_hold",
+        "submission_allowed": false
+      }
+    },
+    {
+      "id": "case-05-partial-settlement",
+      "scenario": "Hinglish request, partial settlement audit",
+      "expected": {
+        "invoice": "JB-55102",
+        "admission_date": "3 Nov 2026",
+        "discharge_date": "6 Nov 2026",
+        "bill_paise": 6400000,
+        "reimbursed_paise": 5800000,
+        "unexplained_balance_paise": 600000,
+        "status": "review_query_draft",
+        "wrongful_denial_assertion": false,
+        "language": "hi-en"
+      }
+    }
+  ]
+}

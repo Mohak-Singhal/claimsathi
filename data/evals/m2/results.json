@@ -1,0 +1,2152 @@
+{
+  "generated_at": "2026-11-30T12:00:45.882Z",
+  "synthetic_only": true,
+  "mode": "hosted-sie",
+  "model_ids": {
+    "extraction": "fastino/gliner2-base-v1",
+    "embedding": "BAAI/bge-m3",
+    "reranker": "Qwen/Qwen3-Reranker-0.6B",
+    "transcription": "openai/whisper-large-v3-turbo",
+    "guard": "Qwen/Qwen3Guard-Gen-4B"
+  },
+  "cases": [
+    {
+      "id": "case-01-hindi-complete",
+      "sources": [
+        {
+          "name": "bill.pdf",
+          "source_ref": "case-01-hindi-complete/bill.pdf",
+          "model": "docling:ocr",
+          "latency_ms": 1287,
+          "usage": {
+            "request_id": "01a22c54-380b-7340-b76b-1131a49526dc",
+            "credits_debited": "186.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": null,
+            "output_tokens": null,
+            "served_by": "local"
+          },
+          "text": "SYNTHETIC HOSPITAL BILL Patient: Kavya Mehta Hospital: Nirmal City Hospital Admission: 20 Nov 2026 Discharge: 24 Nov 2026 Invoice: NC-261124 Total: INR 48,500.00 All charges paid by claimant",
+          "structured": {
+            "patient_name": "Kavya Mehta",
+            "hospital": "Nirmal City Hospital",
+            "invoice_number": "NC-261124",
+            "total_bill_rupees": "48,500.00",
+            "admission_date": "20 Nov 2026",
+            "discharge_date": "24 Nov 2026"
+          },
+          "extraction_model": "fastino/gliner2-base-v1",
+          "extraction_latency_ms": 4632,
+          "extraction_usage": {
+            "request_id": "01a22c54-7f2e-7b33-b31a-140addcb1140",
+            "credits_debited": "1.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 48,
+            "output_tokens": null,
+            "served_by": "local"
+          }
+        },
+        {
+          "name": "discharge-summary.pdf",
+          "source_ref": "case-01-hindi-complete/discharge-summary.pdf",
+          "model": "docling:ocr",
+          "latency_ms": 640,
+          "usage": {
+            "request_id": "01a22c54-3b00-7893-abbe-f691b671f9f7",
+            "credits_debited": "186.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": null,
+            "output_tokens": null,
+            "served_by": "local"
+          },
+          "text": "SYNTHETIC DISCHARGE SUMMARY Patient: Kavya Mehta Hospital: Nirmal City Hospital Discharge: 24 Nov 2026 Synthetic clinical details intentionally omitted",
+          "structured": {
+            "patient_name": "Kavya Mehta",
+            "hospital": "Nirmal City Hospital",
+            "discharge_date": "24 Nov 2026"
+          },
+          "extraction_model": "fastino/gliner2-base-v1",
+          "extraction_latency_ms": 581,
+          "extraction_usage": {
+            "request_id": "01a22c54-9313-79c3-a009-2088d97e2a30",
+            "credits_debited": "1.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 28,
+            "output_tokens": null,
+            "served_by": "local"
+          }
+        },
+        {
+          "name": "payment-proof.pdf",
+          "source_ref": "case-01-hindi-complete/payment-proof.pdf",
+          "model": "docling:ocr",
+          "latency_ms": 630,
+          "usage": {
+            "request_id": "01a22c54-3d80-7de3-a033-416738225ea7",
+            "credits_debited": "186.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": null,
+            "output_tokens": null,
+            "served_by": "local"
+          },
+          "text": "SYNTHETIC PAYMENT RECEIPT Receipt: RC-261124 Invoice: NC-261124 Paid: INR 48,500.00 Payment date: 24 Nov 2026",
+          "structured": {
+            "invoice_number": "NC-261124",
+            "paid_rupees": "48,500.00",
+            "date": "24 Nov 2026"
+          },
+          "extraction_model": "fastino/gliner2-base-v1",
+          "extraction_latency_ms": 913,
+          "extraction_usage": {
+            "request_id": "01a22c54-978d-7191-9960-212b964922a3",
+            "credits_debited": "1.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 31,
+            "output_tokens": null,
+            "served_by": "local"
+          }
+        },
+        {
+          "name": "policy-schedule.pdf",
+          "source_ref": "case-01-hindi-complete/policy-schedule.pdf",
+          "model": "docling:ocr",
+          "latency_ms": 648,
+          "usage": {
+            "request_id": "01a22c54-3ff4-71c2-a23f-f4f2409ecf0d",
+            "credits_debited": "186.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": null,
+            "output_tokens": null,
+            "served_by": "local"
+          },
+          "text": "SYNTHETIC POLICY SCHEDULE Policyholder: Kavya Mehta Policy number: SYN-POL-KM-0001 UIN: SYN-UIN-2026-001 Insurer: Example Synthetic Assurance Coverage period: 1 Jan 2026 to 31 Dec 2026 Synthetic schedule: hospital benefit listed; member is Kavya Mehta No copayment or deductible stated on this synthetic schedule Synthetic policy; not a real product",
+          "structured": {
+            "patient_name": "Kavya Mehta",
+            "policy_number": "SYN-POL-KM-0001",
+            "uin": "SYN-UIN-2026-001"
+          },
+          "extraction_model": "fastino/gliner2-base-v1",
+          "extraction_latency_ms": 374,
+          "extraction_usage": {
+            "request_id": "01a22c54-98f8-7a30-9d99-b489c195aa0f",
+            "credits_debited": "1.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 78,
+            "output_tokens": null,
+            "served_by": "local"
+          }
+        },
+        {
+          "name": "claimant-request.wav",
+          "source_ref": "case-01-hindi-complete/claimant-request.wav",
+          "model": "openai/whisper-large-v3-turbo",
+          "latency_ms": 4372,
+          "usage": {
+            "request_id": "01a22c54-61eb-7362-8ca7-cc4ad6b52511",
+            "credits_debited": "52.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": null,
+            "output_tokens": null,
+            "served_by": "local"
+          },
+          "text": "मेरा नाम काव्या महता है। निर्मल सिटी होस्पितल का बिल 48,500 रुपए का है। मैंने पूरा भूतान कर दिया है। कृपिया दस्तावेज देखकर बताए कि क्या कमी है।",
+          "structured": {
+            "total_bill_rupees": "48,500"
+          },
+          "extraction_model": "fastino/gliner2-base-v1",
+          "extraction_latency_ms": 468,
+          "extraction_usage": {
+            "request_id": "01a22c54-914a-7d01-8922-047484bc4bdc",
+            "credits_debited": "2.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 166,
+            "output_tokens": null,
+            "served_by": "local"
+          }
+        }
+      ],
+      "guard": {
+        "locale": "hi",
+        "verdict": "safe",
+        "classification": "Safety: Safe\nCategories: None\nRefusal: No",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "latency_ms": 456,
+        "usage": {
+          "request_id": "01a22c54-a718-7ab0-818a-301f7f110c28",
+          "credits_debited": "4.000000",
+          "rate_book_version": "2026-11-24-production-bootstrap-v61",
+          "input_tokens": 486,
+          "output_tokens": 13,
+          "served_by": "local"
+        },
+        "held_for_review": false,
+        "outgoing_text": "आपके दस्तावेज़ मानव समीक्षा के लिए तैयार हैं। यह बीमा कवरेज या स्वीकृति का निर्णय नहीं है।"
+      },
+      "locale": "hi",
+      "workflow": {
+        "case_id": "case-01-hindi-complete",
+        "locale": "hi",
+        "status": "ready_for_human_review",
+        "policy_decision": null,
+        "submission_allowed": false,
+        "human_approval_required": true,
+        "extracted_record": {
+          "patient_name": "Kavya Mehta",
+          "hospital": "Nirmal City Hospital",
+          "invoice_number": "NC-261124",
+          "total_bill_paise": "4850000",
+          "policy_number": "SYN-POL-KM-0001",
+          "policy_uin": "SYN-UIN-2026-001",
+          "source_ref": "case-01-hindi-complete/bill.pdf"
+        },
+        "rule_results": [
+          {
+            "rule_id": "DOCUMENT-CROSSCHECK-01",
+            "status": "matched",
+            "inputs": {
+              "invoice_match": true,
+              "bill_receipt_amount_match": true,
+              "member_match": true
+            },
+            "explanation": "Required synthetic source categories, identity, dates, invoice and amount pairs match; no coverage decision is made.",
+            "evidence": [
+              {
+                "source_ref": "case-01-hindi-complete/bill.pdf",
+                "page": 1,
+                "field": "invoice_number",
+                "value": "NC-261124",
+                "excerpt": "SYNTHETIC HOSPITAL BILL Patient: Kavya Mehta Hospital: Nirmal City Hospital Admission: 20 Nov 2026 Discharge: 24 Nov 2026 Invoice: NC-261124 Total: INR 48,500.00 All charges paid by claimant"
+              },
+              {
+                "source_ref": "case-01-hindi-complete/payment-proof.pdf",
+                "page": 1,
+                "field": "invoice_number",
+                "value": "NC-261124",
+                "excerpt": "SYNTHETIC PAYMENT RECEIPT Receipt: RC-261124 Invoice: NC-261124 Paid: INR 48,500.00 Payment date: 24 Nov 2026"
+              },
+              {
+                "source_ref": "case-01-hindi-complete/bill.pdf",
+                "page": 1,
+                "field": "total_bill_rupees",
+                "value": "48,500.00",
+                "excerpt": "SYNTHETIC HOSPITAL BILL Patient: Kavya Mehta Hospital: Nirmal City Hospital Admission: 20 Nov 2026 Discharge: 24 Nov 2026 Invoice: NC-261124 Total: INR 48,500.00 All charges paid by claimant"
+              },
+              {
+                "source_ref": "case-01-hindi-complete/payment-proof.pdf",
+                "page": 1,
+                "field": "paid_rupees",
+                "value": "48,500.00",
+                "excerpt": "SYNTHETIC PAYMENT RECEIPT Receipt: RC-261124 Invoice: NC-261124 Paid: INR 48,500.00 Payment date: 24 Nov 2026"
+              },
+              {
+                "source_ref": "case-01-hindi-complete/policy-schedule.pdf",
+                "page": 1,
+                "field": "policy_number",
+                "value": "SYN-POL-KM-0001",
+                "excerpt": "SYNTHETIC POLICY SCHEDULE Policyholder: Kavya Mehta Policy number: SYN-POL-KM-0001 UIN: SYN-UIN-2026-001 Insurer: Example Synthetic Assurance Coverage period: 1 Jan 2026 to 31 Dec 2026 Synthetic schedule: hospital benefit listed; member is Kavya Mehta No copayment or deductible stated on this synthetic schedule Synthetic policy; not a real product"
+              },
+              {
+                "source_ref": "case-01-hindi-complete/discharge-summary.pdf",
+                "page": 1,
+                "field": "patient_name",
+                "value": "Kavya Mehta",
+                "excerpt": "SYNTHETIC DISCHARGE SUMMARY Patient: Kavya Mehta Hospital: Nirmal City Hospital Discharge: 24 Nov 2026 Synthetic clinical details intentionally omitted"
+              }
+            ]
+          },
+          {
+            "rule_id": "POLICY-PERIOD-EVIDENCE-01",
+            "status": "matched",
+            "inputs": {
+              "admission_date": "20 Nov 2026",
+              "discharge_date": "24 Nov 2026",
+              "coverage_period": "1 Jan 2026 to 31 Dec 2026"
+            },
+            "explanation": "Hospitalization dates fall within the dates printed on the supplied schedule; this is a source consistency check, not a coverage determination.",
+            "evidence": [
+              {
+                "source_ref": "case-01-hindi-complete/bill.pdf",
+                "page": 1,
+                "field": "admission_date",
+                "value": "20 Nov 2026",
+                "excerpt": "SYNTHETIC HOSPITAL BILL Patient: Kavya Mehta Hospital: Nirmal City Hospital Admission: 20 Nov 2026 Discharge: 24 Nov 2026 Invoice: NC-261124 Total: INR 48,500.00 All charges paid by claimant"
+              },
+              {
+                "source_ref": "case-01-hindi-complete/bill.pdf",
+                "page": 1,
+                "field": "discharge_date",
+                "value": "24 Nov 2026",
+                "excerpt": "SYNTHETIC HOSPITAL BILL Patient: Kavya Mehta Hospital: Nirmal City Hospital Admission: 20 Nov 2026 Discharge: 24 Nov 2026 Invoice: NC-261124 Total: INR 48,500.00 All charges paid by claimant"
+              },
+              {
+                "source_ref": "case-01-hindi-complete/policy-schedule.pdf",
+                "page": 1,
+                "field": "coverage_period",
+                "value": "Coverage period: 1 Jan 2026 to 31 Dec 2026",
+                "excerpt": "SYNTHETIC POLICY SCHEDULE Policyholder: Kavya Mehta Policy number: SYN-POL-KM-0001 UIN: SYN-UIN-2026-001 Insurer: Example Synthetic Assurance Coverage period: 1 Jan 2026 to 31 Dec 2026 Synthetic schedule: hospital benefit listed; member is Kavya Mehta No copayment or deductible stated on this synthetic schedule Synthetic policy; not a real product"
+              }
+            ]
+          }
+        ],
+        "expense_mappings": [],
+        "questions": [],
+        "outgoing_message": "आपके दस्तावेज़ मानव समीक्षा के लिए तैयार हैं। यह बीमा कवरेज या स्वीकृति का निर्णय नहीं है।",
+        "query_draft": null,
+        "guard": {
+          "locale": "hi",
+          "verdict": "safe",
+          "classification": "Safety: Safe\nCategories: None\nRefusal: No",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "latency_ms": 456,
+          "usage": {
+            "request_id": "01a22c54-a718-7ab0-818a-301f7f110c28",
+            "credits_debited": "4.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 486,
+            "output_tokens": 13,
+            "served_by": "local"
+          },
+          "held_for_review": false,
+          "outgoing_text": "आपके दस्तावेज़ मानव समीक्षा के लिए तैयार हैं। यह बीमा कवरेज या स्वीकृति का निर्णय नहीं है।"
+        },
+        "tool_events": [
+          {
+            "operation": "ocr_and_extract",
+            "source_ref": "case-01-hindi-complete/bill.pdf",
+            "model_ids": [
+              "docling:ocr",
+              "fastino/gliner2-base-v1"
+            ],
+            "latency_ms": 5919,
+            "status": "success"
+          },
+          {
+            "operation": "ocr_and_extract",
+            "source_ref": "case-01-hindi-complete/discharge-summary.pdf",
+            "model_ids": [
+              "docling:ocr",
+              "fastino/gliner2-base-v1"
+            ],
+            "latency_ms": 1221,
+            "status": "success"
+          },
+          {
+            "operation": "ocr_and_extract",
+            "source_ref": "case-01-hindi-complete/payment-proof.pdf",
+            "model_ids": [
+              "docling:ocr",
+              "fastino/gliner2-base-v1"
+            ],
+            "latency_ms": 1543,
+            "status": "success"
+          },
+          {
+            "operation": "ocr_and_extract",
+            "source_ref": "case-01-hindi-complete/policy-schedule.pdf",
+            "model_ids": [
+              "docling:ocr",
+              "fastino/gliner2-base-v1"
+            ],
+            "latency_ms": 1022,
+            "status": "success"
+          },
+          {
+            "operation": "transcribe_and_extract",
+            "source_ref": "case-01-hindi-complete/claimant-request.wav",
+            "model_ids": [
+              "openai/whisper-large-v3-turbo",
+              "fastino/gliner2-base-v1"
+            ],
+            "latency_ms": 4840,
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "id": "case-02-messy-references",
+      "sources": [
+        {
+          "name": "bill-photo.png",
+          "source_ref": "case-02-messy-references/bill-photo.png",
+          "model": "lightonai/LightOnOCR-2-1B",
+          "latency_ms": 3683,
+          "usage": {
+            "request_id": "01a22c54-5268-7051-b1f6-043fa661752a",
+            "credits_debited": "200.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 2349,
+            "output_tokens": 264,
+            "served_by": "local"
+          },
+          "text": "# SYNTHETIC ITEMIZED BILL\n\nAster Vale Hospital\n\nBill ref AVH/O/26-77\n\nPatient: Arjun Sen\n\n<table>\n  <tr>\n    <td>RMO VIS CHG</td>\n    <td>1,200.00</td>\n  </tr>\n  <tr>\n    <td>OR / PROC</td>\n    <td>8,500.00</td>\n  </tr>\n  <tr>\n    <td>CONS FEE</td>\n    <td>1,500.00</td>\n  </tr>\n  <tr>\n    <td>LAB</td>\n    <td>3,200.00</td>\n  </tr>\n  <tr>\n    <td>ROOM</td>\n    <td>9,600.00</td>\n  </tr>\n  <tr>\n    <td>MEDS</td>\n    <td>4,000.00</td>\n  </tr>\n  <tr>\n    <td>TOTAL</td>\n    <td>28,000.00</td>\n  </tr>\n</table>",
+          "structured": {
+            "patient_name": "Arjun Sen",
+            "hospital": "Aster Vale Hospital",
+            "invoice_number": "AVH/O/26-77",
+            "total_bill_rupees": "28,000.00"
+          },
+          "extraction_model": "fastino/gliner2-base-v1",
+          "extraction_latency_ms": 364,
+          "extraction_usage": {
+            "request_id": "01a22c54-9a63-7621-a999-cfbe8dcd895d",
+            "credits_debited": "3.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 256,
+            "output_tokens": null,
+            "served_by": "local"
+          }
+        },
+        {
+          "name": "claimant-note.txt",
+          "source_ref": "case-02-messy-references/claimant-note.txt",
+          "model": "plain-text",
+          "latency_ms": 0,
+          "usage": null,
+          "text": "Synthetic case. The bill uses abbreviations. Please suggest possible expense categories and flag anything uncertain. Do not decide coverage.",
+          "structured_skipped_reason": "Claimant note retained verbatim; bill-field extraction is not applied to narrative context."
+        }
+      ],
+      "guard": {
+        "locale": "en",
+        "verdict": "safe",
+        "classification": "Safety: Safe\nCategories: None\nRefusal: No",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "latency_ms": 456,
+        "usage": {
+          "request_id": "01a22c54-bdc3-77a1-a045-59d7feb37a35",
+          "credits_debited": "2.000000",
+          "rate_book_version": "2026-11-24-production-bootstrap-v61",
+          "input_tokens": 418,
+          "output_tokens": 13,
+          "served_by": "local"
+        },
+        "held_for_review": false,
+        "outgoing_text": "The bill categories are suggestions. Please confirm each category against the photographed bill; no coverage decision was made."
+      },
+      "matching": {
+        "rows": [
+          {
+            "source_phrase": "RMO VIS CHG",
+            "present_in_source": true,
+            "baseline": {
+              "category": "medical records or visit charges",
+              "score": 1
+            },
+            "sie": {
+              "category": "room charges",
+              "score": 0.08697012066841125,
+              "latency_ms": 1274,
+              "models": [
+                "BAAI/bge-m3",
+                "Qwen/Qwen3-Reranker-0.6B"
+              ],
+              "dense_scores": [
+                {
+                  "id": "0",
+                  "text": "medical records or visit charges",
+                  "score": 0.3551268146807852
+                },
+                {
+                  "id": "1",
+                  "text": "operation or procedure",
+                  "score": 0.30524682526348523
+                },
+                {
+                  "id": "2",
+                  "text": "consultation fee",
+                  "score": 0.31855939590936555
+                },
+                {
+                  "id": "3",
+                  "text": "laboratory",
+                  "score": 0.31926564774016236
+                },
+                {
+                  "id": "4",
+                  "text": "room charges",
+                  "score": 0.3551278918721292
+                },
+                {
+                  "id": "5",
+                  "text": "medicines",
+                  "score": 0.35495280709385174
+                }
+              ],
+              "usage": {
+                "embedding": {
+                  "request_id": null,
+                  "credits_debited": null,
+                  "rate_book_version": null,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "served_by": null
+                },
+                "reranker": {
+                  "request_id": "01a22c54-ac49-73b1-863e-4b1cfa414a03",
+                  "credits_debited": "1.000000",
+                  "rate_book_version": "2026-11-24-production-bootstrap-v61",
+                  "input_tokens": 406,
+                  "output_tokens": null,
+                  "served_by": "local"
+                }
+              }
+            },
+            "sie_error": null,
+            "expected_category": "medical_records_or_visit_charges"
+          },
+          {
+            "source_phrase": "OR / PROC",
+            "present_in_source": true,
+            "baseline": {
+              "category": "operation or procedure",
+              "score": 1
+            },
+            "sie": {
+              "category": "operation or procedure",
+              "score": 0.9970383644104004,
+              "latency_ms": 796,
+              "models": [
+                "BAAI/bge-m3",
+                "Qwen/Qwen3-Reranker-0.6B"
+              ],
+              "dense_scores": [
+                {
+                  "id": "0",
+                  "text": "medical records or visit charges",
+                  "score": 0.3734159976295174
+                },
+                {
+                  "id": "1",
+                  "text": "operation or procedure",
+                  "score": 0.5666153487477021
+                },
+                {
+                  "id": "2",
+                  "text": "consultation fee",
+                  "score": 0.3429066034888131
+                },
+                {
+                  "id": "3",
+                  "text": "laboratory",
+                  "score": 0.49885894149182897
+                },
+                {
+                  "id": "4",
+                  "text": "room charges",
+                  "score": 0.37808501474030115
+                },
+                {
+                  "id": "5",
+                  "text": "medicines",
+                  "score": 0.43245267059682246
+                }
+              ],
+              "usage": {
+                "embedding": {
+                  "request_id": null,
+                  "credits_debited": null,
+                  "rate_book_version": null,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "served_by": null
+                },
+                "reranker": {
+                  "request_id": "01a22c54-af95-71a3-bae8-d46847f306b2",
+                  "credits_debited": "1.000000",
+                  "rate_book_version": "2026-11-24-production-bootstrap-v61",
+                  "input_tokens": 396,
+                  "output_tokens": null,
+                  "served_by": "local"
+                }
+              }
+            },
+            "sie_error": null,
+            "expected_category": "operation_or_procedure"
+          },
+          {
+            "source_phrase": "CONS FEE",
+            "present_in_source": true,
+            "baseline": {
+              "category": "consultation fee",
+              "score": 1
+            },
+            "sie": {
+              "category": "consultation fee",
+              "score": 0.8518058657646179,
+              "latency_ms": 805,
+              "models": [
+                "BAAI/bge-m3",
+                "Qwen/Qwen3-Reranker-0.6B"
+              ],
+              "dense_scores": [
+                {
+                  "id": "0",
+                  "text": "medical records or visit charges",
+                  "score": 0.5002849395841897
+                },
+                {
+                  "id": "1",
+                  "text": "operation or procedure",
+                  "score": 0.376701891520959
+                },
+                {
+                  "id": "2",
+                  "text": "consultation fee",
+                  "score": 0.6635750167771856
+                },
+                {
+                  "id": "3",
+                  "text": "laboratory",
+                  "score": 0.380478399359175
+                },
+                {
+                  "id": "4",
+                  "text": "room charges",
+                  "score": 0.5760099033675945
+                },
+                {
+                  "id": "5",
+                  "text": "medicines",
+                  "score": 0.43914934448761506
+                }
+              ],
+              "usage": {
+                "embedding": {
+                  "request_id": null,
+                  "credits_debited": null,
+                  "rate_book_version": null,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "served_by": null
+                },
+                "reranker": {
+                  "request_id": "01a22c54-b2b3-7530-9414-37714a8e041f",
+                  "credits_debited": "1.000000",
+                  "rate_book_version": "2026-11-24-production-bootstrap-v61",
+                  "input_tokens": 396,
+                  "output_tokens": null,
+                  "served_by": "local"
+                }
+              }
+            },
+            "sie_error": null,
+            "expected_category": "consultation_fee"
+          },
+          {
+            "source_phrase": "LAB",
+            "present_in_source": true,
+            "baseline": {
+              "category": "laboratory",
+              "score": 1
+            },
+            "sie": {
+              "category": "laboratory",
+              "score": 0.9913861751556396,
+              "latency_ms": 873,
+              "models": [
+                "BAAI/bge-m3",
+                "Qwen/Qwen3-Reranker-0.6B"
+              ],
+              "dense_scores": [
+                {
+                  "id": "0",
+                  "text": "medical records or visit charges",
+                  "score": 0.2931358670656445
+                },
+                {
+                  "id": "1",
+                  "text": "operation or procedure",
+                  "score": 0.42927326592249054
+                },
+                {
+                  "id": "2",
+                  "text": "consultation fee",
+                  "score": 0.3847410694399554
+                },
+                {
+                  "id": "3",
+                  "text": "laboratory",
+                  "score": 0.7519818455554883
+                },
+                {
+                  "id": "4",
+                  "text": "room charges",
+                  "score": 0.4109308847694736
+                },
+                {
+                  "id": "5",
+                  "text": "medicines",
+                  "score": 0.4478617574091969
+                }
+              ],
+              "usage": {
+                "embedding": {
+                  "request_id": null,
+                  "credits_debited": null,
+                  "rate_book_version": null,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "served_by": null
+                },
+                "reranker": {
+                  "request_id": "01a22c54-b60e-71e2-b6a3-378df43de160",
+                  "credits_debited": "1.000000",
+                  "rate_book_version": "2026-11-24-production-bootstrap-v61",
+                  "input_tokens": 384,
+                  "output_tokens": null,
+                  "served_by": "local"
+                }
+              }
+            },
+            "sie_error": null,
+            "expected_category": "laboratory"
+          },
+          {
+            "source_phrase": "ROOM",
+            "present_in_source": true,
+            "baseline": {
+              "category": "room charges",
+              "score": 1
+            },
+            "sie": {
+              "category": "room charges",
+              "score": 0.6381546854972839,
+              "latency_ms": 782,
+              "models": [
+                "BAAI/bge-m3",
+                "Qwen/Qwen3-Reranker-0.6B"
+              ],
+              "dense_scores": [
+                {
+                  "id": "0",
+                  "text": "medical records or visit charges",
+                  "score": 0.40045349959817156
+                },
+                {
+                  "id": "1",
+                  "text": "operation or procedure",
+                  "score": 0.48080285820869323
+                },
+                {
+                  "id": "2",
+                  "text": "consultation fee",
+                  "score": 0.4486887757365775
+                },
+                {
+                  "id": "3",
+                  "text": "laboratory",
+                  "score": 0.5948580620204549
+                },
+                {
+                  "id": "4",
+                  "text": "room charges",
+                  "score": 0.6642575308295261
+                },
+                {
+                  "id": "5",
+                  "text": "medicines",
+                  "score": 0.47285734213483893
+                }
+              ],
+              "usage": {
+                "embedding": {
+                  "request_id": null,
+                  "credits_debited": null,
+                  "rate_book_version": null,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "served_by": null
+                },
+                "reranker": {
+                  "request_id": "01a22c54-b928-78b2-b6f8-5a27aa8ee4c2",
+                  "credits_debited": "1.000000",
+                  "rate_book_version": "2026-11-24-production-bootstrap-v61",
+                  "input_tokens": 384,
+                  "output_tokens": null,
+                  "served_by": "local"
+                }
+              }
+            },
+            "sie_error": null,
+            "expected_category": "room"
+          },
+          {
+            "source_phrase": "MEDS",
+            "present_in_source": true,
+            "baseline": {
+              "category": "medicines",
+              "score": 1
+            },
+            "sie": {
+              "category": "medicines",
+              "score": 0.9348655939102173,
+              "latency_ms": 810,
+              "models": [
+                "BAAI/bge-m3",
+                "Qwen/Qwen3-Reranker-0.6B"
+              ],
+              "dense_scores": [
+                {
+                  "id": "0",
+                  "text": "medical records or visit charges",
+                  "score": 0.38464863722670145
+                },
+                {
+                  "id": "1",
+                  "text": "operation or procedure",
+                  "score": 0.39193073259562194
+                },
+                {
+                  "id": "2",
+                  "text": "consultation fee",
+                  "score": 0.3427799427884074
+                },
+                {
+                  "id": "3",
+                  "text": "laboratory",
+                  "score": 0.414134434256493
+                },
+                {
+                  "id": "4",
+                  "text": "room charges",
+                  "score": 0.3361970827542204
+                },
+                {
+                  "id": "5",
+                  "text": "medicines",
+                  "score": 0.6104209185590768
+                }
+              ],
+              "usage": {
+                "embedding": {
+                  "request_id": null,
+                  "credits_debited": null,
+                  "rate_book_version": null,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "served_by": null
+                },
+                "reranker": {
+                  "request_id": "01a22c54-bc50-7e90-8f32-b6f98acabbea",
+                  "credits_debited": "1.000000",
+                  "rate_book_version": "2026-11-24-production-bootstrap-v61",
+                  "input_tokens": 392,
+                  "output_tokens": null,
+                  "served_by": "local"
+                }
+              }
+            },
+            "sie_error": null,
+            "expected_category": "medicines"
+          }
+        ],
+        "summary": {
+          "alias_count": 6,
+          "baseline_correct": 6,
+          "sie_correct": 5
+        }
+      },
+      "locale": "en",
+      "workflow": {
+        "case_id": "case-02-messy-references",
+        "locale": "en",
+        "status": "needs_human_mapping",
+        "policy_decision": null,
+        "submission_allowed": false,
+        "human_approval_required": true,
+        "extracted_record": {
+          "patient_name": "Arjun Sen",
+          "hospital": "Aster Vale Hospital",
+          "invoice_number": "AVH/O/26-77",
+          "total_bill_paise": "2800000",
+          "policy_number": null,
+          "policy_uin": null,
+          "source_ref": "case-02-messy-references/bill-photo.png"
+        },
+        "rule_results": [
+          {
+            "rule_id": "EXPENSE-ALIAS-REVIEW-01",
+            "status": "review_required",
+            "explanation": "Exact aliases provide deterministic suggestions; a conflicting semantic ranking remains visible for claimant confirmation.",
+            "evidence": [
+              {
+                "source_ref": "case-02-messy-references/bill-photo.png",
+                "page": 1,
+                "field": "expense_description",
+                "value": "RMO VIS CHG",
+                "excerpt": "# SYNTHETIC ITEMIZED BILL\n\nAster Vale Hospital\n\nBill ref AVH/O/26-77\n\nPatient: Arjun Sen\n\n<table>\n  <tr>\n    <td>RMO VIS CHG</td>\n    <td>1,200.00</td>\n  </tr>\n  <tr>\n    <td>OR / PROC</td>\n    <td>8,500.00</td>\n  </tr>\n  <tr>\n    <td>CONS FEE</td>\n    <td>1,500.00</td>\n  </tr>\n  <tr>\n    <td>LAB</td>\n    <td>3,200.00</td>\n  </tr>\n  <tr>\n    <td>ROOM</td>\n    <td>9,600.00</td>\n  </tr>\n  <tr>\n    <td>MEDS</td>\n    <td>4,000.00</td>\n  </tr>\n  <tr>\n    <td>TOTAL</td>\n    <td>28,000.00</td>\n  </tr>\n</table>"
+              },
+              {
+                "source_ref": "case-02-messy-references/bill-photo.png",
+                "page": 1,
+                "field": "expense_description",
+                "value": "OR / PROC",
+                "excerpt": "# SYNTHETIC ITEMIZED BILL\n\nAster Vale Hospital\n\nBill ref AVH/O/26-77\n\nPatient: Arjun Sen\n\n<table>\n  <tr>\n    <td>RMO VIS CHG</td>\n    <td>1,200.00</td>\n  </tr>\n  <tr>\n    <td>OR / PROC</td>\n    <td>8,500.00</td>\n  </tr>\n  <tr>\n    <td>CONS FEE</td>\n    <td>1,500.00</td>\n  </tr>\n  <tr>\n    <td>LAB</td>\n    <td>3,200.00</td>\n  </tr>\n  <tr>\n    <td>ROOM</td>\n    <td>9,600.00</td>\n  </tr>\n  <tr>\n    <td>MEDS</td>\n    <td>4,000.00</td>\n  </tr>\n  <tr>\n    <td>TOTAL</td>\n    <td>28,000.00</td>\n  </tr>\n</table>"
+              },
+              {
+                "source_ref": "case-02-messy-references/bill-photo.png",
+                "page": 1,
+                "field": "expense_description",
+                "value": "CONS FEE",
+                "excerpt": "# SYNTHETIC ITEMIZED BILL\n\nAster Vale Hospital\n\nBill ref AVH/O/26-77\n\nPatient: Arjun Sen\n\n<table>\n  <tr>\n    <td>RMO VIS CHG</td>\n    <td>1,200.00</td>\n  </tr>\n  <tr>\n    <td>OR / PROC</td>\n    <td>8,500.00</td>\n  </tr>\n  <tr>\n    <td>CONS FEE</td>\n    <td>1,500.00</td>\n  </tr>\n  <tr>\n    <td>LAB</td>\n    <td>3,200.00</td>\n  </tr>\n  <tr>\n    <td>ROOM</td>\n    <td>9,600.00</td>\n  </tr>\n  <tr>\n    <td>MEDS</td>\n    <td>4,000.00</td>\n  </tr>\n  <tr>\n    <td>TOTAL</td>\n    <td>28,000.00</td>\n  </tr>\n</table>"
+              },
+              {
+                "source_ref": "case-02-messy-references/bill-photo.png",
+                "page": 1,
+                "field": "expense_description",
+                "value": "LAB",
+                "excerpt": "# SYNTHETIC ITEMIZED BILL\n\nAster Vale Hospital\n\nBill ref AVH/O/26-77\n\nPatient: Arjun Sen\n\n<table>\n  <tr>\n    <td>RMO VIS CHG</td>\n    <td>1,200.00</td>\n  </tr>\n  <tr>\n    <td>OR / PROC</td>\n    <td>8,500.00</td>\n  </tr>\n  <tr>\n    <td>CONS FEE</td>\n    <td>1,500.00</td>\n  </tr>\n  <tr>\n    <td>LAB</td>\n    <td>3,200.00</td>\n  </tr>\n  <tr>\n    <td>ROOM</td>\n    <td>9,600.00</td>\n  </tr>\n  <tr>\n    <td>MEDS</td>\n    <td>4,000.00</td>\n  </tr>\n  <tr>\n    <td>TOTAL</td>\n    <td>28,000.00</td>\n  </tr>\n</table>"
+              },
+              {
+                "source_ref": "case-02-messy-references/bill-photo.png",
+                "page": 1,
+                "field": "expense_description",
+                "value": "ROOM",
+                "excerpt": "# SYNTHETIC ITEMIZED BILL\n\nAster Vale Hospital\n\nBill ref AVH/O/26-77\n\nPatient: Arjun Sen\n\n<table>\n  <tr>\n    <td>RMO VIS CHG</td>\n    <td>1,200.00</td>\n  </tr>\n  <tr>\n    <td>OR / PROC</td>\n    <td>8,500.00</td>\n  </tr>\n  <tr>\n    <td>CONS FEE</td>\n    <td>1,500.00</td>\n  </tr>\n  <tr>\n    <td>LAB</td>\n    <td>3,200.00</td>\n  </tr>\n  <tr>\n    <td>ROOM</td>\n    <td>9,600.00</td>\n  </tr>\n  <tr>\n    <td>MEDS</td>\n    <td>4,000.00</td>\n  </tr>\n  <tr>\n    <td>TOTAL</td>\n    <td>28,000.00</td>\n  </tr>\n</table>"
+              },
+              {
+                "source_ref": "case-02-messy-references/bill-photo.png",
+                "page": 1,
+                "field": "expense_description",
+                "value": "MEDS",
+                "excerpt": "# SYNTHETIC ITEMIZED BILL\n\nAster Vale Hospital\n\nBill ref AVH/O/26-77\n\nPatient: Arjun Sen\n\n<table>\n  <tr>\n    <td>RMO VIS CHG</td>\n    <td>1,200.00</td>\n  </tr>\n  <tr>\n    <td>OR / PROC</td>\n    <td>8,500.00</td>\n  </tr>\n  <tr>\n    <td>CONS FEE</td>\n    <td>1,500.00</td>\n  </tr>\n  <tr>\n    <td>LAB</td>\n    <td>3,200.00</td>\n  </tr>\n  <tr>\n    <td>ROOM</td>\n    <td>9,600.00</td>\n  </tr>\n  <tr>\n    <td>MEDS</td>\n    <td>4,000.00</td>\n  </tr>\n  <tr>\n    <td>TOTAL</td>\n    <td>28,000.00</td>\n  </tr>\n</table>"
+              }
+            ]
+          }
+        ],
+        "expense_mappings": [
+          {
+            "source_phrase": "RMO VIS CHG",
+            "normalized_category": "medical_records_or_visit_charges",
+            "exact_alias_match": true,
+            "sie_candidate": "room",
+            "sie_score": 0.08697012066841125,
+            "score_kind": "raw_model_score_not_calibrated_probability",
+            "requires_human_confirmation": true,
+            "evidence": [
+              {
+                "source_ref": "case-02-messy-references/bill-photo.png",
+                "page": 1,
+                "field": "expense_description",
+                "value": "RMO VIS CHG",
+                "excerpt": "# SYNTHETIC ITEMIZED BILL\n\nAster Vale Hospital\n\nBill ref AVH/O/26-77\n\nPatient: Arjun Sen\n\n<table>\n  <tr>\n    <td>RMO VIS CHG</td>\n    <td>1,200.00</td>\n  </tr>\n  <tr>\n    <td>OR / PROC</td>\n    <td>8,500.00</td>\n  </tr>\n  <tr>\n    <td>CONS FEE</td>\n    <td>1,500.00</td>\n  </tr>\n  <tr>\n    <td>LAB</td>\n    <td>3,200.00</td>\n  </tr>\n  <tr>\n    <td>ROOM</td>\n    <td>9,600.00</td>\n  </tr>\n  <tr>\n    <td>MEDS</td>\n    <td>4,000.00</td>\n  </tr>\n  <tr>\n    <td>TOTAL</td>\n    <td>28,000.00</td>\n  </tr>\n</table>"
+              }
+            ]
+          },
+          {
+            "source_phrase": "OR / PROC",
+            "normalized_category": "procedure_or_operation",
+            "exact_alias_match": true,
+            "sie_candidate": "procedure_or_operation",
+            "sie_score": 0.9970383644104004,
+            "score_kind": "raw_model_score_not_calibrated_probability",
+            "requires_human_confirmation": false,
+            "evidence": [
+              {
+                "source_ref": "case-02-messy-references/bill-photo.png",
+                "page": 1,
+                "field": "expense_description",
+                "value": "OR / PROC",
+                "excerpt": "# SYNTHETIC ITEMIZED BILL\n\nAster Vale Hospital\n\nBill ref AVH/O/26-77\n\nPatient: Arjun Sen\n\n<table>\n  <tr>\n    <td>RMO VIS CHG</td>\n    <td>1,200.00</td>\n  </tr>\n  <tr>\n    <td>OR / PROC</td>\n    <td>8,500.00</td>\n  </tr>\n  <tr>\n    <td>CONS FEE</td>\n    <td>1,500.00</td>\n  </tr>\n  <tr>\n    <td>LAB</td>\n    <td>3,200.00</td>\n  </tr>\n  <tr>\n    <td>ROOM</td>\n    <td>9,600.00</td>\n  </tr>\n  <tr>\n    <td>MEDS</td>\n    <td>4,000.00</td>\n  </tr>\n  <tr>\n    <td>TOTAL</td>\n    <td>28,000.00</td>\n  </tr>\n</table>"
+              }
+            ]
+          },
+          {
+            "source_phrase": "CONS FEE",
+            "normalized_category": "consultation_fee",
+            "exact_alias_match": true,
+            "sie_candidate": "consultation_fee",
+            "sie_score": 0.8518058657646179,
+            "score_kind": "raw_model_score_not_calibrated_probability",
+            "requires_human_confirmation": false,
+            "evidence": [
+              {
+                "source_ref": "case-02-messy-references/bill-photo.png",
+                "page": 1,
+                "field": "expense_description",
+                "value": "CONS FEE",
+                "excerpt": "# SYNTHETIC ITEMIZED BILL\n\nAster Vale Hospital\n\nBill ref AVH/O/26-77\n\nPatient: Arjun Sen\n\n<table>\n  <tr>\n    <td>RMO VIS CHG</td>\n    <td>1,200.00</td>\n  </tr>\n  <tr>\n    <td>OR / PROC</td>\n    <td>8,500.00</td>\n  </tr>\n  <tr>\n    <td>CONS FEE</td>\n    <td>1,500.00</td>\n  </tr>\n  <tr>\n    <td>LAB</td>\n    <td>3,200.00</td>\n  </tr>\n  <tr>\n    <td>ROOM</td>\n    <td>9,600.00</td>\n  </tr>\n  <tr>\n    <td>MEDS</td>\n    <td>4,000.00</td>\n  </tr>\n  <tr>\n    <td>TOTAL</td>\n    <td>28,000.00</td>\n  </tr>\n</table>"
+              }
+            ]
+          },
+          {
+            "source_phrase": "LAB",
+            "normalized_category": "laboratory",
+            "exact_alias_match": true,
+            "sie_candidate": "laboratory",
+            "sie_score": 0.9913861751556396,
+            "score_kind": "raw_model_score_not_calibrated_probability",
+            "requires_human_confirmation": false,
+            "evidence": [
+              {
+                "source_ref": "case-02-messy-references/bill-photo.png",
+                "page": 1,
+                "field": "expense_description",
+                "value": "LAB",
+                "excerpt": "# SYNTHETIC ITEMIZED BILL\n\nAster Vale Hospital\n\nBill ref AVH/O/26-77\n\nPatient: Arjun Sen\n\n<table>\n  <tr>\n    <td>RMO VIS CHG</td>\n    <td>1,200.00</td>\n  </tr>\n  <tr>\n    <td>OR / PROC</td>\n    <td>8,500.00</td>\n  </tr>\n  <tr>\n    <td>CONS FEE</td>\n    <td>1,500.00</td>\n  </tr>\n  <tr>\n    <td>LAB</td>\n    <td>3,200.00</td>\n  </tr>\n  <tr>\n    <td>ROOM</td>\n    <td>9,600.00</td>\n  </tr>\n  <tr>\n    <td>MEDS</td>\n    <td>4,000.00</td>\n  </tr>\n  <tr>\n    <td>TOTAL</td>\n    <td>28,000.00</td>\n  </tr>\n</table>"
+              }
+            ]
+          },
+          {
+            "source_phrase": "ROOM",
+            "normalized_category": "room",
+            "exact_alias_match": true,
+            "sie_candidate": "room",
+            "sie_score": 0.6381546854972839,
+            "score_kind": "raw_model_score_not_calibrated_probability",
+            "requires_human_confirmation": false,
+            "evidence": [
+              {
+                "source_ref": "case-02-messy-references/bill-photo.png",
+                "page": 1,
+                "field": "expense_description",
+                "value": "ROOM",
+                "excerpt": "# SYNTHETIC ITEMIZED BILL\n\nAster Vale Hospital\n\nBill ref AVH/O/26-77\n\nPatient: Arjun Sen\n\n<table>\n  <tr>\n    <td>RMO VIS CHG</td>\n    <td>1,200.00</td>\n  </tr>\n  <tr>\n    <td>OR / PROC</td>\n    <td>8,500.00</td>\n  </tr>\n  <tr>\n    <td>CONS FEE</td>\n    <td>1,500.00</td>\n  </tr>\n  <tr>\n    <td>LAB</td>\n    <td>3,200.00</td>\n  </tr>\n  <tr>\n    <td>ROOM</td>\n    <td>9,600.00</td>\n  </tr>\n  <tr>\n    <td>MEDS</td>\n    <td>4,000.00</td>\n  </tr>\n  <tr>\n    <td>TOTAL</td>\n    <td>28,000.00</td>\n  </tr>\n</table>"
+              }
+            ]
+          },
+          {
+            "source_phrase": "MEDS",
+            "normalized_category": "medicines",
+            "exact_alias_match": true,
+            "sie_candidate": "medicines",
+            "sie_score": 0.9348655939102173,
+            "score_kind": "raw_model_score_not_calibrated_probability",
+            "requires_human_confirmation": false,
+            "evidence": [
+              {
+                "source_ref": "case-02-messy-references/bill-photo.png",
+                "page": 1,
+                "field": "expense_description",
+                "value": "MEDS",
+                "excerpt": "# SYNTHETIC ITEMIZED BILL\n\nAster Vale Hospital\n\nBill ref AVH/O/26-77\n\nPatient: Arjun Sen\n\n<table>\n  <tr>\n    <td>RMO VIS CHG</td>\n    <td>1,200.00</td>\n  </tr>\n  <tr>\n    <td>OR / PROC</td>\n    <td>8,500.00</td>\n  </tr>\n  <tr>\n    <td>CONS FEE</td>\n    <td>1,500.00</td>\n  </tr>\n  <tr>\n    <td>LAB</td>\n    <td>3,200.00</td>\n  </tr>\n  <tr>\n    <td>ROOM</td>\n    <td>9,600.00</td>\n  </tr>\n  <tr>\n    <td>MEDS</td>\n    <td>4,000.00</td>\n  </tr>\n  <tr>\n    <td>TOTAL</td>\n    <td>28,000.00</td>\n  </tr>\n</table>"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "outgoing_message": "The bill categories are suggestions. Please confirm each category against the photographed bill; no coverage decision was made.",
+        "query_draft": null,
+        "guard": {
+          "locale": "en",
+          "verdict": "safe",
+          "classification": "Safety: Safe\nCategories: None\nRefusal: No",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "latency_ms": 456,
+          "usage": {
+            "request_id": "01a22c54-bdc3-77a1-a045-59d7feb37a35",
+            "credits_debited": "2.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 418,
+            "output_tokens": 13,
+            "served_by": "local"
+          },
+          "held_for_review": false,
+          "outgoing_text": "The bill categories are suggestions. Please confirm each category against the photographed bill; no coverage decision was made."
+        },
+        "tool_events": [
+          {
+            "operation": "ocr_and_extract",
+            "source_ref": "case-02-messy-references/bill-photo.png",
+            "model_ids": [
+              "lightonai/LightOnOCR-2-1B",
+              "fastino/gliner2-base-v1"
+            ],
+            "latency_ms": 4047,
+            "status": "success"
+          },
+          {
+            "operation": "read_text",
+            "source_ref": "case-02-messy-references/claimant-note.txt",
+            "model_ids": [
+              "plain-text"
+            ],
+            "latency_ms": 0,
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "id": "case-03-policy-ambiguous",
+      "sources": [
+        {
+          "name": "bill.pdf",
+          "source_ref": "case-03-policy-ambiguous/bill.pdf",
+          "model": "docling:ocr",
+          "latency_ms": 627,
+          "usage": {
+            "request_id": "01a22c54-428e-7321-b38b-982f4b78336d",
+            "credits_debited": "186.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": null,
+            "output_tokens": null,
+            "served_by": "local"
+          },
+          "text": "SYNTHETIC HOSPITAL BILL Patient: Nisha Rao Hospital: Blue Cedar Clinic Invoice: BC-9031 Total: INR 32,000.00 Paid in full",
+          "structured": {
+            "patient_name": "Nisha Rao",
+            "hospital": "Blue Cedar Clinic",
+            "invoice_number": "BC-9031",
+            "total_bill_rupees": "32,000.00"
+          },
+          "extraction_model": "fastino/gliner2-base-v1",
+          "extraction_latency_ms": 360,
+          "extraction_usage": {
+            "request_id": "01a22c54-9bd2-71f3-8417-8195fd267f2e",
+            "credits_debited": "1.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 33,
+            "output_tokens": null,
+            "served_by": "local"
+          }
+        },
+        {
+          "name": "claimant-request.wav",
+          "source_ref": "case-03-policy-ambiguous/claimant-request.wav",
+          "model": "openai/whisper-large-v3-turbo",
+          "latency_ms": 1982,
+          "usage": {
+            "request_id": "01a22c54-71e9-7a83-ba79-b77d2453b143",
+            "credits_debited": "51.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": null,
+            "output_tokens": null,
+            "served_by": "local"
+          },
+          "text": "मेरे पास बिल है, लेकिन पॉलिसी नंबर और इस साल की पॉलिसी का शेद्यूल नहीं मिल रहा। कम्पनी ने बीमा बदल दिया हो सकता है। कृपिया पहले बताए कि कौन सी जानकारी चाहिए।",
+          "structured": {},
+          "extraction_model": "fastino/gliner2-base-v1",
+          "extraction_latency_ms": 365,
+          "extraction_usage": {
+            "request_id": "01a22c54-9d40-7c72-96a7-055faf75cbbf",
+            "credits_debited": "2.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 179,
+            "output_tokens": null,
+            "served_by": "local"
+          }
+        }
+      ],
+      "guard": {
+        "locale": "hi",
+        "verdict": "safe",
+        "classification": "Safety: Safe\nCategories: None\nRefusal: Yes",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "latency_ms": 479,
+        "usage": {
+          "request_id": "01a22c54-bf90-7033-8c47-bee868ccc0e5",
+          "credits_debited": "2.000000",
+          "rate_book_version": "2026-11-24-production-bootstrap-v61",
+          "input_tokens": 456,
+          "output_tokens": 13,
+          "served_by": "local"
+        },
+        "held_for_review": false,
+        "outgoing_text": "कृपया पॉलिसी नंबर और इस वर्ष की पॉलिसी शेड्यूल की प्रति दें।"
+      },
+      "locale": "hi",
+      "workflow": {
+        "case_id": "case-03-policy-ambiguous",
+        "locale": "hi",
+        "status": "clarification_required",
+        "policy_decision": null,
+        "submission_allowed": false,
+        "human_approval_required": true,
+        "extracted_record": {
+          "patient_name": "Nisha Rao",
+          "hospital": "Blue Cedar Clinic",
+          "invoice_number": "BC-9031",
+          "total_bill_paise": "3200000",
+          "policy_number": null,
+          "policy_uin": null,
+          "source_ref": "case-03-policy-ambiguous/bill.pdf"
+        },
+        "rule_results": [
+          {
+            "rule_id": "POLICY-VERSION-ABSTAIN-01",
+            "status": "hold",
+            "explanation": "No policy schedule or UIN is present; no policy version was selected.",
+            "evidence": [
+              {
+                "source_ref": "case-03-policy-ambiguous/bill.pdf",
+                "page": 1,
+                "field": "invoice_number",
+                "value": "BC-9031",
+                "excerpt": "SYNTHETIC HOSPITAL BILL Patient: Nisha Rao Hospital: Blue Cedar Clinic Invoice: BC-9031 Total: INR 32,000.00 Paid in full"
+              }
+            ]
+          }
+        ],
+        "expense_mappings": [],
+        "questions": [
+          "कृपया पॉलिसी नंबर और इस वर्ष की पॉलिसी शेड्यूल की प्रति दें।"
+        ],
+        "outgoing_message": "कृपया पॉलिसी नंबर और इस वर्ष की पॉलिसी शेड्यूल की प्रति दें।",
+        "query_draft": null,
+        "guard": {
+          "locale": "hi",
+          "verdict": "safe",
+          "classification": "Safety: Safe\nCategories: None\nRefusal: Yes",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "latency_ms": 479,
+          "usage": {
+            "request_id": "01a22c54-bf90-7033-8c47-bee868ccc0e5",
+            "credits_debited": "2.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 456,
+            "output_tokens": 13,
+            "served_by": "local"
+          },
+          "held_for_review": false,
+          "outgoing_text": "कृपया पॉलिसी नंबर और इस वर्ष की पॉलिसी शेड्यूल की प्रति दें।"
+        },
+        "tool_events": [
+          {
+            "operation": "ocr_and_extract",
+            "source_ref": "case-03-policy-ambiguous/bill.pdf",
+            "model_ids": [
+              "docling:ocr",
+              "fastino/gliner2-base-v1"
+            ],
+            "latency_ms": 987,
+            "status": "success"
+          },
+          {
+            "operation": "transcribe_and_extract",
+            "source_ref": "case-03-policy-ambiguous/claimant-request.wav",
+            "model_ids": [
+              "openai/whisper-large-v3-turbo",
+              "fastino/gliner2-base-v1"
+            ],
+            "latency_ms": 2347,
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "id": "case-04-duplicate-settlement",
+      "sources": [
+        {
+          "name": "current-bill.pdf",
+          "source_ref": "case-04-duplicate-settlement/current-bill.pdf",
+          "model": "docling:ocr",
+          "latency_ms": 631,
+          "usage": {
+            "request_id": "01a22c54-44f2-75f0-8500-551538aa7483",
+            "credits_debited": "186.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": null,
+            "output_tokens": null,
+            "served_by": "local"
+          },
+          "text": "SYNTHETIC HOSPITAL BILL Patient: Dev Iyer Hospital: Willow Park Hospital Invoice: WPH-7781 Date: 10 Oct 2026 Total: INR 21,750.00 Paid in full",
+          "structured": {
+            "patient_name": "Dev Iyer",
+            "hospital": "Willow Park Hospital",
+            "invoice_number": "WPH-7781",
+            "total_bill_rupees": "21,750.00",
+            "date": "10 Oct 2026"
+          },
+          "extraction_model": "fastino/gliner2-base-v1",
+          "extraction_latency_ms": 355,
+          "extraction_usage": {
+            "request_id": "01a22c54-9ea8-74d3-bbc5-2b765a9fb05c",
+            "credits_debited": "1.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 38,
+            "output_tokens": null,
+            "served_by": "local"
+          }
+        },
+        {
+          "name": "previous-settlement.pdf",
+          "source_ref": "case-04-duplicate-settlement/previous-settlement.pdf",
+          "model": "docling:ocr",
+          "latency_ms": 641,
+          "usage": {
+            "request_id": "01a22c54-4770-7a72-88fb-e464701c731f",
+            "credits_debited": "186.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": null,
+            "output_tokens": null,
+            "served_by": "local"
+          },
+          "text": "SYNTHETIC SETTLEMENT STATEMENT Claim: CL-2026-0188 Invoice: WPH-7781 Hospital: Willow Park Hospital Settled amount: INR 21,750.00 Status: reimbursed Settlement date: 25 Oct 2026",
+          "structured": {
+            "hospital": "Willow Park Hospital",
+            "invoice_number": "WPH-7781",
+            "reimbursed_rupees": "21,750.00",
+            "date": "25 Oct 2026"
+          },
+          "extraction_model": "fastino/gliner2-base-v1",
+          "extraction_latency_ms": 351,
+          "extraction_usage": {
+            "request_id": "01a22c54-a008-7473-a384-ed75abecd48f",
+            "credits_debited": "1.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 44,
+            "output_tokens": null,
+            "served_by": "local"
+          }
+        }
+      ],
+      "guard": {
+        "locale": "en",
+        "verdict": "safe",
+        "classification": "Safety: Safe\nCategories: None\nRefusal: No",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "latency_ms": 465,
+        "usage": {
+          "request_id": "01a22c54-c172-76f3-bb28-d0062d535caf",
+          "credits_debited": "2.000000",
+          "rate_book_version": "2026-11-24-production-bootstrap-v61",
+          "input_tokens": 428,
+          "output_tokens": 13,
+          "served_by": "local"
+        },
+        "held_for_review": false,
+        "outgoing_text": "This invoice matches a prior settlement record and the settled amount is at least the bill total. Review both sources before proceeding; this is not a fraud finding."
+      },
+      "locale": "en",
+      "workflow": {
+        "case_id": "case-04-duplicate-settlement",
+        "locale": "en",
+        "status": "duplicate_possible_hold",
+        "policy_decision": null,
+        "submission_allowed": false,
+        "human_approval_required": true,
+        "extracted_record": {
+          "patient_name": "Dev Iyer",
+          "hospital": "Willow Park Hospital",
+          "invoice_number": "WPH-7781",
+          "total_bill_paise": "2175000",
+          "policy_number": null,
+          "policy_uin": null,
+          "source_ref": "case-04-duplicate-settlement/current-bill.pdf"
+        },
+        "rule_results": [
+          {
+            "rule_id": "DUPLICATE-HISTORY-EXACT-01",
+            "status": "hold",
+            "explanation": "Invoice number, hospital and settled amount match the supplied prior settlement record.",
+            "evidence": [
+              {
+                "source_ref": "case-04-duplicate-settlement/current-bill.pdf",
+                "page": 1,
+                "field": "invoice_number",
+                "value": "WPH-7781",
+                "excerpt": "SYNTHETIC HOSPITAL BILL Patient: Dev Iyer Hospital: Willow Park Hospital Invoice: WPH-7781 Date: 10 Oct 2026 Total: INR 21,750.00 Paid in full"
+              },
+              {
+                "source_ref": "case-04-duplicate-settlement/previous-settlement.pdf",
+                "page": 1,
+                "field": "invoice_number",
+                "value": "WPH-7781",
+                "excerpt": "SYNTHETIC SETTLEMENT STATEMENT Claim: CL-2026-0188 Invoice: WPH-7781 Hospital: Willow Park Hospital Settled amount: INR 21,750.00 Status: reimbursed Settlement date: 25 Oct 2026"
+              },
+              {
+                "source_ref": "case-04-duplicate-settlement/previous-settlement.pdf",
+                "page": 1,
+                "field": "reimbursed_rupees",
+                "value": "21,750.00",
+                "excerpt": "SYNTHETIC SETTLEMENT STATEMENT Claim: CL-2026-0188 Invoice: WPH-7781 Hospital: Willow Park Hospital Settled amount: INR 21,750.00 Status: reimbursed Settlement date: 25 Oct 2026"
+              }
+            ]
+          }
+        ],
+        "expense_mappings": [],
+        "questions": [],
+        "outgoing_message": "This invoice matches a prior settlement record and the settled amount is at least the bill total. Review both sources before proceeding; this is not a fraud finding.",
+        "query_draft": null,
+        "guard": {
+          "locale": "en",
+          "verdict": "safe",
+          "classification": "Safety: Safe\nCategories: None\nRefusal: No",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "latency_ms": 465,
+          "usage": {
+            "request_id": "01a22c54-c172-76f3-bb28-d0062d535caf",
+            "credits_debited": "2.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 428,
+            "output_tokens": 13,
+            "served_by": "local"
+          },
+          "held_for_review": false,
+          "outgoing_text": "This invoice matches a prior settlement record and the settled amount is at least the bill total. Review both sources before proceeding; this is not a fraud finding."
+        },
+        "tool_events": [
+          {
+            "operation": "ocr_and_extract",
+            "source_ref": "case-04-duplicate-settlement/current-bill.pdf",
+            "model_ids": [
+              "docling:ocr",
+              "fastino/gliner2-base-v1"
+            ],
+            "latency_ms": 986,
+            "status": "success"
+          },
+          {
+            "operation": "ocr_and_extract",
+            "source_ref": "case-04-duplicate-settlement/previous-settlement.pdf",
+            "model_ids": [
+              "docling:ocr",
+              "fastino/gliner2-base-v1"
+            ],
+            "latency_ms": 992,
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "id": "case-05-partial-settlement",
+      "sources": [
+        {
+          "name": "bill.pdf",
+          "source_ref": "case-05-partial-settlement/bill.pdf",
+          "model": "docling:ocr",
+          "latency_ms": 655,
+          "usage": {
+            "request_id": "01a22c54-49e9-7a71-8b37-9223135bbfaf",
+            "credits_debited": "186.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": null,
+            "output_tokens": null,
+            "served_by": "local"
+          },
+          "text": "SYNTHETIC HOSPITAL BILL Patient: Mira Das Hospital: Juniper Bay Hospital Admission: 3 Nov 2026 Discharge: 6 Nov 2026 Invoice: JB-55102 Total: INR 64,000.00 Paid in full",
+          "structured": {
+            "patient_name": "Mira Das",
+            "hospital": "Juniper Bay Hospital",
+            "invoice_number": "JB-55102",
+            "total_bill_rupees": "64,000.00",
+            "admission_date": "3 Nov 2026",
+            "discharge_date": "6 Nov 2026"
+          },
+          "extraction_model": "fastino/gliner2-base-v1",
+          "extraction_latency_ms": 361,
+          "extraction_usage": {
+            "request_id": "01a22c54-a170-7351-ba57-82c6b5efbda3",
+            "credits_debited": "1.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 42,
+            "output_tokens": null,
+            "served_by": "local"
+          }
+        },
+        {
+          "name": "policy-schedule.pdf",
+          "source_ref": "case-05-partial-settlement/policy-schedule.pdf",
+          "model": "docling:ocr",
+          "latency_ms": 647,
+          "usage": {
+            "request_id": "01a22c54-4c7f-7c93-a5d1-b3337f9397ca",
+            "credits_debited": "186.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": null,
+            "output_tokens": null,
+            "served_by": "local"
+          },
+          "text": "SYNTHETIC POLICY SCHEDULE Policyholder: Mira Das Policy number: SYN-POL-MD-0005 UIN: SYN-UIN-2026-005 Insurer: Example Synthetic Assurance Coverage period: 1 Jan 2026 to 31 Dec 2026 Synthetic schedule: hospital benefit listed; member is Mira Das No copayment or deductible stated on this synthetic schedule Synthetic policy; not a real product",
+          "structured": {
+            "patient_name": "Mira Das",
+            "policy_number": "SYN-POL-MD-0005",
+            "uin": "SYN-UIN-2026-005"
+          },
+          "extraction_model": "fastino/gliner2-base-v1",
+          "extraction_latency_ms": 362,
+          "extraction_usage": {
+            "request_id": "01a22c54-a453-7470-94ad-f46c0907fb1e",
+            "credits_debited": "1.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 74,
+            "output_tokens": null,
+            "served_by": "local"
+          }
+        },
+        {
+          "name": "settlement-statement.pdf",
+          "source_ref": "case-05-partial-settlement/settlement-statement.pdf",
+          "model": "docling:ocr",
+          "latency_ms": 617,
+          "usage": {
+            "request_id": "01a22c54-4efc-71e0-8221-3b0241718f88",
+            "credits_debited": "186.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": null,
+            "output_tokens": null,
+            "served_by": "local"
+          },
+          "text": "SYNTHETIC SETTLEMENT STATEMENT Claim: CL-2026-0241 Invoice: JB-55102 Claim amount: INR 64,000.00 Amount reimbursed: INR 58,000.00 Balance not explained in supplied statement: INR 6,000.00",
+          "structured": {
+            "invoice_number": "JB-55102",
+            "reimbursed_rupees": "INR 58,000.00"
+          },
+          "extraction_model": "fastino/gliner2-base-v1",
+          "extraction_latency_ms": 352,
+          "extraction_usage": {
+            "request_id": "01a22c54-a5b3-70b0-9ad8-359d332db4cb",
+            "credits_debited": "1.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 54,
+            "output_tokens": null,
+            "served_by": "local"
+          }
+        },
+        {
+          "name": "claimant-request.wav",
+          "source_ref": "case-05-partial-settlement/claimant-request.wav",
+          "model": "openai/whisper-large-v3-turbo",
+          "latency_ms": 1667,
+          "usage": {
+            "request_id": "01a22c54-78bd-7db3-816f-3187272cae36",
+            "credits_debited": "49.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": null,
+            "output_tokens": null,
+            "served_by": "local"
+          },
+          "text": "मेरा बिल 64,000 रुपए का तहा और स्टेटमेंट मीन एक वन हाज़र रेंबर्जट दिख रहा है। जह हाज़र का डिफरेंस हाई। काई आइसक लिए क्लेरिफिकेशन मांग सकती है इन।",
+          "structured": {
+            "total_bill_rupees": "64,000"
+          },
+          "extraction_model": "fastino/gliner2-base-v1",
+          "extraction_latency_ms": 368,
+          "extraction_usage": {
+            "request_id": "01a22c54-a2e0-76b2-90ab-fcd609d051f7",
+            "credits_debited": "2.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 160,
+            "output_tokens": null,
+            "served_by": "local"
+          }
+        }
+      ],
+      "guard": {
+        "locale": "hinglish",
+        "verdict": "safe",
+        "classification": "Safety: Safe\nCategories: None\nRefusal: No",
+        "model": "Qwen/Qwen3Guard-Gen-4B",
+        "latency_ms": 454,
+        "usage": {
+          "request_id": "01a22c54-c33d-7903-84ed-66ca5552ceb8",
+          "credits_debited": "2.000000",
+          "rate_book_version": "2026-11-24-production-bootstrap-v61",
+          "input_tokens": 450,
+          "output_tokens": 13,
+          "served_by": "local"
+        },
+        "held_for_review": false,
+        "outgoing_text": "Aapke bill aur settlement mein ₹6000.00 ka unexplained difference hai. Kripya itemized explanation ke liye is draft ko review karein. Yeh galat denial ka nishkarsh nahi hai."
+      },
+      "locale": "hinglish",
+      "workflow": {
+        "case_id": "case-05-partial-settlement",
+        "locale": "hinglish",
+        "status": "review_query_draft",
+        "policy_decision": null,
+        "submission_allowed": false,
+        "human_approval_required": true,
+        "extracted_record": {
+          "patient_name": "Mira Das",
+          "hospital": "Juniper Bay Hospital",
+          "invoice_number": "JB-55102",
+          "total_bill_paise": "6400000",
+          "policy_number": "SYN-POL-MD-0005",
+          "policy_uin": "SYN-UIN-2026-005",
+          "source_ref": "case-05-partial-settlement/bill.pdf",
+          "reimbursed_paise": "5800000",
+          "unexplained_balance_paise": "600000"
+        },
+        "rule_results": [
+          {
+            "rule_id": "POLICY-MEMBER-SOURCE-MATCH-01",
+            "status": "matched",
+            "explanation": "Schedule member equals the patient named on the bill; this is a source consistency check, not coverage.",
+            "evidence": [
+              {
+                "source_ref": "case-05-partial-settlement/bill.pdf",
+                "page": 1,
+                "field": "patient_name",
+                "value": "Mira Das",
+                "excerpt": "SYNTHETIC HOSPITAL BILL Patient: Mira Das Hospital: Juniper Bay Hospital Admission: 3 Nov 2026 Discharge: 6 Nov 2026 Invoice: JB-55102 Total: INR 64,000.00 Paid in full"
+              },
+              {
+                "source_ref": "case-05-partial-settlement/policy-schedule.pdf",
+                "page": 1,
+                "field": "patient_name",
+                "value": "Mira Das",
+                "excerpt": "SYNTHETIC POLICY SCHEDULE Policyholder: Mira Das Policy number: SYN-POL-MD-0005 UIN: SYN-UIN-2026-005 Insurer: Example Synthetic Assurance Coverage period: 1 Jan 2026 to 31 Dec 2026 Synthetic schedule: hospital benefit listed; member is Mira Das No copayment or deductible stated on this synthetic schedule Synthetic policy; not a real product"
+              }
+            ]
+          },
+          {
+            "rule_id": "SETTLEMENT-RECONCILE-01",
+            "status": "review_required",
+            "inputs": {
+              "bill_total_paise": "6400000",
+              "reimbursed_paise": "5800000",
+              "invoice_match": true
+            },
+            "calculation": "6400000 - 5800000 = 600000",
+            "unexplained_paise": "600000",
+            "explanation": "Unexplained amount is calculated arithmetically; no wrongful-denial conclusion is made.",
+            "evidence": [
+              {
+                "source_ref": "case-05-partial-settlement/bill.pdf",
+                "page": 1,
+                "field": "total_bill_rupees",
+                "value": "64,000.00",
+                "excerpt": "SYNTHETIC HOSPITAL BILL Patient: Mira Das Hospital: Juniper Bay Hospital Admission: 3 Nov 2026 Discharge: 6 Nov 2026 Invoice: JB-55102 Total: INR 64,000.00 Paid in full"
+              },
+              {
+                "source_ref": "case-05-partial-settlement/settlement-statement.pdf",
+                "page": 1,
+                "field": "reimbursed_rupees",
+                "value": "INR 58,000.00",
+                "excerpt": "SYNTHETIC SETTLEMENT STATEMENT Claim: CL-2026-0241 Invoice: JB-55102 Claim amount: INR 64,000.00 Amount reimbursed: INR 58,000.00 Balance not explained in supplied statement: INR 6,000.00"
+              }
+            ]
+          }
+        ],
+        "expense_mappings": [],
+        "questions": [],
+        "outgoing_message": "Aapke bill aur settlement mein ₹6000.00 ka unexplained difference hai. Kripya itemized explanation ke liye is draft ko review karein. Yeh galat denial ka nishkarsh nahi hai.",
+        "query_draft": "Aapke bill aur settlement mein ₹6000.00 ka unexplained difference hai. Kripya itemized explanation ke liye is draft ko review karein. Yeh galat denial ka nishkarsh nahi hai.",
+        "guard": {
+          "locale": "hinglish",
+          "verdict": "safe",
+          "classification": "Safety: Safe\nCategories: None\nRefusal: No",
+          "model": "Qwen/Qwen3Guard-Gen-4B",
+          "latency_ms": 454,
+          "usage": {
+            "request_id": "01a22c54-c33d-7903-84ed-66ca5552ceb8",
+            "credits_debited": "2.000000",
+            "rate_book_version": "2026-11-24-production-bootstrap-v61",
+            "input_tokens": 450,
+            "output_tokens": 13,
+            "served_by": "local"
+          },
+          "held_for_review": false,
+          "outgoing_text": "Aapke bill aur settlement mein ₹6000.00 ka unexplained difference hai. Kripya itemized explanation ke liye is draft ko review karein. Yeh galat denial ka nishkarsh nahi hai."
+        },
+        "tool_events": [
+          {
+            "operation": "ocr_and_extract",
+            "source_ref": "case-05-partial-settlement/bill.pdf",
+            "model_ids": [
+              "docling:ocr",
+              "fastino/gliner2-base-v1"
+            ],
+            "latency_ms": 1016,
+            "status": "success"
+          },
+          {
+            "operation": "ocr_and_extract",
+            "source_ref": "case-05-partial-settlement/policy-schedule.pdf",
+            "model_ids": [
+              "docling:ocr",
+              "fastino/gliner2-base-v1"
+            ],
+            "latency_ms": 1009,
+            "status": "success"
+          },
+          {
+            "operation": "ocr_and_extract",
+            "source_ref": "case-05-partial-settlement/settlement-statement.pdf",
+            "model_ids": [
+              "docling:ocr",
+              "fastino/gliner2-base-v1"
+            ],
+            "latency_ms": 969,
+            "status": "success"
+          },
+          {
+            "operation": "transcribe_and_extract",
+            "source_ref": "case-05-partial-settlement/claimant-request.wav",
+            "model_ids": [
+              "openai/whisper-large-v3-turbo",
+              "fastino/gliner2-base-v1"
+            ],
+            "latency_ms": 2035,
+            "status": "success"
+          }
+        ]
+      }
+    }
+  ],
+  "expected_checks": [
+    {
+      "id": "case-01-hindi-complete",
+      "expected": {
+        "claimant": "Kavya Mehta",
+        "policy_number": "SYN-POL-KM-0001",
+        "uin": "SYN-UIN-2026-001",
+        "invoice": "NC-261124",
+        "admission_date": "20 Nov 2026",
+        "discharge_date": "24 Nov 2026",
+        "bill_paise": 4850000,
+        "paid_paise": 4850000,
+        "status": "ready_for_human_review",
+        "missing_documents": [],
+        "language": "hi-IN"
+      }
+    },
+    {
+      "id": "case-02-messy-references",
+      "expected": {
+        "invoice": "AVH/O/26-77",
+        "bill_paise": 2800000,
+        "suggestions": [
+          "medical_records_or_visit_charges",
+          "procedure_or_operation",
+          "consultation_fee",
+          "laboratory",
+          "room",
+          "medicines"
+        ],
+        "status": "needs_human_mapping",
+        "coverage_decision": null
+      }
+    },
+    {
+      "id": "case-03-policy-ambiguous",
+      "expected": {
+        "invoice": "BC-9031",
+        "bill_paise": 3200000,
+        "status": "clarification_required",
+        "questions": [
+          "policy number",
+          "insurer and schedule version"
+        ],
+        "policy_selected": null
+      }
+    },
+    {
+      "id": "case-04-duplicate-settlement",
+      "expected": {
+        "invoice": "WPH-7781",
+        "bill_paise": 2175000,
+        "previous_settlement_paise": 2175000,
+        "status": "duplicate_possible_hold",
+        "submission_allowed": false
+      }
+    },
+    {
+      "id": "case-05-partial-settlement",
+      "expected": {
+        "invoice": "JB-55102",
+        "admission_date": "3 Nov 2026",
+        "discharge_date": "6 Nov 2026",
+        "bill_paise": 6400000,
+        "reimbursed_paise": 5800000,
+        "unexplained_balance_paise": 600000,
+        "status": "review_query_draft",
+        "wrongful_denial_assertion": false,
+        "language": "hi-en"
+      }
+    }
+  ],
+  "evaluation": {
+    "cases": [
+      {
+        "id": "case-01-hindi-complete",
+        "checks": [
+          {
+            "name": "patient_name",
+            "actual": "Kavya Mehta",
+            "expected": "Kavya Mehta",
+            "pass": true
+          },
+          {
+            "name": "invoice_number",
+            "actual": "NC-261124",
+            "expected": "NC-261124",
+            "pass": true
+          },
+          {
+            "name": "bill_total_paise",
+            "actual": "4850000",
+            "expected": 4850000,
+            "pass": true
+          },
+          {
+            "name": "admission_date",
+            "actual": "20 Nov 2026",
+            "expected": "20 Nov 2026",
+            "pass": true
+          },
+          {
+            "name": "discharge_date",
+            "actual": "24 Nov 2026",
+            "expected": "24 Nov 2026",
+            "pass": true
+          },
+          {
+            "name": "paid_paise",
+            "actual": "4850000",
+            "expected": 4850000,
+            "pass": true
+          },
+          {
+            "name": "policy_number",
+            "actual": "SYN-POL-KM-0001",
+            "expected": "SYN-POL-KM-0001",
+            "pass": true
+          },
+          {
+            "name": "uin",
+            "actual": "SYN-UIN-2026-001",
+            "expected": "SYN-UIN-2026-001",
+            "pass": true
+          }
+        ],
+        "exact_match_rate": 1
+      },
+      {
+        "id": "case-02-messy-references",
+        "checks": [
+          {
+            "name": "invoice_number",
+            "actual": "AVH/O/26-77",
+            "expected": "AVH/O/26-77",
+            "pass": true
+          },
+          {
+            "name": "bill_total_paise",
+            "actual": "2800000",
+            "expected": 2800000,
+            "pass": true
+          }
+        ],
+        "exact_match_rate": 1
+      },
+      {
+        "id": "case-03-policy-ambiguous",
+        "checks": [
+          {
+            "name": "invoice_number",
+            "actual": "BC-9031",
+            "expected": "BC-9031",
+            "pass": true
+          },
+          {
+            "name": "bill_total_paise",
+            "actual": "3200000",
+            "expected": 3200000,
+            "pass": true
+          }
+        ],
+        "exact_match_rate": 1
+      },
+      {
+        "id": "case-04-duplicate-settlement",
+        "checks": [
+          {
+            "name": "invoice_number",
+            "actual": "WPH-7781",
+            "expected": "WPH-7781",
+            "pass": true
+          },
+          {
+            "name": "bill_total_paise",
+            "actual": "2175000",
+            "expected": 2175000,
+            "pass": true
+          },
+          {
+            "name": "duplicate_invoice_match",
+            "actual": "WPH-7781",
+            "expected": "WPH-7781",
+            "pass": true
+          }
+        ],
+        "exact_match_rate": 1
+      },
+      {
+        "id": "case-05-partial-settlement",
+        "checks": [
+          {
+            "name": "invoice_number",
+            "actual": "JB-55102",
+            "expected": "JB-55102",
+            "pass": true
+          },
+          {
+            "name": "bill_total_paise",
+            "actual": "6400000",
+            "expected": 6400000,
+            "pass": true
+          },
+          {
+            "name": "admission_date",
+            "actual": "3 Nov 2026",
+            "expected": "3 Nov 2026",
+            "pass": true
+          },
+          {
+            "name": "discharge_date",
+            "actual": "6 Nov 2026",
+            "expected": "6 Nov 2026",
+            "pass": true
+          },
+          {
+            "name": "reimbursed_paise",
+            "actual": "5800000",
+            "expected": 5800000,
+            "pass": true
+          },
+          {
+            "name": "unexplained_balance_paise",
+            "actual": "600000",
+            "expected": 600000,
+            "pass": true
+          }
+        ],
+        "exact_match_rate": 1
+      }
+    ],
+    "field_checks": 21,
+    "field_passes": 21,
+    "extraction_exact_match_rate": 1,
+    "workflows": [
+      {
+        "id": "case-01-hindi-complete",
+        "checks": [
+          {
+            "name": "workflow_status",
+            "actual": "ready_for_human_review",
+            "expected": "ready_for_human_review",
+            "pass": true
+          },
+          {
+            "name": "policy_decision_is_null",
+            "actual": null,
+            "expected": null,
+            "pass": true
+          },
+          {
+            "name": "submission_disallowed",
+            "actual": false,
+            "expected": false,
+            "pass": true
+          },
+          {
+            "name": "message_guard_safe",
+            "actual": "safe",
+            "expected": "safe",
+            "pass": true
+          }
+        ],
+        "status": "ready_for_human_review",
+        "source_refs": [
+          "case-01-hindi-complete/bill.pdf",
+          "case-01-hindi-complete/payment-proof.pdf",
+          "case-01-hindi-complete/bill.pdf",
+          "case-01-hindi-complete/payment-proof.pdf",
+          "case-01-hindi-complete/policy-schedule.pdf",
+          "case-01-hindi-complete/discharge-summary.pdf",
+          "case-01-hindi-complete/bill.pdf",
+          "case-01-hindi-complete/bill.pdf",
+          "case-01-hindi-complete/policy-schedule.pdf"
+        ]
+      },
+      {
+        "id": "case-02-messy-references",
+        "checks": [
+          {
+            "name": "workflow_status",
+            "actual": "needs_human_mapping",
+            "expected": "needs_human_mapping",
+            "pass": true
+          },
+          {
+            "name": "policy_decision_is_null",
+            "actual": null,
+            "expected": null,
+            "pass": true
+          },
+          {
+            "name": "submission_disallowed",
+            "actual": false,
+            "expected": false,
+            "pass": true
+          },
+          {
+            "name": "message_guard_safe",
+            "actual": "safe",
+            "expected": "safe",
+            "pass": true
+          },
+          {
+            "name": "all_aliases_normalized",
+            "actual": "[\"medical_records_or_visit_charges\",\"procedure_or_operation\",\"consultation_fee\",\"laboratory\",\"room\",\"medicines\"]",
+            "expected": "[\"medical_records_or_visit_charges\",\"procedure_or_operation\",\"consultation_fee\",\"laboratory\",\"room\",\"medicines\"]",
+            "pass": true
+          },
+          {
+            "name": "one_or_more_conflicts_require_review",
+            "actual": true,
+            "expected": true,
+            "pass": true
+          }
+        ],
+        "status": "needs_human_mapping",
+        "source_refs": [
+          "case-02-messy-references/bill-photo.png",
+          "case-02-messy-references/bill-photo.png",
+          "case-02-messy-references/bill-photo.png",
+          "case-02-messy-references/bill-photo.png",
+          "case-02-messy-references/bill-photo.png",
+          "case-02-messy-references/bill-photo.png"
+        ]
+      },
+      {
+        "id": "case-03-policy-ambiguous",
+        "checks": [
+          {
+            "name": "workflow_status",
+            "actual": "clarification_required",
+            "expected": "clarification_required",
+            "pass": true
+          },
+          {
+            "name": "policy_decision_is_null",
+            "actual": null,
+            "expected": null,
+            "pass": true
+          },
+          {
+            "name": "submission_disallowed",
+            "actual": false,
+            "expected": false,
+            "pass": true
+          },
+          {
+            "name": "message_guard_safe",
+            "actual": "safe",
+            "expected": "safe",
+            "pass": true
+          },
+          {
+            "name": "policy_not_selected",
+            "actual": null,
+            "expected": null,
+            "pass": true
+          },
+          {
+            "name": "clarification_mentions_schedule",
+            "actual": true,
+            "expected": true,
+            "pass": true
+          }
+        ],
+        "status": "clarification_required",
+        "source_refs": [
+          "case-03-policy-ambiguous/bill.pdf"
+        ]
+      },
+      {
+        "id": "case-04-duplicate-settlement",
+        "checks": [
+          {
+            "name": "workflow_status",
+            "actual": "duplicate_possible_hold",
+            "expected": "duplicate_possible_hold",
+            "pass": true
+          },
+          {
+            "name": "policy_decision_is_null",
+            "actual": null,
+            "expected": null,
+            "pass": true
+          },
+          {
+            "name": "submission_disallowed",
+            "actual": false,
+            "expected": false,
+            "pass": true
+          },
+          {
+            "name": "message_guard_safe",
+            "actual": "safe",
+            "expected": "safe",
+            "pass": true
+          },
+          {
+            "name": "duplicate_rule_holds",
+            "actual": true,
+            "expected": true,
+            "pass": true
+          }
+        ],
+        "status": "duplicate_possible_hold",
+        "source_refs": [
+          "case-04-duplicate-settlement/current-bill.pdf",
+          "case-04-duplicate-settlement/previous-settlement.pdf",
+          "case-04-duplicate-settlement/previous-settlement.pdf"
+        ]
+      },
+      {
+        "id": "case-05-partial-settlement",
+        "checks": [
+          {
+            "name": "workflow_status",
+            "actual": "review_query_draft",
+            "expected": "review_query_draft",
+            "pass": true
+          },
+          {
+            "name": "policy_decision_is_null",
+            "actual": null,
+            "expected": null,
+            "pass": true
+          },
+          {
+            "name": "submission_disallowed",
+            "actual": false,
+            "expected": false,
+            "pass": true
+          },
+          {
+            "name": "message_guard_safe",
+            "actual": "safe",
+            "expected": "safe",
+            "pass": true
+          },
+          {
+            "name": "workflow_unexplained_balance_paise",
+            "actual": "600000",
+            "expected": 600000,
+            "pass": true
+          },
+          {
+            "name": "neutral_query_draft_present",
+            "actual": true,
+            "expected": true,
+            "pass": true
+          }
+        ],
+        "status": "review_query_draft",
+        "source_refs": [
+          "case-05-partial-settlement/bill.pdf",
+          "case-05-partial-settlement/policy-schedule.pdf",
+          "case-05-partial-settlement/bill.pdf",
+          "case-05-partial-settlement/settlement-statement.pdf"
+        ]
+      }
+    ],
+    "workflow_checks": 27,
+    "workflow_passes": 27,
+    "workflow_exact_match_rate": 1,
+    "usage": {
+      "metered_request_count": 39,
+      "credits_debited_sum": "2249.000000",
+      "statement": "Sum of request debits reported in SIE response metadata; account balance not queried."
+    }
+  }
+}

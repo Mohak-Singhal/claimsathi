@@ -6,6 +6,7 @@ const root = path.resolve(__dirname, "..");
 const specDir = path.join(root, ".relay/specs/2026-11-30-claimsathi");
 const required = [
   "intent.md",
+  "recon.md",
   "landscape.md",
   "spec.md",
   "plan.md",
@@ -58,11 +59,15 @@ for (const phrase of [
   "6.01 crore",
   "M1 LOCAL DEMONSTRATION",
   "LAUNCH PLAN",
+  "Kiri 0.3.0 beta built and smoke-tested on host port 3000",
+  "Hosted SIE tests ran on synthetic files",
 ])
   assert(
     text.stdout.includes(phrase),
     `pitch PDF is missing readable text: ${phrase}`,
   );
+assert(!text.stdout.includes("Current build has no SIE inference"), "pitch PDF contains outdated SIE status");
+assert(!text.stdout.includes("Docker image smoke remains blocked"), "pitch PDF contains outdated Docker status");
 for (const file of [
   "README.md",
   "docker-compose.yml",
@@ -73,6 +78,27 @@ for (const file of [
     fs.existsSync(path.join(root, file)),
     `missing M1 deliverable: ${file}`,
   );
+const demoScript = fs.readFileSync(
+  path.join(root, "outputs/ClaimSathi-3-minute-demo.md"),
+  "utf8",
+);
+const spokenText = demoScript.split("## Setup")[0];
+const spokenWords = spokenText.match(/[\p{L}\p{N}₹$]+(?:[’'-][\p{L}\p{N}]+)*/gu) || [];
+assert(spokenWords.length <= 450, `demo script is too long for three minutes: ${spokenWords.length} words`);
+const trackedFiles = spawnSync("git", ["ls-files", "-co", "--exclude-standard", "-z"], {
+  cwd: root,
+  encoding: "utf8",
+});
+assert(trackedFiles.status === 0, "could not enumerate repository files for secret scan");
+const possibleSecret = /sk-sie-[A-Za-z0-9]{24,}/;
+for (const relative of trackedFiles.stdout.split("\0").filter(Boolean)) {
+  if (relative === ".env" || relative.startsWith("work/") || relative.startsWith("tmp/")) continue;
+  const file = path.join(root, relative);
+  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) continue;
+  const contents = fs.readFileSync(file);
+  if (contents.includes(0)) continue;
+  assert(!possibleSecret.test(contents.toString("utf8")), `possible Superlinked API key found in ${relative}`);
+}
 console.log(
-  `deliverable verification passed: ${required.length} spec files, ${p0.length} P0 mappings, 5 readable PDF pages`,
+  `deliverable verification passed: ${required.length} spec files, ${p0.length} P0 mappings, ${spokenWords.length}-word demo, 5 readable PDF pages, no committed Superlinked key pattern`,
 );

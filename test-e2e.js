@@ -7,6 +7,8 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const net = require("node:net");
+const { PDFDocument } = require("pdf-lib");
+const { prepareInsurerClaimForm } = require("./insurer-form");
 let proc, base, temp;
 async function freePort() {
   const s = net.createServer();
@@ -66,6 +68,18 @@ test("new cases persist and unsupported cases ask questions instead of guessing"
   });
   assert.equal(blocked.res.status, 409);
 });
+test("SIE status is explicit and local demo does not silently send files", async () => {
+  const status = await request("/api/sie/status");
+  assert.equal(status.body.configured, false);
+  assert.equal(status.body.ready, false);
+  const { body: c } = await request("/api/claims", { method: "POST", body: "{}" });
+  const noConsent = await request(`/api/claims/${c.id}/sie-analyze`, {
+    method: "POST",
+    body: JSON.stringify({ processing_consent: false }),
+  });
+  assert.equal(noConsent.res.status, 422);
+  assert.equal(noConsent.body.error.code, "PROCESSING_CONSENT_REQUIRED");
+});
 test("uploads validate type and signature", async () => {
   const { body: c } = await request("/api/claims", {
     method: "POST",
@@ -103,6 +117,9 @@ test("complete synthetic case can be explicitly approved and exported", async ()
   assert.equal(res.status, 201);
   assert.equal(c.status, "READY_FOR_REVIEW");
   assert.equal(c.documents.length, 4);
+  assert.equal(c.policy_checks.length, 2);
+  assert.ok(c.policy_checks.every((check) => check.status === "supported"));
+  assert.ok(c.policy_checks.every((check) => check.evidence_refs[0].document_id));
   const approval = await request(`/api/claims/${c.id}/approval`, {
     method: "POST",
     body: JSON.stringify({ confirmed: true }),
@@ -112,6 +129,141 @@ test("complete synthetic case can be explicitly approved and exported", async ()
   assert.equal(pack.body.status, "PACKAGE_EXPORTED");
   assert.ok(pack.body.audit.some((e) => e.action === "user_approved"));
   assert.ok(pack.body.audit.some((e) => e.action === "package_exported"));
+});
+
+test("policy date or member mismatches hold for clarification without deciding coverage", async () => {
+  const { body: c } = await request("/api/demo", { method: "POST", body: "{}" });
+  const saved = await request(`/api/claims/${c.id}/answers`, {
+    method: "POST",
+    body: JSON.stringify({
+      policy_start_date: "2026-12-01",
+      insured_person_name: "Asha Kumar",
+    }),
+  });
+  assert.equal(saved.res.status, 200);
+  const processed = await request(`/api/claims/${c.id}/process`, {
+    method: "POST",
+    body: "{}",
+  });
+  assert.equal(processed.body.status, "NEEDS_CLARIFICATION");
+  assert.ok(processed.body.questions.some((question) => question.field === "HDFC-OS-POLICY-PERIOD-01"));
+  assert.ok(processed.body.questions.some((question) => question.field === "HDFC-OS-INSURED-MEMBER-01"));
+  assert.ok(processed.body.policy_checks.every((check) => check.status === "hold"));
+  assert.doesNotMatch(JSON.stringify(processed.body.policy_checks), /eligible|ineligible|denied/i);
+});
+
+test("uploaded claim form template does not trigger scan extraction hold", async () => {
+  const { body: c } = await request("/api/demo", { method: "POST", body: "{}" });
+  const form = await PDFDocument.create();
+  form.addPage();
+  const bytes = Buffer.from(await form.save());
+  const upload = await request(`/api/claims/${c.id}/documents`, {
+    method: "POST",
+    body: JSON.stringify({
+      name: "synthetic-form-template.pdf",
+      mime_type: "application/pdf",
+      kind: "claim_form",
+      data_base64: bytes.toString("base64"),
+    }),
+  });
+  assert.equal(upload.res.status, 201);
+  const processed = await request(`/api/claims/${c.id}/process`, {
+    method: "POST",
+    body: "{}",
+  });
+  assert.equal(processed.body.status, "READY_FOR_REVIEW");
+  assert.ok(!processed.body.questions.some((question) => question.field === "review_extracted_fields"));
+});
+
+test("matched HDFC ERGO form stays blocked until approval and then requires user-uploaded source", async () => {
+  const { res, body: c } = await request("/api/demo", {
+    method: "POST",
+    body: "{}",
+  });
+  assert.equal(res.status, 201);
+  assert.equal(c.confirmed.uin, "HDFHLIP25041V062425");
+  const early = await request(`/api/claims/${c.id}/insurer-form`);
+  assert.equal(early.res.status, 409);
+  assert.equal(early.body.error.code, "APPROVAL_REQUIRED");
+  await request(`/api/claims/${c.id}/approval`, {
+    method: "POST",
+    body: JSON.stringify({ confirmed: true }),
+  });
+  await request(`/api/claims/${c.id}/package`);
+  const response = await request(`/api/claims/${c.id}/insurer-form`);
+  assert.equal(response.res.status, 422);
+  assert.equal(response.body.error.code, "FORM_SOURCE_REQUIRED");
+});
+
+test("insurer form is withheld when the selected UIN has no verified form version", async () => {
+  const { body: c } = await request("/api/demo", {
+    method: "POST",
+    body: "{}",
+  });
+  const schedule = c.documents.find((doc) => doc.kind === "policy_schedule");
+  await request(`/api/claims/${c.id}/answers`, {
+    method: "POST",
+    body: JSON.stringify({ uin: "HDFHLIP26058V082526" }),
+  });
+  const processed = await request(`/api/claims/${c.id}/process`, { method: "POST", body: "{}" });
+  assert.equal(processed.body.status, "NEEDS_CLARIFICATION");
+  assert.ok(processed.body.questions.some((q) => q.field === "policy_uin_conflict"));
+  const approval = await request(`/api/claims/${c.id}/approval`, {
+    method: "POST",
+    body: JSON.stringify({ confirmed: true }),
+  });
+  assert.equal(approval.res.status, 409);
+  const response = await request(`/api/claims/${c.id}/insurer-form`);
+  assert.equal(response.res.status, 409);
+  assert.equal(response.body.error.code, "APPROVAL_REQUIRED");
+  assert.ok(schedule);
+});
+
+test("form generator rejects a newer UIN even if an approved record is forced", async () => {
+  await assert.rejects(prepareInsurerClaimForm({
+    status: "USER_APPROVED",
+    approved_at: "2026-11-30T00:00:00.000Z",
+    confirmed: { uin: "HDFHLIP26058V082526" },
+    documents: [{ id: "policy", kind: "policy_schedule", text_content: "UIN HDFHLIP26058V082526" }],
+  }), { code: "FORM_VERSION_MISMATCH" });
+});
+
+test("form export requires the exact uploaded source and leaves non-English values blank", async () => {
+  const { PROFILE } = require("./insurer-form");
+  const source = await PDFDocument.create();
+  for (let i = 0; i < 11; i++) source.addPage();
+  const sourceBytes = Buffer.from(await source.save());
+  const sourceHash = require("node:crypto").createHash("sha256").update(sourceBytes).digest("hex");
+  const profile = { ...PROFILE, sourceSha256: sourceHash, sourceUrl: "https://test.invalid/form.pdf" };
+  const claim = {
+    status: "USER_APPROVED",
+    approved_at: "2026-11-30T00:00:00.000Z",
+    confirmed: { patient_name: "रवि कुमार", policy_number: "SYNTHETIC-001", uin: "HDFHLIP25041V062425" },
+    documents: [
+      { id: "synthetic-policy", kind: "policy_schedule", text_content: "Synthetic reference UIN HDFHLIP25041V062425" },
+      { id: "uploaded-form", kind: "claim_form", mime_type: "application/pdf", sha256: sourceHash },
+    ],
+  };
+  const result = await prepareInsurerClaimForm(claim, sourceBytes, profile);
+  assert.ok(!result.fields.some((field) => field.key === "patient_name"));
+  assert.ok(result.unfilled_fields.some((field) => field.key === "patient_name"));
+  const output = await PDFDocument.load(result.bytes);
+  assert.equal(output.getPageCount(), 11);
+  await assert.rejects(prepareInsurerClaimForm(claim, Buffer.from("not the PDF"), profile), { code: "FORM_SOURCE_HASH_MISMATCH" });
+});
+
+test("insurer form is withheld when source policy wording conflicts with its selected UIN", async () => {
+  const { body: c } = await request("/api/demo", { method: "POST", body: "{}" });
+  await request(`/api/claims/${c.id}/approval`, {
+    method: "POST",
+    body: JSON.stringify({ confirmed: true }),
+  });
+  const { body: approved } = await request(`/api/claims/${c.id}`);
+  const schedule = approved.documents.find((doc) => doc.kind === "policy_schedule");
+  schedule.text_content = "Synthetic policy reference UIN HDFHLIP26058V082526";
+  await assert.rejects(prepareInsurerClaimForm(approved), {
+    code: "POLICY_SCHEDULE_UIN_CONFLICT",
+  });
 });
 test("case records and document files remain separated by case id", async () => {
   const a = await request("/api/claims", {
@@ -178,4 +330,44 @@ test("financial inputs reject excess precision and approval is immutable and ide
     exported.body.audit.filter((e) => e.action === "package_exported").length,
     1,
   );
+});
+
+test("settlement reconciliation uses paise and leaves unexplained differences for review", async () => {
+  const { body: c } = await request("/api/claims", { method: "POST", body: "{}" });
+  const uploaded = await request(`/api/claims/${c.id}/documents`, {
+    method: "POST",
+    body: JSON.stringify({
+      name: "settlement.txt", mime_type: "text/plain", kind: "other",
+      data_base64: Buffer.from("Synthetic settlement statement").toString("base64"),
+    }),
+  });
+  assert.equal(uploaded.res.status, 201);
+  const r = await request(`/api/claims/${c.id}/reconcile`, {
+    method: "POST",
+    body: JSON.stringify({ bill_total_rupees: "64000.00", reimbursed_rupees: "58000.00", bill_source_document_id: uploaded.body.id, settlement_source_document_id: uploaded.body.id }),
+  });
+  assert.equal(r.res.status, 200);
+  assert.equal(r.body.difference_paise, "600000");
+  assert.equal(r.body.unexplained_paise, "600000");
+  assert.equal(r.body.status, "review_required");
+  assert.equal(r.body.evidence.length, 2);
+  assert.match(r.body.suggested_query, /INR 6000\.00 difference/);
+  const documented = await request(`/api/claims/${c.id}/reconcile`, {
+    method: "POST",
+    body: JSON.stringify({ bill_total_rupees: "64000", reimbursed_rupees: "58000", bill_source_document_id: uploaded.body.id, settlement_source_document_id: uploaded.body.id, supported_deductions: [{ amount_rupees: "6000", source_document_id: uploaded.body.id, label: "Synthetic documented adjustment" }] }),
+  });
+  assert.equal(documented.body.unexplained_paise, "0");
+  assert.equal(documented.body.status, "reconciled");
+  assert.equal(documented.body.suggested_query, null);
+  assert.match(r.body.conclusion, /no fault or wrongful denial is inferred/);
+  const invalid = await request(`/api/claims/${c.id}/reconcile`, {
+    method: "POST",
+    body: JSON.stringify({ bill_total_rupees: "64000.001", reimbursed_rupees: "58000" }),
+  });
+  assert.equal(invalid.res.status, 422);
+  const unsupported = await request(`/api/claims/${c.id}/reconcile`, {
+    method: "POST",
+    body: JSON.stringify({ bill_total_rupees: "64000", reimbursed_rupees: "58000", supported_deductions: [{ amount_rupees: "1000", source_document_id: "not-a-document" }] }),
+  });
+  assert.equal(unsupported.res.status, 422);
 });

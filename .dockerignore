@@ -1,0 +1,14 @@
+.git
+.gitignore
+.env
+.env.*
+node_modules
+work
+tmp
+data
+assets
+outputs
+.relay
+GATES.md
+README.md
+*.log

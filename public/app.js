@@ -11,13 +11,21 @@ const state = {
   startedAt: 0,
   timer: null,
   toastTimer: null,
+  sieStatus: { configured: false, ready: false },
 };
+const HDFC_LEGACY_FORM_UIN = "HDFHLIP25041V062425";
+const HDFC_FORM_URL = "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/claim-forms/myoptima-secure---cf-58675432702.pdf";
+const HDFC_FORM_SHA256 = "59ea31d360652b468c0a06cfdc86902c64398cf0c58aad7828c6625cbba13cef";
 const kinds = [
   ["hospital_bill", "▤", "Hospital bill", "Final bill & breakdown"],
   ["payment_receipt", "₹", "Payment receipt", "Proof of payment"],
   ["discharge_summary", "＋", "Discharge summary", "Hospital discharge note"],
   ["policy_schedule", "▧", "Policy schedule", "Policy number & UIN"],
   ["claim_form", "☷", "Claim form", "Insurer form, if available"],
+  ["settlement_statement", "≋", "Settlement statement", "Insurer reimbursement details"],
+  ["prior_settlement", "↺", "Prior claim history", "Previously settled invoices"],
+  ["insurer_query", "?", "Insurer query", "Request for more information"],
+  ["prescription", "✚", "Prescription", "Supporting medical paperwork"],
   ["other", "＋", "Something else", "Query letter, prescription…"],
 ];
 const statusText = {
@@ -192,7 +200,61 @@ function renderCase() {
     if (input && document.activeElement !== input) input.value = value || "";
   }
   renderDocuments();
+  renderSIEControls();
   renderReview();
+}
+function renderSIEControls() {
+  $("#runtime-badge").innerHTML = `<i></i> ${state.sieStatus.configured ? (state.sieStatus.ready ? "SIE connected" : "SIE unavailable") : "Local demo"}`;
+  $("#case-mode").textContent = state.sieStatus.configured ? (state.sieStatus.ready ? "SIE CONNECTED" : "SIE UNAVAILABLE") : "LOCAL DEMO";
+  $("#privacy-heading").textContent = state.sieStatus.configured ? "Files stay local until consent" : "Your documents stay here";
+  $("#privacy-copy").textContent = state.sieStatus.configured ? "SIE processing is optional and consent-gated" : "Local demo · files stored on this device";
+  $("#aside-safety-text").textContent = state.sieStatus.configured
+    ? "Files stay on this device unless you choose SIE processing. Check the service location before sharing real patient information."
+    : "Your documents stay on this device in local demo mode. Don’t use real patient information in this public demonstration.";
+  $("#privacy-dialog-copy").textContent = state.sieStatus.configured
+    ? "Files stay in the app’s local data folder unless you check consent and run SIE processing. Confirm whether your configured SIE endpoint is self-hosted or remote before sharing patient data. The demo does not interpret coverage or submit claims."
+    : "In this local demo, files stay in the app’s local data folder. Scanned files are not processed, coverage is not interpreted, and claims are not submitted or sent to an insurer.";
+  const box = $("#sie-controls");
+  box.classList.toggle("hidden", !state.sieStatus.configured);
+  if (!state.sieStatus.configured) return;
+  $("#sie-status-copy").textContent = state.sieStatus.ready
+    ? "Connected to the configured SIE inference service. Files are sent only after you check consent and run extraction."
+    : "SIE is configured but unavailable. Documents stay unprocessed until it is ready.";
+  $("#sie-analyze").disabled = !state.sieStatus.ready || !$("#sie-consent").checked || !state.claim?.documents?.length || Boolean(state.claim?.approved_at);
+  const extracted = (state.claim?.documents || []).filter((d) => d.extraction);
+  const results = $("#sie-results");
+  if (extracted.length) {
+    const workflow = state.claim.workflow_preview;
+    const preview = workflow ? `<section class="workflow-preview"><strong>Evidence review preview · ${esc(workflow.status)}</strong><p>${esc(workflow.outgoing_message || "Message held for safety review.")}</p>${(workflow.rule_results || []).map((r) => `<article><strong>${esc(r.rule_id)} · ${esc(r.status)}</strong><p>${esc(r.explanation)}</p><small>${(r.evidence || []).map((e) => `${esc(e.source_ref.slice(0, 8))} · page ${esc(e.page)}`).join("; ")}</small></article>`).join("")}${(workflow.expense_mappings || []).map((m) => `<article><strong>${esc(m.source_phrase)} → ${esc(m.normalized_category || "needs confirmation")}</strong><p>Semantic candidate: ${esc(m.sie_candidate || "unavailable")} · raw score ${esc(m.sie_score ?? "not available")}</p></article>`).join("")}<small>Not a coverage decision. Confirm every value and category against the original source.</small></section>` : "";
+    results.innerHTML = `<p><strong>Model suggestions — verify against the original files.</strong></p>${preview}${extracted.map((d) => `<article><strong>${esc(d.kind.replaceAll("_", " "))} · source ${esc(d.id.slice(0, 8))}</strong><p>${esc(d.extraction.text || "No readable text returned; check the original document.")}</p><p>${esc(JSON.stringify(d.extraction.structured || {}))}</p><small>${esc(d.extraction.model)} + ${esc(d.extraction.extraction_model)} · ${d.extraction.latency_ms + d.extraction.extraction_latency_ms} ms</small></article>`).join("")}`;
+    results.classList.remove("hidden");
+  } else results.classList.add("hidden");
+}
+async function runSIEAnalysis() {
+  const consent = $("#sie-consent");
+  if (!consent.checked) return toast("Review and check the SIE processing consent first.", true);
+  const button = $("#sie-analyze");
+  button.disabled = true;
+  button.textContent = "Processing documents…";
+  $("#sie-results").classList.add("hidden");
+  try {
+    const result = await api(`/claims/${state.claim.id}/sie-analyze`, {
+      method: "POST",
+      body: JSON.stringify({ processing_consent: true }),
+    });
+    const rows = result.documents.map((d) => `<article><strong>${esc(d.kind.replaceAll("_", " "))} · source ${esc(d.document_id.slice(0, 8))}</strong><p>${esc(d.text || "No readable text returned; check the original document.")}</p><p>${esc(JSON.stringify(d.structured || {}))}</p><small>${d.models.map(esc).join(" · ")} · ${d.latency_ms} ms</small></article>`).join("");
+    $("#sie-results").innerHTML = `<p><strong>Model suggestions — verify against the original files.</strong></p>${rows || "<p>No supported files to process.</p>"}`;
+    $("#sie-results").classList.remove("hidden");
+    state.claim = await api(`/claims/${state.claim.id}`);
+    renderCase();
+    consent.checked = false;
+    renderSIEControls();
+  } catch (e) {
+    toast(e.message, true);
+  } finally {
+    button.textContent = "Extract with SIE";
+    renderSIEControls();
+  }
 }
 function renderReview() {
   const c = state.claim;
@@ -207,16 +269,41 @@ function renderReview() {
   ].includes(c.status);
   panel.classList.toggle("hidden", !hasReview);
   if (!hasReview) return;
+  const docs = c.documents || [];
+  const options = (selected) => `<option value="">Select uploaded source</option>${docs.map((d) => `<option value="${esc(d.id)}" ${selected === d.id ? "selected" : ""}>${esc(d.name)} · ${esc(d.id.slice(0, 8))}</option>`).join("")}`;
+  const billSource = c.reconciliation?.evidence?.find((e) => e.role === "bill_total")?.document_id || docs.find((d) => d.kind === "hospital_bill")?.id || "";
+  const settlementSource = c.reconciliation?.evidence?.find((e) => e.role === "settlement_statement")?.document_id || docs.find((d) => d.kind === "other")?.id || "";
+  $("#settlement-bill-source").innerHTML = options(billSource);
+  $("#settlement-paid-source").innerHTML = options(settlementSource);
+  if (document.activeElement !== $("#settlement-bill")) $("#settlement-bill").value = c.reconciliation ? (Number(c.reconciliation.bill_total_paise) / 100).toFixed(2) : (c.confirmed?.total_bill_rupees || "");
+  if (document.activeElement !== $("#settlement-paid")) $("#settlement-paid").value = c.reconciliation ? (Number(c.reconciliation.reimbursed_paise) / 100).toFixed(2) : "";
+  const settlement = $("#settlement-result");
+  if (c.reconciliation) {
+    const value = Number(c.reconciliation.unexplained_paise) / 100;
+    settlement.textContent = `${c.reconciliation.status === "reconciled" ? "Amounts reconcile." : `Unexplained difference: ₹${value.toFixed(2)}.`} ${c.reconciliation.conclusion}${c.reconciliation.suggested_query ? ` Suggested question for your review: “${c.reconciliation.suggested_query}”` : ""}`;
+    settlement.classList.remove("hidden");
+  } else settlement.classList.add("hidden");
   const questions = c.questions || [];
   $("#questions-box").innerHTML = questions.length
     ? `<div class="question-list"><h3>To keep this accurate, please check:</h3><ul>${questions.map((q) => `<li>${esc(q.question)}</li>`).join("")}</ul></div>`
     : "";
-  $("#findings-box").innerHTML = (c.findings || [])
+  const findings = (c.findings || [])
     .map(
       (f) =>
         `<div class="finding-card"><h3>${f.status === "hold" ? "Manual review needed" : "Document check"}</h3><p>${esc(f.summary)}<br><span>${f.evidence.length} uploaded source(s) linked · page references need claimant review</span></p></div>`,
     )
     .join("");
+  const policyChecks = (c.policy_checks || []).map((check) => {
+    const ref = check.evidence_refs?.[0];
+    const sourceLink = ref?.source_url?.startsWith("https://customer-portal-assets.hdfcergo.com/")
+      ? ` · <a href="${esc(ref.source_url)}" target="_blank" rel="noopener noreferrer">official policy wording §${esc(ref.clause)} (PDF p. ${esc((ref.policy_pages || [ref.page]).join("–"))})</a>`
+      : "";
+    const scheduleRef = ref?.document_id
+      ? ` · schedule source ${esc(ref.document_id.slice(0, 8))}`
+      : "";
+    return `<div class="finding-card"><h3>Policy check · ${esc(check.status || check.action)}</h3><p>${esc(check.summary)}<br><span>${esc(check.rule_id)}${sourceLink}${scheduleRef}</span></p></div>`;
+  }).join("");
+  $("#findings-box").innerHTML = `${findings}${policyChecks ? `<section aria-label="Preliminary policy checks"><h3>Preliminary policy checks</h3><p>These compare claimant-confirmed details with a versioned policy profile. They do not decide coverage or eligibility.</p>${policyChecks}</section>` : ""}`;
   $("#approve-check").checked = false;
   $("#approve-btn").disabled = c.status !== "READY_FOR_REVIEW";
   $("#export-links").classList.toggle(
@@ -224,6 +311,19 @@ function renderReview() {
     !["USER_APPROVED", "PACKAGE_EXPORTED"].includes(c.status),
   );
   if (["USER_APPROVED", "PACKAGE_EXPORTED"].includes(c.status)) showExports();
+}
+async function reconcileSettlement() {
+  if (!state.claim) return;
+  const button = $("#settlement-check");
+  button.disabled = true;
+  try {
+    state.claim.reconciliation = await api(`/claims/${state.claim.id}/reconcile`, {
+      method: "POST",
+      body: JSON.stringify({ bill_total_rupees: $("#settlement-bill").value, reimbursed_rupees: $("#settlement-paid").value, bill_source_document_id: $("#settlement-bill-source").value, settlement_source_document_id: $("#settlement-paid-source").value }),
+    });
+    renderCase();
+  } catch (e) { toast(e.message, true); }
+  finally { button.disabled = false; }
 }
 function collectFields() {
   const data = { intake_text: $("#story-input").value.trim() };
@@ -305,7 +405,7 @@ async function processClaim() {
     await saveFields();
     state.claim = await api(`/claims/${state.claim.id}/process`, {
       method: "POST",
-      body: "{}",
+      body: JSON.stringify({ processing_consent: state.sieStatus.configured && $("#sie-consent").checked }),
     });
     renderCase();
     await refreshClaims();
@@ -315,7 +415,7 @@ async function processClaim() {
     toast(e.message, true);
   }
 }
-function speakSummary() {
+async function speakSummary() {
   if (!("speechSynthesis" in window) || !state.claim) return;
   const c = state.claim;
   let text;
@@ -329,6 +429,26 @@ function speakSummary() {
       c.status === "READY_FOR_REVIEW"
         ? "Your documents are ready for your review. This is not a coverage decision."
         : "Some information or documents are still needed. Please check the list.";
+  if (state.sieStatus.configured) {
+    if (!$("#sie-consent").checked) {
+      toast("Check SIE consent before requesting a guarded spoken summary.");
+      return;
+    }
+    try {
+      const guard = await api(`/claims/${c.id}/sie-guard`, {
+        method: "POST",
+        body: JSON.stringify({ text, processing_consent: true }),
+      });
+      if (!guard.allowed || !guard.message) {
+        toast("The spoken summary is held for human review.", true);
+        return;
+      }
+      text = guard.message;
+    } catch (e) {
+      toast(`Summary held: ${e.message}`, true);
+      return;
+    }
+  }
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = c.locale === "hi" ? "hi-IN" : "en-IN";
   window.speechSynthesis.cancel();
@@ -475,6 +595,7 @@ function packageJSON() {
       }),
     ),
     findings: c.findings,
+    policy_checks: c.policy_checks || [],
     questions: c.questions,
     disclaimer:
       "Preparation support only. No insurer decision or guarantee. External submission was not performed.",
@@ -483,18 +604,41 @@ function packageJSON() {
 }
 function evidenceMarkdown() {
   const c = state.claim;
-  return `# ClaimSathi supporting-document index\n\nClaim: ${c.id}\nStatus: ${c.status}\nPrepared: ${new Date().toISOString()}\n\n## Documents\n${c.documents.map((d) => `- ${d.name} — ${d.kind.replaceAll("_", " ")}; SHA-256 ${d.sha256}; source ID ${d.id}. Review page references on the original document.`).join("\n") || "- No documents attached."}\n\n## Findings\n${c.findings.map((f) => `- ${f.summary}`).join("\n") || "- No findings."}\n\n## Missing / clarification\n${c.questions.map((q) => `- ${q.question}`).join("\n") || "- None recorded."}\n\nThis is not an insurer-approved claim decision. Confirm all facts and policy terms before submission. No signature or professional certification was generated.`;
+  const policy = (c.policy_checks || []).map((r) => {
+    const ref = r.evidence_refs?.[0];
+    return `- ${r.rule_id} (${r.status}): ${r.summary}${ref?.source_url ? ` Source: ${ref.source_url} (${ref.clause}, policy PDF p. ${(ref.policy_pages || [ref.page]).join("–")}; SHA-256 ${ref.source_sha256}).` : ""}${ref?.document_id ? ` Uploaded schedule source ID: ${ref.document_id}.` : ""}`;
+  }).join("\n") || "- No reviewed policy checks for this case.";
+  return `# ClaimSathi supporting-document index\n\nClaim: ${c.id}\nStatus: ${c.status}\nPrepared: ${new Date().toISOString()}\n\n## Documents\n${c.documents.map((d) => `- ${d.name} — ${d.kind.replaceAll("_", " ")}; SHA-256 ${d.sha256}; source ID ${d.id}. Review page references on the original document.`).join("\n") || "- No documents attached."}\n\n## Findings\n${c.findings.map((f) => `- ${f.summary}`).join("\n") || "- No findings."}\n\n## Preliminary policy checks\n${policy}\n\nThese checks compare claimant-confirmed details against a versioned policy profile. They do not determine coverage, eligibility, or claim outcome.\n\n## Missing / clarification\n${c.questions.map((q) => `- ${q.question}`).join("\n") || "- None recorded."}\n\nThis is not an insurer-approved claim decision. Confirm all facts and policy terms before submission. No signature or professional certification was generated.`;
 }
 function printableHTML() {
   const c = state.claim;
   const field = (label, val) =>
     `<tr><th>${esc(label)}</th><td>${esc(val || "Not provided")}</td></tr>`;
-  return `<!doctype html><html><head><meta charset="utf-8"><title>ClaimSathi claim preparation sheet</title><style>body{font:14px Arial,sans-serif;max-width:760px;margin:35px auto;color:#17312e}h1{font-size:22px}p{line-height:1.5}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #ccd8d2;padding:9px;text-align:left}th{width:35%;background:#f2f6f4}.note{background:#f2f6f4;padding:12px}@media print{button{display:none}}</style></head><body><h1>Health reimbursement claim — preparation sheet</h1><p>Claim reference: ${c.id}</p><p class="note"><b>Not an insurer decision:</b> This sheet is prepared for your review. Check your insurer's current form and policy. ClaimSathi has not submitted this claim and does not guarantee reimbursement.</p><table>${field("Patient name", c.confirmed.patient_name)}${field("Policy number", c.confirmed.policy_number)}${field("Policy UIN", c.confirmed.uin)}${field("Hospital", c.confirmed.hospital)}${field("Admission date", c.confirmed.admission_date)}${field("Discharge date", c.confirmed.discharge_date)}${field("Final bill total (₹)", c.confirmed.total_bill_rupees)}${field("Amount paid (₹)", c.confirmed.paid_rupees)}</table><h2>Documents attached</h2><ul>${c.documents.map((d) => `<li>${esc(d.name)} — ${esc(d.kind.replaceAll("_", " "))}</li>`).join("")}</ul><h2>Review notes</h2><ul>${c.findings.map((f) => `<li>${esc(f.summary)}</li>`).join("")}${c.questions.map((q) => `<li>Follow up: ${esc(q.question)}</li>`).join("")}</ul><p>Claimant signature: ____________________ &nbsp; Date: ______________</p><p>Hospital / medical certification fields have not been completed. This document is a preparation sheet and does not replace the insurer's official claim form.</p><button onclick="window.print()">Print / Save as PDF</button></body></html>`;
+  const policyChecks = (c.policy_checks || []).map((r) => {
+    const ref = r.evidence_refs?.[0];
+    const source = ref?.source_url ? ` <a href="${esc(ref.source_url)}">Official policy wording, ${esc(ref.clause)}, PDF p. ${esc((ref.policy_pages || [ref.page]).join("–"))}.</a>` : "";
+    return `<li><b>${esc(r.rule_id)} (${esc(r.status)}):</b> ${esc(r.summary)}${source}</li>`;
+  }).join("") || "<li>No reviewed policy checks for this case.</li>";
+  return `<!doctype html><html><head><meta charset="utf-8"><title>ClaimSathi claim preparation sheet</title><style>body{font:14px Arial,sans-serif;max-width:760px;margin:35px auto;color:#17312e}h1{font-size:22px}p{line-height:1.5}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #ccd8d2;padding:9px;text-align:left}th{width:35%;background:#f2f6f4}.note{background:#f2f6f4;padding:12px}@media print{button{display:none}}</style></head><body><h1>Health reimbursement claim — preparation sheet</h1><p>Claim reference: ${c.id}</p><p class="note"><b>Not an insurer decision:</b> This sheet is prepared for your review. Check your insurer's current form and policy. ClaimSathi has not submitted this claim and does not guarantee reimbursement.</p><table>${field("Patient name", c.confirmed.patient_name)}${field("Insured member", c.confirmed.insured_person_name)}${field("Policy number", c.confirmed.policy_number)}${field("Policy UIN", c.confirmed.uin)}${field("Policy start", c.confirmed.policy_start_date)}${field("Policy end", c.confirmed.policy_end_date)}${field("Hospital", c.confirmed.hospital)}${field("Admission date", c.confirmed.admission_date)}${field("Discharge date", c.confirmed.discharge_date)}${field("Final bill total (₹)", c.confirmed.total_bill_rupees)}${field("Amount paid (₹)", c.confirmed.paid_rupees)}</table><h2>Preliminary policy checks</h2><p>These claimant-confirmed date and name comparisons do not decide coverage, eligibility or claim outcome.</p><ul>${policyChecks}</ul><h2>Documents attached</h2><ul>${c.documents.map((d) => `<li>${esc(d.name)} — ${esc(d.kind.replaceAll("_", " "))}</li>`).join("")}</ul><h2>Review notes</h2><ul>${c.findings.map((f) => `<li>${esc(f.summary)}</li>`).join("")}${c.questions.map((q) => `<li>Follow up: ${esc(q.question)}</li>`).join("")}</ul><p>Claimant signature: ____________________ &nbsp; Date: ______________</p><p>Hospital / medical certification fields have not been completed. This document is a preparation sheet and does not replace the insurer's official claim form.</p><button onclick="window.print()">Print / Save as PDF</button></body></html>`;
+}
+function submissionInstructions() {
+  const c = state.claim;
+  const isHdfcLegacy = c?.confirmed?.uin?.toUpperCase() === HDFC_LEGACY_FORM_UIN;
+  const insurer = isHdfcLegacy ? "HDFC ERGO" : "your insurer shown on the policy schedule";
+  const links = isHdfcLegacy
+    ? `\n- Current reimbursement process: https://www.hdfcergo.com/claim/register-health-insurance-claim/reimbursement\n- Document checklist: https://www.hdfcergo.com/claim/register-health-insurance-claim/document-check-list\n- Version-matched legacy form: ${HDFC_FORM_URL}`
+    : "\n- Use the official website or contact details printed on the latest policy schedule to find the current reimbursement process and form.";
+  return `# ClaimSathi manual submission checklist\n\nClaim reference: ${c.id}\nPolicy UIN entered: ${c.confirmed?.uin || "unknown"}\n\nThis is a preparation guide only. ClaimSathi has not sent this package to an insurer, hospital, TPA or government portal. The insurer or authorized TPA decides the claim.\n\n## Before sending\n\n1. Compare every claimant-entered value with the original policy schedule, bills, receipts and discharge record. Correct errors and leave unknown facts blank until verified.\n2. Complete claimant-only fields and sign the insurer's form yourself. Ask the hospital to complete its own certification sections. ClaimSathi does not create signatures or medical certifications.\n3. Check the latest form version, filing method, document list and submission deadline with ${insurer}.${links}\n4. Include the original evidence and copies required by ${insurer}; retain a complete copy of the package.\n5. Submit only through an official channel you select, and keep the dated acknowledgement or reference number.\n\n## Review limits\n\nThe two current HDFC ERGO checks compare claimant-confirmed names and dates against a selected legacy policy profile. They do not confirm premium status, medical necessity, waiting periods, exclusions, limits, co-payment, deductibles, eligibility or reimbursement. Ask the insurer or a qualified advisor to review unresolved questions. No guarantee of payment is made.\n`;
 }
 function showExports() {
   const box = $("#export-links");
-  box.innerHTML =
-    '<a href="#" id="download-json">↓ Claim JSON</a><a href="#" id="download-index">↓ Evidence index</a><a href="#" id="download-form">↓ Printable claim sheet</a><span class="subhead">No insurer submission was made.</span>';
+  const matchedSource = state.claim?.documents?.some((doc) => doc.kind === "claim_form" && doc.sha256 === HDFC_FORM_SHA256);
+  const insurerForm = state.claim?.confirmed?.uin?.toUpperCase() === HDFC_LEGACY_FORM_UIN
+    ? matchedSource
+      ? `<a href="#" id="download-insurer-form">↓ HDFC ERGO official form draft · ${HDFC_LEGACY_FORM_UIN}</a><p class="form-draft-note">Created from the official PDF you attached. This form requires English block letters; unrepresentable values stay blank. Complete blank fields and required hospital sections and sign it yourself. Nothing is submitted by ClaimSathi.</p>`
+      : `<p class="form-draft-note">The official form was not attached before approval. ClaimSathi does not bundle this insurer PDF. For a new claim, download the <a href="${HDFC_FORM_URL}" target="_blank" rel="noopener noreferrer">official HDFC ERGO form</a>, attach it as “Claim form” before approval, and use the source-matched legacy UIN ${HDFC_LEGACY_FORM_UIN}. No form was submitted.</p>`
+    : '<p class="form-draft-note">No reviewed insurer form profile is available for this policy UIN. Use the generic preparation sheet and confirm the correct form with your insurer.</p>';
+  box.innerHTML = `<a href="#" id="download-json">↓ Claim JSON</a><a href="#" id="download-index">↓ Evidence index</a><a href="#" id="download-form">↓ Printable preparation sheet</a><a href="#" id="download-submission-guide">↓ Manual submission checklist</a>${insurerForm}<span class="subhead">No insurer submission was made.</span>`;
   $("#download-json").onclick = (e) => {
     e.preventDefault();
     dataDownload(
@@ -511,10 +655,40 @@ function showExports() {
       evidenceMarkdown(),
     );
   };
+  $("#download-submission-guide").onclick = (e) => {
+    e.preventDefault();
+    dataDownload("claimsathi-manual-submission-checklist.md", "text/markdown", submissionInstructions());
+  };
   $("#download-form").onclick = (e) => {
     e.preventDefault();
     dataDownload("claim-preparation-sheet.html", "text/html", printableHTML());
   };
+  const insurerLink = $("#download-insurer-form");
+  if (insurerLink) insurerLink.onclick = downloadInsurerForm;
+}
+async function downloadInsurerForm(event) {
+  event.preventDefault();
+  const response = await fetch(`/api/claims/${state.claim.id}/insurer-form`);
+  if (!response.ok) {
+    let result = {};
+    try { result = await response.json(); } catch {}
+    toast(result?.error?.message || "The insurer form could not be prepared.", true);
+    return;
+  }
+  const blob = await response.blob();
+  const unfilledKeys = response.headers.get("x-unfilled-field-keys");
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `claimsathi-hdfc-ergo-${state.claim.id.slice(0, 8)}-draft.pdf`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  state.claim = await api(`/claims/${state.claim.id}`);
+  toast(unfilledKeys
+    ? `Draft downloaded. Enter these values in English on the form: ${unfilledKeys.replaceAll("_", " ")}.`
+    : "Draft form downloaded. Review every field and complete required signatures.");
 }
 async function approve() {
   if (!$("#approve-check").checked) return;
@@ -547,6 +721,9 @@ function bind() {
   };
   $("#save-story").onclick = saveStory;
   $("#process-btn").onclick = processClaim;
+  $("#settlement-check").onclick = reconcileSettlement;
+  $("#sie-analyze").onclick = runSIEAnalysis;
+  $("#sie-consent").onchange = renderSIEControls;
   $("#add-docs").onclick = () => {
     state.pendingKind = "other";
     $("#file-input").click();
@@ -598,5 +775,11 @@ async function init() {
       true,
     );
   }
+  try {
+    state.sieStatus = await api("/sie/status");
+  } catch {
+    state.sieStatus = { configured: false, ready: false };
+  }
+  renderSIEControls();
 }
 document.addEventListener("DOMContentLoaded", init);

@@ -2,7 +2,7 @@ services:
   claimsathi:
     build: .
     ports:
-      - "3000:3000"
+      - "${CLAIMSATHI_HOST_PORT:-3000}:3000"
     volumes:
       - claimsathi_data:/app/data
     environment:
