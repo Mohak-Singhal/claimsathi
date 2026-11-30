@@ -124,9 +124,11 @@
     {
       "id": "HDFC-OS-FIN-COPAY-01",
       "title": "Co-payment percentage",
-      "clause": "A.1.1 Standard Definition 8 and relevant policy schedule",
+      "clause": "A.1.1 Standard Definition 8; D.1.24 Premium Tier",
       "printed_pages": [
-        3
+        3,
+        40,
+        41
       ],
       "scope": "Co-payment is a percentage of the admissible claim amount, not necessarily the full billed amount; a concrete rate cannot be inferred from wording alone.",
       "required_facts": [
@@ -135,17 +137,26 @@
           "source_kind": "policy_schedule"
         },
         {
-          "key": "review.admissible_expense_basis",
+          "key": "review.unadjudicated_claim_amount_basis",
           "source_kind": "hospital_bill"
         },
         {
           "key": "review.copay_applicability",
           "source_kind": "policy_schedule"
+        },
+        {
+          "key": "insured.residence_city",
+          "source_kinds": ["policy_schedule", "endorsement"]
+        },
+        {
+          "key": "hospital.treatment_city",
+          "source_kind": "hospital_bill"
         }
       ],
       "unknowns": [
-        "Applicable percentage and any option or geographic exception",
-        "Admissible amount and calculation ordering"
+        "Applicable percentage and any option or endorsement exception",
+        "Wording exception: no co-payment applies for a Tier 2 insured receiving treatment in Tier 1 (D.1.24); residence and treatment locations need verification",
+        "The bill amount is unadjudicated; applicable admissible base and calculation ordering are not established"
       ],
       "calculation_status": "not_implemented_requires_review"
     },
@@ -300,21 +311,25 @@
       "scope": "No exclusion is automatically applied based on a line-item label, diagnosis term, or model similarity alone.",
       "required_facts": [
         {
+          "key": "wording.applicable_exclusion_text",
+          "source_kind": "policy_wording"
+        },
+        {
+          "key": "schedule.personal_exclusions",
+          "source_kinds": ["policy_schedule", "endorsement"]
+        },
+        {
           "key": "review.medical_records",
           "source_kind": "discharge_summary"
         },
         {
-          "key": "review.applicable_exclusion_clause",
-          "source_kind": "policy_schedule"
-        },
-        {
           "key": "review.human_applicability_opinion",
-          "source_kind": "discharge_summary"
+          "source_kind": "qualified_review"
         }
       ],
       "unknowns": [
         "Full relevant wording and exceptions",
-        "Hospital diagnosis and clinical evidence",
+        "Hospital diagnosis and clinical evidence; the bill line is never the clinical evidence",
         "Benefit schedule and any endorsements"
       ],
       "calculation_status": "not_implemented_requires_review"

@@ -21,19 +21,21 @@ function assertRegistry() {
       (n) => !Number.isInteger(n) || n < 1 || n > profile.source_pages))
       throw new Error("FINANCIAL_RULE_SOURCE_REFERENCE_INVALID");
     if (!Array.isArray(rule.required_facts) || !rule.required_facts.length ||
-        rule.required_facts.some((f) => !f.key || !f.source_kind) ||
+        rule.required_facts.some((f) => !f.key || !(f.source_kind || f.source_kinds?.length)) ||
         rule.calculation_status !== "not_implemented_requires_review")
       throw new Error("FINANCIAL_RULE_INPUT_CONTRACT_INVALID");
   }
 }
 assertRegistry();
 
-function evidenceStatus(fact, claim, kind) {
+function evidenceStatus(fact, claim, kinds) {
   if (!fact || typeof fact !== "object" || Array.isArray(fact) ||
       fact.value == null || String(fact.value).trim() === "")
     return "missing";
+  const acceptedKinds = Array.isArray(kinds) ? kinds : [kinds];
+  if (acceptedKinds.includes("qualified_review")) return "qualified_review_not_recorded";
   const document = (claim?.documents || []).find((doc) =>
-    doc.id === fact.source_document_id && doc.kind === kind);
+    doc.id === fact.source_document_id && acceptedKinds.includes(doc.kind));
   if (!document || typeof document.sha256 !== "string" ||
       !/^[a-f0-9]{64}$/.test(document.sha256) ||
       fact.source_sha256 !== document.sha256)
@@ -61,8 +63,9 @@ function assessFinancialRuleReadiness(claim) {
   const facts = claim?.financial_context?.facts || {};
   const rules = registry.rules.map((rule) => {
     const inputs = rule.required_facts.map((f) => {
-      const state = evidenceStatus(Object.hasOwn(facts, f.key) ? facts[f.key] : null, claim, f.source_kind);
-      return { key: f.key, source_kind: f.source_kind, evidence_state: state };
+      const acceptedKinds = f.source_kinds || [f.source_kind];
+      const state = evidenceStatus(Object.hasOwn(facts, f.key) ? facts[f.key] : null, claim, acceptedKinds);
+      return { key: f.key, source_kinds: acceptedKinds.filter(Boolean), evidence_state: state };
     });
     const missing = inputs.filter((f) => f.evidence_state !== "source_reference_matched_not_content_verified");
     return {
