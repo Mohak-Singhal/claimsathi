@@ -171,3 +171,20 @@ test("hosted HTML th cells are untrusted OCR rows with source quotes", () => {
   assert.match(parsed.items[0].source.quote, /<th>/);
   assert.equal(parsed.reconciliation.status, "RECONCILED");
 });
+
+test("pixel dimension preflight reports rescan while never certifying high-resolution OCR accuracy", () => {
+  const { inspectImageQuality } = require("./document-intelligence");
+  const makePngHeader = (w, h) => {
+    const b = Buffer.alloc(24);
+    Buffer.from("89504e470d0a1a0a", "hex").copy(b);
+    b.writeUInt32BE(w, 16); b.writeUInt32BE(h, 20);
+    return b;
+  };
+  const low = inspectImageQuality(makePngHeader(260, 86), "image/png");
+  assert.equal(low.status, "RESCAN_REQUIRED");
+  assert.equal(low.width, 260); assert.equal(low.height, 86);
+  const high = inspectImageQuality(makePngHeader(1440, 440), "image/png");
+  assert.equal(high.status, "DIMENSION_SCREEN_PASSED");
+  assert.match(high.reason, /not_OCR_quality_certification/);
+  assert.equal(inspectImageQuality(Buffer.from("broken"), "image/png").status, "UNASSESSED");
+});

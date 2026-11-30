@@ -142,3 +142,27 @@ test("more complete reconciled PDF raster OCR is a review-only candidate with bo
   const suspect = {text:alternate.text.replace("GRAND TOTAL 30.00","GRAND TOTAL 31.00")};
   assert.equal(choosePdfOcrReviewCandidate({pdfSha256:"a".repeat(64),primary:original,secondary:suspect}).selected,"primary");
 });
+
+test("low-quality hosted image preflight abstains before spending provider credits", async () => {
+  const { createSIEProvider } = require("./sie-provider");
+  const makePngHeader = (w, h) => {
+    const b = Buffer.alloc(24);
+    Buffer.from("89504e470d0a1a0a", "hex").copy(b);
+    b.writeUInt32BE(w, 16); b.writeUInt32BE(h, 20);
+    return b;
+  };
+  let calls = 0;
+  const client = { extract: async () => { calls++; return { data: { text: "SYNTHETIC" } }; } };
+  const provider = createSIEProvider({
+    env: { SIE_BASE_URL: "https://api.superlinked.com", SIE_API_KEY: "synthetic-not-a-secret" },
+    client,
+  });
+  const low = await provider.ocrImage(makePngHeader(260, 86), "png");
+  assert.equal(low.quality_hold.status, "RESCAN_REQUIRED");
+  assert.equal(low.text, "");
+  assert.equal(low.usage, null);
+  assert.equal(calls, 0);
+  const high = await provider.ocrImage(makePngHeader(1400, 430), "png");
+  assert.equal(high.text, "SYNTHETIC");
+  assert.equal(calls, 1);
+});

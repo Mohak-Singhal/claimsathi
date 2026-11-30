@@ -1,6 +1,6 @@
 # Phase 5A — Document Intelligence Foundation
 
-**Current status (2026-11-30): engineering workflow and real hosted consented OCR integration verified; numerical synthetic accuracy BELOW threshold; independent production validity OPEN. See the latest evidence section at the end.** Synthetic text bill uploads now produce source-linked line-item review suggestions, and consented SIE OCR output for a hospital bill is routed through the same review model. Upload itself never invokes OCR or sends a file to SIE. Corrections and claimant confirmations are stored separately from original upload bytes and extracted text. Hosted calls used synthetic-only documents; no patient documents were sent.
+**Current status (2026-11-30): engineering and real hosted review integration verified. Sixth synthetic holdout: 100% conditional accuracy on 75% readable document coverage; full-population numeric OCR acceptance FAILED; independent production validation UNVERIFIED. See latest evidence at end.** Synthetic text bill uploads now produce source-linked line-item review suggestions, and consented SIE OCR output for a hospital bill is routed through the same review model. Upload itself never invokes OCR or sends a file to SIE. Corrections and claimant confirmations are stored separately from original upload bytes and extracted text. Hosted calls used synthetic-only documents; no patient documents were sent.
 
 ## Measured hosted OCR update (2026-11-30)
 
@@ -150,3 +150,29 @@ The provisional >=95% precision/recall/F1 field and line targets and >=99% exact
 ### Final regression and scoped delivery status
 
 The focused Phase 5A suite passed 33/33. Actual hosted synthetic application HTTP end-to-end acceptance, browser acceptance and OrbStack container smoke passed; logs remain in ignored work/phase5a/. The full cross-phase npm run verify did NOT pass: the latest run reports 226/229 passing with concurrently changing settlement-message guard wording, Phase 7 secure Chrome startup, and Phase 8 Q&A UI assertion failures. The Docker runtime dependency packaging test passes after shared Dockerfile updates. This is a documented whole-repository blocker, not production regression sign-off. The default macOS temporary path conflicts with Phase 5B symlink-safe checks; a canonical TMPDIR was used. Whole-repository verification needs these issues resolved. Commit only the index-isolated Phase 5A subset, preserving other agents' unstaged modifications.
+
+## Final safe-abstention update: sixth frozen synthetic hosted corpus (2026-11-30)
+
+The subsequent extraction revision added a **conservative dimension-only image quality preflight**. PNG/JPEG files below the documented pixel minima (shorter side below 150px or longer side below 600px) are held for rescan/manual transcription before any hosted image inference; source images are not altered or reconstructed. The preflight **does not certify** that a larger image is readable or reliable. The claimant UI displays an explicit rescan or manual source-verification instruction and refuses to invent amounts. The evaluation differentiates actual provider extraction errors, no-inference quality holds, and real hosted responses; every held document remains in the all-strata recall and financial-total denominators. Unsafe nearest-neighbor, sharpened/Lanczos and binarized upscale probes on the prior 260px synthetic sample yielded empty or wrong monetary text; none was promoted as an accuracy recovery method.
+
+A **new sixth unseen** synthetic corpus was frozen after this change (SHA-256 **f35a1f48b289a1c3a7588d1aae20fbb7f52419abcc4c09cdfa37cf2887d6d8ef**). Its generator, images, raster PDF and frozen annotations are under ignored work/phase5a/make-holdout-v6.py and holdout-v6/. Real hosted responses and source evidence are under final-unseen-v6.json/.csv/.md and hosted-final-v6.log; the opt-in hosted runner is run-hosted-v6.js. Exact pinned hosted models remain docling:ocr for PDF primary, zai-org/GLM-OCR for the explicit PDF-page fallback, and lightonai/LightOnOCR-2-1B for images.
+
+| Sixth corpus metric | Measurement |
+|---|---:|
+| Actual hosted document responses / quality rescan holds / provider errors | 3 / 1 / 0 |
+| Line exact TP / FP / FN across **all** documents | 6 / 0 / 2 |
+| **Overall** line precision / recall / F1 | 100% / 75% / 85.7% |
+| **Overall** six exact-field precision / recall / F1 (each) | 100% / 75% / 85.7% |
+| Correct exact item sums and stated totals, all documents | 3/4 each |
+| Conditional eligible-quality line & all six fields P / R / F1 | 100% each, **only 3/4 documents eligible** |
+| Conditional eligible-quality correct sums & stated totals | 3/3 |
+| Source provenance / no-silent-correction | Passed |
+| Human review required | 4/4 |
+
+The degraded 260px image produced no hosted OCR call and zero inferred line items, intentionally preserving review status. The rejected two missing rows **still count as false negatives** in full-population recall. That is safe processing, but **not** a passing overall numerical accuracy evaluation. A machine-readable fail-closed assessment with both populations is available at work/phase5a/sixth-acceptance-gate.json, generated by phase5a-gate-report.js and protected by regression tests. It marks the all-strata numeric gate FAIL and independent production gate UNVERIFIED; it does not allow conditional scores to override either.
+
+For independent production evaluation, the complete prerequisites, lawful processing requirements, stratified annotation instructions, approved sampling/threshold freeze, external qualification and audit sign-off are described in docs/phase5a-independent-validation-protocol.md. No independent reviewer, approved representative clinical billing corpus, or production security release has been provided, so **formally independently validated production OCR remains NOT VERIFIED**. Synthetic precision and a successful review workflow cannot replace that external evidence.
+
+### Current cross-phase reproducibility record
+
+With npm test files serialized using --test-concurrency=1 and the macOS TMPDIR canonicalized, the complete npm run verify command passed **258/258 tests**, 229 offline insurance assertions, syntax checks and deliverable verification. Real Chrome browser acceptance passed with the guided 5-case synthetic demo; native WebSocket shutdown in the standalone acceptance CLI was corrected so the command returns instead of retaining an event-loop handle. Final evidence: ignored work/phase5a/sixth-final-verify.log, sixth-browser-final.log and sixth-orbstack-final.log. These engineering checks do not independently validate medical OCR accuracy or replace qualified reviewer sign-off.

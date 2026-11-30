@@ -161,7 +161,8 @@ async function evaluateOcrCorpus({ corpusPath = DEFAULT_CORPUS, root = path.dirn
       const parsed = parseBillText(document);
       const rows = {
         ...base,
-        status: "MEASURED",
+        status: document.quality_hold?.status === "RESCAN_REQUIRED" ? "SOURCE_QUALITY_HOLD" : "MEASURED",
+        quality_hold: document.quality_hold || null,
         extracted_pages: document.page_count,
         extracted_text: document.pages.map((page) => page.text).join("\f"),
         line_item_detection: lineItemDetection(fixture.ground_truth.items, parsed.items),
@@ -209,7 +210,9 @@ async function evaluateOcrCorpus({ corpusPath = DEFAULT_CORPUS, root = path.dirn
     synthetic_only: true, no_patient_data: true, annotation_independence_verified: false,
     corpus_sha256: sha256(corpusBytes), model_id: modelId, model_config_sha256: sha256(configText),
     model_config: JSON.parse(configText), fixture_count: results.length,
-    extraction_errors: results.filter((x) => x.status !== "MEASURED").length,
+    extraction_errors: results.filter((x) => x.status === "EXTRACTION_ERROR").length,
+    quality_hold_count: results.filter((x) => x.status === "SOURCE_QUALITY_HOLD").length,
+    hosted_response_count: results.filter((x) => x.status === "MEASURED").length,
     field_metrics: fieldAggregate,
     line_item_detection: (() => {
       const tp = results.reduce((sum, row) => sum + row.line_item_detection.true_positive, 0);
@@ -249,6 +252,6 @@ function markdownReport(result) {
     `| ${field} | ${metric.true_positive} | ${metric.false_positive} | ${metric.false_negative} | ${(metric.precision * 100).toFixed(1)}% | ${(metric.recall * 100).toFixed(1)}% | ${(metric.f1 * 100).toFixed(1)}% |`).join("\n");
   const fixtures = result.fixtures.map((fixture) =>
     `| ${fixture.id} | ${fixture.quality_stratum} | ${fixture.status} | ${fixture.page_count_status || "not checked"} | ${fixture.review_required ?? true} |`).join("\n");
-  return `# Phase 5A synthetic OCR evaluation\n\n**${result.status}**\n\n- Corpus: ${result.evaluation_id} (${result.fixture_count} fixtures; ${result.extraction_errors} errors)\n- Corpus SHA-256: \`${result.corpus_sha256}\`\n- Configured model ID(s): \`${result.model_id}\`\n- Model configuration SHA-256: \`${result.model_config_sha256}\`\n- Synthetic only: ${result.synthetic_only}; independent annotation verified: ${result.annotation_independence_verified}\n\n## Per-field exact metrics\n\n| Field | TP | FP | FN | Precision | Recall | F1 |\n|---|---:|---:|---:|---:|---:|---:|\n${fields}\n\n## Fixture outcomes\n\n| Fixture | Stratum | Status | Page count | Review required |\n|---|---|---|---|---|\n${fixtures}\n\n## Reconciliation and integrity\n\n- Item count exact: ${result.reconciliation.item_count_exact}/${result.fixture_count}\n- Item sum exact: ${result.reconciliation.item_sum_exact}/${result.fixture_count}\n- Stated total exact: ${result.reconciliation.stated_total_exact}/${result.fixture_count}\n- Reconciliation status exact: ${result.reconciliation.reconciliation_status_exact}/${result.fixture_count}\n- Source provenance valid: ${result.reconciliation.provenance_valid}\n- No silent corrections: ${result.reconciliation.no_silent_corrections}\n\nThese synthetic engineering fixtures do not establish OCR accuracy on hospital documents and were not independently annotated. Financial mismatches remain unchanged and require review.\n`;
+  return `# Phase 5A synthetic OCR evaluation\n\n**${result.status}**\n\n- Corpus: ${result.evaluation_id} (${result.fixture_count} fixtures; ${result.extraction_errors} errors; ${result.quality_hold_count || 0} explicit rescan holds; ${result.hosted_response_count ?? result.fixture_count - result.extraction_errors} hosted responses)\n- Corpus SHA-256: \`${result.corpus_sha256}\`\n- Configured model ID(s): \`${result.model_id}\`\n- Model configuration SHA-256: \`${result.model_config_sha256}\`\n- Synthetic only: ${result.synthetic_only}; independent annotation verified: ${result.annotation_independence_verified}\n\n## Per-field exact metrics\n\n| Field | TP | FP | FN | Precision | Recall | F1 |\n|---|---:|---:|---:|---:|---:|---:|\n${fields}\n\n## Fixture outcomes\n\n| Fixture | Stratum | Status | Page count | Review required |\n|---|---|---|---|---|\n${fixtures}\n\n## Reconciliation and integrity\n\n- Item count exact: ${result.reconciliation.item_count_exact}/${result.fixture_count}\n- Item sum exact: ${result.reconciliation.item_sum_exact}/${result.fixture_count}\n- Stated total exact: ${result.reconciliation.stated_total_exact}/${result.fixture_count}\n- Reconciliation status exact: ${result.reconciliation.reconciliation_status_exact}/${result.fixture_count}\n- Source provenance valid: ${result.reconciliation.provenance_valid}\n- No silent corrections: ${result.reconciliation.no_silent_corrections}\n\nThese synthetic engineering fixtures do not establish OCR accuracy on hospital documents and were not independently annotated. Financial mismatches remain unchanged and require review.\n`;
 }
 module.exports = { DEFAULT_CORPUS, FIELDS, lineItemDetection, csvReport, evaluateOcrCorpus, extractionMetrics, markdownReport, metricCounts, safeFixturePath, sha256, verifyCorpus };

@@ -25,6 +25,43 @@ function validateDocument({ buffer, mimeType }) {
   return { sha256: sha256(buffer), byte_length: buffer.length, mime_type: mimeType };
 }
 
+// A conservative pixel-dimension preflight: low-resolution images must be
+// recaptured or manually reviewed, not enlarged and silently inferred.
+function inspectImageQuality(buffer, mimeType) {
+  if (!Buffer.isBuffer(buffer)) throw new TypeError("Raster input must be a Buffer");
+  let width = null, height = null;
+  if (mimeType === "image/png" && buffer.length >= 24 &&
+      buffer.subarray(0, 8).toString("hex") === "89504e470d0a1a0a") {
+    width = buffer.readUInt32BE(16);
+    height = buffer.readUInt32BE(20);
+  } else if (mimeType === "image/jpeg" && buffer.length > 12 &&
+      buffer[0] === 0xff && buffer[1] === 0xd8) {
+    let offset = 2;
+    while (offset + 9 < buffer.length) {
+      if (buffer[offset++] !== 0xff) break;
+      while (buffer[offset] === 0xff) offset++;
+      const marker = buffer[offset++];
+      if (marker === 0xd9 || marker === 0xda) break;
+      if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) continue;
+      if (offset + 2 > buffer.length) break;
+      const segmentLength = buffer.readUInt16BE(offset);
+      if (segmentLength < 2 || offset + segmentLength > buffer.length) break;
+      if ([0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf].includes(marker)) {
+        if (segmentLength < 7) break;
+        height = buffer.readUInt16BE(offset + 3);
+        width = buffer.readUInt16BE(offset + 5);
+        break;
+      }
+      offset += segmentLength;
+    }
+  }
+  if (!width || !height) return { status: "UNASSESSED", reason: "dimensions_unknown" };
+  const rescan = Math.min(width, height) < 150 || Math.max(width, height) < 600;
+  return { status: rescan ? "RESCAN_REQUIRED" : "DIMENSION_SCREEN_PASSED",
+    reason: rescan ? "pixel_dimensions_below_minimum_for_untrusted_OCR" : "dimensions_only_not_OCR_quality_certification",
+    width, height };
+}
+
 function moneyToPaise(value) {
   const text = String(value).replace(/[₹\s]/g, "");
   if (!/^(?:\d{1,3}(?:,\d{2})*,\d{3}|\d+)(?:\.\d{1,2})?$/.test(text))
@@ -81,7 +118,7 @@ async function extractDocument({ id, filename, mimeType, buffer, provider, expec
   const pages = chunks.map((text) => ({ text, extraction_method: "hosted_ocr", confidence: null }));
   const document = buildDocumentRecord({ id, filename, mimeType, buffer, pages: pages.length ? pages : [{ text: "", confidence: null }], extraction: { engine: result.model || "hosted-ocr", version: null } });
   return { ...document, latency_ms: Number.isFinite(result.latency_ms) ? result.latency_ms : null,
-    usage: result.usage || null, ocr_audit: result.ocr_audit || null,
+    usage: result.usage || null, ocr_audit: result.ocr_audit || null, quality_hold: result.quality_hold || null,
     page_count_check: expectedPageCount == null ? null : detectMissingPages(expectedPageCount, document.page_count) };
 }
 
@@ -219,4 +256,4 @@ function detectMissingPages(expectedPageCount, actualPageCount) {
   return { expected_page_count: expectedPageCount, actual_page_count: actualPageCount, missing_page_count: Math.max(0, expectedPageCount - actualPageCount), status: expectedPageCount === actualPageCount ? "PAGE_COUNT_MATCH" : "PAGE_COUNT_REVIEW_REQUIRED" };
 }
 
-module.exports = { ALLOWED_MIME_TYPES, MAX_DOCUMENT_BYTES, buildDocumentRecord, detectMissingPages, extractDocument, moneyToPaise, paiseToString, parseBillText, sha256, validateDocument };
+module.exports = { ALLOWED_MIME_TYPES, MAX_DOCUMENT_BYTES, inspectImageQuality, buildDocumentRecord, detectMissingPages, extractDocument, moneyToPaise, paiseToString, parseBillText, sha256, validateDocument };

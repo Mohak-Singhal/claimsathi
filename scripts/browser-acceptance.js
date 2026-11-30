@@ -280,4 +280,9 @@ async function main() {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 }
-main().catch((error) => { console.error(error.stack || error); process.exitCode = 1; });
+// Native WebSocket teardown can retain an event-loop handle after Chrome exits.
+ // All assertions and synchronous artifacts are finished before this CLI exits.
+main().then(() => process.exit(0)).catch((error) => {
+  console.error(error.stack || error);
+  process.exit(1);
+});

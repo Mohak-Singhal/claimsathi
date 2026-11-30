@@ -104,6 +104,14 @@ function createSIEProvider(options = {}) {
       if (!client) throw new Error("SIE is not configured.");
       const started = Date.now();
       const model = env.SIE_OCR_IMAGE_MODEL || (hosted ? "lightonai/LightOnOCR-2-1B" : "microsoft/Florence-2-base");
+      if (hosted) {
+        const { inspectImageQuality } = require("./document-intelligence");
+        const imageCheck = inspectImageQuality(Buffer.from(data), "image/" + format);
+        if (imageCheck.status === "RESCAN_REQUIRED") {
+          return { text: "", model, latency_ms: Date.now() - started,
+            quality_hold: imageCheck, usage: null, format };
+        }
+      }
       const result = await client.extract(model, {
         images: [new Uint8Array(data)],
       }, { labels: [], adapterOptions: { task: "<OCR>" } });
