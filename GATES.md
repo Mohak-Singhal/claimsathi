@@ -76,7 +76,7 @@ Scope: implement and verify a local voice-first reimbursement-preparation demo a
 - [x] G19: application and deliverable regression suite passes without SIE credentials
   CHECK: env -u SIE_API_KEY -u SIE_BASE_URL npm run verify && node scripts/check-compose.js && node -e "console.log('G19_REGRESSION_PASS')"
   EXPECT: G19_REGRESSION_PASS
-  EVIDENCE: Passed 2026-11-30: 67/67 tests; syntax checks; 16-spec deliverable validation; 229 assertions across 38 synthetic cases; Compose configuration check. No SIE credential was used.
+  EVIDENCE: Passed 2026-11-30: 78/78 tests; syntax checks; 16-spec deliverable validation; 229 assertions across 38 synthetic cases; Compose configuration check. No SIE credential was used.
 
 - [x] G20: browser review screen exposes policy evidence and bounded claim Q&A
   EVIDENCE: Manual local browser checks on 2026-11-30 showed the legacy HDFC UIN/version, exact source hash, two supported checks, unknown conditions, and Hindi Q&A returning the confirmed INR 48,500 bill total without a payable estimate. A separate English case with no bill total returned that no payable estimate could be calculated. The approval button stayed disabled until the checkbox was selected and disabled again when cleared. No approval or export was performed.
@@ -88,7 +88,7 @@ Scope: implement and verify a local voice-first reimbursement-preparation demo a
 
 ## Insurance intelligence continuation — 2026-11-30
 
-- [x] II-1: `npm run verify` exits 0: 67/67 automated tests and 229 offline assertions across 38 registered synthetic scenarios.
+- [x] II-1: `npm run verify` exits 0: 78/78 automated tests and 229 offline assertions across 38 registered synthetic scenarios.
 - [x] II-2: `node scripts/check-compose.js` passes.
 - [x] II-3: expense assessments preserve original descriptions, candidate evidence, explicit clarification/review states, and unknown item amount/policy reference rather than fabricating payable values.
 - [ ] II-4: 95% held-out expense accuracy and 95% clause recall@5: not established; offline scorer measured only five exact aliases and one ambiguous case, and no fresh SIE calls.
@@ -99,6 +99,8 @@ Scope: implement and verify a local voice-first reimbursement-preparation demo a
 - [x] II-8: claimant-confirmed itemized ledger reconciles exact paise and never turns arithmetic into an insurer settlement; negative/unsupported amounts and immutable approved cases tested.
 - [x] II-9: official legacy UIN Excl03 30-day waiting-period *screen* references printed page 30 and retains unknown accident, continuity and enhanced sum-insured exceptions; it makes no exclusion/coverage decision. Unit, API and Docker smoke coverage added.
 - [x] II-10 Phase 1 source-bound financial rule contracts: 9 distinct non-executable legacy HDFC wording clauses; version/hash/UIN/printed-page validation; missing source-input checklist; no financial decisions and no legacy rule leakage to newer HDFC/Star policy, UIN conflict or endorsement. Full unit, API, offline evaluation and Docker smoke verified. See `phase1-rule-audit.md`.
-- [ ] II-11 Domain sign-off on financial rule applicability, schedule options, calculation precedence and independent monetary oracles remains outstanding.
+- [ ] II-11 Domain sign-off on financial rule applicability, schedule options, calculation precedence and independent **policy-adjudication** monetary oracles remains outstanding.
+- [x] II-12 Phase 2 *hypothetical* arithmetic: exact-paise CAP/DEDUCTIBLE/COPAY scenario with 15 independent, synthetic arithmetic expected outputs; source IDs and hashes enforced, wrong UIN/endorsed schedule held, explicit assumed ordering, audit/invalidation/approved-case locks, never an insurer payable amount. API and container smoke included. See `phase2-arithmetic-verification.md`.
+- [ ] II-13 Financial-rule completeness and insurer-validated payable calculations remain blocked on qualified review and independently verified schedule/clinical/benefit history; illustrative numbers are not financial adjudication.
 
 Evidence and unresolved constraints: `.relay/specs/2026-11-30-claimsathi/insurance-intelligence/limitations.md`. The prior G6, G13 and G14 gates remain open; do not consider the prototype production-ready.

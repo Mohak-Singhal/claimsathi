@@ -12,6 +12,7 @@ const { evaluatePolicyRules } = require("./policy-rules");
 const { ledger: createFinancialLedger } = require("./financial-ledger");
 const { screenInitialWaitingPeriod } = require("./waiting-period");
 const { assessFinancialRuleReadiness } = require("./financial-rule-definitions");
+const { simulate: simulateFinancialScenario } = require("./financial-scenario");
 const root = __dirname;
 const dataDir = path.resolve(process.env.DATA_DIR || path.join(root, "data"));
 const casesDir = path.join(dataDir, "cases");
@@ -50,6 +51,7 @@ const kinds = [
   "payment_receipt",
   "discharge_summary",
   "policy_schedule",
+  "policy_wording",
   "endorsement",
   "claim_form",
   "settlement_statement",
@@ -249,6 +251,8 @@ function amountPaise(value) {
 function processCase(c, persist = true) {
   c.status = "EXTRACTING";
   c.questions = [];
+  // Reprocessing facts or policy identity invalidates prior hypothetical arithmetic.
+  delete c.financial_scenario;
   c.facts = [];
   c.findings = [];
   const textDocs = c.documents
@@ -500,7 +504,7 @@ async function route(req, res) {
     return json(res, 201, c);
   }
   const m = u.pathname.match(
-    /^\/api\/claims\/([a-f0-9-]{36})(?:\/(documents|process|answers|approval|package|sie-analyze|sie-guard|reconcile|financial-ledger|insurer-form))?$/,
+    /^\/api\/claims\/([a-f0-9-]{36})(?:\/(documents|process|answers|approval|package|sie-analyze|sie-guard|reconcile|financial-ledger|financial-scenario|insurer-form))?$/,
   );
   if (m) {
     const [, id, action] = m;
@@ -610,6 +614,7 @@ async function route(req, res) {
         c.workflow_preview.query_draft = null;
         c.workflow_preview.message_held_for_review = true;
       }
+      delete c.financial_scenario;
       event(c, "sie_document_processing_completed", { count: results.length, duration_ms: Date.now() - started, mode: "configured_sie" });
       writeCase(c);
       return json(res, 200, { claim_id: c.id, status: c.status, inference_runs: c.inference_runs, documents: results, workflow_preview: c.workflow_preview, note: "SIE results are model suggestions. Verify every value against the original file before using it. No policy coverage decision is made." });
@@ -626,6 +631,23 @@ async function route(req, res) {
       event(c, "sie_message_guard_completed", { verdict: result.verdict, model: result.model, latency_ms: result.latency_ms });
       writeCase(c);
       return json(res, 200, { ...result, message: result.allowed ? safeText(b.text, 6000) : null, held_for_review: !result.allowed });
+    }
+    if (req.method === "POST" && action === "financial-scenario") {
+      if (c.approved_at)
+        return error(res, 409, "CLAIM_LOCKED", "This approved package is locked.");
+      const input = await bodyJson(req, res);
+      if (!input) return;
+      const result = simulateFinancialScenario(c, input);
+      // Persist a held state, not unvalidated scenario numbers or a claim decision.
+      if (result.status === "ON_HOLD")
+        return json(res, 422, result);
+      c.financial_scenario = result;
+      event(c, "hypothetical_financial_arithmetic_reviewed", {
+        step_count: result.steps.length, policy_order_verified: false,
+        decision: "none", simulated_only: true,
+      });
+      writeCase(c);
+      return json(res, 200, result);
     }
     if (req.method === "POST" && action === "financial-ledger") {
       if (c.approved_at)
@@ -777,6 +799,7 @@ async function route(req, res) {
         text_content: extractTextFile(data, mime),
       };
       c.documents.push(doc);
+      delete c.financial_scenario;
       c.status = "COLLECTING_DOCUMENTS";
       event(c, "document_added", {
         document_id: docId,
@@ -821,6 +844,7 @@ async function route(req, res) {
             f.includes("name") || f === "hospital" ? 160 : 80,
           );
       c.intake_text = safeText(b.intake_text || c.intake_text);
+      delete c.financial_scenario;
       event(c, "claimant_fields_saved", {
         fields: Object.keys(b).filter((k) => fields.includes(k)),
       });

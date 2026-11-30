@@ -109,13 +109,34 @@ Example JSON body, after creating a case and uploading its bill (replace `<uploa
 
 All calculations use integer paise. The response includes reconciliation issues, explicit nulls for unknown coverage/admissibility/remaining benefits and `preliminary_estimated_payable_paise: null`. A matching total means **only** that the submitted line amounts add up; it is not a verified hospital invoice or reimbursement outcome. The insurance panel displays this arithmetic separately from expense terminology and policy clauses.
 
+## Phase 2 — hypothetical financial arithmetic (not an insurer calculation)
+
+The additive `POST /api/claims/:id/financial-scenario` route simulates **caller-selected arithmetic assumptions only** for the verified legacy HDFC ERGO schedule identity. It requires explicit acknowledgment, a source-ID/SHA-256-matched uploaded hospital bill for the starting amount, and an uploaded policy schedule for each permitted operation (CAP, DEDUCTIBLE or COPAY). This is not a claim estimate and the caller-specified values, source contents, application of the rule and order remain unverified. Unmatched UINs, endorsements, invalid/missing source hashes, unsupported operations and invalid decimal amounts are held. Approved cases cannot be modified.
+
+Example synthetic request (replace source identifiers and hashes with actual uploaded ones):
+
+```json
+{
+  "acknowledge_hypothetical_only": true,
+  "base_rupees": "1000.00",
+  "base_source": {"document_id": "<bill-id>", "source_sha256": "<bill-sha256>"},
+  "stages": [
+    {"operation":"CAP","rule_id":"HDFC-OS-FIN-ROOM-01","amount_rupees":"800.00","source":{"document_id":"<schedule-id>","source_sha256":"<schedule-sha256>"}},
+    {"operation":"DEDUCTIBLE","rule_id":"HDFC-OS-FIN-AGG-DED-01","amount_rupees":"100.00","source":{"document_id":"<schedule-id>","source_sha256":"<schedule-sha256>"}},
+    {"operation":"COPAY","rule_id":"HDFC-OS-FIN-COPAY-01","rate_percent":"10.00","source":{"document_id":"<schedule-id>","source_sha256":"<schedule-sha256>"}}
+  ]
+}
+```
+
+The response's **illustrative** arithmetic remainder is 63,000 paise. This is NOT a covered, admissible or payable amount. All insurer-payable/approved fields stay `null`. The response lists every assumption, input provenance and material unknown. Stored hypothetical results are invalidated whenever claim facts or uploaded evidence change. The 15 synthetic arithmetic oracles in `data/evals/financial-scenario-oracles.json` are not evidence of insurance correctness or general AI accuracy. For the full audit and restrictions, read [Phase 2 verification](.relay/specs/2026-11-30-claimsathi/insurance-intelligence/phase2-arithmetic-verification.md).
+
 ## Legacy waiting-period evidence screen
 
 The original HDFC ERGO Optima Secure wording (UIN `HDFHLIP25041V062425`, printed page 30, clause C.1.c, Excl03) includes a 30-day illness waiting-period provision with an accident exception, a continuous-coverage condition and enhanced-sum-insured treatment. `waiting-period.js` now supplies a **non-adjudicative screen** for this exact policy version only. Enter `first_policy_commencement_date` (`YYYY-MM-DD`), `treatment_cause` (`illness` or `accident`), and confirmed `admission_date` through `POST /api/claims/:id/answers`, then `POST /api/claims/:id/process`. The response contains `waiting_period_screen` with source URL, SHA-256, clause, printed page, calendar window, exceptions needing verification and explicit nulls for insurer decision/payable amount. The UI presents this screen without changing the M1 document-completeness approval gate. Dates and treatment cause remain claimant-entered and **not independently verified**; never interpret this screen as a claim rejection or approval.
 
 ## Insurance intelligence verification (2026-11-30)
 
-The additive insurance engine exposes source-linked nonbinary `expense_assessments` with original bill descriptions, terminology candidates, evidence and next actions. Identified terminology does **not** establish a covered item, and item amounts and policy references remain `null` when not independently verified. On 2026-11-30, local verification passed 67/67 tests and 229 offline assertions across 38 synthetic scenarios (20 measured for declared assertions and 18 partially measured). Hosted SIE and expanded clause-retrieval benchmarks were not rerun and must not be inferred from these results. See [insurance intelligence limitations](.relay/specs/2026-11-30-claimsathi/insurance-intelligence/limitations.md).
+The additive insurance engine exposes source-linked nonbinary `expense_assessments` with original bill descriptions, terminology candidates, evidence and next actions. Identified terminology does **not** establish a covered item, and item amounts and policy references remain `null` when not independently verified. On 2026-11-30, local verification passed 78/78 tests and 229 offline assertions across 38 synthetic scenarios (20 measured for declared assertions and 18 partially measured). Hosted SIE and expanded clause-retrieval benchmarks were not rerun and must not be inferred from these results. See [insurance intelligence limitations](.relay/specs/2026-11-30-claimsathi/insurance-intelligence/limitations.md).
 
 ## Verification
 

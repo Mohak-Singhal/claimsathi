@@ -134,6 +134,27 @@
       "verify": "node --test test-financial-rule-definitions.js && npm run verify && node scripts/check-compose.js && DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke",
       "status": "engineering_verified_domain_signoff_pending",
       "evidence": "Nine source-hash, version and UIN-bound non-executable contracts; policy identity collisions fail closed; all payout fields null. Requires qualified insurance reviewer before executing calculations."
+    },
+    {
+      "id": "II-09",
+      "title": "Phase 2 hypothetical fixed-point arithmetic sandbox with independent oracles",
+      "owns": [
+        "financial-scenario.js",
+        "test-financial-scenario.js",
+        "data/evals/financial-scenario-oracles.json",
+        "server.js",
+        "test-e2e.js",
+        "scripts/docker-smoke.js",
+        "Dockerfile",
+        "public/app.js",
+        ".relay/specs/2026-11-30-claimsathi/insurance-intelligence/phase2-arithmetic-verification.md"
+      ],
+      "depends_on": [
+        "II-08"
+      ],
+      "verify": "npm run verify && node scripts/check-compose.js && DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke",
+      "status": "engineering_verified_hypothetical_only_domain_signoff_pending",
+      "evidence": "15 synthetic fixed-point amount/rounding oracles; API validates exact legacy policy identity, uploaded source-ID/SHA-256, explicit acknowledgment, operation sequence and immutable approved cases; all payable fields null. No domain rule execution."
     }
   ]
 }

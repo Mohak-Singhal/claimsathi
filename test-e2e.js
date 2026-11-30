@@ -109,6 +109,76 @@ test("uploads validate type and signature", async () => {
   assert.equal(ok.res.status, 201);
   assert.match(ok.body.sha256, /^[a-f0-9]{64}$/);
 });
+test("financial scenario API computes hypothetical paise arithmetic but never a payable amount", async () => {
+  const { body: c } = await request("/api/demo", { method: "POST", body: "{}" });
+  const bill = c.documents.find((d) => d.kind === "hospital_bill");
+  const schedule = c.documents.find((d) => d.kind === "policy_schedule");
+  const src = { document_id: schedule.id, source_sha256: schedule.sha256 };
+  const input = {
+    acknowledge_hypothetical_only: true,
+    base_rupees: "1000.00",
+    base_source: { document_id: bill.id, source_sha256: bill.sha256 },
+    stages: [
+      { operation: "CAP", rule_id: "HDFC-OS-FIN-ROOM-01", amount_rupees: "800.00", source: src },
+      { operation: "DEDUCTIBLE", rule_id: "HDFC-OS-FIN-AGG-DED-01", amount_rupees: "100.00", source: src },
+      { operation: "COPAY", rule_id: "HDFC-OS-FIN-COPAY-01", rate_percent: "10.00", source: src },
+    ],
+  };
+  const good = await request(`/api/claims/${c.id}/financial-scenario`, { method: "POST", body: JSON.stringify(input) });
+  assert.equal(good.res.status, 200);
+  assert.equal(good.body.illustrative_remaining_paise, "63000");
+  assert.equal(good.body.policy_order_verified, false);
+  assert.equal(good.body.estimated_payable_paise, null);
+  assert.equal(good.body.insurer_approved_settlement_paise, null);
+  const saved = await request(`/api/claims/${c.id}`);
+  assert.equal(saved.body.financial_scenario.steps.length, 3);
+  assert.ok(saved.body.audit.some((event) => event.action === "hypothetical_financial_arithmetic_reviewed"));
+  const bad = await request(`/api/claims/${c.id}/financial-scenario`, {
+    method: "POST", body: JSON.stringify({ ...input, stages: [
+      { ...input.stages[0], source: { ...src, source_sha256: "f".repeat(64) }},
+    ] }),
+  });
+  assert.equal(bad.res.status, 422);
+  assert.equal(bad.body.code, "STAGE_SCHEDULE_REFERENCE_INVALID");
+  assert.deepEqual(bad.body.steps, []);
+  const stored = await request(`/api/claims/${c.id}`);
+  assert.equal(stored.body.financial_scenario.illustrative_remaining_paise, "63000");
+  const changed = await request(`/api/claims/${c.id}/answers`, {
+    method: "POST", body: JSON.stringify({ total_bill_rupees: "1000.01" }),
+  });
+  assert.equal(changed.res.status, 200);
+  assert.equal(changed.body.financial_scenario, undefined, "changing facts must invalidate prior illustrative arithmetic");
+});
+test("financial scenario API refuses wrong policy UIN and approved cases", async () => {
+  const { body: c } = await request("/api/demo", { method: "POST", body: "{}" });
+  const bill = c.documents.find((d) => d.kind === "hospital_bill");
+  const sched = c.documents.find((d) => d.kind === "policy_schedule");
+  const input = {
+    acknowledge_hypothetical_only: true, base_rupees: "1.00",
+    base_source: { document_id: bill.id, source_sha256: bill.sha256 },
+    stages: [{ operation: "COPAY", rule_id: "HDFC-OS-FIN-COPAY-01", rate_percent: "10.00", source: { document_id: sched.id, source_sha256: sched.sha256 }}],
+  };
+  const changed = await request(`/api/claims/${c.id}/answers`, {
+    method: "POST", body: JSON.stringify({ uin: "HDFHLIP26058V082526" }),
+  });
+  assert.equal(changed.res.status, 200);
+  const unsupported = await request(`/api/claims/${c.id}/financial-scenario`, {
+    method: "POST", body: JSON.stringify(input),
+  });
+  assert.equal(unsupported.res.status, 422);
+  assert.equal(unsupported.body.code, "POLICY_IDENTITY_HOLD");
+  const { body: approvedCase } = await request("/api/demo", { method: "POST", body: "{}" });
+  const approval = await request(`/api/claims/${approvedCase.id}/approval`, {
+    method: "POST", body: JSON.stringify({ confirmed: true }),
+  });
+  assert.equal(approval.res.status, 200);
+  const locked = await request(`/api/claims/${approvedCase.id}/financial-scenario`, {
+    method: "POST", body: JSON.stringify(input),
+  });
+  assert.equal(locked.res.status, 409);
+  assert.equal(locked.body.error.code, "CLAIM_LOCKED");
+});
+
 test("legacy financial rule contracts are version-isolated and abstain from claim payments", async () => {
   const { body: c } = await request("/api/demo", { method: "POST", body: "{}" });
   const readiness = c.financial_rule_readiness;

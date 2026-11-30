@@ -1,0 +1,127 @@
+{
+  "corpus": "Phase-2 handwritten arithmetic oracles (not policy outcomes)",
+  "synthetic_only": true,
+  "policy_interpretation": "not reviewed",
+  "cases": [
+    {
+      "id": "basic",
+      "base_rupees": "1000.00",
+      "cap_rupees": "800.00",
+      "deductible_rupees": "100.00",
+      "copay_percent": "10.00",
+      "expected_remaining_paise": "63000"
+    },
+    {
+      "id": "half-paise",
+      "base_rupees": "1.01",
+      "cap_rupees": "1.00",
+      "deductible_rupees": "0.01",
+      "copay_percent": "50.00",
+      "expected_remaining_paise": "49"
+    },
+    {
+      "id": "zero-percent",
+      "base_rupees": "1000.00",
+      "cap_rupees": "800.00",
+      "deductible_rupees": "100.00",
+      "copay_percent": "0",
+      "expected_remaining_paise": "70000"
+    },
+    {
+      "id": "cap-above-base",
+      "base_rupees": "1000.00",
+      "cap_rupees": "1200.00",
+      "deductible_rupees": "0",
+      "copay_percent": "10.00",
+      "expected_remaining_paise": "90000"
+    },
+    {
+      "id": "deductible-exceeds-amount",
+      "base_rupees": "1000.00",
+      "cap_rupees": "500.00",
+      "deductible_rupees": "600.00",
+      "copay_percent": "10.00",
+      "expected_remaining_paise": "0"
+    },
+    {
+      "id": "one-paisa",
+      "base_rupees": "0.01",
+      "cap_rupees": "1.00",
+      "deductible_rupees": "0",
+      "copay_percent": "50.00",
+      "expected_remaining_paise": "0"
+    },
+    {
+      "id": "full-copay",
+      "base_rupees": "100.00",
+      "cap_rupees": "99.99",
+      "deductible_rupees": "0.01",
+      "copay_percent": "100.00",
+      "expected_remaining_paise": "0"
+    },
+    {
+      "id": "no-copay",
+      "base_rupees": "100.00",
+      "cap_rupees": "99.99",
+      "deductible_rupees": "0.01",
+      "copay_percent": "0",
+      "expected_remaining_paise": "9998"
+    },
+    {
+      "id": "zero-cap",
+      "base_rupees": "100.00",
+      "cap_rupees": "0",
+      "deductible_rupees": "0",
+      "copay_percent": "0",
+      "expected_remaining_paise": "0"
+    },
+    {
+      "id": "large-decimal",
+      "base_rupees": "9999.99",
+      "cap_rupees": "10000.00",
+      "deductible_rupees": "1000.00",
+      "copay_percent": "5.00",
+      "expected_remaining_paise": "854999"
+    },
+    {
+      "id": "tiny-percentage-rounds-down",
+      "base_rupees": "10.00",
+      "cap_rupees": "9.99",
+      "deductible_rupees": "0",
+      "copay_percent": "0.01",
+      "expected_remaining_paise": "999"
+    },
+    {
+      "id": "tiny-percentage-rounds-up",
+      "base_rupees": "10.00",
+      "cap_rupees": "9.99",
+      "deductible_rupees": "0",
+      "copay_percent": "0.10",
+      "expected_remaining_paise": "998"
+    },
+    {
+      "id": "odd-paise-half-up",
+      "base_rupees": "0.03",
+      "cap_rupees": "0.03",
+      "deductible_rupees": "0",
+      "copay_percent": "50.00",
+      "expected_remaining_paise": "1"
+    },
+    {
+      "id": "five-paise-half-up",
+      "base_rupees": "0.05",
+      "cap_rupees": "0.05",
+      "deductible_rupees": "0",
+      "copay_percent": "50.00",
+      "expected_remaining_paise": "2"
+    },
+    {
+      "id": "half-after-adjustments",
+      "base_rupees": "100.00",
+      "cap_rupees": "80.00",
+      "deductible_rupees": "10.00",
+      "copay_percent": "50.00",
+      "expected_remaining_paise": "3500"
+    }
+  ]
+}

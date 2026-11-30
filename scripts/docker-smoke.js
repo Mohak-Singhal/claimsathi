@@ -63,7 +63,27 @@ function run(args, quiet = false) {
     const ledger = await ledgerResponse.json();
     if (ledger.confirmed_line_item_sum_paise !== "4850000" || ledger.preliminary_estimated_payable_paise !== null)
       throw Error("Container financial ledger did not reconcile safely");
-    console.log("docker smoke verification passed (policy manifest, catalog, ledger, health and home)");
+    const schedule = demo.documents.find((doc) => doc.kind === "policy_schedule");
+    const scenarioResponse = await fetch(`http://127.0.0.1:${port}/api/claims/${demo.id}/financial-scenario`, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        acknowledge_hypothetical_only: true, base_rupees: "1000.00",
+        base_source: { document_id: bill.id, source_sha256: bill.sha256 },
+        stages: [
+          { operation: "CAP", rule_id: "HDFC-OS-FIN-ROOM-01", amount_rupees: "800.00", source: { document_id: schedule.id, source_sha256: schedule.sha256 }},
+          { operation: "DEDUCTIBLE", rule_id: "HDFC-OS-FIN-AGG-DED-01", amount_rupees: "100.00", source: { document_id: schedule.id, source_sha256: schedule.sha256 }},
+          { operation: "COPAY", rule_id: "HDFC-OS-FIN-COPAY-01", rate_percent: "10.00", source: { document_id: schedule.id, source_sha256: schedule.sha256 }},
+        ],
+      }),
+    });
+    if (!scenarioResponse.ok) throw Error("Container assumption-only financial scenario endpoint failed");
+    const scenario = await scenarioResponse.json();
+    if (scenario.illustrative_remaining_paise !== "63000" ||
+        scenario.policy_order_verified !== false ||
+        scenario.estimated_payable_paise !== null ||
+        scenario.insurer_approved_settlement_paise !== null)
+      throw Error("Container assumption-only scenario produced an unsafe calculation");
+    console.log("docker smoke verification passed (policy manifest, catalog, ledger, arithmetic scenario, health and home)");
   } catch (e) {
     console.error(e.message);
     process.exitCode = 1;
