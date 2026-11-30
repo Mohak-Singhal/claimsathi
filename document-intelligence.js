@@ -80,13 +80,16 @@ async function extractDocument({ id, filename, mimeType, buffer, provider, expec
   const chunks = String(result.text || "").split(/\f|\n---\s*page\s+\d+\s*---\n/i).filter((x) => x.trim());
   const pages = chunks.map((text) => ({ text, extraction_method: "hosted_ocr", confidence: null }));
   const document = buildDocumentRecord({ id, filename, mimeType, buffer, pages: pages.length ? pages : [{ text: "", confidence: null }], extraction: { engine: result.model || "hosted-ocr", version: null } });
-  return { ...document, latency_ms: Number.isFinite(result.latency_ms) ? result.latency_ms : null, usage: result.usage || null, page_count_check: expectedPageCount == null ? null : detectMissingPages(expectedPageCount, document.page_count) };
+  return { ...document, latency_ms: Number.isFinite(result.latency_ms) ? result.latency_ms : null,
+    usage: result.usage || null, ocr_audit: result.ocr_audit || null,
+    page_count_check: expectedPageCount == null ? null : detectMissingPages(expectedPageCount, document.page_count) };
 }
 
 function parseBillText(document) {
   if (!document || !Array.isArray(document.pages)) throw new TypeError("Document pages are required");
   const items = [];
   const totals = {};
+  const uncertainTotals = [];
   const errors = [];
   const seen = new Set();
   let lineNumber = 0;
@@ -109,11 +112,19 @@ function parseBillText(document) {
       // Do not mistake OCR-damaged total labels for bill items. Preserve the
       // uncertain total token and hold reconciliation; never infer its value.
       if (/^(?:grand\s*t[o0]tal|t[o0]tal\s*amount|bill\s*t[o0]tal)\b/i.test(line)) {
+        uncertainTotals.push({ value_as_extracted: line, source: {
+          document_id: document.id, document_sha256: document.sha256,
+          page: page.page_number, line: lineNumber,
+          quote: raw,
+        } });
         errors.push("Uncertain total label requires source review at page " + page.page_number + " line " + lineNumber);
         continue;
       }
       // Strict tabular syntax is parsed; other numeric lines remain review candidates.
-      const structured = line.match(/^ITEM\s*\|\s*(.*?)\s*\|\s*qty\s*=\s*(\d+(?:\.\d{1,3})?)\s*\|\s*unit\s*=\s*([\d,]+(?:\.\d{1,2})?)\s*\|\s*discount\s*=\s*([\d,]+(?:\.\d{1,2})?)\s*\|\s*tax\s*=\s*([\d,]+(?:\.\d{1,2})?)\s*\|\s*total\s*=\s*([\d,]+(?:\.\d{1,2})?)\s*$/i);
+      const structured = line.match(/^ITEM\s*\|\s*(.*?)\s*\|\s*qty\s*=\s*(\d+(?:\.\d{1,3})?)\s*\|\s*unit\s*=\s*([\d,]+(?:\.\d{1,2})?)\s*\|\s*discount\s*=\s*([\d,]+(?:\.\d{1,2})?)\s*\|\s*tax\s*=\s*([\d,]+(?:\.\d{1,2})?)\s*\|\s*total\s*=\s*([\d,]+(?:\.\d{1,2})?)\s*$/i)
+        // OCR may drop only tabular separators while retaining every field
+        // label/value. No value is inferred, and this path always needs review.
+        || line.match(/^ITEM\s*\|\s*(.+?)\s+(?:\|\s*)?qty\s*=\s*(\d+(?:\.\d{1,3})?)\s+(?:\|\s*)?unit\s*=\s*([\d,]+(?:\.\d{1,2})?)\s+(?:\|\s*)?discount\s*=\s*([\d,]+(?:\.\d{1,2})?)\s+(?:\|\s*)?tax\s*=\s*([\d,]+(?:\.\d{1,2})?)\s+(?:\|\s*)?total\s*=\s*([\d,]+(?:\.\d{1,2})?)\s*$/i);
       const loose = line.match(/^(.*?)\s+(?:₹\s*)?([\d,]+\.\d{2})\s*$/);
       if (!structured && !loose) continue;
       const id = `${document.id || "doc"}-p${page.page_number}-l${lineNumber}${segments.length > 1 ? "-s" + (segmentIndex + 1) : ""}`;
@@ -139,7 +150,7 @@ function parseBillText(document) {
           const gross = (moneyToPaise(unit) * quantityMilli + 500n) / 1000n;
           const expected = gross - moneyToPaise(discount) + moneyToPaise(tax);
           const reported = moneyToPaise(total);
-          items.push({ id, description, quantity, unit_price_paise: moneyToPaise(unit).toString(), discount_paise: moneyToPaise(discount).toString(), tax_paise: moneyToPaise(tax).toString(), reported_total_paise: reported.toString(), calculated_total_paise: expected.toString(), discrepancy_paise: (reported - expected).toString(), source, confidence: page.confidence, review_required: page.confidence == null || page.confidence < 0.85 || expected !== reported || duplicate });
+          items.push({ id, description, quantity, unit_price_paise: moneyToPaise(unit).toString(), discount_paise: moneyToPaise(discount).toString(), tax_paise: moneyToPaise(tax).toString(), reported_total_paise: reported.toString(), calculated_total_paise: expected.toString(), discrepancy_paise: (reported - expected).toString(), source, confidence: page.confidence, review_required: page.confidence == null || page.confidence < 0.85 || expected !== reported || duplicate || !/\|\s*qty\s*=/i.test(line), ...(!/\|\s*qty\s*=/i.test(line) ? { review_reason: "OCR separator loss; verify every field against original source" } : {}) });
         } else {
           items.push({ id, description: loose[1], reported_total_paise: moneyToPaise(loose[2]).toString(), source, confidence: page.confidence, review_required: true, review_reason: "Unstructured amount line; quantity, discount, tax and total are not independently resolved", duplicate });
         }
@@ -155,8 +166,8 @@ function parseBillText(document) {
     let htmlRowIndex = 0;
     for (const htmlRow of pageText.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
       htmlRowIndex++;
-      const cells = [...htmlRow[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)]
-        .map((match) => match[1].replace(/<[^>]*>/g, "").replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").trim());
+      const cells = [...htmlRow[1].matchAll(/<t([dh])\b[^>]*>([\s\S]*?)<\/t\1>/gi)]
+        .map((match) => match[2].replace(/<[^>]*>/g, "").replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").trim());
       if (!cells.length) continue;
       const line = (cells.length === 1 ? cells[0] : cells.join(" | ")).trim();
       const totalMatch = line.match(/^(grand\s+total|total\s+amount|bill\s+total)\s*[:=]?\s*(?:₹\s*)?([\d,]+(?:\.\d{1,2})?)\s*$/i);
@@ -198,7 +209,8 @@ function parseBillText(document) {
     status: stated == null ? "NEEDS_TOTAL_REVIEW" : stated === sum ? "RECONCILED" : "DISCREPANCY_REVIEW_REQUIRED",
     errors,
   };
-  return { items, totals: Object.fromEntries(Object.entries(totals).map(([k,v]) => [k, v.toString()])), reconciliation, review_required: items.some((x) => x.review_required) || reconciliation.status !== "RECONCILED" || errors.length > 0 };
+  return { items, totals: Object.fromEntries(Object.entries(totals).map(([k,v]) => [k, v.toString()])),
+    uncertain_totals: uncertainTotals, reconciliation, review_required: items.some((x) => x.review_required) || reconciliation.status !== "RECONCILED" || errors.length > 0 };
 }
 
 function detectMissingPages(expectedPageCount, actualPageCount) {

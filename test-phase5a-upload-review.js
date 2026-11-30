@@ -82,3 +82,48 @@ test("live policy retrieval route returns explicit gap when no licensed wording 
   assert.equal(result.body.reason, "exact_policy_wording_unavailable");
   assert.equal(result.body.candidates.length, 0);
 });
+
+test("consented OCR review survives a separate structured extractor outage", async () => {
+  const temp2 = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "claimsathi-phase5a-structured-"));
+  const port = await freePort();
+  const url = "http://127.0.0.1:" + port;
+  const env = { ...process.env, AUTH_MODE: "local-demo", PORT: String(port), DATA_DIR: temp2 };
+  delete env.SIE_API_KEY; delete env.SIE_BASE_URL;
+  const child = spawn(process.execPath, ["--require", "./test-phase5a-provider-stub.js", "server.js"], { cwd: __dirname, env, stdio: "ignore" });
+  const post = async (route, data) => {
+    const res = await fetch(url + route, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
+    return { status: res.status, body: await res.json() };
+  };
+  try {
+    let ready = false;
+    for (let i = 0; i < 100; i++) {
+      if (child.exitCode !== null) break;
+      try { if ((await fetch(url + "/api/health")).ok) { ready = true; break; } } catch {}
+      await new Promise(r => setTimeout(r, 50));
+    }
+    assert.equal(ready, true, "synthetic stub server must start");
+    const claim = await post("/api/claims", { locale: "en" });
+    assert.equal(claim.status, 201);
+    const pdfBytes = fs.readFileSync(path.join(__dirname, "data/evals/phase5a/synthetic-scan.pdf"));
+    const document = await post("/api/claims/" + claim.body.id + "/documents", {
+      name: "synthetic-scan.pdf", mime_type: "application/pdf", kind: "hospital_bill",
+      data_base64: pdfBytes.toString("base64"),
+    });
+    assert.equal(document.status, 201);
+    const beforeConsent = await post("/api/claims/" + claim.body.id + "/sie-analyze", { processing_consent: false });
+    assert.equal(beforeConsent.status, 422);
+    const afterConsent = await post("/api/claims/" + claim.body.id + "/sie-analyze", { processing_consent: true });
+    assert.equal(afterConsent.status, 200);
+    const saved = await fetch(url + "/api/claims/" + claim.body.id).then(r => r.json());
+    const bill = saved.documents.find(d => d.id === document.body.id);
+    assert.equal(bill.bill_review.items.length, 2);
+    assert.equal(bill.bill_review.review_required, true);
+    assert.equal(bill.extraction.structured, null);
+    assert.equal(bill.extraction.structured_status, "STRUCTURED_EXTRACTION_UNAVAILABLE");
+    assert.equal(bill.extraction.ocr_audit.primary.model, "synthetic-pdf-ocr-test-double");
+    assert.equal(bill.sha256, require("./document-intelligence").sha256(pdfBytes));
+  } finally {
+    child.kill();
+    fs.rmSync(temp2, { recursive: true, force: true });
+  }
+});

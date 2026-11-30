@@ -116,7 +116,50 @@ function createSIEProvider(options = {}) {
       const result = await client.extract(model, {
         document: { data: new Uint8Array(data), format: "pdf" },
       }, { labels: [], ...(hosted ? {} : { adapterOptions: { profile: env.SIE_OCR_PDF_PROFILE || "ocr" } }) });
-      return { text: safeResultText(result) || String(result?.data?.markdown || ""), model, latency_ms: Date.now() - started, usage: usageMetadata(result) };
+      const original = { text: safeResultText(result) || String(result?.data?.markdown || ""), model, latency_ms: Date.now() - started, usage: usageMetadata(result) };
+      if (env.SIE_PDF_RASTER_REVIEW !== "1" || !hosted) return original;
+      const { rasterizePdfPages, choosePdfOcrReviewCandidate } = require("./phase5a-pdf-raster");
+      const pageModel = env.SIE_OCR_PDF_PAGE_IMAGE_MODEL;
+      if (!pageModel) throw Error("Explicit pinned PDF raster review model required");
+      // Verify availability before sending a second copy of the consented source.
+      const catalogResponse = await fetch(new URL("/v1/models", baseUrl), {
+        headers: { authorization: `Bearer ${env.SIE_API_KEY}` }, signal: AbortSignal.timeout(10000),
+      });
+      if (!catalogResponse.ok) throw Error("PDF raster review model catalog unavailable");
+      const catalog = await catalogResponse.json();
+      if (!(Array.isArray(catalog.data) ? catalog.data : catalog.models || []).some((x) => x.id === pageModel))
+        throw Error("PDF raster review model unavailable");
+      let raster;
+      try { raster = await rasterizePdfPages(Buffer.from(data)); }
+      catch (error) {
+        return { ...original, ocr_audit: { primary: original, raster_status: "UNAVAILABLE", raster_error_name: error?.name || "Error", selected: "primary", review_required: true } };
+      }
+      const chunks = [], pageRuns = [];
+      for (const page of raster.images) {
+        const pageStarted = Date.now();
+        try {
+          const imageResult = await client.extract(pageModel, { images: [new Uint8Array(page.bytes)] }, { labels: [], adapterOptions: { task: "<OCR>" } });
+          const text = safeResultText(imageResult);
+          chunks.push(text);
+          pageRuns.push({ input_sha256: page.sha256, model: pageModel, text, latency_ms: Date.now() - pageStarted, usage: usageMetadata(imageResult) });
+        } catch (error) {
+          return { ...original, ocr_audit: { primary: original, raster_status: "INFERENCE_ERROR", raster_error_name: error?.name || "Error", selected: "primary", review_required: true } };
+        }
+      }
+      const candidate = { text: chunks.join("\f"), model: pageModel, page_runs: pageRuns };
+      const decision = choosePdfOcrReviewCandidate({
+        pdfSha256: require("node:crypto").createHash("sha256").update(data).digest("hex"),
+        primary: original, secondary: candidate,
+      });
+      return {
+        text: decision.selected === "raster_review" ? candidate.text : original.text,
+        model: decision.selected === "raster_review" ? pageModel : model,
+        latency_ms: Date.now() - started,
+        usage: { primary: original.usage, raster: pageRuns.map((run) => run.usage) },
+        ocr_audit: { primary: original, raster: candidate, selection: decision,
+          original_pdf_sha256: require("node:crypto").createHash("sha256").update(data).digest("hex"),
+          review_required: true },
+      };
     },
     async extract(text, schema) {
       if (!client) throw new Error("SIE is not configured.");

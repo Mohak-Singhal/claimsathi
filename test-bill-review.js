@@ -52,3 +52,20 @@ test("review rejects duplicate or unknown lines and invalid amounts atomically",
   assert.throws(() => applyBillReview(review, [{ item_id: review.items[0].id, action: "correct", description: "Changed", total_rupees: "1.239" }]), /valid amount/);
   assert.equal(review.items[0].claimant_review, null);
 });
+
+
+test("repeat corrections preserve the earlier actor-attributed review history", () => {
+  const review = buildBillReview({ documentId: "revision-test", documentSha256: "e".repeat(64), text: source });
+  const id = review.items[0].id;
+  applyBillReview(review, [{ item_id: id, action: "correct", description: "Ward bed occupancy", total_rupees: "2499.00" }],
+    { actorId: "claimant-a", now: () => "2026-10-01T00:00:00.000Z" });
+  applyBillReview(review, [{ item_id: id, action: "correct", description: "Ward bed occupancy", total_rupees: "2500.00" }],
+    { actorId: "claimant-b", now: () => "2026-10-02T00:00:00.000Z" });
+  assert.equal(review.items[0].extracted.reported_total_paise, "250000");
+  assert.equal(review.items[0].claimant_review.values.reported_total_paise, "250000");
+  assert.equal(review.items[0].claimant_review.actor_id, "claimant-b");
+  assert.deepEqual(review.items[0].claimant_review_history, [{
+    action: "correct", values: { ...review.items[0].extracted, description: "Ward bed occupancy", reported_total_paise: "249900" },
+    original_values_unchanged: true, reviewed_at: "2026-10-01T00:00:00.000Z", actor_id: "claimant-a",
+  }]);
+});

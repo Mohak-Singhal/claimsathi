@@ -112,3 +112,33 @@ test("field accuracy aligns rows by exact description and penalizes extra or mis
   assert.deepEqual([wrong.description.true_positive, wrong.description.false_positive, wrong.description.false_negative], [1, 1, 1]);
   assert.deepEqual([wrong.reported_total_paise.true_positive, wrong.reported_total_paise.false_positive, wrong.reported_total_paise.false_negative], [0, 2, 2]);
 });
+test("PDF raster review creates verifiable page images without changing PDF bytes", async (t) => {
+  const cp = require("node:child_process");
+  if (cp.spawnSync("pdftoppm", ["-v"], { encoding: "utf8" }).error?.code === "ENOENT") return t.skip("poppler unavailable");
+  const { PDFDocument } = require("pdf-lib");
+  const { rasterizePdfPages } = require("./phase5a-pdf-raster");
+  const doc = await PDFDocument.create();
+  const originalPng = fs.readFileSync(path.join(__dirname,"data/evals/phase5a/synthetic-photo.png"));
+  const png = await doc.embedPng(originalPng);
+  doc.addPage([png.width, png.height]).drawImage(png,{ x:0,y:0,width:png.width,height:png.height });
+  const pdf = Buffer.from(await doc.save());
+  const snapshot = Buffer.from(pdf);
+  const actual = await rasterizePdfPages(pdf);
+  assert.equal(actual.page_count,1);
+  assert.equal(actual.images.length,1);
+  assert.match(actual.images[0].sha256,/^[a-f0-9]{64}$/);
+  assert.deepEqual(pdf,snapshot);
+  assert.equal(actual.images[0].bytes.subarray(0,8).toString("hex"),"89504e470d0a1a0a");
+});
+test("more complete reconciled PDF raster OCR is a review-only candidate with both original texts retained", () => {
+  const { choosePdfOcrReviewCandidate } = require("./phase5a-pdf-raster");
+  const original = {text:"ITEM | Ward | qty=1 | unit=10.00 | discount=0.00 | tax=0.00 | total=10.00\nGRANDT0TAL 30.00"};
+  const alternate = {text:"ITEM | Ward | qty=1 | unit=10.00 | discount=0.00 | tax=0.00 | total=10.00\nITEM | Lab | qty=1 | unit=20.00 | discount=0.00 | tax=0.00 | total=20.00\nGRAND TOTAL 30.00"};
+  const before = structuredClone(original);
+  const selected = choosePdfOcrReviewCandidate({pdfSha256:"a".repeat(64),primary:original,secondary:alternate});
+  assert.equal(selected.selected,"raster_review");
+  assert.equal(selected.review_required,true);
+  assert.deepEqual(original,before);
+  const suspect = {text:alternate.text.replace("GRAND TOTAL 30.00","GRAND TOTAL 31.00")};
+  assert.equal(choosePdfOcrReviewCandidate({pdfSha256:"a".repeat(64),primary:original,secondary:suspect}).selected,"primary");
+});

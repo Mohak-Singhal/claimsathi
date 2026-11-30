@@ -29,6 +29,7 @@ function buildBillReview({ documentId, documentSha256, text, model = null, extra
     review_required: true,
     review_status: "PENDING_CLAIMANT_REVIEW",
     claimant_review: null,
+    claimant_review_history: [],
   }));
   return {
     source_document_id: documentId,
@@ -38,6 +39,7 @@ function buildBillReview({ documentId, documentSha256, text, model = null, extra
     source_text_sha256: require("node:crypto").createHash("sha256").update(String(text || ""), "utf8").digest("hex"),
     items,
     totals_paise: parsed.totals,
+    uncertain_totals: parsed.uncertain_totals || [],
     extraction_reconciliation: parsed.reconciliation,
     reviewed_reconciliation: null,
     status: items.length ? "CLAIMANT_REVIEW_REQUIRED" : "NO_STRUCTURED_ITEMS_REVIEW_REQUIRED",
@@ -71,6 +73,12 @@ function applyBillReview(review, decisions, { now = () => new Date().toISOString
     const values = row.action === "confirm"
       ? { ...row.item.extracted }
       : { ...row.item.extracted, description: row.description, reported_total_paise: row.amount };
+    // A later review must never erase an earlier attributed correction.
+    // Prepare/validate every decision before any history is appended.
+    if (row.item.claimant_review) {
+      row.item.claimant_review_history ||= [];
+      row.item.claimant_review_history.push(structuredClone(row.item.claimant_review));
+    }
     row.item.claimant_review = {
       action: row.action,
       values,

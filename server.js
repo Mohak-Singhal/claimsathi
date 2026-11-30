@@ -546,7 +546,9 @@ async function route(req, res) {
         else if (doc.mime_type.startsWith("audio/")) extraction = await sie.transcribe(bytes, doc.mime_type.slice(6));
         else continue;
         const text = String(extraction.text || "").slice(0, 30000);
-        const structured = text ? await sie.extract(text, {
+        let structured;
+        try {
+          structured = text ? await sie.extract(text, {
           type: "object",
           properties: {
             patient_name: { type: "string", description: "Patient or insured person name" },
@@ -560,8 +562,12 @@ async function route(req, res) {
             paid_rupees: { type: "string", description: "Amount explicitly paid by the claimant, distinct from billed total" },
             reimbursed_rupees: { type: "string", description: "Amount explicitly reimbursed or settled by the insurer, distinct from bill total" },
           },
-        }) : { data: null, model: sie.models.extraction, latency_ms: 0 };
-        doc.extraction = { text, model: extraction.model, latency_ms: extraction.latency_ms, usage: extraction.usage || null, structured: structured.data, extraction_model: structured.model, extraction_latency_ms: structured.latency_ms, extraction_usage: structured.usage || null, processed_at: now() };
+          }) : { data: null, model: sie.models.extraction, latency_ms: 0 };
+        } catch {
+          structured = { data: null, model: sie.models.extraction, latency_ms: 0,
+            usage: null, error_code: "STRUCTURED_EXTRACTION_UNAVAILABLE" };
+        }
+        doc.extraction = { text, model: extraction.model, latency_ms: extraction.latency_ms, usage: extraction.usage || null, ocr_audit: extraction.ocr_audit || null, structured: structured.data, structured_status: structured.error_code || (structured.data ? "MEASURED" : "NEEDS_REVIEW"), extraction_model: structured.model, extraction_latency_ms: structured.latency_ms, extraction_usage: structured.usage || null, processed_at: now() };
         results.push({ document_id: doc.id, kind: doc.kind, text: doc.extraction.text, structured: doc.extraction.structured, models: [extraction.model, structured.model], latency_ms: extraction.latency_ms + structured.latency_ms });
         c.inference_runs.push({ id: crypto.randomUUID(), operation: doc.mime_type.startsWith("audio/") ? "transcription_and_extraction" : "document_ocr_and_extraction", document_id: doc.id, models: [extraction.model, structured.model], latency_ms: extraction.latency_ms + structured.latency_ms, usage: { input: extraction.usage || null, extraction: structured.usage || null }, status: text && structured.data ? "success" : "needs_review", at: now() });
       }

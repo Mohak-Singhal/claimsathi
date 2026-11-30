@@ -1,6 +1,6 @@
 # Phase 5A — Document Intelligence Foundation
 
-**Current status (2026-11-30): engineering verified with canonical temporary directories; real hosted synthetic OCR accuracy FAILED the provisional numerical gate; independent production validation OPEN.** Synthetic text bill uploads now produce source-linked line-item review suggestions, and consented SIE OCR output for a hospital bill is routed through the same review model. Upload itself never invokes OCR or sends a file to SIE. Corrections and claimant confirmations are stored separately from original upload bytes and extracted text. Hosted calls used synthetic-only documents; no patient documents were sent.
+**Current status (2026-11-30): engineering workflow and real hosted consented OCR integration verified; numerical synthetic accuracy BELOW threshold; independent production validity OPEN. See the latest evidence section at the end.** Synthetic text bill uploads now produce source-linked line-item review suggestions, and consented SIE OCR output for a hospital bill is routed through the same review model. Upload itself never invokes OCR or sends a file to SIE. Corrections and claimant confirmations are stored separately from original upload bytes and extracted text. Hosted calls used synthetic-only documents; no patient documents were sent.
 
 ## Measured hosted OCR update (2026-11-30)
 
@@ -109,3 +109,44 @@ The pinned models stayed **docling:ocr** (PDF) and **lightonai/LightOnOCR-2-1B**
 New Phase 5B persistent corpus path verification rejects macOS symlink path components, including the default /var-based temporary directory used by test servers. The first plain npm run verify and focused HTTP tests consequently failed with POLICY_CORPUS_PATH_UNSAFE. Without editing the concurrent Phase 5B implementation, using a canonical TMPDIR via python3 realpath(tempfile.gettempdir()) made the tests work: **27/27 Phase 5A focused**, **218/218 full npm run verify**, plus 229 offline synthetic insurance assertions. Real Chrome acceptance also passed. The initial failures and corrected-environment passes are preserved in ignored work/phase5a/ logs. This does not qualify as an unmodified-environment pass.
 
 Acceptance status: **engineering controls verified, real hosted OCR synthetic accuracy numerically NOT accepted, formal production OCR accuracy NOT validated**. The provisional field/line 95% and financial 99% thresholds are unmet. An independent expert-annotated, production-representative benchmark and qualified privacy/security signoff remain external prerequisites; none can be replaced by synthetic generator labels. No insurer coverage or payable amount was inferred from OCR.
+## Latest Phase 5A engineering evidence: consented PDF raster-review fallback (2026-11-30)
+
+**This section supersedes the earlier synthetic evaluation headlines above.** The existing synthetic-only hosted measurements remain as immutable development evidence; no prior JSON/CSV score or frozen ground truth was edited.
+
+### Implementation and consent
+
+An optional, explicitly pinned second OCR pass for PDFs has been added. The default primary PDF model remains **docling:ocr**. When the authorized deployment sets SIE_PDF_RASTER_REVIEW=1 and pins SIE_OCR_PDF_PAGE_IMAGE_MODEL=zai-org/GLM-OCR, the adapter checks the actual hosted model catalog, validates and rasterizes at most eight original PDF pages to temporary 1600-pixel PNGs with Poppler, then sends these derived page images to the selected hosted model. Source bytes, original PDF SHA-256, original OCR response, every derived image SHA-256, alternative OCR text, request IDs, usage, and the deterministic *provisional candidate-selection reason* are kept separately in the OCR audit. Temporary raster copies are removed. The deployment image includes Poppler. Errors in the optional raster stage preserve the original OCR candidate and require review rather than inventing values.
+
+Only the already consent-gated /sie-analyze application route invokes hosted OCR; upload alone makes no SIE request. A second candidate can become the proposed text only when it has more detected rows than the primary OCR result, every selected row has independently consistent exact-paise arithmetic, and the stated total exactly reconciles. **It is not automatically claimant-confirmed.** All OCR lines remain untrusted proposals until claimant review. The claimant-review history is append-preserving: another correction cannot erase an earlier timestamped, actor-attributed correction. OCR-damaged totals remain verbatim uncertain-total candidates and keep reconciliation held for review. A separate structured extraction failure no longer drops consented OCR evidence; it creates a fixed STRUCTURED_EXTRACTION_UNAVAILABLE state with null structured data, without inferring fields.
+
+### Real hosted fifth holdout (new unseen synthetic data)
+
+The fifth frozen synthetic corpus was created after these changes, with different labels, prices, dates, raster PDF and clean/90-degree-rotated/260px-low-resolution image variants. Its manifest SHA-256 is **c6ef4b1cc41e16c20b9c41169e344a0c025ba5de1801abfa36a63e8e9eab0b33**. Exact bytes, annotations (engineering-authored, *not* independently reviewed), source generator and real hosted responses reside in ignored work/phase5a/holdout-v5/, make-holdout-v5.py, final-unseen-v5.json/.csv/.md, and hosted-final-v5.log. The create-only run script is run-hosted-v5.js. Credentials stay in .env.local and were not put in evidence.
+
+| Final metric (8 expected rows across 4 documents) | Actual hosted result |
+|---|---:|
+| Provider responses | 4/4; zero extraction transport errors |
+| Exact line detection TP / FP / FN | 6 / 0 / 2 |
+| Line detection precision / recall / F1 | 100.0% / 75.0% / 85.7% |
+| Each of description, quantity, unit price, discount, tax and line-total exact field P / R / F1 | 100.0% / 75.0% / 85.7% |
+| Exact line-item counts | 3/4 |
+| Exact item sums in integer paise | 3/4 |
+| Exact stated document totals | 3/4 |
+| Correct reconciliation status | 3/4 |
+| Expected one-page count | 4/4 |
+| Document review-required rate | 4/4 (100%) |
+| Parsed-row source provenance / no silent monetary correction | Passed / passed |
+
+PDF latency **7,053 ms** (primary OCR plus secondary hosted raster OCR), clean image **2,587 ms**, rotated image **1,942 ms**, degraded image **27,236 ms**. The PDF's primary OCR missed an item; the independently called hosted raster-page model recovered both items and the source total. The two ordinary-resolution images recovered both rows. The 260px image yielded no reliable structured line items and remained a review hold. This is one small engineering-authored synthetic set, not a production performance estimate. Physical PDF pages are checked via pdf-lib in the raster path, but the wider evaluation's page-count metric is still a limited one-page synthetic control, not an independently verified multi-page production recall measure.
+
+### Real hosted application workflow
+
+An actual local HTTP server was started with hosted SIE credentials and the optional PDF raster path. The synthetic PDF upload succeeded **without sending it for OCR**. /sie-analyze without processing_consent=true returned HTTP **422**. The explicit-consent processing call returned HTTP **200**, producing two source-linked OCR proposals and both raw OCR candidates. The hosted structured extraction service returned an error during this request; the corrected application held structured values at null with the fixed error status rather than failing the OCR review route or inferring data. An initial claimant correction was then superseded by another correction and a separate line confirmation; earlier actor-attributed review history and original extracted amount were unchanged. Reconciliation reached RECONCILED_AFTER_CLAIMANT_REVIEW. The original PDF SHA-256 and per-line provenance matched; no insurance payable estimate or coverage determination was produced. Sanitized evidence is in ignored work/phase5a/hosted-http-e2e.json and related run logs. A dedicated offline regression also injects a *clearly labeled mock failure* for the structured-extraction stage; it is harness testing only, not part of hosted performance scoring.
+
+### Current acceptance
+
+The provisional >=95% precision/recall/F1 field and line targets and >=99% exact financial reconciliation are **not met**: hosted synthetic accuracy **FAILED** despite better PDF recovery. Parser tests and actual hosted review integration are engineering-verified; no reviewer or model has independently annotated a production-representative, consented hospital-document benchmark. **Formally validated production OCR accuracy: NOT VERIFIED.** The unacceptably degraded image remains a legitimate fail-closed rescan/manual-entry case, not a basis for retroactively changing thresholds or ground truth. Independent expert evaluation, lawful use of a representative corpus, and qualified privacy/security signoff are the remaining external closure requirements.
+
+### Final regression and scoped delivery status
+
+The focused Phase 5A suite passed 33/33. Actual hosted synthetic application HTTP end-to-end acceptance, browser acceptance and OrbStack container smoke passed; logs remain in ignored work/phase5a/. The full cross-phase npm run verify did NOT pass: the latest run reports 226/229 passing with concurrently changing settlement-message guard wording, Phase 7 secure Chrome startup, and Phase 8 Q&A UI assertion failures. The Docker runtime dependency packaging test passes after shared Dockerfile updates. This is a documented whole-repository blocker, not production regression sign-off. The default macOS temporary path conflicts with Phase 5B symlink-safe checks; a canonical TMPDIR was used. Whole-repository verification needs these issues resolved. Commit only the index-isolated Phase 5A subset, preserving other agents' unstaged modifications.

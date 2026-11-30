@@ -168,6 +168,7 @@ async function evaluateOcrCorpus({ corpusPath = DEFAULT_CORPUS, root = path.dirn
         expected_pages: fixture.expected_pages,
         page_count_status: document.page_count_check?.status ?? "NOT_CHECKED",
         extraction_model_reported: document.extraction.engine,
+        ocr_audit: document.ocr_audit || null,
         latency_ms: document.latency_ms,
         usage: document.usage,
         extraction_metrics: extractionMetrics(fixture.ground_truth.items, parsed.items),

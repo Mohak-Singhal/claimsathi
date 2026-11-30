@@ -133,6 +133,41 @@ test("bullet-prefixed OCR rows parse without treating damaged total labels as it
   assert.equal(parsed.items[0].source.line, 1);
   assert.equal(parsed.reconciliation.stated_total_paise, null);
   assert.equal(parsed.reconciliation.status, "NEEDS_TOTAL_REVIEW");
+  assert.equal(parsed.uncertain_totals[0].value_as_extracted, "GRANDT0TAL 600.00");
+  assert.equal(parsed.uncertain_totals[0].source.line, 2);
+  assert.equal(parsed.uncertain_totals[0].source.document_sha256, doc.sha256);
   assert.ok(parsed.reconciliation.errors.some(e => /Uncertain total label/.test(e)));
   assert.equal(parsed.review_required, true);
+});
+
+
+test("PDF OCR missing separators never invents fields and remains review-required", () => {
+  const source = "ITEM | Diagnostic ECG  qty=2  unit=450.00  discount=0.00  tax=0.00  total=900.00\nGRANDT0TAL 900.00";
+  const doc = { id: "ocr-separator-loss", sha256: "f".repeat(64),
+    pages: [{ page_number: 1, text: source, confidence: 0.98 }] };
+  const parsed = parseBillText(doc);
+  assert.equal(doc.pages[0].text, source);
+  assert.equal(parsed.items.length, 1);
+  assert.equal(parsed.items[0].description, "Diagnostic ECG");
+  assert.equal(parsed.items[0].quantity, "2");
+  assert.equal(parsed.items[0].unit_price_paise, "45000");
+  assert.equal(parsed.items[0].reported_total_paise, "90000");
+  assert.equal(parsed.items[0].review_required, true);
+  assert.match(parsed.items[0].review_reason, /separator loss/i);
+  assert.equal(parsed.reconciliation.stated_total_paise, null);
+  assert.equal(parsed.reconciliation.status, "NEEDS_TOTAL_REVIEW");
+});
+
+
+test("hosted HTML th cells are untrusted OCR rows with source quotes", () => {
+  const raw = "<table>\n<tr><th>ITEM</th><th>Diagnostic ECG</th><th>qty=2</th><th>unit=450.00</th><th>discount=0.00</th><th>tax=0.00</th><th>total=900.00</th></tr>\n</table>\nGRAND TOTAL 900.00";
+  const doc = { id: "th-ocr", sha256: "f".repeat(64), pages: [{ page_number: 1, text: raw, confidence: null }] };
+  const parsed = parseBillText(doc);
+  assert.equal(doc.pages[0].text, raw);
+  assert.equal(parsed.items.length, 1);
+  assert.equal(parsed.items[0].description, "Diagnostic ECG");
+  assert.equal(parsed.items[0].reported_total_paise, "90000");
+  assert.equal(parsed.items[0].review_required, true);
+  assert.match(parsed.items[0].source.quote, /<th>/);
+  assert.equal(parsed.reconciliation.status, "RECONCILED");
 });
