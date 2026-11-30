@@ -8,7 +8,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { createSIEProvider } = require("../sie-provider");
 const {
-  freezeManifest, runInference, scoreInference, verifyFreeze,
+  freezeManifest, runInference, scoreInference, verifyFreeze, scoreCsv, scoreMarkdown,
 } = require("../prospective-expense-benchmark");
 function readJSON(file) { return JSON.parse(fs.readFileSync(file, "utf8")); }
 function writeNew(file, data) {
@@ -52,19 +52,25 @@ async function main() {
     console.log("Prospective unlabeled hosted inference completed:", predictions.queries.length,
       "queries, failures:", predictions.queries.filter((x) => x.error).length);
     if (predictions.queries.some((x) => x.error)) process.exitCode = 1;
-  } else if (mode === "score" && args.length === 4) {
+  } else if (mode === "score" && (args.length === 4 || args.length === 6)) {
     distinctPaths(args);
     const frozen = readJSON(args[0]);
     const predictions = readJSON(args[1]);
     const annotations = readJSON(args[2]);
     const result = scoreInference(frozen, predictions, annotations);
+    if (args.length === 6 && args.slice(3).some((file) => fs.existsSync(path.resolve(file))))
+      throw Error("Refusing to partially replace existing score artifacts");
     writeNew(args[3], result);
+    if (args.length === 6) {
+      writeNew(args[4], scoreCsv(frozen,predictions,annotations));
+      writeNew(args[5], scoreMarkdown(result));
+    }
     console.log("Prospective numeric top1:", result.reranker_top1_correct, "/", result.request_count,
       "; human review holds:", result.held_for_human_review);
     console.log("Qualified 95% gate:", result.qualified_95_percent_gate);
     if (result.request_failures) process.exitCode = 1;
   } else {
-    throw Error("Usage: freeze <unlabeled> <separate-annotations> <frozen> | infer <frozen> <predictions> | score <frozen> <predictions> <separate-annotations> <score>");
+    throw Error("Usage: freeze <unlabeled> <separate-annotations> <frozen> | infer <frozen> <predictions> | score <frozen> <predictions> <separate-annotations> <score.json> [<per-case.csv> <report.md>]");
   }
 }
 main().catch((e) => { console.error(String(e.message || e)); process.exitCode = 1; });

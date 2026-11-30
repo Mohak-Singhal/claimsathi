@@ -9,6 +9,7 @@ const catalog = require("./data/expense-catalog/catalog.json");
 const {
   freezeManifest, verifyFreeze, assertUnlabeledManifest,
   runInference, scoreInference, minimumCases,
+  scoreCsv, scoreMarkdown,
 } = require("./prospective-expense-benchmark");
 const diagnostics = catalog.categories.findIndex((c) => c.id === "diagnostics");
 const label = catalog.categories[diagnostics].id;
@@ -107,6 +108,41 @@ test("mock inference has no gold-label input and scoring remains unqualified eve
   assert.equal(result.estimated_payable_paise,null);
   assert.equal(result.status,"ANNOTATION_IDENTITY_UNVERIFIED");
   assert.equal(result.held_for_human_review,0);
+  assert.deepEqual(result.reranker_top1_wilson_95_ci,[result.reranker_top1_wilson_95_ci[0],result.reranker_top1_wilson_95_ci[1]]);
+  assert.equal(result.per_category.diagnostics.cases,42);
+  assert.equal(result.per_category.diagnostics.top1_accuracy,1);
+  assert.equal(result.confusion_matrix.diagnostics.diagnostics,42);
+  assert.match(scoreCsv(f,out,a),/expected,reranker_top1,top5_hit,abstained,latency_ms/);
+  assert.match(scoreMarkdown(result),/Wilson 95% CI/);
+});
+test("frozen inference settings and latency, usage, abstention and confidence summaries are pinned",async()=>{
+  const {a,f}=prepare();
+  const changed=structuredClone(f); changed.inference_config.embedding_shortlist_size=7;
+  assert.throws(()=>verifyFreeze(changed),/modified after freeze/);
+  const out=await runInference(f,{...provider(),async embedAndRank(query,candidates){
+    const value=await provider().embedAndRank(query,candidates);
+    return {...value,latency_ms:12,usage:{embedding:{credits_debited:"1"},reranker:{credits_debited:"2"}}};
+  }});
+  assert.equal(out.queries[0].latency_ms>=0,true);
+  assert.equal(out.queries[0].provider_latency_ms,12);
+  assert.equal(out.queries[0].usage.embedding.credits_debited,"1");
+  const result=scoreInference(f,out,a);
+  assert.equal(result.latency_ms.count,42);
+  assert.equal(result.latency_ms.median>=0,true);
+  assert.equal(result.reranker_abstention_rate,0);
+  assert.equal(result.reranker_top1_wilson_95_ci.length,2);
+});
+test("AI-agent annotations are recorded as provisional and can never close the qualified 95% gate",async()=>{
+  const m=manifest();
+  const annotations=annotationsFor(m);
+  annotations.protocol="INDEPENDENT_AI_AGENT_DUAL_REVIEW_TERMINOLOGY";
+  annotations.annotation_source="separate AI agents; identity and professional qualifications unverified";
+  const frozen=freezeManifest(m,{annotations});
+  const predictions=await runInference(frozen,provider());
+  const score=scoreInference(frozen,predictions,annotations);
+  assert.equal(score.ai_agent_labels,true);
+  assert.equal(score.independent_annotator_credentials_verified,false);
+  assert.equal(score.qualified_95_percent_gate,"PENDING_INDEPENDENT_LABEL_AND_DOMAIN_SIGNOFF");
 });
 test("predictions missing, changed or containing fake payable fail, and incomplete hosting cannot pass",async()=>{
   const {a,f}=prepare();

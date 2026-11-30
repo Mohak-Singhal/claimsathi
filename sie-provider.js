@@ -75,6 +75,7 @@ function createSIEProvider(options = {}) {
 
   return {
     configured,
+    endpointOrigin: new URL(baseUrl).origin,
     models,
     async status() {
       if (!configured) return { configured: false, ready: false, mode: "local-demo" };

@@ -11,16 +11,26 @@ const { selectExpenseTerm } = require("./expense-selection");
 
 const historicalDev = require("./data/evals/insurance-intelligence/expense-dev.json");
 const historicalHeldout = require("./data/evals/insurance-intelligence/expense-heldout.json");
+const lockfile = require("./package-lock.json");
 const minimumCases = 42;
 const known = new Set(catalog.categories.map((c) => c.id));
 const historicalQueries = new Set([...historicalDev.cases, ...historicalHeldout.cases]
   .map((c) => normalizeExpensePhrase(c.query).normalized_text));
 const candidateTexts = catalog.categories.map((c) =>
   `${c.id}. ${c.label}. Common billing wording: ${c.aliases.join(", ")}. ${c.source_note}`);
+const inferenceConfig = {
+  protocol: "SIE_EMBEDDING_COSINE_TOP5_THEN_RERANK_V1",
+  embedding_shortlist_size: 5,
+  ranking_tie_break: "provider_order",
+  prompt_template: null,
+  retrieval_corpus: "expense-catalog/catalog.json",
+};
+const sieSdkVersion = lockfile.packages?.["node_modules/@superlinked/sie-sdk"]?.version || null;
 const pipelineFiles = [
   "expense-selection.js", "workflow-evaluator.js",
   "sie-provider.js", "scripts/prospective-expense-eval.js",
-  "prospective-expense-benchmark.js", "data/expense-catalog/catalog.json"
+  "prospective-expense-benchmark.js", "reviewer-assignments.js",
+  "scripts/reviewer-assignments.js", "data/expense-catalog/catalog.json", "package-lock.json"
 ];
 const sha = (value) => crypto.createHash("sha256").update(value).digest("hex");
 const canonical = (obj) => JSON.stringify(obj);
@@ -74,6 +84,11 @@ function freezeManifest(manifest, { minCases = minimumCases, root = __dirname, a
     source_files_sha256: code,
     catalog_version: catalog.version,
     model_ids: { embedding: models.embedding, reranker: models.reranker },
+    inference_config: { ...inferenceConfig },
+    inference_config_sha256: sha(canonical(inferenceConfig)),
+    provider: "superlinked-sie-hosted",
+    endpoint_origin: "https://api.superlinked.com",
+    sdk_version: sieSdkVersion,
     candidate_count: candidateTexts.length,
     candidates_sha256: sha(canonical(candidateTexts)),
     gold_labels_present: false,
@@ -96,6 +111,10 @@ function verifyFreeze(frozen, { minCases = minimumCases, root = __dirname } = {}
       frozen.manifest_sha256 !== sha(canonical(frozen.manifest)) ||
       frozen.candidates_sha256 !== sha(canonical(candidateTexts)) ||
       frozen.candidate_count !== candidateTexts.length ||
+      canonical(frozen.inference_config) !== canonical(inferenceConfig) ||
+      frozen.inference_config_sha256 !== sha(canonical(inferenceConfig)) ||
+      frozen.provider !== "superlinked-sie-hosted" || frozen.endpoint_origin !== "https://api.superlinked.com" ||
+      frozen.sdk_version !== sieSdkVersion || !sieSdkVersion ||
       frozen.catalog_version !== catalog.version ||
       !/^[A-Za-z0-9][A-Za-z0-9./_-]{2,120}$/.test(frozen.model_ids?.embedding || "") ||
       !/^[A-Za-z0-9][A-Za-z0-9./_-]{2,120}$/.test(frozen.model_ids?.reranker || "") ||
@@ -119,6 +138,8 @@ async function runInference(frozen, provider, options = {}) {
   verifyFreeze(frozen, options);
   if (!provider || typeof provider.embedAndRank !== "function")
     throw Error("A hosted SIE ranking provider is required");
+  if (provider.endpointOrigin && provider.endpointOrigin !== frozen.endpoint_origin)
+    throw Error("Inference endpoint differs from the pre-registered hosted SIE endpoint");
   if (provider.models?.embedding !== frozen.model_ids.embedding ||
       provider.models?.reranker !== frozen.model_ids.reranker)
     throw Error("Inference model IDs differ from pre-registered model identity");
@@ -127,14 +148,22 @@ async function runInference(frozen, provider, options = {}) {
     // Critically: no annotations, gold files or expected values are loaded here.
     const normalized = normalizeExpensePhrase(c.query);
     const lexical = getExpenseCandidates(c.query, 5).map((x) => x.category);
-    let dense = [], rerank = [], error = null;
+    let dense = [], rerank = [], error = null, usage = null, providerLatency = null;
+    const started = Date.now();
+    let reportedModels = null;
     try {
       const result = await provider.embedAndRank(c.query, candidateTexts);
+      if (Array.isArray(result.models) && canonical(result.models) !== canonical([frozen.model_ids.embedding, frozen.model_ids.reranker]))
+        throw Error("SIE returned model IDs that differ from the frozen request");
+      reportedModels = Array.isArray(result.models) ? [...result.models] : null;
       dense = asRanking(result.candidates, "dense");
       rerank = asRanking(result.scores, "rerank");
+      usage = result.usage ?? null;
+      providerLatency = Number.isFinite(result.latency_ms) ? result.latency_ms : null;
     } catch (e) {
       error = String(e?.message || e).slice(0, 150);
     }
+    const measuredLatency = Date.now() - started;
     const selection = selectExpenseTerm(c.query, {
       rankedDense: dense, rankedRerank: rerank,
     });
@@ -148,6 +177,14 @@ async function runInference(frozen, provider, options = {}) {
       selected_category: selection.suggested_category,
       selection_status: selection.status,
       selection_reason: selection.evidence_kind,
+      latency_ms: measuredLatency,
+      provider_latency_ms: providerLatency,
+      usage,
+      reported_models: reportedModels,
+      served_by: usage ? {
+        embedding: usage.embedding?.served_by ?? null,
+        reranker: usage.reranker?.served_by ?? null,
+      } : null,
       insurer_payable_paise: null,
       insurance_coverage_decision: null,
       error,
@@ -166,7 +203,7 @@ async function runInference(frozen, provider, options = {}) {
 function verifyAnnotations(annotations, frozen) {
   assertObject(annotations, "Separate annotation document");
   if (annotations.schema_version !== "1.0" ||
-      annotations.protocol !== "EXTERNAL_DUAL_REVIEW_TERMINOLOGY" ||
+      !["EXTERNAL_DUAL_REVIEW_TERMINOLOGY", "INDEPENDENT_AI_AGENT_DUAL_REVIEW_TERMINOLOGY"].includes(annotations.protocol) ||
       annotations.frozen_manifest_sha256 !== frozen.manifest_sha256 ||
       annotations.synthetic_only !== true ||
       !Array.isArray(annotations.annotations) ||
@@ -213,6 +250,7 @@ function scoreInference(frozen, predictions, annotations, options = {}) {
     throw Error("Annotations changed after pre-inference commitment");
   const gold = verifyAnnotations(annotations, frozen);
   let correct = 0, suggested = 0, selectionCorrect = 0, errors = 0, top5Hits = 0;
+  const perCategory = new Map(), confusion = new Map(), latencies = [];
   for (const [i, c] of frozen.manifest.cases.entries()) {
     const row = predictions.queries[i];
     if (!row || Object.keys(row).some((key) =>
@@ -220,12 +258,20 @@ function scoreInference(frozen, predictions, annotations, options = {}) {
         row.id !== c.id || row.original_query !== c.query ||
         !Array.isArray(row.rerank_top5) || !Array.isArray(row.dense_top5) ||
         row.rerank_top5.some((x) => !known.has(x.category)) ||
-        row.insurer_payable_paise !== null || row.insurance_coverage_decision !== null)
+        row.insurer_payable_paise !== null || row.insurance_coverage_decision !== null ||
+        !Number.isFinite(row.latency_ms) || row.latency_ms < 0)
       throw Error("Invalid prediction result, source-query mismatch or forbidden insurance decision");
     const target = gold.get(c.id);
+    if (row.latency_ms >= 0) latencies.push(row.latency_ms);
+    if (!perCategory.has(target)) perCategory.set(target,{cases:0,correct:0,recall_at_5:0,abstentions:0});
+    const categoryMetric=perCategory.get(target); categoryMetric.cases++;
     if (row.error) errors++;
-    if (row.rerank_top5[0]?.category === target) correct++;
-    if (row.rerank_top5.some((x) => x.category === target)) top5Hits++;
+    const predicted=row.rerank_top5[0]?.category ?? "ABSTAIN";
+    if (predicted === target) { correct++; categoryMetric.correct++; }
+    if (predicted === "ABSTAIN") categoryMetric.abstentions++;
+    if (!confusion.has(target)) confusion.set(target,new Map());
+    const rowConfusion=confusion.get(target); rowConfusion.set(predicted,(rowConfusion.get(predicted)||0)+1);
+    if (row.rerank_top5.some((x) => x.category === target)) { top5Hits++; categoryMetric.recall_at_5++; }
     if (row.selected_category !== null) {
       if (!known.has(row.selected_category)) throw Error("Unknown suggested category");
       suggested++;
@@ -233,8 +279,19 @@ function scoreInference(frozen, predictions, annotations, options = {}) {
     }
   }
   const n = frozen.manifest.cases.length;
+  const rate=correct/n, z=1.959963984540054, denom=1+z*z/n;
+  const center=(rate+z*z/(2*n))/denom;
+  const margin=z*Math.sqrt((rate*(1-rate)+z*z/(4*n))/n)/denom;
+  latencies.sort((a,b)=>a-b);
+  const percentile=(p)=>latencies.length ? latencies[Math.min(latencies.length-1,Math.ceil(p*latencies.length)-1)] : null;
+  const confusionMatrix=Object.fromEntries([...confusion].map(([actual,counts])=>[actual,Object.fromEntries(counts)]));
+  const perCategoryMetrics=Object.fromEntries([...perCategory].map(([category,m])=>[category,{
+    ...m,top1_accuracy:m.correct/m.cases,recall_at_5:m.recall_at_5/m.cases,abstention_rate:m.abstentions/m.cases,
+  }]));
   return {
     status: errors ? "INCOMPLETE_FAILED_HOSTED_REQUESTS" : "ANNOTATION_IDENTITY_UNVERIFIED",
+    annotation_protocol: annotations.protocol,
+    ai_agent_labels: annotations.protocol === "INDEPENDENT_AI_AGENT_DUAL_REVIEW_TERMINOLOGY",
     measured_on_new_frozen_queries: true,
     independent_annotator_credentials_verified: false,
     independent_domain_signoff: false,
@@ -244,7 +301,12 @@ function scoreInference(frozen, predictions, annotations, options = {}) {
     request_failures: errors,
     reranker_top1_correct: correct,
     reranker_top1_accuracy_all_cases: correct / n,
+    reranker_top1_wilson_95_ci: [Math.max(0,center-margin),Math.min(1,center+margin)],
     reranker_recall_at_5: top5Hits / n,
+    reranker_abstention_rate: (n - predictions.queries.filter((r)=>r.rerank_top5[0]?.category).length) / n,
+    latency_ms: {count:latencies.length,median:percentile(0.5),p95:percentile(0.95),max:latencies.length?latencies.at(-1):null},
+    confusion_matrix: confusionMatrix,
+    per_category: perCategoryMetrics,
     suggested_count: suggested,
     selected_correct: selectionCorrect,
     selective_precision: suggested ? selectionCorrect / suggested : null,
@@ -258,8 +320,19 @@ function scoreInference(frozen, predictions, annotations, options = {}) {
     estimated_payable_paise: null,
   };
 }
+function scoreCsv(frozen,predictions,annotations) {
+  const gold=verifyAnnotations(annotations,frozen);
+  const esc=(x)=>'"'+String(x??"").replaceAll('"','""')+'"';
+  return ["id,query,expected,reranker_top1,top5_hit,abstained,latency_ms,error",
+    ...predictions.queries.map((r)=>[r.id,r.original_query,gold.get(r.id),r.rerank_top5[0]?.category||"",r.rerank_top5.some(x=>x.category===gold.get(r.id)),!r.rerank_top5[0]?.category,r.latency_ms,r.error||""].map(esc).join(","))].join("\n")+"\n";
+}
+function scoreMarkdown(result) {
+  const [lo,hi]=result.reranker_top1_wilson_95_ci;
+  const categories=Object.entries(result.per_category).map(([k,v])=>`| ${k} | ${v.cases} | ${(100*v.top1_accuracy).toFixed(1)}% | ${(100*v.recall_at_5).toFixed(1)}% | ${(100*v.abstention_rate).toFixed(1)}% |`).join("\n");
+  return `# Prospective expense benchmark result\n\nStatus: **${result.status}**. Qualified gate: **${result.qualified_95_percent_gate}**.\n\n- Cases: ${result.request_count}; request failures: ${result.request_failures}\n- Top-1 (abstentions incorrect): ${result.reranker_top1_correct}/${result.request_count} (${(100*result.reranker_top1_accuracy_all_cases).toFixed(1)}%; Wilson 95% CI ${(100*lo).toFixed(1)}–${(100*hi).toFixed(1)}%)\n- Recall@5: ${(100*result.reranker_recall_at_5).toFixed(1)}%; abstention rate: ${(100*result.reranker_abstention_rate).toFixed(1)}%\n- Latency ms: median ${result.latency_ms.median}, p95 ${result.latency_ms.p95}, max ${result.latency_ms.max}\n- Labels: ${result.annotation_protocol}; independently verified: ${result.independent_annotator_credentials_verified}\n\n## Per category\n\n| Category | N | Top-1 | Recall@5 | Abstention |\n|---|---:|---:|---:|---:|\n${categories}\n\nThese are terminology-ranking metrics only; they do not determine policy coverage or payable amounts.\n`;
+}
 module.exports = {
   candidateTexts, fingerprints, freezeManifest, verifyFreeze,
   assertUnlabeledManifest, runInference, scoreInference, verifyAnnotations, sha,
-  minimumCases,
+  minimumCases, scoreCsv, scoreMarkdown,
 };
