@@ -115,3 +115,30 @@ test('evidence-only reparse enforces work/ output paths and immutable artifacts'
  assert.throws(()=>main([]),/Usage/);
  assert.throws(()=>main(['a','b','c','d','/tmp/outside.json']),/Output must stay in work/);
 });
+test('evidence diagnostics distinguish exact scoring from positional hypotheses',()=>{
+ const {summarizeEvidence}=require('./error-diagnostics');
+ const x={id:'synthetic',split:'development',sha256:'a'.repeat(64),reference:{items:[{description:'Correct original',reported_total_paise:'10000'}],stated_total_paise:'10500'}};
+ const text='<table><tr><th>क्र.सं.</th><th>विवरण</th><th>एचएसएन</th><th>मात्रा</th><th>इकाई</th><th>दर</th><th>जीएसटी %</th><th>कर योग्य मूल्य</th></tr><tr><td>1</td><td>OCR spelling error</td><td>1000</td><td>1</td><td>नग</td><td>100</td><td>5%</td><td>100.00</td></tr></table>\nGrand Total: 105.00';
+ const d=summarizeEvidence(x,{status:'MEASURED'},text);
+ assert.equal(d.possible_recognition_mismatches,1);
+ assert.equal(d.possible_monetary_recognition_mismatches,0);
+ assert.equal(d.printed_grand_total_exact,true);
+ assert.match(d.alignment_assumption,/NOT_VERIFIED/);
+ const missing=summarizeEvidence(x,{status:'MEASURED'},'Grand Total: 105.00');
+ assert.equal(missing.unattributed_missing_rows,1);
+ assert.equal(missing.possible_recognition_mismatches,0);
+});
+test('printed taxable subtotal is checked without inferring grand total or changing rows',()=>{
+ const {parseHindiInvoiceOcr}=require('./hindi-invoice-parser');
+ const h='<table><tr><th>क्र.सं.</th><th>विवरण</th><th>एचएसएन</th><th>मात्रा</th><th>इकाई</th><th>दर</th><th>जीएसटी %</th><th>कर योग्य मूल्य</th></tr><tr><td>1</td><td>सिंथेटिक टेस्ट</td><td>1000</td><td>1</td><td>नग</td><td>100</td><td>5%</td><td>100.00</td></tr></table>';
+ const good=parseHindiInvoiceOcr(h+'\nकर योग्य मूल्य: १००.००\nकुल देय राशि: १०५.००');
+ assert.equal(good.taxable_subtotal_consistency,'CONSISTENT');
+ assert.equal(good.stated_total_paise,'10500');
+ const bad=parseHindiInvoiceOcr(h+'\nTaxable Value / कर योग्य मूल्य: 200.00\nGrand Total: 205.00');
+ assert.equal(bad.taxable_subtotal_consistency,'REVIEW_MISMATCH');
+ assert.ok(bad.holds.includes('taxable_subtotal_mismatch_requires_review'));
+ assert.equal(bad.items[0].reported_total_paise,'10000');
+ assert.equal(bad.stated_total_paise,'20500');
+ const absent=parseHindiInvoiceOcr(h+'\nGrand Total: 105.00');
+ assert.equal(absent.taxable_subtotal_consistency,'NOT_COMPARABLE');
+});

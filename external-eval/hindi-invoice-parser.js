@@ -33,6 +33,26 @@ function parseHindiInvoiceOcr(input){
   }
  }
  let stated_total_paise=null,totalEvidence=null;
+ // The taxable subtotal is a different source value from the GST-inclusive
+ // grand total. Compare rather than coerce one into the other.
+ const taxableMatches=[];
+ for(const line of text.split(/\r?\n/)) {
+  const clean=line.replace(/\*\*/g,'').trim();
+  const m=clean.match(/^(?:Taxable\s+Value(?:\s*\/\s*कर\s+योग्य\s+मूल्य)?|कर\s+योग्य\s+मूल्य)\s*:\s*(.+?)\s*$/i);
+  if(!m)continue;
+  try{taxableMatches.push({value:parsePrintedAmount(m[1]),source:line});}
+  catch{holds.push('printed_taxable_subtotal_unverifiable');}
+ }
+ let printed_taxable_subtotal_paise=null;
+ if(taxableMatches.length && new Set(taxableMatches.map(x=>x.value)).size===1)
+  printed_taxable_subtotal_paise=taxableMatches[0].value;
+ else if(taxableMatches.length>1)holds.push('conflicting_printed_taxable_subtotals');
+ let taxable_subtotal_consistency='NOT_COMPARABLE';
+ if(printed_taxable_subtotal_paise!==null && !holds.includes('taxable_value_unverifiable') && rows.length) {
+  const extractedSum=rows.reduce((n,r)=>n+BigInt(r.reported_total_paise),0n).toString();
+  taxable_subtotal_consistency=extractedSum===printed_taxable_subtotal_paise?'CONSISTENT':'REVIEW_MISMATCH';
+  if(taxable_subtotal_consistency==='REVIEW_MISMATCH') holds.push('taxable_subtotal_mismatch_requires_review');
+ }
  const matches=[];
  for(const line of text.split(/\r?\n/)){
   const clean=line.replace(/\*\*/g,'').trim();
@@ -44,6 +64,6 @@ function parseHindiInvoiceOcr(input){
  if(matches.length===1){stated_total_paise=matches[0].value;totalEvidence={kind:'printed_total',ocr_line:matches[0].source};}
  else if(matches.length>1){const distinct=new Set(matches.map(x=>x.value));if(distinct.size===1){stated_total_paise=matches[0].value;totalEvidence={kind:'duplicate_matching_total',ocr_lines:matches.map(x=>x.source)};}else holds.push('conflicting_printed_totals');}
  else holds.push('printed_total_missing');
- return {items:rows,stated_total_paise,holds,evidence,totalEvidence,review_required:true,source:'original_hosted_ocr_text'};
+ return {items:rows,stated_total_paise,printed_taxable_subtotal_paise,taxable_subtotal_consistency,holds,evidence,totalEvidence,review_required:true,source:'original_hosted_ocr_text'};
 }
 module.exports={asciiDigits,literalText,parsePrintedAmount,parseHindiInvoiceOcr};
