@@ -52,6 +52,7 @@ What we *publicly demonstrate*: a reproducible SIE multimodal pipeline, traceabl
 
 ## Documentation and evidence
 
+- [Start here: two-minute judges' guide](docs/hackathon-submission/JUDGES-QUICKSTART.md)
 - [Full submission text](docs/hackathon-submission/CLAIMSATHI-SUBMISSION.md)
 - [Five-case JSON and guard evidence](docs/hackathon-submission/verified-recorded-demo-sample.json)
 - [Measured matching ablation with failures](docs/hackathon-submission/matching-ablation.json)
