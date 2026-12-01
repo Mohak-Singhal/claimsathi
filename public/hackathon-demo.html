@@ -12,8 +12,53 @@
   <div class="eyebrow">Hackathon requirement evidence · 5 cases</div>
   <h1>Every claim starts with evidence.<br>Every decision stays reviewable.</h1>
   <p class="intro">Inspect source formats, typed extraction, matching and abstention, rule/history holds,
-     guarded replies, and explicit human approval. These are <strong>recorded hosted evaluations</strong>,
-     not live SIE calls triggered by opening this page. No insurer submission or payment occurs here.</p>
+     guarded replies, and explicit human approval. The original hosted SIE work is <strong>recorded historical evidence</strong>;
+     the new decision runs locally on that verified output. No insurer submission or payment occurs here.</p>
+  <section id="sie-policy-bridge" class="panel bridge-hero" aria-labelledby="bridge-heading">
+    <div class="eyebrow">ONE CONTINUOUS JOURNEY · HISTORICAL HOSTED SIE OCR → FRESH LOCAL RULE EXECUTION</div>
+    <h2 id="bridge-heading">From photographed hospital bill to human-reviewable JSON</h2>
+    <p class="muted">We reuse an authentic recorded SIE OCR transcript of the original fictional photographed bill.
+      Each click re-parses the OCR rows, links every row to a versioned fictional clause, and evaluates the financial rules.
+      <strong>Not fresh hosted inference; no SIE credits consumed.</strong></p>
+    <div class="bridge-stage-grid" id="bridge-stages" aria-label="Processing stages"></div>
+    <div class="bridge-controls">
+      <div id="bridge-scenarios" class="fictional-actions" aria-label="Policy evidence scenarios"></div>
+      <label for="bridge-locale">Review language</label>
+      <select id="bridge-locale">
+        <option value="en">English</option><option value="hi">Hindi</option>
+        <option value="hinglish">Hinglish</option>
+      </select>
+    </div>
+    <p id="bridge-status" role="status" class="bridge-status">Verifying original SIE OCR evidence…</p>
+    <div id="bridge-outcome" class="summary"></div>
+    <div class="bridge-inspect">
+      <div class="bridge-source">
+        <h3>Original synthetic PNG · SHA-256 verified</h3>
+        <img id="bridge-source-image" src="" alt="Original entirely fictional photographed hospital invoice processed in historical hosted SIE run">
+        <p id="bridge-model-note" class="muted"></p>
+        <h3>Click a row to inspect invoice wording and its policy clause</h3>
+        <div id="bridge-evidence" class="bridge-evidence-table"></div>
+      </div>
+      <div id="bridge-evidence-detail" class="bridge-explanation" aria-live="polite"></div>
+    </div>
+    <div class="bridge-approval">
+      <h3>Human confirmation · local export only</h3>
+      <p class="muted">Any newly composed language is a <strong>draft for review, not an outgoing message</strong>.
+        No live SIE guard was run for this new decision, so message delivery remains disabled.
+        Reviewer confirmation only downloads fictional JSON; it does not submit a claim.</p>
+      <label for="bridge-reviewer">Fictional reviewer alias</label>
+      <input id="bridge-reviewer" type="text" placeholder="Demo reviewer" value="Demo reviewer" maxlength="40">
+      <button type="button" id="bridge-approve" disabled>Confirm fictional review &amp; download JSON</button>
+      <p id="bridge-feedback" class="muted" role="status"></p>
+    </div>
+    <details>
+      <summary>Inspect the complete typed JSON, source receipts, guards and audit digest</summary>
+      <pre id="bridge-json">Loading…</pre>
+    </details>
+  </section>
+  <h2 class="case-title">Five recorded hosted SIE acceptance cases</h2>
+  <p class="muted">These are snapshots of prior SIE processing, not inference triggered by opening this page.
+    Their recorded claimant messages carry guard receipts. The historical insurer draft without its own guard remains withheld.</p>
   <p id="run-status" class="muted" role="status">Loading recorded evidence…</p>
   <nav class="cases" id="case-tabs" role="tablist" aria-label="Synthetic claim cases"></nav>
   <section id="details" class="panel" aria-live="polite">
@@ -35,6 +80,7 @@
   <p class="muted">ClaimSathi prepares reviewable documents. It does not decide actual insurer coverage, authorize reimbursement, transmit claims, or certify professional conclusions.</p>
 </main>
 <script src="/hackathon-demo.js" defer></script>
+<script src="/hackathon-bridge.js" defer></script>
 <script src="/fictional-policy-demo.js" defer></script>
 </body>
 </html>

@@ -67,7 +67,7 @@ function evaluateFictionalPolicy({
   "FICTIONAL_CLAUSE_SET_INVALID");
  requireValid(typeof invoice.invoice_id==="string" &&
    /^FS-INV-\d{4}-[A-Za-z0-9-]{1,40}$/.test(invoice.invoice_id) &&
-   /^\d{4}-\d{2}-\d{2}$/.test(invoice.date),
+   (invoice.date===null || /^\d{4}-\d{2}-\d{2}$/.test(invoice.date)),
   "FICTIONAL_INVOICE_ID_DATE_INVALID");
  requireValid(Array.isArray(invoice.items)&&invoice.items.length>0&&invoice.items.length<=60,
   "FICTIONAL_INVOICE_LINES_INVALID");
@@ -79,6 +79,19 @@ function evaluateFictionalPolicy({
  const seenClause=new Set();
  const clauseByCategory=new Map();
  const billedCategories=new Set();
+ // Optional, explicitly listed aliases belong to this exact *fictional*
+ // policy version. An OCR abbreviation is never converted by guesswork.
+ const policyAliases=new Map();
+ for(const alias of policy.local_aliases||[]){
+  requireValid(typeof alias.phrase==="string"&&alias.phrase.length<=80 &&
+    typeof alias.category==="string"&&
+    alias.basis==="exact_fictional_policy_defined_alias" &&
+    typeof alias.evidence_text==="string"&&alias.evidence_text.length>35,
+    "FICTIONAL_POLICY_ALIAS_INVALID");
+  const normalizedAlias=alias.phrase.trim().replace(/\s+/g," ").toUpperCase();
+  requireValid(!policyAliases.has(normalizedAlias),"FICTIONAL_POLICY_ALIAS_DUPLICATE");
+  policyAliases.set(normalizedAlias,alias);
+ }
  for(const clause of policy.clauses){
   requireValid(typeof clause.id==="string"&&!seenClause.has(clause.id) &&
     typeof clause.category==="string" &&
@@ -92,6 +105,8 @@ function evaluateFictionalPolicy({
  requireValid(typeof policy.deductible?.evidence_text==="string" &&
    typeof policy.copay?.evidence_text==="string",
   "FICTIONAL_DEDUCTIBLE_COPAY_UNSUPPORTED");
+ for(const alias of policyAliases.values())
+  requireValid(clauseByCategory.has(alias.category),"FICTIONAL_POLICY_ALIAS_WITHOUT_CLAUSE");
  const deductible=paiseOf(policy.deductible.amount_rupees);
  const percent=pctBasisPoints(policy.copay.percent);
  let sum=0n,allowed=0n;
@@ -110,9 +125,11 @@ function evaluateFictionalPolicy({
   requireValid(unit*BigInt(item.quantity)===billed,"FICTIONAL_LINE_TOTAL_MISMATCH");
   sum+=billed;
   const candidate=normalizeExpensePhrase(item.description);
-  const exact=candidate.normalized_category &&
-    ["exact_catalog_alias","invoice_framed_catalog_alias"].includes(candidate.match_method);
-  const clause=exact?clauseByCategory.get(candidate.normalized_category):null;
+  const literalAlias=policyAliases.get(item.description.trim().replace(/\s+/g," ").toUpperCase());
+  const exact=literalAlias || (candidate.normalized_category &&
+    ["exact_catalog_alias","invoice_framed_catalog_alias"].includes(candidate.match_method));
+  const selectedCategory=literalAlias?.category||candidate.normalized_category;
+  const clause=exact?clauseByCategory.get(selectedCategory):null;
   // A per-admission cap must NOT silently reset on a second bill row.
   // Without an explicit grouping allocation rule, hold for review instead.
   if(clause?.rule==="cap_total" && billedCategories.has(clause.category))
@@ -138,9 +155,11 @@ function evaluateFictionalPolicy({
   rows.push({
    line_id:item.line_id,original_description:item.description,quantity:item.quantity,
    billed_amount_paise:billed.toString(),
-   terminology:{selected_catalogue_id:exact?candidate.normalized_category:null,
-    match_status:exact?"EXACT_ALIAS_MATCH":"ABSTAIN",
-    confidence_kind:exact?"verified_catalogue_alias_not_probability":"NO_CALIBRATED_CONFIDENCE",
+   terminology:{selected_catalogue_id:exact?selectedCategory:null,
+    match_status:literalAlias?"EXACT_FICTIONAL_POLICY_ALIAS":exact?"EXACT_ALIAS_MATCH":"ABSTAIN",
+    confidence_kind:literalAlias?"exact_policy_defined_alias_not_probability":
+      exact?"verified_catalogue_alias_not_probability":"NO_CALIBRATED_CONFIDENCE",
+    policy_alias_basis:literalAlias?.evidence_text||null,
     human_confirmation_required:true,
     candidate_list:candidate.candidates.slice(0,3).map(c=>({
       category:c.category,score:c.score,score_kind:c.score_kind
@@ -176,7 +195,11 @@ function evaluateFictionalPolicy({
   synthetic_only:true,kind:"EXECUTABLE_FICTIONAL_POLICY_NOT_REAL_INSURANCE",
   status:"FICTIONAL_RULES_APPLIED_HUMAN_REVIEW_REQUIRED",
   policy_id:policy.policy_id,policy_version:policy.policy_version,
-  invoice_id:invoice.invoice_id,invoice_date:invoice.date,locale,
+  invoice_id:invoice.invoice_id,
+  source_invoice_reference:invoice.source_invoice_reference||invoice.invoice_id,
+  invoice_date:invoice.date,locale,
+  missing_fields:invoice.date===null?["invoice_date"]:[],
+  source_date_unknown:invoice.date===null,
   sources,rows,
   clauses_executed:true,matching_unknown_count:0,
   billed_total_paise:claimedTotal.toString(),

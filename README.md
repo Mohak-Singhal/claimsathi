@@ -21,6 +21,21 @@ npm run verify
 The app starts in a local, synthetic-only mode without any SIE key.
 The page presents **5 frozen, genuine historical hosted SIE case outcomes** (4 formats, 3 language modes, 47/47 recorded checks). These are clearly labeled *historical* and do not call the SIE provider again. A separate panel performs **fresh live executable LOCAL fictional-policy rule calculations** on source-hashed example files. It does not pretend this is new SIE inference.
 
+## The new connected SIE OCR → policy rules → human review journey
+
+The **first panel** of `http://localhost:3000/hackathon-demo.html` now feeds the **real OCR transcript previously produced by hosted Superlinked SIE on a photographed fictional PNG invoice**, without typing invoice rows by hand, into an executable fictional rules engine:
+
+- Verify the original synthetic image SHA-256 and original hosted SIE OCR transcript SHA-256 against the previously recorded five-case evidence.
+- Parse six invoice lines totaling **₹28,000** from that actual OCR text, retaining the original `AVH/O/26-77` reference. The source date and room-night count were not present and remain unknown.
+- Match six rows to exact invented policy clauses, including `OR / PROC` **only if an exact versioned fictional policy alias exists**. Six caps, a fictional ₹1,000 deductible, and 10% copay yield a **₹19,710 illustrative-only result**, never actual insurer payable.
+- Click invoice rows to see the original image, SIE OCR excerpt, matching basis, clause wording, and exact integer-paise arithmetic. No fabricated image bounding boxes.
+- Remove the alias, mark policy version unverified, or include a hash-linked fictional prior settlement: **the engine abstains and holds**.
+- Click **Confirm fictional review & download JSON** for a digest-checked **local-only synthetic export**. Newly generated outgoing messages remain `null` until each recipient-specific message receives a new SIE guard verdict; no paid guard call was performed.
+
+Reproduce **12 offline scenario/language combinations** with `npm run hackathon:bridge:verify` (four decisions × English/Hindi/Hinglish). The output [source-to-policy-proof.json](docs/hackathon-submission/source-to-policy-proof.json) includes original source hashes, policy clauses, hold outcomes, and no provider/payment calls. [Read exact architecture and limitations](docs/hackathon-submission/SIE-TO-POLICY-BRIDGE.md).
+
+A separate operator-only `npm run hackathon:sie:preflight` command defaults to a **zero-call dry run**. An optional *fresh* hosted OCR is not executed here and requires explicit independent SIE credit authorization and a provider-verified quotation cap. Historical hosted SIE evidence must never be passed off as a fresh model invocation.
+
 ## What is new in the live fictional downstream decision
 
 Use the demo page or `/api/demo/fictional-policy?variant=complete&locale=hi`.

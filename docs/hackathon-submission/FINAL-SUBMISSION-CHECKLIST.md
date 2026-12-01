@@ -4,6 +4,9 @@
 
 | Item | Result | Evidence or remaining action |
 |---|---|---|
+| Historical SIE OCR to current executable policy integration | **DONE, reproducible offline** | Six actual historically hosted OCR rows from source-hashed fictional PNG feed six invented policy clauses, exact arithmetic and human-review JSON; new paid SIE calls = zero |
+| New local OCR-to-rule evidence/stress tests | **DONE** | 12 synthetic scenario/language variations, four distinct states, independently hashed fictional settlement and no outbound messages |
+| Optional new paid hosted OCR rerun | **Not authorized or executed** | Dry-run-only by default; requires fresh operator approval and provider estimate/credit cap |
 | SIE actually used | **Done, historical recorded demo** | Recorded model calls and Qwen guard timestamps in `work/hackathon-final-evidence/run-2026-11-30T18-02-49-352Z/` |
 | ≥3 formats and ≥2 languages | **Done** | 4 formats: PDF, PNG, TXT, WAV; Hindi, English and Hinglish |
 | Typed structured JSON | **Done** | Five source-linked typed records, integer paise and date references |
@@ -19,7 +22,7 @@
 | Polished browser walkthrough | **Available on a clean checkout** | `http://localhost:3000/hackathon-demo.html` works with the versioned, fictional public evidence snapshot; individual five-case URL deep-links are supported |
 | Registration and eligibility | **Organizer/user required — NOT done** | Visit official Geek Room/Luma registration page and confirm team/track |
 | Updated final organizer brief | **Not yet published or not independently confirmed** | Organizer indicated December 5, 2026; recheck requirements and final submission link |
-| Narrated synthetic demo preview | **Created, not uploaded** | A 105-second screenshot-based actual-Chrome walkthrough with locally synthesized voice exists in ignored `work/hackathon-submission-final-20261201/claimsathi-five-case-synthetic-walkthrough.mp4`; user should review and upload, or record an uncut screen demo if required |
+| Narrated synthetic demo preview | **Created, not uploaded** | A 118-second screenshot-based actual-Chrome walkthrough with locally synthesized voice exists in ignored `work/hackathon-submission-final-20261201/claimsathi-five-case-synthetic-walkthrough.mp4`; user should review and upload, or record an uncut screen demo if required |
 | Video submitted to organizer | **NOT done** | Check final allowed format/link, review the private video and submit through organizer portal |
 | Public repository URL | **DONE — sanitized, separate-history snapshot** | https://github.com/Mohak-Singhal/claimsathi. Public CI passed; local original 279+ dirty changes/history remain private and were not pushed. |
 | Actual submission | **NOT done** | Form/email/event-platform action required after final instructions |

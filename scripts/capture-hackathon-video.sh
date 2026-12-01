@@ -58,7 +58,7 @@ for i in 0 1 2 3 4;do
    --no-first-run --no-default-browser-check --hide-scrollbars \
    --window-size=1600,1150 --virtual-time-budget=2500 \
    --user-data-dir="$SESSION/chrome-$number" \
-   --screenshot="$image" "$BASE/hackathon-demo.html?case=${IDS[$i]}" \
+   --screenshot="$image" "$BASE/hackathon-demo.html?case=${IDS[$i]}#details" \
    > "$SESSION/chrome-$number.log" 2>&1 || {
       echo "Headless Chrome failed on case $n" >&2; exit 2;
     }
@@ -74,19 +74,19 @@ for i in 0 1 2 3 4;do
  printf "file '%s'\n" "$segment" >> "$LIST"
  echo "REAL_BROWSER_SYNTHETIC_CASE_${n}_CAPTURED"
 done
-# A sixth panel shows the NEW executable local-policy reasoning, clearly
-# separate from the prior hosted SIE evidence above. The browser scrolls to
-# this synthetic section; no provider key is passed to the app process.
+# A sixth panel shows the new connected historical-SIE-to-local-policy
+# workflow, explicitly distinguishing recorded hosted OCR from fresh local
+# rule execution. It has no network inference or SIE budget impact.
 image="$OUT/screenshots/live-fictional-policy.png"
 "$CHROME" --headless=new --disable-gpu --disable-extensions \
   --no-first-run --no-default-browser-check --hide-scrollbars \
   --window-size=1600,1150 --virtual-time-budget=3200 \
   --user-data-dir="$SESSION/chrome-fictional-policy" \
-  --screenshot="$image" "$BASE/hackathon-demo.html#fictional-live-policy" \
+  --screenshot="$image" "$BASE/hackathon-demo.html?bridge=complete#sie-policy-bridge" \
   > "$SESSION/chrome-fictional-policy.log" 2>&1
 test -s "$image"
 voice="$SESSION/voice-fictional-policy.aiff"
-say -v Samantha -r 160 -o "$voice" "Finally, this part is not a replay. The local rules engine now executes an entirely fictional policy against five invoice lines, maps each to a versioned fictional clause, applies the room cap, excluded meals, deductible and co-pay, and gives a sixteen thousand seven hundred forty rupee illustration. Change the scenario to an unknown clause or prior settlement and it holds. This is not a new S I E inference or a real insurer payout."
+say -v Samantha -r 160 -o "$voice" "Finally, a connected end-to-end example. This screenshot shows genuine S I E O C R text from an earlier hosted synthetic image, newly parsed into six typed invoice rows with no retyping. The current local fictional policy engine matches source-linked clauses, applies six caps, a one thousand rupee deductible and ten percent copay to give a nineteen thousand seven hundred ten rupee illustration. It has a human approval lock for local JSON export. The old O C R is recorded, not new inference; actual insurer payable remains unknown. If an abbreviation, policy version or prior settlement is uncertain, the agent holds."
 segment="$SESSION/segment-fictional-policy.mp4"
 ffmpeg -hide_banner -loglevel error -y -loop 1 -framerate 25 -i "$image" \
   -i "$voice" -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=0xF6F8F7,format=yuv420p" \
@@ -103,4 +103,4 @@ echo "HACKATHON_SYNTHETIC_SNAPSHOT_VIDEO_PASS"
 echo "VIDEO=$video"
 echo "PAID_SIE_CALLS=0"
 echo "REAL_MEDICAL_RECORDS_SENT=false"
-echo "VIDEO_KIND=Screenshot-based narrated replay of previous hosted synthetic evidence; NOT new live SIE inference"
+echo "VIDEO_KIND=Real-browser screenshot narration: 5 historical hosted SIE cases plus fresh LOCAL rules computed from historical SIE OCR; NOT new paid hosted SIE inference"

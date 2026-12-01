@@ -32,9 +32,9 @@ The initial 609-test run completed before a final few static-snapshot and captur
 
 ## Generated presentation artifact
 
-- Screenshot-based five-case video with offline macOS narration, **104.708 seconds**, H.264 1280×720 with AAC audio. This is not an uncut live hosted inference recording.
+- Screenshot-based five-case video with offline macOS narration, **118.228 seconds**, H.264 1280×720 with AAC audio. This is not an uncut live hosted inference recording.
 - Video path: `work/hackathon-submission-final-20261201/claimsathi-five-case-synthetic-walkthrough.mp4`
-- Video SHA256: `32db825fd5ec15cf3b26539bfbd5dd45be95116f1b0013ac5e63363d83374c04`
+- Video SHA256: `42dc63cc3f1f480263f820382aacf1ceba5009171eb27975e5d6d7847e25e585`
 - Capture script: `scripts/capture-hackathon-video.sh`; repeat with `npm run hackathon:video` on a configured macOS machine (Chrome + local `say` + FFmpeg). The synthetic app process runs without SIE keys and never sends patient data.
 - Submission packet: `work/hackathon-submission-final-20261201/claimsathi-hackathon-application-packet.zip`. Contains project description, companion/competitor comparison, narration outline, submission checklist, verified synthetic JSON and narrated MP4. Validated by ZIP integrity check.
 - Key/secret scan over the relevant published app UI, evidence and submission docs: **no existing SIE API key appears**; the original private `.env.local`, `work/production-sie-secrets`, and private medical-corpus work directories are Git-ignored.
@@ -44,7 +44,7 @@ The initial 609-test run completed before a final few static-snapshot and captur
 1. **Register** for Infer-a-Thon and verify team/reuse eligibility with the organizer. The final Google Doc specifies **December 7, 2026** as the project submission deadline.
 2. Confirm team eligibility, allowed source licenses and required form fields and demo duration.
 3. **Public GitHub published and verified:** https://github.com/Mohak-Singhal/claimsathi. Sanitized snapshot is separate from the private local Git history.
-4. Watch the generated 105-second video before submitting; if an uncut live interaction demo is required, record that instead.
+4. Watch the generated 118-second video before submitting; if an uncut live interaction demo is required, record that instead.
 5. Submit the GitHub link, demo video, project description and any required file references through the official submission route. **Public Git push completed. Organizer registration, video submission and formal event submission are still NOT done.**
 
 **Bottom line:** Hackathon technical package complete for local review and submission preparation; actual event enrollment/public release remains for the accountable team. The previous conditional 1,000-credit real-bill OCR pilot was not used.

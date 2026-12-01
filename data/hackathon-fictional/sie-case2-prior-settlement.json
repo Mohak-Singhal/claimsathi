@@ -1,0 +1,11 @@
+{
+  "synthetic_only": true,
+  "source_reference": "fictional-settlement-2026-prior",
+  "invoice_id": "FS-INV-2026-AVH-O-26-77",
+  "original_invoice_reference": "AVH/O/26-77",
+  "hospital": "Fictional Aster Vale Hospital",
+  "reimbursed_rupees": "1000.00",
+  "settlement_date": "2026-11-29",
+  "status": "SETTLED_IN_THIS_SYNTHETIC_SCENARIO",
+  "note": "This is an invented prior reimbursement record used solely to demonstrate a history-based hold. It is not a real insurer's payment."
+}

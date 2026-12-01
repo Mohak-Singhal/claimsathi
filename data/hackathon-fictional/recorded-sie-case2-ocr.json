@@ -1,0 +1,25 @@
+{
+  "schema": "claimsathi-recorded-sie-ocr-bridge-v1",
+  "synthetic_only": true,
+  "evidence_mode": "RECORDED_HOSTED_SIE_OUTPUT_NOT_LIVE",
+  "recorded_run_id": "run-2026-11-30T18-02-49-352Z",
+  "recorded_case_id": "case-02-messy-references",
+  "recorded_case_sha256": "e22e57e55a0037929e4091906113b968f568014edfd20577c1fdd83cf78ad037",
+  "source_file": "data/evals/m2/case-02-messy-references/bill-photo.png",
+  "source_sha256": "9d5966002bb8ac08a797e26080c4f63dc49c4a5ecfe03c68a8fcc2a9d9f3c475",
+  "source_mime_type": "image/png",
+  "source_document_id": "98b6fc28-bcef-4060-806f-494cba9dadfe",
+  "ocr_text": "# SYNTHETIC ITEMIZED BILL\n\nAster Vale Hospital\n\nBill ref AVH/O/26-77\n\nPatient: Arjun Sen\n\n<table>\n  <tr>\n    <td>RMO VIS CHG</td>\n    <td>1,200.00</td>\n  </tr>\n  <tr>\n    <td>OR / PROC</td>\n    <td>8,500.00</td>\n  </tr>\n  <tr>\n    <td>CONS FEE</td>\n    <td>1,500.00</td>\n  </tr>\n  <tr>\n    <td>LAB</td>\n    <td>3,200.00</td>\n  </tr>\n  <tr>\n    <td>ROOM</td>\n    <td>9,600.00</td>\n  </tr>\n  <tr>\n    <td>MEDS</td>\n    <td>4,000.00</td>\n  </tr>\n  <tr>\n    <td>TOTAL</td>\n    <td>28,000.00</td>\n  </tr>\n</table>",
+  "ocr_text_sha256": "69c28f07eaabed198937ea508e2311d1af3021494bc2dcd6932b65e5732092d8",
+  "model_names": [
+    "lightonai/LightOnOCR-2-1B",
+    "fastino/gliner2-base-v1"
+  ],
+  "model_run_ids": [
+    "d66ef8c7-1534-4ad0-bfd7-81e2a9cdf2e9",
+    "0edf948b-94c8-4dcd-9b39-5c1ae41ecd56"
+  ],
+  "invoice_reference": "AVH/O/26-77",
+  "recorded_at": "2026-11-30T18:02:56.867Z",
+  "note": "Fictional PNG previously OCRed through hosted SIE; a new local policy decision reuses this authentic prior OCR transcript without making another SIE call."
+}

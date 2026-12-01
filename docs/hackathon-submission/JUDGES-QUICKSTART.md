@@ -6,9 +6,20 @@
 
 ## 1. Watch the evidence-first demo
 
-[Watch or download the narrated, ~105-second walkthrough](claimsathi-five-case-demo.mp4). It includes actual Chrome screenshots of five historical synthetic hosted-SIE cases and a separate **live-executed, local fictional-policy example**. This is a screenshot-and-narration video, **not an uncut live SIE screen recording**.
+[Watch or download the narrated, ~118-second walkthrough](claimsathi-five-case-demo.mp4). It includes actual Chrome screenshots of five historical synthetic hosted-SIE cases and a separate **live-executed, local fictional-policy example**. This is a screenshot-and-narration video, **not an uncut live SIE screen recording**.
 
-## 2. Run the app without an API key
+## 2. The connected source-to-policy agent (start here)
+
+Open `http://localhost:3000/hackathon-demo.html`. The **top panel** now:
+- Verifies the original source SHA-256 and the hosted SIE OCR transcript from recorded Case 02, and parses all six invoice rows without retyping.
+- Links ₹28,000 in fictional invoice charges to six invented policy clauses; displays exact OCR row excerpts, missing fields and source hashes.
+- Computes an entirely fictional ₹19,710 illustrative review amount after caps, deductible and 10% copay; **actual insurer payable is unknown**.
+- Asks rather than guesses when the `OR / PROC` alias is removed, the policy version is unverified, or a hash-linked fictional prior settlement is supplied.
+- Requires a human click and current evidence digest for **local synthetic JSON export only**. Any new claimant/insurer messages remain unsent because they have not received fresh recipient-specific SIE Guard verdicts.
+
+The hosted OCR in this new panel is **previously recorded**, while parsing and policy decisions execute **afresh on every click**. Do not describe the page as making a new SIE call. [Exact bridge contract and limitations](SIE-TO-POLICY-BRIDGE.md) · [12 scenario/language results](source-to-policy-proof.json).
+
+## 3. Run the app without an API key
 
 ```bash
 git clone https://github.com/Mohak-Singhal/claimsathi.git
@@ -22,7 +33,7 @@ The page shows historical, source-hashed SIE evaluation evidence and provides fo
 
 The fictional rule execution is available at `/api/demo/fictional-policy?variant=complete&locale=hi`. Change `variant` to `unmatched`, `unclear`, or `duplicate` for documented fail-closed decisions. Change `locale` to `en`, `hi`, or `hinglish`.
 
-## 3. Five hosted-SIE cases judges requested
+## 4. Five hosted-SIE cases judges requested
 
 | Case | Inputs and languages | Agent behavior and evidence |
 | --- | --- | --- |
@@ -34,13 +45,13 @@ The fictional rule execution is available at `/api/demo/fictional-policy?variant
 
 All five are from a **previously executed synthetic hosted SIE run (47/47 recorded acceptance checks)**, not a new model run initiated by opening this page. They cover four formats and three language modes.
 
-## 4. Live, executable fictional rule case
+## 5. Live, executable fictional rule case
 
 The app computes a review-only illustration under an explicitly invented `DEMO-SHIELD-2026` policy, not any real insurer contract. The invoice has five typed rows totaling **₹24,600**. It maps five expense categories to exact fictional clauses, applies room/day and per-category caps, excludes fictional attendant food, subtracts a ₹1,000 deductible, then a 10% copay to reach an **illustrative ₹16,740**. Every line has the invoice SHA-256, clause SHA-256, category and rule text.
 
 No actual insurer payable is inferred. The case is held instead if the policy version, expense category or settlement history is uncertain. Draft wording remains for review only: it has **not** received a fresh SIE guard verdict, and is **not sent**.
 
-## 5. Evidence that SIE changes performance
+## 6. Evidence that SIE changes performance
 
 On one **frozen synthetic 42-case terminology held-out set**:
 
@@ -53,11 +64,11 @@ On one **frozen synthetic 42-case terminology held-out set**:
 
 **Observed SIE-reranker improvement over lexical: +28.6 percentage points**, on the same 42 cases. This is an inspected synthetic test, not independent unseen medical-bill validation. The 5 wrong top-one SIE predictions and the source benchmark SHA-256 appear in [matching-ablation.json](matching-ablation.json). **Raw model scores are not probabilities.**
 
-## 6. Verify the claims independently
+## 7. Verify the claims independently
 
 ```bash
 npm run verify
-# Expected in public release: 113/113 tests + 47/47 frozen
+# Expected in public release: 132/132 tests + 47/47 frozen
 # historical evidence-integrity checks + offline matching ablation.
 npm run hackathon:ablation
 npm run hackathon:package
@@ -65,7 +76,7 @@ npm run hackathon:package
 
 The upstream private source tree previously passed **624/624** automated tests and 229 insurance-intelligence assertions, but not all of that private/regulated work is distributed in the submission. The **public release has its own independently runnable test suite and passing GitHub Actions**.
 
-## 7. Existing product and differentiation
+## 8. Existing product and differentiation
 
 **Closest publicly described comparison:** [ClaimBuddy](https://www.claimbuddy.in/), an Indian claim-assistance service. We demonstrate a specific source-hashed multilingual SIE-to-JSON workflow, abstention, per-recipient guard policy, human approval locks and executable fictional policy calculations. We **do not know** which internal capabilities ClaimBuddy does or does not use, so we do not claim it lacks AI or document processing.
 

@@ -11,6 +11,9 @@ const { guardMessage, guardGeneratedPayload } = require("./outgoing-message-guar
 const { draftClaimAnswer } = require("./claim-qa");
 const { evaluateWorkflow } = require("./workflow-evaluator");
 const { localDemo: evaluateFictionalPolicyDemo } = require("./fictional-policy-demo");
+const { recordedBridge: runHostedOCRPolicyBridge,
+  approveSyntheticExport: approveHostedOCRPolicyReview,
+  loadRecorded: verifiedHostedOCRSource } = require("./hackathon-sie-policy-bridge");
 const expenseCatalog = require("./data/expense-catalog/catalog.json");
 const { getExpenseCandidates, normalizeExpensePhrase } = require("./workflow-evaluator");
 const { selectExpenseTerm } = require("./expense-selection");
@@ -862,6 +865,63 @@ async function route(req, res) {
     if (!b) return;
     const c = createCase(b,req.claimsathiActor || null);
     return json(res, 201, c);
+  }
+  if (req.method === "GET" && u.pathname === "/api/demo/sie-policy-bridge/source-image") {
+    if(authRuntime) return error(res,404,"NOT_FOUND","Synthetic evidence not enabled in secure mode.");
+    try {
+      const {record,sourceBytes}=verifiedHostedOCRSource();
+      res.writeHead(200,{
+        "Content-Type":"image/png",
+        "Content-Length":sourceBytes.length,
+        "Cache-Control":"no-store",
+        "X-Content-Type-Options":"nosniff",
+        "X-Synthetic-Evidence-Source-SHA256":record.source_sha256
+      });
+      return res.end(sourceBytes);
+    }catch {
+      return error(res,503,"SYNTHETIC_IMAGE_EVIDENCE_NOT_VERIFIED",
+        "The sample source image did not pass its integrity check.");
+    }
+  }
+  if (req.method === "GET" && u.pathname === "/api/demo/sie-policy-bridge") {
+    if(authRuntime) return error(res,404,"NOT_FOUND","Synthetic evidence not enabled in secure mode.");
+    try{
+      return json(res,200,runHostedOCRPolicyBridge(
+        u.searchParams.get("variant")||"complete",
+        u.searchParams.get("locale")||"en"));
+    }catch(e){
+      if(["BRIDGE_VARIANT_UNSUPPORTED","BRIDGE_LOCALE_UNSUPPORTED"].includes(e.message))
+        return error(res,400,e.message,"Select a supported fictional example.");
+      return error(res,503,"SIE_POLICY_BRIDGE_EVIDENCE_NOT_VERIFIED",
+        "Synthetic evidence or policy could not be verified. No claim was prepared.");
+    }
+  }
+  if (req.method === "POST" && u.pathname === "/api/demo/sie-policy-bridge/approve") {
+    if(authRuntime) return error(res,404,"NOT_FOUND","Synthetic approval is disabled in secure mode.");
+    const b=await bodyJson(req,res);if(!b)return;
+    try {
+      const result=approveHostedOCRPolicyReview({
+        variant:b.variant,locale:b.locale,
+        expected_review_digest_sha256:b.expected_review_digest_sha256,
+        confirmed:b.confirmed,reviewer_alias:b.reviewer_alias
+      });
+      // A synthetic approval only authorizes a local JSON download. It does
+      // not mark any real claim approved or send money or external messages.
+      return json(res,200,result);
+    }catch(e){
+      const known=[
+        "BRIDGE_EXPLICIT_HUMAN_CONFIRMATION_REQUIRED",
+        "BRIDGE_SYNTHETIC_REVIEWER_ALIAS_INVALID",
+        "BRIDGE_SOURCE_OR_REVIEW_STATE_STALE",
+        "BRIDGE_CLARIFICATION_REQUIRED_NO_EXPORT",
+      ];
+      if(known.includes(e.message))
+        return error(res,409,e.message,"No synthetic export approved; review the latest evidence.");
+      if(["BRIDGE_VARIANT_UNSUPPORTED","BRIDGE_LOCALE_UNSUPPORTED"].includes(e.message))
+        return error(res,400,e.message,"Select a supported fictional example.");
+      return error(res,503,"BRIDGE_APPROVAL_SAFETY_CHECK_FAILED",
+        "No synthetic export was approved.");
+    }
   }
   if (req.method === "GET" && u.pathname === "/api/demo/fictional-policy") {
     // Public synthetic example only. LIVE deterministic rule execution

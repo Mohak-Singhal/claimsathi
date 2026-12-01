@@ -8,6 +8,9 @@ tmp
 data/cases
 data/files
 data/evals
+!data/evals/
+!data/evals/m2/
+!data/evals/m2/**
 data/demo
 data/.DS_Store
 assets
