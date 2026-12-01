@@ -28,7 +28,7 @@
 | Historical hosted run rerun with paid SIE after latest guard changes | **NOT PERFORMED**; no new budget authorized |
 | WhatsApp Business/PSTN, insurer API, bank transfer and real patient production | **NOT IMPLEMENTED/AUTHORIZED**; not required for mocked/synthetic demo |
 
-The full original source verification completed after the historic SIE OCR-to-fictional-policy bridge tests were added: **643/643 automated tests passed**, including the 19 new bridge and operator-gate tests, followed by 229 insurance-intelligence assertions across 38 registered scenarios. The separate curated public release verifies 132/132 tests, the historical five-case evidence and 12 local scenario/language combinations. None of these constitute a fresh billable hosted-SIE inference or production medical authorization.
+The full original source verification completed after the historic SIE OCR-to-fictional-policy bridge tests were added: **643/643 automated tests passed**, including the 19 new bridge and operator-gate tests, followed by 229 insurance-intelligence assertions across 38 registered scenarios. The separate curated public release verifies 136/136 tests, the historical five-case evidence and 12 local scenario/language combinations. None of these constitute a fresh billable hosted-SIE inference or production medical authorization.
 
 ## Generated presentation artifact
 
@@ -48,3 +48,11 @@ The full original source verification completed after the historic SIE OCR-to-fi
 5. Submit the GitHub link, demo video, project description and any required file references through the official submission route. **Public Git push completed. Organizer registration, video submission and formal event submission are still NOT done.**
 
 **Bottom line:** Hackathon technical package complete for local review and submission preparation; actual event enrollment/public release remains for the accountable team. The previous conditional 1,000-credit real-bill OCR pilot was not used.
+
+## Continuous browser recording improvement (December 2, 2026)
+
+- **One uninterrupted real Chrome browser session** filmed with a single Page.startScreencast source, 111.5 seconds, 892 frame samples and 202 distinct source updates. Narration was added after capture with the video stream unchanged.
+- **20 automated UI scenes verified**: actual source image, historical hosted SIE OCR transcript, currently executed fictional policy clauses, unknown-alias/policy/duplicate holds, Hindi review, local human-acknowledged JSON export and all five previously hosted SIE acceptance cases.
+- The capture monitored 17 HTTP(S) page requests: **0 off-site host requests observed**. The downloaded source-linked fictional JSON was re-read and verified, with no money or insurer action.
+- [Evidence and integrity digest](continuous-browser-proof.json) · [Method and limitations](CONTINUOUS-BROWSER-WALKTHROUGH.md). This is **not new paid hosted SIE inference**.
+- Curated public checkout verification with four additional continuous-browser tests: **136/136 passing**, plus 47/47 frozen historical SIE acceptance and 12 locally executed policy/language scenarios. The private upstream baseline previously passed **643/643** tests before these four new media-script tests were added.

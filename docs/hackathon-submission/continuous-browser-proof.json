@@ -1,0 +1,171 @@
+{
+  "schema": "claimsathi-continuous-browser-recording-proof-v1",
+  "synthetic_only": true,
+  "media_kind": "ONE_UNCUT_CONTINUOUS_BROWSER_CAPTURE_WITH_POST_ADDED_NARRATION",
+  "new_hosted_sie_calls": 0,
+  "external_insurer_requests": 0,
+  "financial_payments": 0,
+  "real_patient_data": false,
+  "displayed_hosted_sie_evidence": "RECORDED_SYNTHETIC_2026_11_30_NOT_NEW_INFERENCE",
+  "current_execution": "LOCAL_FICTIONAL_POLICY_RULES_FROM_PINNED_HOSTED_OCR",
+  "recording_uses_one_chrome_tab": true,
+  "single_screencast_stream": true,
+  "no_video_splices": true,
+  "automated_ui_interactions": true,
+  "screenshot_slideshow": false,
+  "viewport": {
+    "width": 1440,
+    "height": 810,
+    "deviceScaleFactor": 1,
+    "mobile": false
+  },
+  "frame_rate": 8,
+  "duration_seconds": 111.5,
+  "narration_seconds": 154.387528,
+  "narration_trimmed_to_video": false,
+  "captured_video_frames_written": 892,
+  "distinct_chrome_screencast_updates": 202,
+  "verified_scene_count": 20,
+  "verified_scenes": [
+    {
+      "step": 1,
+      "label": "Opening: real Chrome, synthetic-only local UI",
+      "at_ms": 7,
+      "code_assertion_passed": false
+    },
+    {
+      "step": 2,
+      "label": "Hosted SIE OCR (recorded) to executable fictional rules",
+      "at_ms": 3529,
+      "code_assertion_passed": false
+    },
+    {
+      "step": 3,
+      "label": "Inspect six typed rows and fictional rule arithmetic",
+      "at_ms": 8842,
+      "code_assertion_passed": false
+    },
+    {
+      "step": 4,
+      "label": "The messy OR / PROC invoice term and exact fictional alias",
+      "at_ms": 14156,
+      "code_assertion_passed": true
+    },
+    {
+      "step": 5,
+      "label": "Remove alias: abstain instead of guessing",
+      "at_ms": 20976,
+      "code_assertion_passed": true
+    },
+    {
+      "step": 6,
+      "label": "Settlement history: hold possible duplicate",
+      "at_ms": 27589,
+      "code_assertion_passed": true
+    },
+    {
+      "step": 7,
+      "label": "Missing version: ask for the policy",
+      "at_ms": 34234,
+      "code_assertion_passed": true
+    },
+    {
+      "step": 8,
+      "label": "Return to verified fictional rules",
+      "at_ms": 40285,
+      "code_assertion_passed": true
+    },
+    {
+      "step": 9,
+      "label": "Choose Hindi; still no outgoing message",
+      "at_ms": 44347,
+      "code_assertion_passed": true
+    },
+    {
+      "step": 10,
+      "label": "Show original RMO OCR text and specific fictional clause",
+      "at_ms": 49605,
+      "code_assertion_passed": true
+    },
+    {
+      "step": 11,
+      "label": "Approval requires human acknowledgement of the source digest",
+      "at_ms": 55460,
+      "code_assertion_passed": false
+    },
+    {
+      "step": 12,
+      "label": "Click: locally download a human-reviewed synthetic JSON package",
+      "at_ms": 59207,
+      "code_assertion_passed": true
+    },
+    {
+      "step": 13,
+      "label": "JSON contains hash-linked evidence, but no insurer payout",
+      "at_ms": 65626,
+      "code_assertion_passed": true
+    },
+    {
+      "step": 14,
+      "label": "Five earlier hosted SIE cases: source formats and languages",
+      "at_ms": 71683,
+      "code_assertion_passed": true
+    },
+    {
+      "step": 15,
+      "label": "Hindi voice plus PDF: typed claim and recorded guard",
+      "at_ms": 75768,
+      "code_assertion_passed": true
+    },
+    {
+      "step": 16,
+      "label": "PNG bill: exact messy RMO term",
+      "at_ms": 81812,
+      "code_assertion_passed": true
+    },
+    {
+      "step": 17,
+      "label": "Unclear policy: agent asks rather than inventing",
+      "at_ms": 87921,
+      "code_assertion_passed": true
+    },
+    {
+      "step": 18,
+      "label": "Prior settlement: history-based hold",
+      "at_ms": 94045,
+      "code_assertion_passed": true
+    },
+    {
+      "step": 19,
+      "label": "Hinglish: exact ₹6,000 balance; insurer draft withheld",
+      "at_ms": 100414,
+      "code_assertion_passed": true
+    },
+    {
+      "step": 20,
+      "label": "Closing: historical hosted model evidence, fresh local rules, no paid calls",
+      "at_ms": 107859,
+      "code_assertion_passed": false
+    }
+  ],
+  "network_requests_total": 17,
+  "network_requests_to_external_hosts": 0,
+  "local_approval_download_verified": true,
+  "local_export_state": "SYNTHETIC_REVIEWER_ACKNOWLEDGED_FOR_LOCAL_EXPORT",
+  "local_export_review_digest_sha256": "016c27cc51028ce8b5a5c954dbb1345adfe2850eea301513ecee52f5b6378b2b",
+  "local_export_illustrative_paise": "1971000",
+  "insurer_payable_paise": null,
+  "unguarded_new_messages_sent": 0,
+  "output_video": "claimsathi-continuous-real-browser-v2.mp4",
+  "output_video_bytes": 3939781,
+  "output_video_sha256": "188b2610465192f6b514f431fa51e851e9c9ff0bff11485e1554c3521fce5222",
+  "caveat": "A single uncut, programmatically operated real Chrome browser session; narration was adjusted after filming with no cuts to the video. The page reuses previous hosted Superlinked SIE OCR results, while fictional policy evaluations run locally. No new hosted SIE model inference occurred.",
+  "narration_original_seconds": 86.164717,
+  "narration_audio_tempo": 0.8167,
+  "narration_playback_seconds": 105.5035,
+  "narration_word_count": 324,
+  "audio_edited_after_recording": true,
+  "original_browser_stream_preserved": true,
+  "validation_video_codec": "h264",
+  "validation_audio_codec": "aac"
+}

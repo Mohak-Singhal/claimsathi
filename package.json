@@ -5,8 +5,8 @@
   "description": "Voice-first Indian reimbursement claim preparation assistant (local demo)",
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check fictional-policy-demo.js && node --check hackathon-sie-policy-bridge.js && node --check hackathon-authorized-sie-run.js && node --check public/fictional-policy-demo.js && node --check public/hackathon-demo.js && node --check public/hackathon-bridge.js && node --check scripts/prepare-hackathon-submission.js && node --check scripts/hackathon-ablation.js && node --check scripts/verify-hackathon-sie-policy-bridge.js && node --check scripts/run-hackathon-hosted-policy-demo.js && node --check test-hackathon-sie-policy-bridge.js && node --check test-hackathon-authorized-sie-run.js && node --check test-fictional-policy-demo.js",
-    "test": "node --test test-fictional-policy-demo.js test-hackathon-outgoing-coverage.js test-hackathon-guard-live-routes.js test-outgoing-message-guard.js test-e2e.js test-workflow.js test-expense-selection.js test-financial-scenario.js test-policy-rules.js test-policy-clause-retrieval.js test-hackathon-sie-policy-bridge.js test-hackathon-authorized-sie-run.js",
+    "check": "node --check server.js && node --check fictional-policy-demo.js && node --check hackathon-sie-policy-bridge.js && node --check hackathon-authorized-sie-run.js && node --check public/fictional-policy-demo.js && node --check public/hackathon-demo.js && node --check public/hackathon-bridge.js && node --check scripts/prepare-hackathon-submission.js && node --check scripts/hackathon-ablation.js && node --check scripts/verify-hackathon-sie-policy-bridge.js && node --check scripts/run-hackathon-hosted-policy-demo.js && node --check test-hackathon-sie-policy-bridge.js && node --check test-hackathon-authorized-sie-run.js && node --check test-fictional-policy-demo.js && node --check scripts/capture-hackathon-continuous-browser.js && node --check test-hackathon-continuous-browser.js",
+    "test": "node --test test-fictional-policy-demo.js test-hackathon-outgoing-coverage.js test-hackathon-guard-live-routes.js test-outgoing-message-guard.js test-e2e.js test-workflow.js test-expense-selection.js test-financial-scenario.js test-policy-rules.js test-policy-clause-retrieval.js test-hackathon-sie-policy-bridge.js test-hackathon-authorized-sie-run.js test-hackathon-continuous-browser.js",
     "verify": "npm run check && npm test && npm run hackathon:package && npm run hackathon:ablation && npm run hackathon:bridge:verify && npm run hackathon:sie:preflight",
     "compose:check": "node scripts/check-compose.js",
     "pitch:generate": "node scripts/generate-pitch-pdf.js",
@@ -73,7 +73,9 @@
     "lint": "eslint . --quiet",
     "hackathon:bridge": "node -e \"console.log(JSON.stringify(require('./hackathon-sie-policy-bridge').recordedBridge('complete','hi'),null,2))\"",
     "hackathon:bridge:verify": "node scripts/verify-hackathon-sie-policy-bridge.js",
-    "hackathon:sie:preflight": "node scripts/run-hackathon-hosted-policy-demo.js"
+    "hackathon:sie:preflight": "node scripts/run-hackathon-hosted-policy-demo.js",
+    "hackathon:video:continuous": "node scripts/capture-hackathon-continuous-browser.js",
+    "hackathon:video:continuous:record": "node scripts/capture-hackathon-continuous-browser.js --execute"
   },
   "engines": {
     "node": ">=22"

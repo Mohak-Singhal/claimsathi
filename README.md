@@ -9,6 +9,14 @@ Superlinked has permission to republish this project as an example.
 
 A multilingual, multimodal insurance-claim *preparation* assistant. **Not an insurer or TPA. No real policy coverage, claim approval, payment or real-patient processing.**
 
+## New: continuous real-browser judging walkthrough
+
+The [111.5-second uninterrupted Chrome walkthrough](https://github.com/Mohak-Singhal/claimsathi/releases/download/inferathon-2026-v3/claimsathi-continuous-real-browser.mp4) demonstrates a **single actual browser session** with 20 UI interactions: historical source-hashed SIE OCR → fresh locally executed fictional policy rules → three explicit refusal paths → Hindi review → human-acknowledged local JSON download → the five historical hosted-SIE acceptance cases.
+
+The recording was **programmatically operated**, not manually performed, and was filmed as a single Chrome DevTools screencast stream (**892 frames, 202 distinct source updates, no splices**). Locally synthesized narration was added afterward, without altering the video track. Its [machine-readable verification](docs/hackathon-submission/continuous-browser-proof.json) confirms the downloaded synthetic JSON, **0 observed off-site page requests, no new hosted SIE inference, no real insurer transaction, and no payment**. This is **not a recording of a fresh hosted SIE run**.
+
+[Walkthrough methodology and caveats](docs/hackathon-submission/CONTINUOUS-BROWSER-WALKTHROUGH.md). Reproduce its harmless preflight with `npm run hackathon:video:continuous` (no browser or SIE calls); on a suitably equipped Mac run `npm run hackathon:video:continuous:record` to create another one-session synthetic video.
+
 ## Run from a clean checkout
 
 ```sh

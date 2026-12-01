@@ -1,6 +1,6 @@
 # ClaimSathi — hackathon readiness and outstanding owner tasks
 
-**Prepared:** December 1, 2026. **Track:** Agentic Businesses in India. **Scope:** fictional-data demonstration, not real-patient production.
+**Updated:** December 2, 2026. **Track:** Agentic Businesses in India. **Scope:** fictional-data demonstration, not real-patient production.
 
 | Item | Result | Evidence or remaining action |
 |---|---|---|
@@ -21,9 +21,10 @@
 | Closest real competitor | **Done** | ClaimBuddy official website and scoped evidence-based comparison in `CLAIMSATHI-SUBMISSION.md` |
 | Polished browser walkthrough | **Available on a clean checkout** | `http://localhost:3000/hackathon-demo.html` works with the versioned, fictional public evidence snapshot; individual five-case URL deep-links are supported |
 | Registration and eligibility | **Organizer/user required — NOT done** | Visit official Geek Room/Luma registration page and confirm team/track |
-| Updated final organizer brief | **Not yet published or not independently confirmed** | Organizer indicated December 5, 2026; recheck requirements and final submission link |
-| Narrated synthetic demo preview | **Created, not uploaded** | A 118-second screenshot-based actual-Chrome walkthrough with locally synthesized voice exists in ignored `work/hackathon-submission-final-20261201/claimsathi-five-case-synthetic-walkthrough.mp4`; user should review and upload, or record an uncut screen demo if required |
-| Video submitted to organizer | **NOT done** | Check final allowed format/link, review the private video and submit through organizer portal |
+| Final organizer deadline reconciliation | **Organizer/user required — unresolved** | Event page says registration closes December 5 and build runs December 5–11; the previously supplied detailed problem Google Doc specified submission December 7. Confirm the actual upload cutoff with the organizer. |
+| One-session browser walkthrough | **DONE; GitHub release v3** | A continuous 111.5-second programmatically operated real Chrome session demonstrates 20 UI scenes, holds, source citations and a downloaded synthetic review package. No video splices or new paid SIE inference; see `continuous-browser-proof.json`. |
+| Older screenshot narration | **DONE; GitHub release v2** | The 118-second screenshot-based historical hosted-SIE replay remains available as a fallback. |
+| Video submitted to organizer | **NOT done** | Video is publicly accessible in the GitHub v3 release, not in the organizer portal. Review it and submit the official video URL through the organizer's final form. |
 | Public repository URL | **DONE — sanitized, separate-history snapshot** | https://github.com/Mohak-Singhal/claimsathi. Public CI passed; local original 279+ dirty changes/history remain private and were not pushed. |
 | Actual submission | **NOT done** | Form/email/event-platform action required after final instructions |
 

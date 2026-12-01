@@ -4,9 +4,11 @@
 **Project:** [ClaimSathi](https://github.com/Mohak-Singhal/claimsathi)
 **Problem:** Families preparing Indian health-insurance claims receive bills and policy information as phone audio, photographs, PDF documents and mixed-language text. Re-entering claims into forms is slow; coverage decisions are error-prone and should not be guessed.
 
-## 1. Watch the evidence-first demo
+## 1. Start with the one-session real-browser walkthrough
 
-[Watch or download the narrated, ~118-second walkthrough](claimsathi-five-case-demo.mp4). It includes actual Chrome screenshots of five historical synthetic hosted-SIE cases and a separate **live-executed, local fictional-policy example**. This is a screenshot-and-narration video, **not an uncut live SIE screen recording**.
+**[Watch the continuous 111.5-second Chrome walkthrough](https://github.com/Mohak-Singhal/claimsathi/releases/download/inferathon-2026-v3/claimsathi-continuous-real-browser.mp4).** This is one uninterrupted, programmatically operated Chrome browser session, not a stitched screenshot video. It shows a previously hosted, source-hashed SIE OCR result flowing into freshly executed local fictional policy reasoning; ambiguous/duplicate/policy holds; Hindi review; an actual human-acknowledged local JSON download; and five historical hosted-SIE cases.
+
+The screen recording includes **no fresh paid hosted SIE inference**. Locally synthesized narration was added afterward without video cuts. A [detailed browser-capture audit](CONTINUOUS-BROWSER-WALKTHROUGH.md) and [machine-readable interaction proof](continuous-browser-proof.json) confirm the 20 scenes, 892 video frames, downloaded synthetic JSON and zero observed off-site browser-page HTTP requests. A [118-second screenshot-based historical-evidence replay](claimsathi-five-case-demo.mp4) remains as a shorter alternative.
 
 ## 2. The connected source-to-policy agent (start here)
 
@@ -68,7 +70,7 @@ On one **frozen synthetic 42-case terminology held-out set**:
 
 ```bash
 npm run verify
-# Expected in public release: 132/132 tests + 47/47 frozen
+# Expected in public release: 136/136 tests + 47/47 frozen
 # historical evidence-integrity checks + offline matching ablation.
 npm run hackathon:ablation
 npm run hackathon:package
