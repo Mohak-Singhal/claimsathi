@@ -85,8 +85,13 @@ function evaluateFictionalPolicy({
  for(const alias of policy.local_aliases||[]){
   requireValid(typeof alias.phrase==="string"&&alias.phrase.length<=80 &&
     typeof alias.category==="string"&&
-    alias.basis==="exact_fictional_policy_defined_alias" &&
-    typeof alias.evidence_text==="string"&&alias.evidence_text.length>35,
+    ["exact_fictional_policy_defined_alias","reviewer_confirmed_fictional_alias"].includes(alias.basis) &&
+    typeof alias.evidence_text==="string"&&alias.evidence_text.length>35 &&
+    (alias.basis!=="reviewer_confirmed_fictional_alias" ||
+     (typeof alias.reviewer_alias==="string" &&
+      /^[A-Za-z0-9 _-]{2,40}$/.test(alias.reviewer_alias) &&
+      typeof alias.reviewer_evidence_note==="string" &&
+      alias.reviewer_evidence_note.length>=24 && alias.reviewer_evidence_note.length<=350)),
     "FICTIONAL_POLICY_ALIAS_INVALID");
   const normalizedAlias=alias.phrase.trim().replace(/\s+/g," ").toUpperCase();
   requireValid(!policyAliases.has(normalizedAlias),"FICTIONAL_POLICY_ALIAS_DUPLICATE");
@@ -96,6 +101,8 @@ function evaluateFictionalPolicy({
   requireValid(typeof clause.id==="string"&&!seenClause.has(clause.id) &&
     typeof clause.category==="string" &&
     ["cap_per_unit","cap_total","exclude","allow"].includes(clause.rule) &&
+    (clause.grouping_mode===undefined ||
+     (clause.rule==="cap_total"&&clause.grouping_mode==="source_order")) &&
     typeof clause.evidence_text==="string" && clause.evidence_text.length>20,
     "FICTIONAL_CLAUSE_INVALID");
   seenClause.add(clause.id);
@@ -110,6 +117,7 @@ function evaluateFictionalPolicy({
  const deductible=paiseOf(policy.deductible.amount_rupees);
  const percent=pctBasisPoints(policy.copay.percent);
  let sum=0n,allowed=0n;
+ const allocatedCategoryCaps=new Map();
  const rows=[],seenLines=new Set(),unknown=[];
  const isDuplicate=priorSettlements.some(p=>p?.invoice_id===invoice.invoice_id &&
    typeof p?.reimbursed_rupees==="string" && paiseOf(p.reimbursed_rupees)>0n);
@@ -132,7 +140,8 @@ function evaluateFictionalPolicy({
   const clause=exact?clauseByCategory.get(selectedCategory):null;
   // A per-admission cap must NOT silently reset on a second bill row.
   // Without an explicit grouping allocation rule, hold for review instead.
-  if(clause?.rule==="cap_total" && billedCategories.has(clause.category))
+  if(clause?.rule==="cap_total" && billedCategories.has(clause.category) &&
+     clause.grouping_mode!=="source_order")
     unknown.push(item.line_id);
   if(clause)billedCategories.add(clause.category);
   const repeatedCap=clause?.rule==="cap_total"&&unknown.includes(item.line_id);
@@ -142,37 +151,60 @@ function evaluateFictionalPolicy({
    if(clause.rule==="allow")covered=billed;
    if(clause.rule==="cap_total") {
     const cap=paiseOf(clause.cap_rupees);
-    covered=billed<cap?billed:cap;
+    const consumed=clause.grouping_mode==="source_order"?
+      (allocatedCategoryCaps.get(clause.category)||0n):0n;
+    const remaining=consumed<cap?cap-consumed:0n;
+    covered=billed<remaining?billed:remaining;
+    if(clause.grouping_mode==="source_order")
+     allocatedCategoryCaps.set(clause.category,consumed+covered);
    }
    if(clause.rule==="cap_per_unit") {
-    const cap=paiseOf(clause.cap_rupees)*BigInt(item.quantity);
-    covered=billed<cap?billed:cap;
+    // Unverified OCR row aggregation is NOT proof of a room-night count.
+    // A per-unit cap cannot be executed until quantity evidence exists.
+    if(item.source_quantity_verified===false){
+     unknown.push(item.line_id);
+     covered=null;
+    }else{
+     const cap=paiseOf(clause.cap_rupees)*BigInt(item.quantity);
+     covered=billed<cap?billed:cap;
+    }
    }
-   adjustment=billed-covered;
-   allowed+=covered;
-   reason=clause.evidence_text;
+   if(covered!==null){
+    adjustment=billed-covered;
+    allowed+=covered;
+    reason=clause.evidence_text;
+   }else reason="Per-unit cap requires independently verified service quantity; OCR aggregate count was not verified.";
   }else if(!repeatedCap) unknown.push(item.line_id);
   rows.push({
    line_id:item.line_id,original_description:item.description,quantity:item.quantity,
    billed_amount_paise:billed.toString(),
    terminology:{selected_catalogue_id:exact?selectedCategory:null,
-    match_status:literalAlias?"EXACT_FICTIONAL_POLICY_ALIAS":exact?"EXACT_ALIAS_MATCH":"ABSTAIN",
-    confidence_kind:literalAlias?"exact_policy_defined_alias_not_probability":
+    match_status:literalAlias?.basis==="reviewer_confirmed_fictional_alias"?
+      "REVIEWER_CONFIRMED_FICTIONAL_ALIAS":
+      literalAlias?"EXACT_FICTIONAL_POLICY_ALIAS":exact?"EXACT_ALIAS_MATCH":"ABSTAIN",
+    confidence_kind:literalAlias?.basis==="reviewer_confirmed_fictional_alias"?
+      "human_attested_fictional_mapping_not_model_probability":
+      literalAlias?"exact_policy_defined_alias_not_probability":
       exact?"verified_catalogue_alias_not_probability":"NO_CALIBRATED_CONFIDENCE",
     policy_alias_basis:literalAlias?.evidence_text||null,
+    reviewer_attestation:literalAlias?.basis==="reviewer_confirmed_fictional_alias"?
+     {reviewer_alias:literalAlias.reviewer_alias,
+      evidence_note:literalAlias.reviewer_evidence_note,
+      status:"HUMAN_ATTESTATION_NOT_SOURCE_PROOF"}:null,
     human_confirmation_required:true,
     candidate_list:candidate.candidates.slice(0,3).map(c=>({
       category:c.category,score:c.score,score_kind:c.score_kind
     }))},
-   selected_fictional_clause:clause && !repeatedCap?{
-    id:clause.id,rule:clause.rule,verbatim_evidence_text:clause.evidence_text,
+   selected_fictional_clause:clause && !repeatedCap&&covered!==null?{
+    id:clause.id,rule:clause.rule,grouping_mode:clause.grouping_mode||null,
+    verbatim_evidence_text:clause.evidence_text,
     policy_document_sha256:policySource.sha256,policy_source_reference:policySource.reference
    }:null,
    invoice_document_sha256:invoiceSource.sha256,
    invoice_source_reference:invoiceSource.reference,
    illustrative_line_allowed_paise:covered===null?null:covered.toString(),
    illustrative_line_reduction_paise:adjustment===null?null:adjustment.toString(),
-   status:clause && !repeatedCap?"FICTIONAL_RULE_APPLIED":"REQUIRES_CLARIFICATION",
+   status:clause && !repeatedCap&&covered!==null?"FICTIONAL_RULE_APPLIED":"REQUIRES_CLARIFICATION",
    explanation:reason
   });
  }

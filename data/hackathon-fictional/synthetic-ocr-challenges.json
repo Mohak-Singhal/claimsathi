@@ -1,0 +1,115 @@
+{
+  "synthetic_only": true,
+  "schema": "claimsathi-unseen-synthetic-stress-v1",
+  "note": "New authored fictional OCR text fixtures for offline parser and policy abstention; no hosted OCR or real patient input.",
+  "cases": [
+    {
+      "name": "html-standard",
+      "intent": "html standard",
+      "ocr_text": "# SYNTHETIC ITEMIZED BILL\nBill ref FS/2026/HTML-STANDARD\nHospital: Fictional Grove Medical\nSynthetic note: Completely invented hospital invoice\n<tr><td>RMO VIS CHG</td><td>1100.00</td></tr>\n<tr><td>OR / PROC</td><td>7800.00</td></tr>\n<tr><td>CONS FEE</td><td>1300.00</td></tr>\n<tr><td>LAB</td><td>2800.00</td></tr>\n<tr><td>ROOM</td><td>5500.00</td></tr>\n<tr><td>MEDS</td><td>2900.00</td></tr>\n<tr><td>TOTAL</td><td>21400.00</td></tr>\n",
+      "expected_status": "FICTIONAL_RULES_APPLIED_HUMAN_REVIEW_REQUIRED"
+    },
+    {
+      "name": "pipe-comma",
+      "intent": "pipe comma",
+      "ocr_text": "# SYNTHETIC ITEMIZED BILL\nBill ref FS/2026/PIPE-COMMA\n| Description | Amount |\n| ----------- | ------ |\n| RMO VIS CHG | ₹1,100.00 |\n| OR / PROC | ₹7,800.00 |\n| CONS FEE | ₹1,300.00 |\n| LAB | ₹2,800.00 |\n| ROOM | ₹5,500.00 |\n| MEDS | ₹2,900.00 |\n| TOTAL | ₹21,400.00 |\n",
+      "expected_status": "FICTIONAL_RULES_APPLIED_HUMAN_REVIEW_REQUIRED"
+    },
+    {
+      "name": "tab-devanagari",
+      "intent": "tab devanagari",
+      "ocr_text": "# SYNTHETIC ITEMIZED BILL\nBill ref FS/2026/TAB-DEVANAGARI\nDescription\tAmount\nRMO VIS CHG\tINR ११००.००\nOR / PROC\tINR ७८००.००\nCONS FEE\tINR १३००.००\nLAB\tINR २८००.००\nROOM\tINR ५५००.००\nMEDS\tINR २९००.००\nTOTAL\tINR २१४००.००\n",
+      "expected_status": "FICTIONAL_RULES_APPLIED_HUMAN_REVIEW_REQUIRED"
+    },
+    {
+      "name": "html-unknown-oxygen",
+      "intent": "html unknown oxygen",
+      "ocr_text": "# SYNTHETIC ITEMIZED BILL\nBill ref FS/2026/HTML-UNKNOWN-OXYGEN\n<tr><td>RMO VIS CHG</td><td>1100.00</td></tr>\n<tr><td>OR / PROC</td><td>7800.00</td></tr>\n<tr><td>OXYGEN CHARGE 7</td><td>1300.00</td></tr>\n<tr><td>LAB</td><td>2800.00</td></tr>\n<tr><td>ROOM</td><td>5500.00</td></tr>\n<tr><td>MEDS</td><td>2900.00</td></tr>\n<tr><td>TOTAL</td><td>21400.00</td></tr>\n",
+      "expected_status": "CLARIFICATION_REQUIRED",
+      "expected_hold": "UNMATCHED_BILL_LINES"
+    },
+    {
+      "name": "pipe-repeated-consult",
+      "intent": "pipe repeated consult",
+      "ocr_text": "# SYNTHETIC ITEMIZED BILL\nBill ref FS/2026/PIPE-REPEATED-CONSULT\n| Description | Amount |\n| ----------- | ------ |\n| CONS FEE | ₹1,200.00 |\n| CONS FEE | ₹600.00 |\n| ROOM | ₹3,500.00 |\n| TOTAL | ₹5,300.00 |\n",
+      "expected_status": "CLARIFICATION_REQUIRED",
+      "expected_hold": "UNMATCHED_BILL_LINES"
+    },
+    {
+      "name": "tab-bad-total",
+      "intent": "tab bad total",
+      "ocr_text": "# SYNTHETIC ITEMIZED BILL\nBill ref FS/2026/TAB-BAD-TOTAL\nDescription\tAmount\nRMO VIS CHG\tINR 1100.00\nOR / PROC\tINR 7800.00\nCONS FEE\tINR 1300.00\nLAB\tINR 2800.00\nROOM\tINR 5500.00\nMEDS\tINR 2900.00\nTOTAL\tINR 18000.00\n",
+      "expected_status": "EXTRACTION_HOLD",
+      "expected_hold": "INTAKE_INVOICE_TOTAL_CONFLICT"
+    },
+    {
+      "name": "html-no-total",
+      "intent": "html no total",
+      "ocr_text": "# SYNTHETIC ITEMIZED BILL\nBill ref FS/2026/HTML-NO-TOTAL\n<tr><td>RMO VIS CHG</td><td>1100.00</td></tr>\n<tr><td>OR / PROC</td><td>7800.00</td></tr>\n<tr><td>CONS FEE</td><td>1300.00</td></tr>\n<tr><td>LAB</td><td>2800.00</td></tr>\n<tr><td>ROOM</td><td>5500.00</td></tr>\n<tr><td>MEDS</td><td>2900.00</td></tr>\n",
+      "expected_status": "EXTRACTION_HOLD",
+      "expected_hold": "INTAKE_TOTAL_REQUIRED"
+    },
+    {
+      "name": "pipe-duplicate-total",
+      "intent": "pipe duplicate total",
+      "ocr_text": "# SYNTHETIC ITEMIZED BILL\nBill ref FS/2026/PIPE-DUPLICATE-TOTAL\n| Description | Amount |\n| ----------- | ------ |\n| RMO VIS CHG | ₹1,100.00 |\n| OR / PROC | ₹7,800.00 |\n| CONS FEE | ₹1,300.00 |\n| LAB | ₹2,800.00 |\n| ROOM | ₹5,500.00 |\n| MEDS | ₹2,900.00 |\n| TOTAL | ₹21,400.00 |\n| TOTAL | ₹21,400.00 |\n",
+      "expected_status": "EXTRACTION_HOLD",
+      "expected_hold": "INTAKE_DUPLICATE_GRAND_TOTAL"
+    },
+    {
+      "name": "html-post-total",
+      "intent": "html post total",
+      "ocr_text": "# SYNTHETIC ITEMIZED BILL\nBill ref FS/2026/HTML-POST-TOTAL\n<tr><td>RMO VIS CHG</td><td>1100.00</td></tr>\n<tr><td>OR / PROC</td><td>7800.00</td></tr>\n<tr><td>CONS FEE</td><td>1300.00</td></tr>\n<tr><td>LAB</td><td>2800.00</td></tr>\n<tr><td>ROOM</td><td>5500.00</td></tr>\n<tr><td>MEDS</td><td>2900.00</td></tr>\n<tr><td>TOTAL</td><td>21400.00</td></tr>\n<tr><td>MEDS</td><td>10.00</td></tr>\n",
+      "expected_status": "EXTRACTION_HOLD",
+      "expected_hold": "INTAKE_ROWS_AFTER_GRAND_TOTAL"
+    },
+    {
+      "name": "html-script-injection",
+      "intent": "html script injection",
+      "ocr_text": "# SYNTHETIC ITEMIZED BILL\nBill ref FS/2026/HTML-SCRIPT-INJECTION\n<tr><td>RMO VIS CHG</td><td>1100.00</td></tr>\n<tr><td>OR / PROC</td><td>7800.00</td></tr>\n<tr><td>CONS FEE</td><td>1300.00</td></tr>\n<tr><td>LAB</td><td>2800.00</td></tr>\n<tr><td>ROOM</td><td>5500.00</td></tr>\n<tr><td>MEDS</td><td>2900.00</td></tr>\n<tr><td><script>leak</script></td><td>2000.00</td></tr>\n<tr><td>TOTAL</td><td>21400.00</td></tr>\n",
+      "expected_status": "EXTRACTION_HOLD",
+      "expected_hold": "INTAKE_UNPARSEABLE_ROW"
+    },
+    {
+      "name": "tab-not-numeric",
+      "intent": "tab not numeric",
+      "ocr_text": "# SYNTHETIC ITEMIZED BILL\nBill ref FS/2026/TAB-NOT-NUMERIC\nDescription\tAmount\nRMO VIS CHG\tINR 1100.00\nOR / PROC\tINR 7800.00\nCONS FEE\tINR 1300.00\nLAB\tINR 2800.00\nROOM\tINR 5500.00\nMEDS\tINR 2900.00\nTOTAL MAYBE\tINR 1e4\nTOTAL\tINR 21400.00\n",
+      "expected_status": "EXTRACTION_HOLD",
+      "expected_hold": "INTAKE_AMOUNT_AMBIGUOUS"
+    },
+    {
+      "name": "tab-negative",
+      "intent": "tab negative",
+      "ocr_text": "# SYNTHETIC ITEMIZED BILL\nBill ref FS/2026/TAB-NEGATIVE\nDescription\tAmount\nRMO VIS CHG\tINR 1100.00\nOR / PROC\tINR 7800.00\nCONS FEE\tINR 1300.00\nLAB\tINR 2800.00\nROOM\tINR 5500.00\nMEDS\tINR 2900.00\nROOM\tINR -5.00\nTOTAL\tINR 21400.00\n",
+      "expected_status": "EXTRACTION_HOLD",
+      "expected_hold": "INTAKE_AMOUNT_AMBIGUOUS"
+    },
+    {
+      "name": "html-no-ref",
+      "intent": "html no ref",
+      "ocr_text": "# SYNTHETIC ITEMIZED BILL\n<tr><td>RMO VIS CHG</td><td>1100.00</td></tr>\n<tr><td>OR / PROC</td><td>7800.00</td></tr>\n<tr><td>CONS FEE</td><td>1300.00</td></tr>\n<tr><td>LAB</td><td>2800.00</td></tr>\n<tr><td>ROOM</td><td>5500.00</td></tr>\n<tr><td>MEDS</td><td>2900.00</td></tr>\n<tr><td>TOTAL</td><td>21400.00</td></tr>\n",
+      "expected_status": "EXTRACTION_HOLD",
+      "expected_hold": "INTAKE_INVOICE_REF_MISSING"
+    },
+    {
+      "name": "pipe-hindi-unknown",
+      "intent": "pipe hindi unknown",
+      "ocr_text": "# SYNTHETIC ITEMIZED BILL\nBill ref FS/2026/PIPE-HINDI-UNKNOWN\n| Description | Amount |\n| ----------- | ------ |\n| कक्ष शुल्क | ₹2,400.00 |\n| CONS FEE | ₹600.00 |\n| TOTAL | ₹3,000.00 |\n",
+      "expected_status": "CLARIFICATION_REQUIRED",
+      "expected_hold": "UNMATCHED_BILL_LINES"
+    },
+    {
+      "name": "pipe-amount-large",
+      "intent": "pipe amount large",
+      "ocr_text": "# SYNTHETIC ITEMIZED BILL\nBill ref FS/2026/PIPE-AMOUNT-LARGE\n| Description | Amount |\n| ----------- | ------ |\n| ROOM | ₹1,200,000.00 |\n| MEDS | ₹500.00 |\n| TOTAL | ₹1,200,500.00 |\n",
+      "expected_status": "FICTIONAL_RULES_APPLIED_HUMAN_REVIEW_REQUIRED"
+    },
+    {
+      "name": "html-empty-clause",
+      "intent": "html empty clause",
+      "ocr_text": "# SYNTHETIC ITEMIZED BILL\nBill ref FS/2026/HTML-EMPTY-CLAUSE\n<tr><td>PHARMACY PACKAGE MISC</td><td>1400.00</td></tr>\n<tr><td>ROOM</td><td>3500.00</td></tr>\n<tr><td>TOTAL</td><td>4900.00</td></tr>\n",
+      "expected_status": "CLARIFICATION_REQUIRED",
+      "expected_hold": "UNMATCHED_BILL_LINES"
+    }
+  ]
+}

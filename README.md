@@ -9,7 +9,21 @@ Superlinked has permission to republish this project as an example.
 
 A multilingual, multimodal insurance-claim *preparation* assistant. **Not an insurer or TPA. No real policy coverage, claim approval, payment or real-patient processing.**
 
-## New: continuous real-browser judging walkthrough
+## New: reviewer corrections, unseen fictional OCR stress and v4 judging walkthrough
+
+The current iteration adds a **source-preserving human review workbench**, newly authored fictional OCR-text challenges and safer policy cap allocation. At `http://localhost:3000/hackathon-demo.html`:
+
+- **Reviewer edits:** Resolve the unknown `OR / PROC` fictional clause only with an explicit human evidence note. The original hosted SIE OCR remains unchanged, the revision has a fresh SHA-256 digest, and a second reviewer confirmation is required for a local synthetic JSON download. Human attestations are **not model confidence**.
+- **Hold unsupported amounts:** A proposed OCR monetary correction is displayed, but **cannot be approved or exported** without independently verified source evidence. Unknown policies and fictional duplicate settlements likewise stay held.
+- **New fictional stress set:** Sixteen independent synthetic OCR text samples exercise HTML, Markdown and tab layouts, Indian comma grouping, Devanagari digits, missing totals, hostile input and repeated category caps. The local harness passes **16/16 explicitly authored expected outcomes**, with twelve deliberate holds. These tests are **not new SIE OCR inference or independent real medical-bill accuracy measurements**.
+- **Policy precision:** Per-unit caps hold if OCR lacks confirmed quantities; repeated category caps require an explicit fictional source-order allocation rule before any deterministic allocation.
+- **Browser acceptance:** a real Chrome test verifies category corrections, unsafe amount rejection, Indic parsing, hostile input holds and the source-linked revised local JSON download, without external page requests.
+
+[Engineering details, limitations and reproduction](docs/hackathon-submission/REVIEW-AND-UNSEEN-INTAKE.md) · [New fictional OCR test results](docs/hackathon-submission/unseen-synthetic-ocr-stress.json). `npm run hackathon:intake:verify` and `npm run hackathon:browser:review` reproduce the evidence (Mac Chrome required for the browser check).
+
+The new recording is not an additional hosted inference: the [v4 26-scene continuous-browser walkthrough](https://github.com/Mohak-Singhal/claimsathi/releases/tag/inferathon-2026-v4) displays both new workflows alongside the previously hosted SIE evidence. No new paid SIE model or Guard calls were made.
+
+## Previous v3: continuous real-browser judging walkthrough
 
 The [111.5-second uninterrupted Chrome walkthrough](https://github.com/Mohak-Singhal/claimsathi/releases/download/inferathon-2026-v3/claimsathi-continuous-real-browser.mp4) demonstrates a **single actual browser session** with 20 UI interactions: historical source-hashed SIE OCR → fresh locally executed fictional policy rules → three explicit refusal paths → Hindi review → human-acknowledged local JSON download → the five historical hosted-SIE acceptance cases.
 

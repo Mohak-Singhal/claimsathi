@@ -4,7 +4,13 @@
 **Project:** [ClaimSathi](https://github.com/Mohak-Singhal/claimsathi)
 **Problem:** Families preparing Indian health-insurance claims receive bills and policy information as phone audio, photographs, PDF documents and mixed-language text. Re-entering claims into forms is slow; coverage decisions are error-prone and should not be guessed.
 
-## 1. Start with the one-session real-browser walkthrough
+## 1. Start with the new v4 continuous reviewer-and-stress walkthrough
+
+**[Watch v4: 26 real Chrome browser scenes](https://github.com/Mohak-Singhal/claimsathi/releases/tag/inferathon-2026-v4).** This adds visible reviewer category corrections, new SHA-256 digests and local corrected JSON export, a held unsupported OCR amount change, new fictional Devanagari OCR-text parsing, hostile HTML rejection, and the five historical hosted-SIE cases. The recording is one programmatically operated browser session with no new paid SIE calls.
+
+[Reviewer correction and 16-case synthetic stress explanation](REVIEW-AND-UNSEEN-INTAKE.md) · [Machine-readable new fictional OCR outcomes](unseen-synthetic-ocr-stress.json). These new inputs measure local parsing and policy-rule safety—not new model OCR accuracy.
+
+## Previous v3: single-session source-to-policy walkthrough
 
 **[Watch the continuous 111.5-second Chrome walkthrough](https://github.com/Mohak-Singhal/claimsathi/releases/download/inferathon-2026-v3/claimsathi-continuous-real-browser.mp4).** This is one uninterrupted, programmatically operated Chrome browser session, not a stitched screenshot video. It shows a previously hosted, source-hashed SIE OCR result flowing into freshly executed local fictional policy reasoning; ambiguous/duplicate/policy holds; Hindi review; an actual human-acknowledged local JSON download; and five historical hosted-SIE cases.
 

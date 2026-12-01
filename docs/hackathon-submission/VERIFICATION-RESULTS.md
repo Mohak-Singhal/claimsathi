@@ -56,3 +56,12 @@ The full original source verification completed after the historic SIE OCR-to-fi
 - The capture monitored 17 HTTP(S) page requests: **0 off-site host requests observed**. The downloaded source-linked fictional JSON was re-read and verified, with no money or insurer action.
 - [Evidence and integrity digest](continuous-browser-proof.json) · [Method and limitations](CONTINUOUS-BROWSER-WALKTHROUGH.md). This is **not new paid hosted SIE inference**.
 - Curated public checkout verification with four additional continuous-browser tests: **136/136 passing**, plus 47/47 frozen historical SIE acceptance and 12 locally executed policy/language scenarios. The private upstream baseline previously passed **643/643** tests before these four new media-script tests were added.
+
+## December 2 — human corrections, 16 synthetic OCR-text challenges and v4 video
+
+- **Original private engineering suite: 675/675 tests**, 0 failures, plus **229 insurance-intelligence assertions across 38 scenarios**; lint and deliverable checks passed.
+- **Sanitized public checkout: 168/168 tests**, 0 failures, 47/47 frozen historical SIE checks and 16/16 expected synthetic OCR-text challenge outcomes (4 valid illustrations, 12 deliberate holds).
+- New reviewer workflow: human-attested category edits create source-preserving revisions and fresh approval hashes; unsupported amount changes remain held. No new SIE model or guard calls.
+- Real Chrome reviewer/stress acceptance: 7 actions, synthetic corrected JSON downloaded, 0 observed off-site Chrome page requests.
+- v4 [continuous browser capture proof](continuous-review-stress-proof.json): **26 scenes**, **140.5 seconds**, **1,124 frame samples**, **251 distinct Chrome updates**, original and corrected local JSON exports verified, no video splices, narration added afterward, **0 new paid hosted SIE calls**.
+- New fake input cases are authored offline. Their perfect 16/16 expectation coverage is **NOT** model OCR accuracy, unseen independent hospital-bill validation, or medical insurance eligibility precision.

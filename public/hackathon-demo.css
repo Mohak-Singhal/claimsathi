@@ -69,6 +69,12 @@
       .bridge-inspect{grid-template-columns:1fr}
       .bridge-hero{padding:18px}
     }
+    .review-controls{display:grid;grid-template-columns:minmax(165px,1fr) minmax(0,2fr);gap:10px 16px;align-items:center;margin:18px 0}
+    .review-controls label{font-weight:650;font-size:.88rem}
+    .review-controls input,.review-controls select,.review-controls textarea{min-width:0;border:1px solid #b9cabe;border-radius:8px;padding:10px 12px;background:white;font:inherit}
+    #reviewer-workbench{border-color:#b8d3c1}
+    #reviewer-workbench pre{max-height:310px}
+    @media(max-width:650px){.review-controls{grid-template-columns:1fr}}
     @media(max-width:460px){
       .bridge-stage-grid{grid-template-columns:1fr}
       .bridge-approval input{margin:0 0 10px;max-width:100%}

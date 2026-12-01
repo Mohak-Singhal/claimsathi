@@ -5,9 +5,9 @@
   "description": "Voice-first Indian reimbursement claim preparation assistant (local demo)",
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check fictional-policy-demo.js && node --check hackathon-sie-policy-bridge.js && node --check hackathon-authorized-sie-run.js && node --check public/fictional-policy-demo.js && node --check public/hackathon-demo.js && node --check public/hackathon-bridge.js && node --check scripts/prepare-hackathon-submission.js && node --check scripts/hackathon-ablation.js && node --check scripts/verify-hackathon-sie-policy-bridge.js && node --check scripts/run-hackathon-hosted-policy-demo.js && node --check test-hackathon-sie-policy-bridge.js && node --check test-hackathon-authorized-sie-run.js && node --check test-fictional-policy-demo.js && node --check scripts/capture-hackathon-continuous-browser.js && node --check test-hackathon-continuous-browser.js",
-    "test": "node --test test-fictional-policy-demo.js test-hackathon-outgoing-coverage.js test-hackathon-guard-live-routes.js test-outgoing-message-guard.js test-e2e.js test-workflow.js test-expense-selection.js test-financial-scenario.js test-policy-rules.js test-policy-clause-retrieval.js test-hackathon-sie-policy-bridge.js test-hackathon-authorized-sie-run.js test-hackathon-continuous-browser.js",
-    "verify": "npm run check && npm test && npm run hackathon:package && npm run hackathon:ablation && npm run hackathon:bridge:verify && npm run hackathon:sie:preflight",
+    "check": "node --check server.js && node --check fictional-policy-demo.js && node --check hackathon-sie-policy-bridge.js && node --check hackathon-authorized-sie-run.js && node --check public/fictional-policy-demo.js && node --check public/hackathon-demo.js && node --check public/hackathon-bridge.js && node --check scripts/prepare-hackathon-submission.js && node --check scripts/hackathon-ablation.js && node --check scripts/verify-hackathon-sie-policy-bridge.js && node --check scripts/run-hackathon-hosted-policy-demo.js && node --check test-hackathon-sie-policy-bridge.js && node --check test-hackathon-authorized-sie-run.js && node --check test-fictional-policy-demo.js && node --check scripts/capture-hackathon-continuous-browser.js && node --check test-hackathon-continuous-browser.js && node --check hackathon-review-workflow.js && node --check hackathon-synthetic-intake.js && node --check public/hackathon-review-workbench.js && node --check public/hackathon-stress-lab.js && node --check test-hackathon-review-workflow.js && node --check test-hackathon-synthetic-intake.js && node --check test-hackathon-policy-aggregation.js && node --check scripts/evaluate-hackathon-synthetic-intake.js && node --check scripts/check-hackathon-new-panels-browser.js && node --check scripts/capture-hackathon-review-stress-v4.js && node --check test-hackathon-review-stress-recorder.js",
+    "test": "node --test test-fictional-policy-demo.js test-hackathon-outgoing-coverage.js test-hackathon-guard-live-routes.js test-outgoing-message-guard.js test-e2e.js test-workflow.js test-expense-selection.js test-financial-scenario.js test-policy-rules.js test-policy-clause-retrieval.js test-hackathon-sie-policy-bridge.js test-hackathon-authorized-sie-run.js test-hackathon-continuous-browser.js test-hackathon-review-workflow.js test-hackathon-synthetic-intake.js test-hackathon-policy-aggregation.js test-hackathon-review-stress-recorder.js",
+    "verify": "npm run check && npm test && npm run hackathon:package && npm run hackathon:ablation && npm run hackathon:bridge:verify && npm run hackathon:sie:preflight && npm run hackathon:intake:verify",
     "compose:check": "node scripts/check-compose.js",
     "pitch:generate": "node scripts/generate-pitch-pdf.js",
     "sie:smoke": "node scripts/sie-smoke.js",
@@ -75,7 +75,12 @@
     "hackathon:bridge:verify": "node scripts/verify-hackathon-sie-policy-bridge.js",
     "hackathon:sie:preflight": "node scripts/run-hackathon-hosted-policy-demo.js",
     "hackathon:video:continuous": "node scripts/capture-hackathon-continuous-browser.js",
-    "hackathon:video:continuous:record": "node scripts/capture-hackathon-continuous-browser.js --execute"
+    "hackathon:video:continuous:record": "node scripts/capture-hackathon-continuous-browser.js --execute",
+    "hackathon:intake:verify": "node scripts/evaluate-hackathon-synthetic-intake.js",
+    "hackathon:browser:review": "node scripts/check-hackathon-new-panels-browser.js",
+    "hackathon:review:smoke": "node -e \"console.log(JSON.stringify(require('./hackathon-review-workflow').prepareReview({variant:'without-alias',locale:'hi',corrections:[]}),null,2))\"",
+    "hackathon:video:v4:preflight": "node scripts/capture-hackathon-review-stress-v4.js --dry-run",
+    "hackathon:video:v4:record": "node scripts/capture-hackathon-review-stress-v4.js --execute"
   },
   "engines": {
     "node": ">=22"

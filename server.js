@@ -11,6 +11,10 @@ const { guardMessage, guardGeneratedPayload } = require("./outgoing-message-guar
 const { draftClaimAnswer } = require("./claim-qa");
 const { evaluateWorkflow } = require("./workflow-evaluator");
 const { localDemo: evaluateFictionalPolicyDemo } = require("./fictional-policy-demo");
+const {prepareReview: previewSyntheticReviewerCorrections,
+ approveReview: approveSyntheticReviewerCorrections} = require("./hackathon-review-workflow");
+const {runSyntheticTranscript: runUnseenFictionalOcrChallenge,
+ benchmark: benchmarkUnseenFictionalOcrChallenges} = require("./hackathon-synthetic-intake");
 const { recordedBridge: runHostedOCRPolicyBridge,
   approveSyntheticExport: approveHostedOCRPolicyReview,
   loadRecorded: verifiedHostedOCRSource } = require("./hackathon-sie-policy-bridge");
@@ -921,6 +925,54 @@ async function route(req, res) {
         return error(res,400,e.message,"Select a supported fictional example.");
       return error(res,503,"BRIDGE_APPROVAL_SAFETY_CHECK_FAILED",
         "No synthetic export was approved.");
+    }
+  }
+  if (req.method === "GET" && u.pathname === "/api/demo/intake/challenges") {
+    if(authRuntime) return error(res,404,"NOT_FOUND","Synthetic stress lab unavailable in secure mode.");
+    try{
+      return json(res,200,benchmarkUnseenFictionalOcrChallenges());
+    }catch {
+      return error(res,503,"INTAKE_STRESS_EVIDENCE_NOT_VERIFIED","No synthetic benchmark is available.");
+    }
+  }
+  if (req.method === "GET" && u.pathname === "/api/demo/intake/challenge") {
+    if(authRuntime) return error(res,404,"NOT_FOUND","Synthetic stress lab unavailable in secure mode.");
+    try{
+      return json(res,200,runUnseenFictionalOcrChallenge({
+       name:u.searchParams.get("name"),locale:u.searchParams.get("locale")||"en"
+      }));
+    }catch(e){
+      if(/^INTAKE_(?:UNKNOWN_CHALLENGE|CASE_NAME_INVALID|LOCALE_UNSUPPORTED)$/.test(e.message))
+       return error(res,400,e.message,"Select a published fictional challenge name.");
+      return error(res,503,"INTAKE_STRESS_CASE_UNAVAILABLE","No synthetic challenge was evaluated.");
+    }
+  }
+  if (req.method === "POST" && u.pathname === "/api/demo/reviewer/preview") {
+    if(authRuntime) return error(res,404,"NOT_FOUND","Fictional reviewer lab unavailable in secure mode.");
+    const b=await bodyJson(req,res);if(!b)return;
+    try{
+      return json(res,200,previewSyntheticReviewerCorrections({
+       variant:b.variant,locale:b.locale,corrections:b.corrections
+      }));
+    }catch(e){
+      if(/^REVIEW_/.test(e.message))
+       return error(res,422,e.message,"Invalid fictional correction or insufficient evidence.");
+      return error(res,503,"REVIEW_PREVIEW_FAILED_CLOSED","No synthetic review was prepared.");
+    }
+  }
+  if (req.method === "POST" && u.pathname === "/api/demo/reviewer/approve") {
+    if(authRuntime) return error(res,404,"NOT_FOUND","Fictional reviewer lab unavailable in secure mode.");
+    const b=await bodyJson(req,res);if(!b)return;
+    try{
+      return json(res,200,approveSyntheticReviewerCorrections({
+       variant:b.variant,locale:b.locale,corrections:b.corrections,
+       expected_revision_digest_sha256:b.expected_revision_digest_sha256,
+       confirmed:b.confirmed,reviewer_alias:b.reviewer_alias
+      }));
+    }catch(e){
+      if(/^REVIEW_/.test(e.message))
+       return error(res,409,e.message,"The revision was not verified or approval is blocked.");
+      return error(res,503,"REVIEW_APPROVAL_FAILED_CLOSED","No synthetic export was approved.");
     }
   }
   if (req.method === "GET" && u.pathname === "/api/demo/fictional-policy") {

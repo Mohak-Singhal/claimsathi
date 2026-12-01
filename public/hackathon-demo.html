@@ -56,6 +56,55 @@
       <pre id="bridge-json">Loading…</pre>
     </details>
   </section>
+  <section id="reviewer-workbench" class="panel" aria-labelledby="reviewer-workbench-heading">
+    <div class="eyebrow">NEW · HUMAN-IN-THE-LOOP · SOURCE-PRESERVING CORRECTIONS</div>
+    <h2 id="reviewer-workbench-heading">Correct uncertain extraction, then rerun the fictional decision</h2>
+    <p>This sandbox keeps the original SIE OCR immutable. A reviewer can attest a policy-category mapping
+      or propose an amount correction, and every revision gets a new SHA-256 review digest.
+      <strong>Amount changes cannot be exported without independently verified source evidence</strong>.
+      Category changes are marked human-attested—not a new model prediction or real policy coverage.</p>
+    <div class="review-controls">
+      <label for="review-scenario">Source scenario</label>
+      <select id="review-scenario">
+        <option value="without-alias">Unrecognized OR / PROC alias</option>
+        <option value="complete">Already-known fictional policy alias</option>
+        <option value="duplicate">Recorded fictional duplicate hold</option>
+        <option value="unverified-policy">Unknown fictional policy version</option>
+      </select>
+      <label for="review-kind">Proposed correction</label>
+      <select id="review-kind">
+        <option value="category">Attest exact fictional policy clause for OR / PROC</option>
+        <option value="amount">Propose OCR amount correction (will hold)</option>
+      </select>
+      <label for="review-amount">Revised amount (when applicable)</label>
+      <input id="review-amount" inputmode="decimal" value="8400.00" maxlength="18">
+      <label for="review-name">Fictional reviewer alias</label>
+      <input id="review-name" value="Demo Reviewer" maxlength="40">
+      <label for="review-note">Human evidence note</label>
+      <textarea id="review-note" rows="2" maxlength="350">Confirmed against the exact invented policy clause in this synthetic exercise; not proof of actual hospital or insurer coverage.</textarea>
+    </div>
+    <div class="fictional-actions">
+      <button type="button" id="review-preview">Rerun rules with proposed correction</button>
+      <button type="button" id="review-confirm" disabled>Confirm revised digest and download local JSON</button>
+    </div>
+    <p id="review-message" role="status" class="muted">Choose a correction and rerun the synthetic rule engine.</p>
+    <div id="review-result" class="fictional-result" aria-live="polite"></div>
+  </section>
+  <section id="synthetic-stress-lab" class="panel" aria-labelledby="stress-heading">
+    <div class="eyebrow">NEW · PREVIOUSLY UNTESTED FICTIONAL OCR TEXT · NO PAID MODEL CALLS</div>
+    <h2 id="stress-heading">Challenge the agent with unfamiliar bill layouts and errors</h2>
+    <p>Sixteen newly authored fictional OCR text samples test HTML tables, pipe and tab rows, comma-grouped rupees,
+      Devanagari digits, unfamiliar charges, double-counted caps, missing totals, invalid numbers, and malicious markup.
+      <strong>This tests parsing and refusal behavior—not the accuracy of a new SIE OCR run.</strong>
+      No patient files can be uploaded here.</p>
+    <div class="fictional-actions" style="align-items:center">
+      <label for="stress-sample">Synthetic challenge</label>
+      <select id="stress-sample" aria-label="Select a new fictional bill"></select>
+      <button id="stress-run" type="button">Run fresh local parsing and policy rules</button>
+    </div>
+    <p id="stress-status" role="status" class="muted">Loading the independent fictional stress suite…</p>
+    <div id="stress-results" class="fictional-result" aria-live="polite"></div>
+  </section>
   <h2 class="case-title">Five recorded hosted SIE acceptance cases</h2>
   <p class="muted">These are snapshots of prior SIE processing, not inference triggered by opening this page.
     Their recorded claimant messages carry guard receipts. The historical insurer draft without its own guard remains withheld.</p>
@@ -81,6 +130,8 @@
 </main>
 <script src="/hackathon-demo.js" defer></script>
 <script src="/hackathon-bridge.js" defer></script>
+<script src="/hackathon-review-workbench.js" defer></script>
+<script src="/hackathon-stress-lab.js" defer></script>
 <script src="/fictional-policy-demo.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,190 @@
+{
+  "schema": "claimsathi-unseen-synthetic-stress-benchmark-v1",
+  "synthetic_only": true,
+  "test_set_label": "newly authored fictional OCR text, not independently labeled real hospital bills",
+  "sample_count": 16,
+  "passed": 16,
+  "failed": 0,
+  "fresh_paid_sie_calls": 0,
+  "model_ocr_accuracy_measured": false,
+  "outcomes": [
+    {
+      "name": "html-standard",
+      "intent": "html standard",
+      "expected_status": "FICTIONAL_RULES_APPLIED_HUMAN_REVIEW_REQUIRED",
+      "observed_status": "FICTIONAL_RULES_APPLIED_HUMAN_REVIEW_REQUIRED",
+      "expected_hold": null,
+      "observed_hold": null,
+      "check_pass": true,
+      "source_sha256": "5de287bd297b61f77832a3f015f892be17487b7b312daf779c670f82a40d595d",
+      "new_sie_calls": 0
+    },
+    {
+      "name": "pipe-comma",
+      "intent": "pipe comma",
+      "expected_status": "FICTIONAL_RULES_APPLIED_HUMAN_REVIEW_REQUIRED",
+      "observed_status": "FICTIONAL_RULES_APPLIED_HUMAN_REVIEW_REQUIRED",
+      "expected_hold": null,
+      "observed_hold": null,
+      "check_pass": true,
+      "source_sha256": "a460c880b49b9712ce89cd786b4e52eede3bbabc2318e1c120205df91fabfcc4",
+      "new_sie_calls": 0
+    },
+    {
+      "name": "tab-devanagari",
+      "intent": "tab devanagari",
+      "expected_status": "FICTIONAL_RULES_APPLIED_HUMAN_REVIEW_REQUIRED",
+      "observed_status": "FICTIONAL_RULES_APPLIED_HUMAN_REVIEW_REQUIRED",
+      "expected_hold": null,
+      "observed_hold": null,
+      "check_pass": true,
+      "source_sha256": "2fea1d103be2b453547efba1bf34bdb486bf03dbb1f0ba6629d8fc2b7e43a193",
+      "new_sie_calls": 0
+    },
+    {
+      "name": "html-unknown-oxygen",
+      "intent": "html unknown oxygen",
+      "expected_status": "CLARIFICATION_REQUIRED",
+      "observed_status": "CLARIFICATION_REQUIRED",
+      "expected_hold": "UNMATCHED_BILL_LINES",
+      "observed_hold": "UNMATCHED_BILL_LINES",
+      "check_pass": true,
+      "source_sha256": "97f21e778d226c855f140c3a9a4e06927dddf117394dc5a0c6a769b00fda5acd",
+      "new_sie_calls": 0
+    },
+    {
+      "name": "pipe-repeated-consult",
+      "intent": "pipe repeated consult",
+      "expected_status": "CLARIFICATION_REQUIRED",
+      "observed_status": "CLARIFICATION_REQUIRED",
+      "expected_hold": "UNMATCHED_BILL_LINES",
+      "observed_hold": "UNMATCHED_BILL_LINES",
+      "check_pass": true,
+      "source_sha256": "c73cc562ebdd565da9e80ad4b4273486f18b0342c2b87059e48202e3968f8610",
+      "new_sie_calls": 0
+    },
+    {
+      "name": "tab-bad-total",
+      "intent": "tab bad total",
+      "expected_status": "EXTRACTION_HOLD",
+      "observed_status": "EXTRACTION_HOLD",
+      "expected_hold": "INTAKE_INVOICE_TOTAL_CONFLICT",
+      "observed_hold": "INTAKE_INVOICE_TOTAL_CONFLICT",
+      "check_pass": true,
+      "source_sha256": "84acfc025c12c4825911d922ebc4d05b43bce4fef5d0a228c383c561dde3f9a9",
+      "new_sie_calls": 0
+    },
+    {
+      "name": "html-no-total",
+      "intent": "html no total",
+      "expected_status": "EXTRACTION_HOLD",
+      "observed_status": "EXTRACTION_HOLD",
+      "expected_hold": "INTAKE_TOTAL_REQUIRED",
+      "observed_hold": "INTAKE_TOTAL_REQUIRED",
+      "check_pass": true,
+      "source_sha256": "4e234cbf24fc9332e7ed4ff68fa336bb3ea60eb1ffd7ca02cc3a85b5d3feccb6",
+      "new_sie_calls": 0
+    },
+    {
+      "name": "pipe-duplicate-total",
+      "intent": "pipe duplicate total",
+      "expected_status": "EXTRACTION_HOLD",
+      "observed_status": "EXTRACTION_HOLD",
+      "expected_hold": "INTAKE_DUPLICATE_GRAND_TOTAL",
+      "observed_hold": "INTAKE_DUPLICATE_GRAND_TOTAL",
+      "check_pass": true,
+      "source_sha256": "ad1ed0c42a392060a3704d7fb276ef9d59b5114b4604c4f89678fda1be8438db",
+      "new_sie_calls": 0
+    },
+    {
+      "name": "html-post-total",
+      "intent": "html post total",
+      "expected_status": "EXTRACTION_HOLD",
+      "observed_status": "EXTRACTION_HOLD",
+      "expected_hold": "INTAKE_ROWS_AFTER_GRAND_TOTAL",
+      "observed_hold": "INTAKE_ROWS_AFTER_GRAND_TOTAL",
+      "check_pass": true,
+      "source_sha256": "c5933ca36ad477c290bd6bd23c1027cbe455fdbdd097958f6d74b86746da66f2",
+      "new_sie_calls": 0
+    },
+    {
+      "name": "html-script-injection",
+      "intent": "html script injection",
+      "expected_status": "EXTRACTION_HOLD",
+      "observed_status": "EXTRACTION_HOLD",
+      "expected_hold": "INTAKE_UNPARSEABLE_ROW",
+      "observed_hold": "INTAKE_UNPARSEABLE_ROW",
+      "check_pass": true,
+      "source_sha256": "76042a3badd8a1e1f0c00cc87ebee24e867d3585f0fa8f86e5b5415caf99a436",
+      "new_sie_calls": 0
+    },
+    {
+      "name": "tab-not-numeric",
+      "intent": "tab not numeric",
+      "expected_status": "EXTRACTION_HOLD",
+      "observed_status": "EXTRACTION_HOLD",
+      "expected_hold": "INTAKE_AMOUNT_AMBIGUOUS",
+      "observed_hold": "INTAKE_AMOUNT_AMBIGUOUS",
+      "check_pass": true,
+      "source_sha256": "7f92548c5d5993016567fcd8aede85ef014bb4e7573acd9aead04ba2da3cd2a0",
+      "new_sie_calls": 0
+    },
+    {
+      "name": "tab-negative",
+      "intent": "tab negative",
+      "expected_status": "EXTRACTION_HOLD",
+      "observed_status": "EXTRACTION_HOLD",
+      "expected_hold": "INTAKE_AMOUNT_AMBIGUOUS",
+      "observed_hold": "INTAKE_AMOUNT_AMBIGUOUS",
+      "check_pass": true,
+      "source_sha256": "7600f86d07d279a48fe68b7943a839ed589f47f5cc4161ae1c7adf02db086c55",
+      "new_sie_calls": 0
+    },
+    {
+      "name": "html-no-ref",
+      "intent": "html no ref",
+      "expected_status": "EXTRACTION_HOLD",
+      "observed_status": "EXTRACTION_HOLD",
+      "expected_hold": "INTAKE_INVOICE_REF_MISSING",
+      "observed_hold": "INTAKE_INVOICE_REF_MISSING",
+      "check_pass": true,
+      "source_sha256": "c0a461bc00adfe621a10fa3834c1e96f211c6c0989b25f8deba0cf1edd4358c4",
+      "new_sie_calls": 0
+    },
+    {
+      "name": "pipe-hindi-unknown",
+      "intent": "pipe hindi unknown",
+      "expected_status": "CLARIFICATION_REQUIRED",
+      "observed_status": "CLARIFICATION_REQUIRED",
+      "expected_hold": "UNMATCHED_BILL_LINES",
+      "observed_hold": "UNMATCHED_BILL_LINES",
+      "check_pass": true,
+      "source_sha256": "a652ac2902981812bc7e989a7ee82c7a57a7ed76a2dc11076a079cec91b0633b",
+      "new_sie_calls": 0
+    },
+    {
+      "name": "pipe-amount-large",
+      "intent": "pipe amount large",
+      "expected_status": "FICTIONAL_RULES_APPLIED_HUMAN_REVIEW_REQUIRED",
+      "observed_status": "FICTIONAL_RULES_APPLIED_HUMAN_REVIEW_REQUIRED",
+      "expected_hold": null,
+      "observed_hold": null,
+      "check_pass": true,
+      "source_sha256": "95f6506c23e3d04d57a3fe37842ac9a12d0f10bd903adb03d2ac4c2c4197889f",
+      "new_sie_calls": 0
+    },
+    {
+      "name": "html-empty-clause",
+      "intent": "html empty clause",
+      "expected_status": "CLARIFICATION_REQUIRED",
+      "observed_status": "CLARIFICATION_REQUIRED",
+      "expected_hold": "UNMATCHED_BILL_LINES",
+      "observed_hold": "UNMATCHED_BILL_LINES",
+      "check_pass": true,
+      "source_sha256": "2c782dbc2635598221f758415a75922764c4ded5b84b8ee785ce9e03a277761b",
+      "new_sie_calls": 0
+    }
+  ],
+  "fixtures_sha256": "5ea3737ca90cbaba2fdfa50910c1b87dad96434ea2b5358f7f6911e48fb11fc5",
+  "disclaimer": "No external SIE inference; wholly invented OCR transcripts test local parsing and abstention, not real OCR accuracy."
+}
