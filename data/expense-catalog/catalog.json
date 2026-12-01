@@ -1,0 +1,58 @@
+{
+  "catalog_id": "claimsathi-indian-hospital-expense-terms",
+  "version": "2026-11-30.1",
+  "verified_on": "2026-11-30",
+  "purpose": "Terminology and document-structure reference only. This catalog does not define private-policy coverage, exclusions, tariffs, or reimbursement eligibility.",
+  "sources": [
+    {
+      "id": "cghs-2025-rate-schedule",
+      "title": "CGHS rates for investigations and treatment procedures, 2025",
+      "url": "https://dgehs.delhi.gov.in/sites/default/files/inline-files/cghs_rate.pdf",
+      "publisher": "Directorate General of Health Services, Government of India",
+      "verified_on": "2026-11-30",
+      "references": [
+        { "section": "Consultation and Laboratory Investigation entries", "page": 5 },
+        { "section": "Annexure II, package-rate components", "page": 315 }
+      ]
+    },
+    {
+      "id": "nha-hbp-2-2",
+      "title": "Health Benefit Package 2.2 manual",
+      "url": "https://nha.gov.in/img/resources/HBP-2.2-manual.pdf",
+      "publisher": "National Health Authority, Government of India",
+      "verified_on": "2026-11-30",
+      "references": [{ "section": "Section 1.2, package scope", "page": 5 }]
+    },
+    {
+      "id": "nrces-abdm-nhcx-implementation-guide",
+      "title": "Implementation Guide for Adoption of FHIR in ABDM and NHCX",
+      "url": "https://nrces.in/download/files/pdf/Implementation_Guide_for_Adoption_of_FHIR_in_ABDM_and_NHCX.pdf",
+      "publisher": "NRCeS / C-DAC",
+      "verified_on": "2026-11-30",
+      "references": [{ "section": "Annexure, claim transaction resources", "page": 24 }]
+    }
+  ],
+  "categories": [
+    { "id": "room_accommodation", "label": "Room & accommodation", "aliases": ["room", "room charges", "room rent", "bed charges", "accommodation", "ward charges"], "source_ids": ["cghs-2025-rate-schedule"], "source_note": "CGHS Annexure II names accommodation; aliases are normalization suggestions." },
+    { "id": "icu_charges", "label": "ICU / critical care", "aliases": ["icu", "icu charges", "icu bed", "icu bed chg", "icu bed charges", "intensive care unit", "iccu", "intensive cardiac care unit"], "source_ids": ["cghs-2025-rate-schedule"], "source_note": "CGHS Annexure II uses ICU/ICCU terminology; invoice-specific room limits are not inferred." },
+    { "id": "nursing_charges", "label": "Nursing", "aliases": ["nursing", "nursing charges", "nursing care"], "source_ids": ["cghs-2025-rate-schedule"], "source_note": "CGHS Annexure II lists nursing." },
+    { "id": "medical_practitioner_fees", "label": "Medical practitioner / consultation fees", "aliases": ["consultation", "consultation fee", "opd consultation", "inpatient consultation", "doctor visit charges", "doctor fee", "consultant visit charges", "cons fee"], "source_ids": ["cghs-2025-rate-schedule"], "source_note": "CGHS lists consultation and doctor/consultant visit charges; abbreviations are local normalization aliases." },
+    { "id": "resident_medical_officer_visits", "label": "Resident medical officer visit", "aliases": ["rmo vis chg", "rmo visit charges", "resident medical officer visit", "resident medical officer visit charges"], "source_ids": ["cghs-2025-rate-schedule"], "source_note": "RMO VIS CHG is a user-provided invoice example, not an official government synonym. Expansion is a candidate and always requires human confirmation." },
+    { "id": "surgery_charges", "label": "Surgery / procedure", "aliases": ["surgery", "surgery charges", "procedure", "procedure charges", "surgeon fee", "operation charges"], "source_ids": ["cghs-2025-rate-schedule"], "source_note": "CGHS lists operation and surgical/procedural components; no coverage inference." },
+    { "id": "operating_theatre_charges", "label": "Operating theatre", "aliases": ["ot", "ot charges", "ot chgs", "operation theatre", "operating theatre", "operation theatre charges"], "source_ids": ["cghs-2025-rate-schedule"], "source_note": "CGHS uses Operation Theatre terminology; OT CHGS is a normalization alias." },
+    { "id": "anaesthesia", "label": "Anaesthesia", "aliases": ["anaesthesia", "anesthesia", "anaesthetist fee", "anesthetist fee"], "source_ids": ["cghs-2025-rate-schedule"], "source_note": "CGHS Annexure II lists anaesthesia." },
+    { "id": "diagnostics", "label": "Diagnostics / laboratory investigation", "aliases": ["laboratory", "laboratory investigation", "lab", "lab charges", "pathology", "blood test", "urine test", "cbc", "complete blood count", "x ray", "ultrasound", "ct scan", "mri"], "source_ids": ["cghs-2025-rate-schedule"], "source_note": "CGHS lists Laboratory Investigation and individual investigation codes. CBC and imaging names are proposed invoice normalization terms, not a government category code." },
+    { "id": "medicines", "label": "Medicines", "aliases": ["medicine", "medicines", "drugs", "pharmacy", "meds"], "source_ids": ["cghs-2025-rate-schedule"], "source_note": "CGHS Annexure II lists medicines." },
+    { "id": "consumables", "label": "Consumables", "aliases": ["consumables", "consumable", "disposables", "surgical disposables"], "source_ids": ["cghs-2025-rate-schedule"], "source_note": "CGHS Annexure II lists consumables; benefit depends on the applicable policy and schedule." },
+    { "id": "medical_devices", "label": "Medical devices / equipment", "aliases": ["medical device", "medical devices", "equipment", "infusion pump", "syringe pump", "flowtron"], "source_ids": ["cghs-2025-rate-schedule"], "source_note": "CGHS Annexure II lists equipment examples; devices are kept distinct from implants." },
+    { "id": "implants", "label": "Implants", "aliases": ["implant", "implants", "stent", "lens implant", "mesh", "valve"], "source_ids": ["cghs-2025-rate-schedule"], "source_note": "CGHS has a separate implants section; invoice item identity must be reviewed." },
+    { "id": "ambulance", "label": "Ambulance", "aliases": ["ambulance", "ambulance charges", "ambulance fee"], "source_ids": [], "source_note": "Synthetic normalization label; no cited source in this catalog establishes coverage or tariff." },
+    { "id": "administrative_charges", "label": "Administrative / registration", "aliases": ["registration", "registration fee", "admission fee", "administrative charges"], "source_ids": ["cghs-2025-rate-schedule"], "source_note": "CGHS Annexure II lists registration and admission components." },
+    { "id": "attendant_expenses", "label": "Attendant expenses", "aliases": ["attendant", "attendant charges", "attendant food", "attnd food"], "source_ids": [], "source_note": "ATTND FOOD and attendant wording are synthetic normalization aliases; no coverage assumption." },
+    { "id": "food_and_accommodation", "label": "Food & accommodation", "aliases": ["patient diet", "diet charges", "food charges", "accommodation and diet"], "source_ids": ["cghs-2025-rate-schedule"], "source_note": "CGHS Annexure II mentions accommodation/diet in package components; bundled scheme package context only." },
+    { "id": "pre_hospitalization", "label": "Pre-hospitalization expenses", "aliases": ["pre hospitalization", "pre hospitalization expenses", "pre hospital expenses"], "source_ids": ["nha-hbp-2-2"], "source_note": "PM-JAY HBP terminology only; applicability and dates depend on the individual private policy." },
+    { "id": "post_hospitalization", "label": "Post-hospitalization expenses", "aliases": ["post hospitalization", "post hospitalization expenses", "post hospital expenses"], "source_ids": ["nha-hbp-2-2"], "source_note": "PM-JAY HBP terminology only; applicability and dates depend on the individual private policy." },
+    { "id": "oxygen_ventilator", "label": "Oxygen / ventilator", "aliases": ["oxygen", "o2", "ventilator", "ventilation"], "source_ids": ["cghs-2025-rate-schedule"], "source_note": "CGHS Annexure II lists O2 and ventilator charges." },
+    { "id": "blood_transfusion", "label": "Transfusion / blood processing", "aliases": ["blood transfusion", "transfusion", "blood processing"], "source_ids": ["cghs-2025-rate-schedule"], "source_note": "CGHS Annexure II lists transfusion and blood processing." }
+  ]
+}

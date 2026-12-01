@@ -1,0 +1,22 @@
+node_modules/
+data/cases/
+data/files/
+.DS_Store
+.env
+.env.*
+!.env.example
+assets/insurer-forms/*.pdf
+*.log
+work/
+tmp/
+data/policy-corpus/
+
+# Private user-supplied invoice photos preserved from the previous GitHub/claimsathi directory.
+# Only /data root-level files are excluded; tracked synthetic fixtures remain visible.
+/data/*.png
+/data/*.jpg
+/data/*.jpeg
+/data/*.webp
+/data/*.tif
+/data/*.tiff
+/data/*.pdf

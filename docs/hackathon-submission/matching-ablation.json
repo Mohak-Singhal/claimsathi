@@ -1,0 +1,136 @@
+{
+  "title": "ClaimSathi frozen synthetic 42-case terminology matching ablation",
+  "source_sha256": "9e2152c07a0bc9a2ade995a40c3b827cf4938d322b3ab8446bcebc705d3d004e",
+  "evaluation": "HISTORICAL_HOSTED_RUN_NO_NEW_INFERENCE",
+  "data_scope": "synthetic_inspected_heldout_not_independent_real_bill",
+  "source_label": "one frozen 42-item heldout set",
+  "metrics": {
+    "exact_alias": {
+      "attempted": 0,
+      "correct": 0,
+      "total": 42,
+      "accuracy_percent": 0,
+      "errors": []
+    },
+    "lexical_token_overlap": {
+      "attempted": 29,
+      "correct": 25,
+      "total": 42,
+      "accuracy_percent": 59.5,
+      "errors": [
+        {
+          "id": "hold-exp-15",
+          "reference": "anaesthetist professional charges",
+          "expected": "anaesthesia",
+          "got": "administrative_charges"
+        },
+        {
+          "id": "hold-exp-24",
+          "reference": "oxygen monitor device rental",
+          "expected": "medical_devices",
+          "got": "oxygen_ventilator"
+        },
+        {
+          "id": "hold-exp-35",
+          "reference": "consultation before hospital admission",
+          "expected": "pre_hospitalization",
+          "got": "medical_practitioner_fees"
+        },
+        {
+          "id": "hold-exp-40",
+          "reference": "ventilator support equipment charges",
+          "expected": "oxygen_ventilator",
+          "got": "medical_devices"
+        }
+      ]
+    },
+    "sie_dense": {
+      "attempted": 42,
+      "correct": 36,
+      "total": 42,
+      "accuracy_percent": 85.7,
+      "errors": [
+        {
+          "id": "hold-exp-08",
+          "reference": "doctor visit in inpatient ward",
+          "expected": "medical_practitioner_fees",
+          "got": "resident_medical_officer_visits"
+        },
+        {
+          "id": "hold-exp-22",
+          "reference": "single use surgical supplies",
+          "expected": "consumables",
+          "got": "medical_devices"
+        },
+        {
+          "id": "hold-exp-24",
+          "reference": "oxygen monitor device rental",
+          "expected": "medical_devices",
+          "got": "oxygen_ventilator"
+        },
+        {
+          "id": "hold-exp-30",
+          "reference": "hospital file opening and registration",
+          "expected": "administrative_charges",
+          "got": "pre_hospitalization"
+        },
+        {
+          "id": "hold-exp-32",
+          "reference": "family caregiver food charge",
+          "expected": "attendant_expenses",
+          "got": "food_and_accommodation"
+        },
+        {
+          "id": "hold-exp-36",
+          "reference": "tests conducted prior to admission",
+          "expected": "pre_hospitalization",
+          "got": "diagnostics"
+        }
+      ]
+    },
+    "sie_reranker": {
+      "attempted": 42,
+      "correct": 37,
+      "total": 42,
+      "accuracy_percent": 88.1,
+      "errors": [
+        {
+          "id": "hold-exp-21",
+          "reference": "disposable gloves and syringes",
+          "expected": "consumables",
+          "got": "medical_devices"
+        },
+        {
+          "id": "hold-exp-24",
+          "reference": "oxygen monitor device rental",
+          "expected": "medical_devices",
+          "got": "oxygen_ventilator"
+        },
+        {
+          "id": "hold-exp-32",
+          "reference": "family caregiver food charge",
+          "expected": "attendant_expenses",
+          "got": "food_and_accommodation"
+        },
+        {
+          "id": "hold-exp-36",
+          "reference": "tests conducted prior to admission",
+          "expected": "pre_hospitalization",
+          "got": "diagnostics"
+        },
+        {
+          "id": "hold-exp-38",
+          "reference": "post-discharge consultation and medicines",
+          "expected": "post_hospitalization",
+          "got": "medicines"
+        }
+      ]
+    }
+  },
+  "top_one_rerank_lift_vs_lexical_percentage_points": 28.6,
+  "selection_rule": "Unknown or disagreeing categories must abstain and ask for a person.",
+  "raw_sie_scores_calibrated_probabilities": false,
+  "insurance_coverage_decisions_measured": false,
+  "production_accuracy_claimed": false,
+  "new_paid_sie_calls": 0
+}

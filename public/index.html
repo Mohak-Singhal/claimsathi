@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8f7" />
+    <meta
+      name="description"
+      content="Voice-first reimbursement claim preparation with evidence you can review."
+    />
+    <title>ClaimSathi — Your claim, clearly prepared</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="ClaimSathi home"
+          ><span class="brand-mark">✳</span
+          ><span>claim<span class="brand-sathi">sathi</span></span></a
+        >
+        <div class="workspace-label">YOUR WORKSPACE</div>
+        <nav>
+          <button class="nav-item active" id="nav-home">
+            <span class="nav-icon">⌂</span> My claims
+          </button>
+          <a class="nav-item" href="/hackathon-demo.html" aria-label="Open five-case synthetic hackathon walkthrough">
+            <span class="nav-icon">▣</span> Five-case demo
+          </a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-card">
+            <span class="privacy-icon">♧</span>
+            <div>
+              <strong id="privacy-heading">Your documents stay here</strong>
+              <p id="privacy-copy">Local demo · files stored on this device</p>
+            </div>
+          </div>
+          <div class="user-chip">
+            <div class="avatar">AS</div>
+            <div>
+              <strong id="account-label">Demo account</strong><span id="account-detail">Personal workspace</span>
+            </div>
+            <span class="more">···</span>
+          </div>
+        </div>
+      </aside>
+      <main class="main-area" id="main-content" tabindex="-1">
+        <header class="topbar">
+          <button class="mobile-brand" aria-label="ClaimSathi">
+            ✳ <b>claimsathi</b>
+          </button>
+          <div class="crumb" id="breadcrumb">My claims</div>
+          <div class="top-actions">
+            <span class="local-badge" id="runtime-badge"><i></i> Local demo</span
+            ><button class="secondary-btn hidden" id="auth-action" type="button">Sign in</button
+            ><button
+              class="help-btn"
+              id="help-btn"
+              aria-label="About this demo"
+            >
+              ?
+            </button>
+          </div>
+        </header>
+        <section id="home-screen" class="screen">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">MONDAY, NOVEMBER 30</p>
+              <h1>Your claim, one step at a time.</h1>
+              <p class="subhead">
+                Gather the paperwork. We’ll help you make sense of it.
+              </p>
+            </div>
+            <div class="heading-actions">
+              <button class="secondary-btn" id="sample-claim">
+                Try a synthetic sample</button
+              ><button class="primary-btn" id="start-claim">
+                <span class="mic-icon">♩</span> Start a claim
+                <span class="btn-arrow">→</span>
+              </button>
+            </div>
+          </div>
+          <div class="trust-strip">
+            <span class="shield">✓</span
+            ><span
+              ><strong>You stay in control.</strong> ClaimSathi prepares
+              paperwork for your review. Only your insurer decides whether a
+              claim is covered.</span
+            ><button class="text-button" id="trust-more">How it works</button>
+          </div>
+          <div class="section-head">
+            <div>
+              <h2>Your claims</h2>
+              <p>Pick up where you left off.</p>
+            </div>
+            <span id="claim-count" class="count-label">0 claims</span>
+          </div>
+          <div id="claim-list" class="claim-list"></div>
+          <div id="empty-state" class="empty-card">
+            <div class="empty-illustration">
+              <div class="paper paper-back"></div>
+              <div class="paper paper-front"><span>✓</span><i></i><i></i></div>
+              <div class="sparkle">✦</div>
+            </div>
+            <h3>A little help when you need it most.</h3>
+            <p>
+              Start with your story. Add the documents you have. We’ll help you
+              spot what’s missing.
+            </p>
+            <button class="secondary-btn" id="empty-start">
+              Tell us what happened <span>→</span></button
+            ><button class="sample-link" id="empty-sample">
+              Or explore a synthetic example
+            </button>
+          </div>
+          <footer class="disclaimer">
+            ClaimSathi is an independent claim preparation assistant. It does
+            not decide coverage or guarantee reimbursement.<a
+              href="#"
+              id="privacy-link"
+              >Privacy & limitations</a
+            >
+          </footer>
+        </section>
+        <section id="case-screen" class="screen hidden">
+          <div class="case-title-row">
+            <button class="back-link" id="back-home">
+              ← <span>All claims</span></button
+            ><span class="case-mode" id="case-mode">LOCAL DEMO</span>
+          </div>
+          <div class="case-layout">
+            <div class="case-main">
+              <div class="case-heading">
+                <div>
+                  <p class="eyebrow" id="case-eyebrow">
+                    NEW REIMBURSEMENT CLAIM
+                  </p>
+                  <h1 id="case-title">Let’s start with your story.</h1>
+                  <p class="subhead">
+                    You can speak naturally in Hindi, Hinglish or English.
+                  </p>
+                </div>
+                <span class="status-pill" id="status-pill"
+                  >Getting started</span
+                >
+              </div>
+              <div class="stepper" aria-label="Claim steps">
+                <div class="step active"><span>1</span> Your story</div>
+                <div class="step-line"></div>
+                <div class="step"><span>2</span> Documents</div>
+                <div class="step-line"></div>
+                <div class="step"><span>3</span> Review</div>
+              </div>
+              <article class="panel voice-conversation-panel" id="voice-conversation-panel" aria-labelledby="voice-conversation-title">
+                <div class="conversation-head">
+                  <div>
+                    <span class="panel-kicker">VOICE CONVERSATION</span>
+                    <h2 id="voice-conversation-title">Let’s prepare your claim together</h2>
+                  </div>
+                  <span class="step-indicator" id="voice-step">Step 1 of 10 · Language</span>
+                </div>
+                <p class="conversation-copy">
+                  Answer by speaking. Every answer fills the form below, so you can
+                  check or correct it at any time. Only your insurer decides the claim.
+                </p>
+                <div
+                  class="conversation-feed"
+                  id="conversation-feed"
+                  role="log"
+                  aria-live="polite"
+                  aria-label="Voice conversation"
+                ></div>
+                <div class="voice-input-area">
+                  <div class="live-transcript" id="live-transcript" aria-live="polite"></div>
+                  <button
+                    class="voice-mic-button"
+                    id="voice-mic"
+                    type="button"
+                    aria-label="Tap to speak your answer"
+                    aria-pressed="false"
+                  >
+                    <span class="mic-pulse" aria-hidden="true"></span>
+                    <span class="mic-icon-large" aria-hidden="true">🎤</span>
+                  </button>
+                  <p class="mic-hint" id="voice-hint">Tap to start the conversation</p>
+                  <div class="voice-chips">
+                    <button class="chip" id="chip-skip" type="button">Skip →</button>
+                    <button class="chip" id="chip-repeat" type="button">Repeat ↻</button>
+                    <button class="chip" id="chip-type" type="button">Type instead ⌨</button>
+                    <button class="chip" id="chip-doc" type="button">Add document ▤</button>
+                  </div>
+                  <form class="voice-typed-row hidden" id="voice-typed-form">
+                    <label class="sr-only" for="voice-typed">Type your answer</label>
+                    <input id="voice-typed" autocomplete="off" placeholder="Type your answer here" />
+                    <button class="secondary-btn small" type="submit">Send</button>
+                  </form>
+                  <button class="secondary-btn small voice-enable" id="voice-enable" type="button">
+                    Turn on voice input 🎤
+                  </button>
+                  <p class="voice-consent-note">
+                    Turning on voice input ticks “Use browser live transcription” below,
+                    which lets your browser turn speech into text. You can turn it off
+                    there, and stop speaking at any time with the microphone button.
+                  </p>
+                </div>
+              </article>
+              <article class="panel voice-panel">
+                <div class="panel-heading">
+                  <div>
+                    <span class="panel-kicker">FIRST, TELL US</span>
+                    <h2>What happened?</h2>
+                  </div>
+                  <span class="voice-wave">◖)))</span>
+                </div>
+                <p class="panel-copy">
+                  For example: “My father was admitted to City Hospital last
+                  Tuesday. We paid the bill ourselves.”
+                </p>
+                <div class="voice-controls">
+                  <button
+                    class="record-button"
+                    id="record-btn"
+                    aria-label="Start voice recording"
+                  >
+                    <span class="record-dot"></span
+                    ><span id="record-label">Tap to speak</span>
+                  </button>
+                  <div class="language-control">
+                    <label for="language-select">I’ll speak in</label
+                    ><select id="language-select">
+                      <option value="hi">हिन्दी</option>
+                      <option value="hinglish">Hinglish</option>
+                      <option value="en">English</option>
+                    </select>
+                  </div>
+                </div>
+                <div
+                  id="recording-state"
+                  class="recording-state hidden"
+                  aria-live="polite"
+                >
+                  <span class="live-dot"></span
+                  ><span>Listening… speak naturally</span
+                  ><span id="record-timer">00:00</span
+                  ><button id="stop-record" class="text-button">Done</button>
+                </div>
+                <label class="field-label" for="story-input"
+                  >Or type your story</label
+                ><textarea
+                  id="story-input"
+                  rows="3"
+                  placeholder="Share anything you remember — we’ll ask if something is unclear."
+                ></textarea>
+                <div class="voice-footer">
+                  <label class="speech-consent"
+                    ><input id="speech-consent" type="checkbox" /><span
+                      >Use browser live transcription (may process audio through
+                      your browser provider).</span
+                    ></label
+                  ><button class="primary-btn small" id="save-story">
+                    Save and continue <span>→</span>
+                  </button>
+                </div>
+              </article>
+              <article class="panel documents-panel">
+                <div class="panel-heading">
+                  <div>
+                    <span class="panel-kicker">YOUR PAPERWORK</span>
+                    <h2>Documents & details</h2>
+                  </div>
+                  <span class="doc-count" id="doc-count">0 added</span>
+                </div>
+                <p class="panel-copy">
+                  A photo is fine. Add what you have — you can come back to the
+                  rest.
+                </p>
+                <div class="upload-grid" id="upload-grid" aria-label="Choose a document type"></div>
+                <p id="upload-status" class="upload-status" role="status" aria-live="polite" aria-atomic="true"></p>
+                <progress id="upload-progress" class="upload-progress" max="100" value="0" aria-label="Current document upload progress" hidden></progress>
+                <p class="form-draft-note">For a matched HDFC ERGO form draft, download the insurer’s PDF from its official site and attach it under “Claim form” before approving. The PDF is not bundled with ClaimSathi; only the source-verified legacy version is accepted.</p>
+                <input
+                  id="file-input"
+                  type="file"
+                  accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.webm,.wav,.mp3,application/pdf,image/*,audio/*,text/plain"
+                  multiple
+                  hidden
+                />
+                <label id="claim-prep-consent-row" class="speech-consent hidden"><input id="claim-prep-consent" class="purpose-consent" data-purpose="claim_preparation" type="checkbox" /><span>I agree to process this claim information within ClaimSathi to prepare and review my claim documents.</span></label>
+                <div id="sie-controls" class="sie-controls hidden">
+                  <span class="panel-kicker">OPTIONAL SIE INFERENCE</span>
+                  <p id="sie-status-copy">SIE is not connected.</p>
+                  <label class="speech-consent sie-consent"
+                    ><input id="sie-consent" class="purpose-consent" data-purpose="third_party_document_processing" type="checkbox" /><span
+                      >I agree to send claim details and files to the configured SIE service for processing. It may be self-hosted or remote; confirm its location before sharing patient information.</span
+                    ></label
+                  ><button class="secondary-btn" id="sie-analyze" disabled
+                    >Extract with SIE</button
+                  ><div id="sie-image-qa-controls" class="sie-results hidden">
+                    <strong>Visual image review (SIE)</strong>
+                    <p>Ask about visible layout, readability, totals or cropped sections of an uploaded PNG/JPEG. Suggestions are unverified and cannot change claim values.</p>
+                    <label>Uploaded image <select id="sie-image-qa-document"></select></label>
+                    <label>Visual question <select id="sie-image-qa-question">
+                      <option value="layout">What sections and tables are visible?</option>
+                      <option value="legibility">Which areas are unreadable?</option>
+                      <option value="totals">Where are the totals and amounts?</option>
+                      <option value="completeness">Is anything cut off?</option>
+                    </select></label>
+                    <button type="button" class="secondary-btn" id="sie-image-qa-run" disabled>Ask SIE about image</button>
+                    <div id="sie-image-qa-result" role="status" aria-live="polite"></div>
+                  </div><div id="sie-results" class="sie-results hidden" aria-live="polite"></div>
+                </div>
+                <div class="confirmed-fields">
+                  <div class="field-heading">
+                    <div>
+                      <h3>What you know so far</h3>
+                      <p>
+                        Check these details against your documents. The policy
+                        dates and member checks are preliminary; leave unknowns
+                        blank.
+                      </p>
+                    </div>
+                    <span class="manual-tag">YOU CONFIRM</span>
+                  </div>
+                  <div class="fields-grid">
+                    <label
+                      >Patient name<input
+                        data-field="patient_name"
+                        placeholder="As on the policy" /></label
+                    ><label
+                      >Policy number<input
+                        data-field="policy_number"
+                        placeholder="From your policy schedule" /></label
+                    ><label
+                      >Policy UIN<input
+                        data-field="uin"
+                        placeholder="Product code, if visible" /></label
+                    ><label
+                      >Insured member name<input
+                        data-field="insured_person_name"
+                        placeholder="As printed on the policy schedule" /></label
+                    ><label
+                      >Policy starts<input
+                        type="date"
+                        data-field="policy_start_date" /></label
+                    ><label
+                      >Policy ends<input
+                        type="date"
+                        data-field="policy_end_date" /></label
+                    ><label
+                      >Hospital<input
+                        data-field="hospital"
+                        placeholder="Hospital name" /></label
+                    ><label
+                      >Admission date<input
+                        data-field="admission_date"
+                        placeholder="DD / MM / YYYY" /></label
+                    ><label
+                      >Discharge date<input
+                        data-field="discharge_date"
+                        placeholder="DD / MM / YYYY" /></label
+                    ><label
+                      >Final bill total (₹)<input
+                        data-field="total_bill_rupees"
+                        inputmode="decimal"
+                        placeholder="0.00" /></label
+                    ><label
+                      >Amount paid (₹)<input
+                        data-field="paid_rupees"
+                        inputmode="decimal"
+                        placeholder="0.00"
+                    /></label
+                    ><label
+                      >Hospital bill number<input
+                        data-field="bill_number"
+                        placeholder="As printed on the bill" /></label
+                    ><label
+                      >Bill issue date<input
+                        type="date"
+                        data-field="bill_issue_date"
+                    /></label>
+                  </div>
+                </div>
+                <div class="doc-actions">
+                  <button class="secondary-btn" id="add-docs">
+                    ＋ Add documents</button
+                  ><button class="primary-btn small" id="process-btn">
+                    Check what’s ready <span>→</span>
+                  </button>
+                </div>
+              </article>
+              <article id="review-panel" class="panel review-panel hidden">
+                <div class="panel-heading">
+                  <div>
+                    <span class="panel-kicker">YOUR REVIEW</span>
+                    <h2>Here’s what we found.</h2>
+                  </div>
+                  <span class="review-mark">✓</span>
+                </div>
+                <div id="questions-box"></div>
+                <section id="phase6-review-panel" class="panel hidden" aria-labelledby="phase6-heading">
+                  <div class="panel-heading"><div><span class="panel-kicker">CONTROLLED REVIEW</span><h2 id="phase6-heading">Expert review handoff</h2></div><span id="phase6-status" class="count-label">Not prepared</span></div>
+                  <p id="phase6-boundary" class="panel-copy">External review assertions do not approve a claim or decide coverage or payable amounts.</p>
+                  <div id="phase6-identity-state" class="workflow-preview">Credential verification: pending external verification. No credential state is inferred by this interface.</div>
+                  <div id="phase6-artifact-meta" class="workflow-preview"></div>
+                  <div id="phase6-contracts"></div>
+                  <div id="phase6-arithmetic-oracle" class="workflow-preview hidden"></div>
+                  <div id="phase6-owner-summary" class="hidden"></div>
+                  <div id="phase6-profile-panel" class="hidden">
+                    <h3>Reviewer profile</h3>
+                    <p id="phase6-profile-status">No profile loaded.</p>
+                    <form id="phase6-profile-form" class="phase6-form">
+                      <label>Claimed professional role (self-reported)<input id="phase6-claimed-role" maxlength="160" required></label>
+                      <label>Credential summary (do not enter identity numbers or attach documents)<textarea id="phase6-credential-summary" maxlength="1000" required></textarea></label>
+                      <fieldset><legend>Review scope requested</legend><label><input type="checkbox" name="phase6-scope" value="insurance_domain"> Policy and source evidence</label><label><input type="checkbox" name="phase6-scope" value="calculation_independent"> Independent arithmetic</label></fieldset>
+                      <label><input id="phase6-independence" type="checkbox" required> I declare independence for the requested review scope.</label>
+                      <label>Conflicts or relationships (or state none)<textarea id="phase6-conflicts" maxlength="1000" required></textarea></label>
+                      <button class="secondary-btn" type="submit">Register self-reported reviewer profile</button>
+                    </form>
+                  </div>
+                  <div id="phase6-admin-controls" class="hidden">
+                    <form id="phase6-verification-form" class="phase6-form">
+                      <h3>Record external verification reference</h3>
+                      <label>Reviewer account subject<input id="phase6-verify-subject" maxlength="200" required></label>
+                      <label>Verification type<select id="phase6-verification-type"><option value="identity">Identity</option><option value="qualification">Qualification</option><option value="independence">Independence</option></select></label>
+                      <label>External record reference only<input id="phase6-verification-reference" maxlength="300" required></label>
+                      <button class="secondary-btn" type="submit">Record pending verification reference</button>
+                      <p>Recording a reference does not verify credentials. Status stays pending because no trusted verifier is configured.</p>
+                    </form>
+                    <form id="phase6-prepare-form" class="phase6-form">
+                      <label>Policy schedule source<select id="phase6-schedule" required></select></label>
+                      <button class="secondary-btn" type="submit">Prepare evidence-bound review</button>
+                    </form>
+                    <form id="phase6-assign-form" class="phase6-form hidden">
+                      <label>Reviewer account subject<input id="phase6-reviewer-subject" minlength="1" maxlength="200" required></label>
+                      <label>Review scope<select id="phase6-reviewer-scope"><option value="insurance_domain">Policy and source evidence</option><option value="calculation_independent">Arithmetic oracle only</option></select></label>
+                      <button class="secondary-btn" type="submit">Assign reviewer</button>
+                    </form>
+                  </div>
+                  <div id="phase6-reviewer-controls" class="hidden">
+                    <p id="phase6-assigned-scope"></p>
+                    <form id="phase6-submit-form" class="phase6-form">
+                      <label>Review target<select id="phase6-target" required></select></label>
+                      <label>Assertion<select id="phase6-decision"><option value="approve_rule_contract">Contract appears consistent; assertion only</option><option value="request_changes">Request changes</option><option value="defer">Defer pending evidence</option></select></label>
+                      <label>Reason and cited evidence<textarea id="phase6-rationale" minlength="20" maxlength="4000" required></textarea></label>
+                      <button class="secondary-btn" type="submit">Record review assertion</button>
+                    </form>
+                  </div>
+                  <div><h3>Review history</h3><ol id="phase6-history"></ol></div>
+                  <p class="form-draft-note">Assertions are version-bound and remain ineffective until external identity, qualification, independence, and source verification are completed outside this application. Claim decisions, coverage, rule execution, and payable amounts remain disabled.</p>
+                </section>
+                <section id="claim-readiness-panel" class="claim-qa" aria-labelledby="claim-readiness-title">
+                  <h3 id="claim-readiness-title">Smart Claim Readiness · Documents & evidence</h3>
+                  <p>Local checks highlight missing preparation evidence and unresolved OCR or classification warnings. This is not an insurer eligibility or payable decision.</p>
+                  <label for="claim-readiness-locale">Checklist language
+                    <select id="claim-readiness-locale">
+                      <option value="en">English</option><option value="hi">हिन्दी</option><option value="hinglish">Hinglish</option>
+                    </select>
+                  </label>
+                  <button type="button" class="secondary-btn" id="claim-readiness-refresh">Check package readiness (local, no credits)</button>
+                  <button type="button" class="secondary-btn" id="claim-readiness-decide">Ask SIE Decide (opt-in, may use credits)</button>
+                  <button type="button" class="secondary-btn" id="claim-readiness-translate">Translate generic checklist with SIE (opt-in, may use credits)</button>
+                  <div id="claim-readiness-result" class="workflow-preview" role="status" aria-live="polite">Run local readiness to see your document checklist.</div>
+                  <div id="claim-readiness-model-result" class="workflow-preview" role="status" aria-live="polite"></div>
+                  <p class="bill-review-meta">Hindi and Hinglish checklists are available locally without a model. SIE suggestions require your processing consent and an approved budget. No patient names, amounts, policy numbers or original bill text are sent by these two new SIE actions.</p>
+                </section>
+                <section id="insurance-intelligence" class="insurance-intelligence" aria-label="Insurance intelligence" aria-live="polite"></section>
+                <section class="claim-qa" aria-labelledby="claim-qa-title">
+                  <h3 id="claim-qa-title">Ask about this claim</h3>
+                  <p>Answers use confirmed claim fields and reviewed checks. Unknown policy terms stay unanswered.</p>
+                  <form id="claim-question-form"><label for="claim-question">Ask in Hindi, Hinglish or English</label><div class="claim-question-row"><input id="claim-question" autocomplete="off" placeholder="Mera kitna claim ban sakta hai? / What documents are missing?" /><button class="secondary-btn" type="submit">Ask</button></div><small class="claim-qa-hint">Answers use confirmed claim details and reviewed source checks. Unknowns stay unknown; no payable amount is calculated.</small></form>
+                  <p id="claim-answer" class="claim-answer" role="status" aria-live="polite"></p>
+                </section>
+                <div id="findings-box"></div>
+                <div class="review-note">
+                  <span>ⓘ</span>
+                  <p>
+                    This is a document completeness check only. It is
+                    <strong>not</strong> a coverage decision. Your insurer
+                    reviews and decides your claim.
+                  </p>
+                </div>
+                <div class="settlement-panel">
+                  <div>
+                    <span class="panel-kicker">SETTLEMENT CHECK</span>
+                    <h3>Compare the bill with the settlement</h3>
+                    <p>Enter amounts from the documents. Any remaining difference needs an explanation; this check does not decide whether a deduction was valid.</p>
+                  </div>
+                  <div class="settlement-fields">
+                    <label>Bill total (₹)<input id="settlement-bill" inputmode="decimal" placeholder="0.00"></label>
+                    <label>Amount reimbursed (₹)<input id="settlement-paid" inputmode="decimal" placeholder="0.00"></label>
+                    <label>Bill source<select id="settlement-bill-source"></select></label>
+                    <label>Settlement source<select id="settlement-paid-source"></select></label>
+                    <button class="secondary-btn" id="settlement-check">Check amounts</button>
+                  </div>
+                  <div id="settlement-result" class="settlement-result hidden" aria-live="polite"></div>
+                </div>
+                <div class="approval-row">
+                  <label class="approval-check"
+                    ><input type="checkbox" id="approve-check" /><span
+                      >I’ve reviewed these details and want to prepare my claim
+                      documents.</span
+                    ></label
+                  ><button class="primary-btn" id="approve-btn" disabled>
+                    Approve & prepare package <span>→</span>
+                  </button>
+                </div>
+                <div id="export-links" class="export-links hidden"></div>
+              </article>
+            </div>
+            <aside class="case-aside">
+              <div class="aside-card">
+                <span class="aside-icon">✦</span>
+                <h3>We’ll take this one step at a time.</h3>
+                <p id="aside-safety-text">
+                  Share what you know. You don’t need to have every answer right
+                  now.
+                </p>
+                <div class="aside-divider"></div>
+                <ul>
+                  <li><span>01</span> Tell us what happened</li>
+                  <li><span>02</span> Gather your documents</li>
+                  <li><span>03</span> Review before anything is prepared</li>
+                </ul>
+              </div>
+              <div class="aside-help">
+                <span>Need a hand?</span
+                ><button id="ask-help">See what to look for →</button>
+              </div>
+              <div class="aside-safety">
+                <span>♧</span>
+                <p>
+                  Your documents stay on this device in local demo mode. Don’t
+                  use real patient information in this public demonstration.
+                </p>
+              </div>
+              <div id="privacy-actions" class="aside-help hidden">
+                <button id="privacy-export" type="button">Export my claim data</button>
+                <button id="privacy-delete" type="button">Delete this claim</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+        <div
+          id="toast"
+          class="toast hidden"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </main>
+    </div>
+    <dialog id="info-dialog">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="Close">×</button
+        ><span class="panel-kicker">A NOTE ABOUT CLAIMSATHI</span>
+        <h2>Helpful preparation. No promises.</h2>
+        <p id="privacy-dialog-copy">
+          ClaimSathi helps organize claim documents and prepare a package for
+          your review. In this local demo, files stay in the app’s local data
+          folder. The demo does not OCR scans, interpret coverage, submit
+          claims, or contact an insurer.
+        </p>
+        <p>
+          Only your insurer or its authorized TPA can decide a claim under your
+          specific policy wording. Please check all information and get
+          qualified help for decisions about your coverage.
+        </p>
+        <button class="primary-btn" value="close">Got it</button>
+      </form>
+    </dialog>
+    <script src="/upload-transport.js" defer></script>
+    <script src="/voice-engine.js" defer></script>
+    <script src="/source-highlight.js" defer></script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

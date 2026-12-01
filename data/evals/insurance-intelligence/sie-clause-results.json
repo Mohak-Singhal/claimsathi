@@ -1,0 +1,4173 @@
+{
+  "generated_at": "2026-11-30T15:11:55.545Z",
+  "verification_date": "2026-11-30",
+  "synthetic_only": true,
+  "policy_coverage_or_admissibility": "not evaluated",
+  "measurement": "Recall of source-linked rule-contract IDs in the production-style candidate pool; candidate text is paraphrased title/scope plus official clause citation, not full policy wording or an applicability decision.",
+  "source": {
+    "uin": "HDFHLIP25041V062425",
+    "version": "legacy wording revision (UIN edition)",
+    "url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/health/optima-secure-revision/optima-secure-revision-pw-647504209314.pdf",
+    "sha256": "79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5",
+    "checked_on": "2026-11-30"
+  },
+  "models": {
+    "extraction": "fastino/gliner2-base-v1",
+    "embedding": "BAAI/bge-m3",
+    "reranker": "Qwen/Qwen3-Reranker-0.6B",
+    "transcription": "openai/whisper-large-v3-turbo",
+    "guard": "Qwen/Qwen3Guard-Gen-4B"
+  },
+  "candidate_pool": [
+    {
+      "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+      "candidate_kind": "reviewed_policy_comparison",
+      "evidence_refs": [
+        {
+          "document_id": "synthetic-schedule",
+          "schedule_source_ref": "synthetic-schedule",
+          "schedule_sha256": null,
+          "source_url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/health/optima-secure-revision/optima-secure-revision-pw-647504209314.pdf",
+          "source_sha256": "79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5",
+          "source_checked_on": "2026-11-30",
+          "page": 10,
+          "policy_pages": [
+            10,
+            11
+          ],
+          "clause": "A.1.2 Definitions 20 and 22; B.1.1 Hospitalization Expenses",
+          "schedule_page": null
+        }
+      ]
+    },
+    {
+      "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+      "candidate_kind": "reviewed_policy_comparison",
+      "evidence_refs": [
+        {
+          "document_id": "synthetic-schedule",
+          "schedule_source_ref": "synthetic-schedule",
+          "schedule_sha256": null,
+          "source_url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/health/optima-secure-revision/optima-secure-revision-pw-647504209314.pdf",
+          "source_sha256": "79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5",
+          "source_checked_on": "2026-11-30",
+          "page": 9,
+          "policy_pages": [
+            9,
+            10
+          ],
+          "clause": "A.1.2 Definition 15; Policy Schedule definition 22",
+          "schedule_page": null
+        }
+      ]
+    },
+    {
+      "rule_id": "HDFC-OS-FIN-ROOM-01",
+      "candidate_kind": "non_executable_financial_rule_contract",
+      "evidence_refs": [
+        {
+          "source_url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/health/optima-secure-revision/optima-secure-revision-pw-647504209314.pdf",
+          "source_sha256": "79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5",
+          "source_checked_on": "2026-11-30",
+          "policy_pages": [
+            11,
+            12
+          ],
+          "clause": "B.1.1 Hospitalization Expenses, note iii"
+        }
+      ]
+    },
+    {
+      "rule_id": "HDFC-OS-FIN-ICU-01",
+      "candidate_kind": "non_executable_financial_rule_contract",
+      "evidence_refs": [
+        {
+          "source_url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/health/optima-secure-revision/optima-secure-revision-pw-647504209314.pdf",
+          "source_sha256": "79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5",
+          "source_checked_on": "2026-11-30",
+          "policy_pages": [
+            11,
+            12,
+            25
+          ],
+          "clause": "B.1.1 Hospitalization Expenses, note iii; B.2.13 Modification of Room Rent"
+        }
+      ]
+    },
+    {
+      "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+      "candidate_kind": "non_executable_financial_rule_contract",
+      "evidence_refs": [
+        {
+          "source_url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/health/optima-secure-revision/optima-secure-revision-pw-647504209314.pdf",
+          "source_sha256": "79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5",
+          "source_checked_on": "2026-11-30",
+          "policy_pages": [
+            18,
+            19
+          ],
+          "clause": "B.2.7 Aggregate Deductible"
+        }
+      ]
+    },
+    {
+      "rule_id": "HDFC-OS-FIN-COPAY-01",
+      "candidate_kind": "non_executable_financial_rule_contract",
+      "evidence_refs": [
+        {
+          "source_url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/health/optima-secure-revision/optima-secure-revision-pw-647504209314.pdf",
+          "source_sha256": "79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5",
+          "source_checked_on": "2026-11-30",
+          "policy_pages": [
+            3,
+            40,
+            41
+          ],
+          "clause": "A.1.1 Standard Definition 8; D.1.24 Premium Tier"
+        }
+      ]
+    },
+    {
+      "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+      "candidate_kind": "non_executable_financial_rule_contract",
+      "evidence_refs": [
+        {
+          "source_url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/health/optima-secure-revision/optima-secure-revision-pw-647504209314.pdf",
+          "source_sha256": "79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5",
+          "source_checked_on": "2026-11-30",
+          "policy_pages": [
+            10,
+            11
+          ],
+          "clause": "A.1.2 Specific Definition 28; B.1 Base Coverage"
+        }
+      ]
+    },
+    {
+      "rule_id": "HDFC-OS-FIN-RESTORE-01",
+      "candidate_kind": "non_executable_financial_rule_contract",
+      "evidence_refs": [
+        {
+          "source_url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/health/optima-secure-revision/optima-secure-revision-pw-647504209314.pdf",
+          "source_sha256": "79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5",
+          "source_checked_on": "2026-11-30",
+          "policy_pages": [
+            17,
+            18
+          ],
+          "clause": "B.2.5 Secure Benefit; B.2.6 Automatic Restore Benefit"
+        }
+      ]
+    },
+    {
+      "rule_id": "HDFC-OS-FIN-PREPOST-01",
+      "candidate_kind": "non_executable_financial_rule_contract",
+      "evidence_refs": [
+        {
+          "source_url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/health/optima-secure-revision/optima-secure-revision-pw-647504209314.pdf",
+          "source_sha256": "79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5",
+          "source_checked_on": "2026-11-30",
+          "policy_pages": [
+            12,
+            13,
+            26
+          ],
+          "clause": "B.1.5 Pre-Hospitalization; B.1.6 Post-Hospitalization; B.2.14–B.2.15 options"
+        }
+      ]
+    },
+    {
+      "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+      "candidate_kind": "non_executable_financial_rule_contract",
+      "evidence_refs": [
+        {
+          "source_url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/health/optima-secure-revision/optima-secure-revision-pw-647504209314.pdf",
+          "source_sha256": "79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5",
+          "source_checked_on": "2026-11-30",
+          "policy_pages": [
+            25,
+            28
+          ],
+          "clause": "C.1.a Pre-Existing Diseases; B.2.12 PED waiting-period modification"
+        }
+      ]
+    },
+    {
+      "rule_id": "HDFC-OS-FIN-EXCL-01",
+      "candidate_kind": "non_executable_financial_rule_contract",
+      "evidence_refs": [
+        {
+          "source_url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/health/optima-secure-revision/optima-secure-revision-pw-647504209314.pdf",
+          "source_sha256": "79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5",
+          "source_checked_on": "2026-11-30",
+          "policy_pages": [
+            11,
+            30,
+            32
+          ],
+          "clause": "C.2 Standard Exclusions; C.3 Specific Exclusions; B.1.1 medical necessity"
+        }
+      ]
+    }
+  ],
+  "candidate_count": 11,
+  "labels_sent_to_model": false,
+  "unsupported_uins_leakage_checks": 2,
+  "splits": {
+    "heldout": {
+      "dataset_sha256": "72493e95e390d7fca5fb471258d37dac245944a2b00a5a815dacba944900be5a",
+      "cases": [
+        {
+          "id": "held-clause-01",
+          "query": "What room category and daily rent ceiling are selected on this policy?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-ROOM-01"
+          ],
+          "source_clause": "B.1.1 Hospitalization Expenses, note iii",
+          "printed_pages": [
+            11,
+            12
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 4,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 3,
+              "index": 3
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "score": 1,
+              "index": 7
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "score": 1,
+              "index": 8
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.6043424676541537
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.5755046717271807
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "raw_score": 0.43607723734569004
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.42938400751362643
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "raw_score": 0.4271867369752859
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 0,
+              "raw_score": 0.9995877146720886
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 1,
+              "raw_score": 0.6962758302688599
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 2,
+              "raw_score": 0.002702679019421339
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "rank": 3,
+              "raw_score": 0.0005433211917988956
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "rank": 4,
+              "raw_score": 0.00020003956160508096
+            }
+          ],
+          "latency_ms": 1988,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-3ebe-74c0-bfe6-9e818695f5e6",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 761,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-02",
+          "query": "Can a higher room tariff proportionately reduce other hospital bill items?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-ROOM-01"
+          ],
+          "source_clause": "B.1.1 Hospitalization Expenses, note iii",
+          "printed_pages": [
+            11,
+            12
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 2,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 2,
+              "index": 3
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "score": 0,
+              "index": 4
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.5761893928840675
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.527701997799859
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.43001078367489254
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "raw_score": 0.4222898921174352
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.39960017367254436
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 0,
+              "raw_score": 0.9992371797561646
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 1,
+              "raw_score": 0.9950013756752014
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 2,
+              "raw_score": 0.01822739839553833
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 3,
+              "raw_score": 0.003533065551891923
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "rank": 4,
+              "raw_score": 0.00026144846924580634
+            }
+          ],
+          "latency_ms": 1341,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-444d-7500-ae8e-65853526dd7c",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 789,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-03",
+          "query": "How many room nights and what daily rate need comparison against the schedule?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-ROOM-01"
+          ],
+          "source_clause": "B.1.1 Hospitalization Expenses, note iii",
+          "printed_pages": [
+            11,
+            12
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 4,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 3,
+              "index": 3
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 1,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 1,
+              "index": 1
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "score": 1,
+              "index": 5
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.6036607659995884
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.589489298194366
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.528357546593553
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "raw_score": 0.49813675529880724
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.4853196786295543
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 0,
+              "raw_score": 0.9891694188117981
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 1,
+              "raw_score": 0.07760956138372421
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 2,
+              "raw_score": 0.010886137373745441
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "rank": 3,
+              "raw_score": 0.004737894516438246
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 4,
+              "raw_score": 0.00035729483352042735
+            }
+          ],
+          "latency_ms": 906,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-4873-7ab0-804d-38ab73966c64",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 776,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-04",
+          "query": "Does the chosen room option change the cap for a private or shared room?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-ROOM-01"
+          ],
+          "source_clause": "B.1.1 Hospitalization Expenses, note iii",
+          "printed_pages": [
+            11,
+            12
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 3,
+              "index": 3
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 1,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "score": 1,
+              "index": 9
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.5344255867860495
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.5148852514146004
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "raw_score": 0.42115266963345105
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "raw_score": 0.41133041600306747
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.3909725450059072
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 0,
+              "raw_score": 0.03870010003447533
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 1,
+              "raw_score": 0.006838977802544832
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 2,
+              "raw_score": 0.00018630361591931432
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "rank": 3,
+              "raw_score": 0.00009476182458456606
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "rank": 4,
+              "raw_score": 0.00005830661757499911
+            }
+          ],
+          "latency_ms": 924,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-4bde-78f2-9e3f-ce6c1c2a6c95",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 804,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-05",
+          "query": "What daily ceiling applies to the ICU or ICCU room charges?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-ICU-01"
+          ],
+          "source_clause": "B.1.1 note iii; B.2.13",
+          "printed_pages": [
+            11,
+            12,
+            25
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 4,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 4,
+              "index": 3
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "score": 0,
+              "index": 4
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.6631249135882339
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.5944567430930474
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.43989519845841246
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.4260431509044808
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "raw_score": 0.3962263577957503
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 0,
+              "raw_score": 0.9998850226402283
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 1,
+              "raw_score": 0.9998722076416016
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 2,
+              "raw_score": 0.020224297419190407
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 3,
+              "raw_score": 0.0018318485235795379
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "rank": 4,
+              "raw_score": 0.0000880391089594923
+            }
+          ],
+          "latency_ms": 1341,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-5147-7c60-9a93-be56cc5c2cad",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 789,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-06",
+          "query": "Are intensive-care days treated differently from an ordinary ward for proportionate deductions?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-ICU-01"
+          ],
+          "source_clause": "B.1.1 note iii; B.2.13",
+          "printed_pages": [
+            11,
+            12,
+            25
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 1,
+              "index": 3
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 0,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "score": 0,
+              "index": 4
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.5874873441150666
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.5477409929896522
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.48586667862574034
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.4651178313752295
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "raw_score": 0.44017632863251505
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 0,
+              "raw_score": 0.9989855289459229
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 1,
+              "raw_score": 0.9954547882080078
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 2,
+              "raw_score": 0.02653643861413002
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "rank": 3,
+              "raw_score": 0.0052346703596413136
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 4,
+              "raw_score": 0.0031627321150153875
+            }
+          ],
+          "latency_ms": 926,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-54eb-7910-b07b-db455abecc67",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 792,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-07",
+          "query": "Which ICU nights and room rates need to be verified from the hospital invoice?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-ICU-01"
+          ],
+          "source_clause": "B.1.1 note iii; B.2.13",
+          "printed_pages": [
+            11,
+            12,
+            25
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 3,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 2,
+              "index": 3
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "score": 0,
+              "index": 4
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.6091624044350945
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.5756746642583495
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.5372362780227662
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.4940297042150343
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "raw_score": 0.4692750822743795
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 0,
+              "raw_score": 0.9979237914085388
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 1,
+              "raw_score": 0.9931060671806335
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 2,
+              "raw_score": 0.04720456898212433
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 3,
+              "raw_score": 0.0470733679831028
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "rank": 4,
+              "raw_score": 0.0007450890261679888
+            }
+          ],
+          "latency_ms": 861,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-584b-71e1-9bea-5c582b3d59db",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 781,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-08",
+          "query": "Did the selected room modification change the ICU limit for this plan?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-ICU-01"
+          ],
+          "source_clause": "B.1.1 note iii; B.2.13",
+          "printed_pages": [
+            11,
+            12,
+            25
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 4,
+              "index": 3
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 2,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "score": 2,
+              "index": 6
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "score": 1,
+              "index": 7
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "score": 1,
+              "index": 8
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.5934778972661803
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.4779961103111495
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.424371595400588
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "raw_score": 0.41610135598814985
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "raw_score": 0.39002748429015316
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 0,
+              "raw_score": 0.9997913241386414
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 1,
+              "raw_score": 0.9719645380973816
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "rank": 2,
+              "raw_score": 0.03704335540533066
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 3,
+              "raw_score": 0.0027018378023058176
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "rank": 4,
+              "raw_score": 0.0017638906138017774
+            }
+          ],
+          "latency_ms": 931,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-5bf1-7ba2-873d-c928ec7746ea",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 806,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-09",
+          "query": "How much of this year's combined deductible has already been exhausted by accepted claims?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-AGG-DED-01"
+          ],
+          "source_clause": "B.2.7 Aggregate Deductible",
+          "printed_pages": [
+            18,
+            19
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "score": 2,
+              "index": 4
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "score": 2,
+              "index": 7
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 0,
+              "index": 2
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "raw_score": 0.5746521448940054
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "raw_score": 0.44286752152624687
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "raw_score": 0.43578435716782143
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "raw_score": 0.4128318822512455
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.4063183188048291
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "rank": 0,
+              "raw_score": 0.996969997882843
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "rank": 1,
+              "raw_score": 0.009989000856876373
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 2,
+              "raw_score": 0.004988842643797398
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "rank": 3,
+              "raw_score": 0.002805258147418499
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "rank": 4,
+              "raw_score": 0.0013533836463466287
+            }
+          ],
+          "latency_ms": 924,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-5f88-7e11-b996-1b6fe0e96745",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 744,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-10",
+          "query": "Can one or more admissible hospitalization invoices count toward an annual deductible?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-AGG-DED-01"
+          ],
+          "source_clause": "B.2.7 Aggregate Deductible",
+          "printed_pages": [
+            18,
+            19
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "score": 2,
+              "index": 4
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "score": 2,
+              "index": 8
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 1,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 1,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 1,
+              "index": 3
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "raw_score": 0.60788722204434
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.5746645378655281
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.5419928098131424
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.5411584805838507
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.524078997162948
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "rank": 0,
+              "raw_score": 0.9931274652481079
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 1,
+              "raw_score": 0.991943359375
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 2,
+              "raw_score": 0.6168943643569946
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 3,
+              "raw_score": 0.3736667037010193
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 4,
+              "raw_score": 0.09754525125026703
+            }
+          ],
+          "latency_ms": 931,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-62fd-75a2-a96a-033a4891024d",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 792,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-11",
+          "query": "Is the deductible shared across relatives under a floater or tracked per person?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-AGG-DED-01"
+          ],
+          "source_clause": "B.2.7 Aggregate Deductible",
+          "printed_pages": [
+            18,
+            19
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "score": 3,
+              "index": 4
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 0,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 0,
+              "index": 3
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "raw_score": 0.5373218885938046
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "raw_score": 0.4451680726095873
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "raw_score": 0.4065505820100131
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.4046611476372163
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.3879197859101008
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "rank": 0,
+              "raw_score": 0.9613838791847229
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "rank": 1,
+              "raw_score": 0.008237641304731369
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 2,
+              "raw_score": 0.0028420917224138975
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "rank": 3,
+              "raw_score": 0.0011051669716835022
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 4,
+              "raw_score": 0.00018913608801085502
+            }
+          ],
+          "latency_ms": 888,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-669b-7e83-9f8b-032e8e48722b",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 735,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-12",
+          "query": "Are any selected benefits exempt from the annual deductible threshold?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-AGG-DED-01"
+          ],
+          "source_clause": "B.2.7 Aggregate Deductible",
+          "printed_pages": [
+            18,
+            19
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "score": 2,
+              "index": 4
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "score": 1,
+              "index": 7
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "score": 1,
+              "index": 8
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "score": 1,
+              "index": 9
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "raw_score": 0.5991504261153066
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "raw_score": 0.4709310473780558
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "raw_score": 0.4604745333504225
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.4241927424900141
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "raw_score": 0.39867519460120443
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "rank": 0,
+              "raw_score": 0.992773711681366
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "rank": 1,
+              "raw_score": 0.005332638509571552
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "rank": 2,
+              "raw_score": 0.0033583363983780146
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 3,
+              "raw_score": 0.000579174084123224
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "rank": 4,
+              "raw_score": 0.0005240596365183592
+            }
+          ],
+          "latency_ms": 864,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-6a08-7512-b113-6625a15c1f24",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 772,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-13",
+          "query": "What co-payment percentage is listed in the schedule and what amount is its base?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-COPAY-01"
+          ],
+          "source_clause": "A.1.1 Definition 8; D.1.24 Premium Tier",
+          "printed_pages": [
+            3,
+            40,
+            41
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "score": 3,
+              "index": 5
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "score": 2,
+              "index": 6
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 1,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 1,
+              "index": 1
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 1,
+              "index": 2
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "raw_score": 0.6620994625959333
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.5204635448772613
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "raw_score": 0.4966291166373842
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.4948497224763336
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.48278015179053874
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "rank": 0,
+              "raw_score": 0.9986512660980225
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "rank": 1,
+              "raw_score": 0.00532638980075717
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 2,
+              "raw_score": 0.00423127505928278
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 3,
+              "raw_score": 0.004122260957956314
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 4,
+              "raw_score": 0.0021830301266163588
+            }
+          ],
+          "latency_ms": 874,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-6d6b-7983-9c08-58aac3b8a179",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 765,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-14",
+          "query": "Would a Tier 2 resident treated in a Tier 1 city fall under the copay exception?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-COPAY-01"
+          ],
+          "source_clause": "A.1.1 Definition 8; D.1.24 Premium Tier",
+          "printed_pages": [
+            3,
+            40,
+            41
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "score": 2,
+              "index": 5
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 0,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 0,
+              "index": 3
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "raw_score": 0.4041744913249536
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "raw_score": 0.4025533698249693
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.3730340501333202
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.370753758084656
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "raw_score": 0.3640310624180938
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "rank": 0,
+              "raw_score": 0.02078990638256073
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "rank": 1,
+              "raw_score": 0.0016419730382040143
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 2,
+              "raw_score": 0.0008240822935476899
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "rank": 3,
+              "raw_score": 0.00011964722216362134
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 4,
+              "raw_score": 0.00011481303226901218
+            }
+          ],
+          "latency_ms": 866,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-70d8-7c32-a686-80dcb1ea2f28",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 815,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-15",
+          "query": "Does the premium-tier city rule change whether a copayment is charged?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-COPAY-01"
+          ],
+          "source_clause": "A.1.1 Definition 8; D.1.24 Premium Tier",
+          "printed_pages": [
+            3,
+            40,
+            41
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "score": 2,
+              "index": 5
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 0,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 0,
+              "index": 3
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "raw_score": 0.5436149271046223
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.4244967954465932
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.4213826357873205
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.3954589631469663
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "raw_score": 0.38698258834512894
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "rank": 0,
+              "raw_score": 0.9994634985923767
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 1,
+              "raw_score": 0.002327896188944578
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 2,
+              "raw_score": 0.0020620671566575766
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 3,
+              "raw_score": 0.0004057812911923975
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "rank": 4,
+              "raw_score": 0.0000882330205058679
+            }
+          ],
+          "latency_ms": 859,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-7432-73a3-9223-dbed9773d4eb",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 772,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-16",
+          "query": "Should the copay be applied to the full bill or only a reviewed admissible claim amount?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-COPAY-01"
+          ],
+          "source_clause": "A.1.1 Definition 8; D.1.24 Premium Tier",
+          "printed_pages": [
+            3,
+            40,
+            41
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "score": 5,
+              "index": 5
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "score": 1,
+              "index": 4
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "score": 1,
+              "index": 7
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "score": 1,
+              "index": 8
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "score": 1,
+              "index": 10
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "raw_score": 0.5854606880662524
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "raw_score": 0.4979198866804186
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "raw_score": 0.4962221031782037
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.4621275785434913
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.46070689141155047
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "rank": 0,
+              "raw_score": 0.9999047517776489
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "rank": 1,
+              "raw_score": 0.06327838450670242
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "rank": 2,
+              "raw_score": 0.02046743780374527
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 3,
+              "raw_score": 0.0009364714496769011
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 4,
+              "raw_score": 0.0001802488841349259
+            }
+          ],
+          "latency_ms": 864,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-778e-7f62-937f-21278de0b0fe",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 800,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-17",
+          "query": "Does this named treatment have a separate maximum under its scheduled cover?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-SUBLIMIT-01"
+          ],
+          "source_clause": "A.1.2 Specific Definition 28; B.1",
+          "printed_pages": [
+            10,
+            11
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 1,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "score": 1,
+              "index": 6
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "score": 1,
+              "index": 9
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "raw_score": 0.49028458795535673
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "raw_score": 0.4810701717534074
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.4649463001186543
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "raw_score": 0.4620748601445704
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.4566450282443623
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "rank": 0,
+              "raw_score": 0.9538208246231079
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "rank": 1,
+              "raw_score": 0.10118749737739563
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 2,
+              "raw_score": 0.022766709327697754
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 3,
+              "raw_score": 0.017436176538467407
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "rank": 4,
+              "raw_score": 0.010191252455115318
+            }
+          ],
+          "latency_ms": 857,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-7aea-7ad2-96ef-131bdbd0b4f0",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 757,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-18",
+          "query": "How much of the service-specific ceiling has been consumed earlier this year?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-SUBLIMIT-01"
+          ],
+          "source_clause": "A.1.2 Specific Definition 28; B.1",
+          "printed_pages": [
+            10,
+            11
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 1,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 1,
+              "index": 3
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "score": 1,
+              "index": 4
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "score": 1,
+              "index": 6
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "score": 1,
+              "index": 7
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "raw_score": 0.42639546126912764
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.42223843227964564
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "raw_score": 0.41861369554776034
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.4045009286881295
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "raw_score": 0.38754813035859337
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "rank": 0,
+              "raw_score": 0.07056604325771332
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 1,
+              "raw_score": 0.018998464569449425
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 2,
+              "raw_score": 0.0024244191590696573
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "rank": 3,
+              "raw_score": 0.0015298021025955677
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "rank": 4,
+              "raw_score": 0.0002510357880964875
+            }
+          ],
+          "latency_ms": 861,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-7e47-7e60-a75c-67373f41e0d3",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 771,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-19",
+          "query": "Where does the policy schedule state a cap for an optional benefit?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-SUBLIMIT-01"
+          ],
+          "source_clause": "A.1.2 Specific Definition 28; B.1",
+          "printed_pages": [
+            10,
+            11
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "score": 2,
+              "index": 7
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 1,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 1,
+              "index": 1
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 1,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 1,
+              "index": 3
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "raw_score": 0.5830893085458653
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.5244767636114506
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "raw_score": 0.5190983848436679
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "raw_score": 0.5174222604358304
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "raw_score": 0.5138781153115863
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "rank": 0,
+              "raw_score": 0.39499998092651367
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "rank": 1,
+              "raw_score": 0.32475072145462036
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "rank": 2,
+              "raw_score": 0.19528666138648987
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 3,
+              "raw_score": 0.06866680085659027
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "rank": 4,
+              "raw_score": 0.010161385871469975
+            }
+          ],
+          "latency_ms": 868,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-81ab-7581-a287-0cee065ec1a8",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 747,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-20",
+          "query": "Which cover's limit applies instead of assuming a single overall hospitalization cap?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-SUBLIMIT-01"
+          ],
+          "source_clause": "A.1.2 Specific Definition 28; B.1",
+          "printed_pages": [
+            10,
+            11
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 2,
+              "index": 3
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "score": 2,
+              "index": 6
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 1,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 1,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "score": 1,
+              "index": 8
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.5053636473121265
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "raw_score": 0.49543803027605116
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.4881779013012103
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "raw_score": 0.46912765822677716
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.46543951520105364
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "rank": 0,
+              "raw_score": 0.9990289807319641
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 1,
+              "raw_score": 0.9821580052375793
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 2,
+              "raw_score": 0.609057605266571
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 3,
+              "raw_score": 0.33910608291625977
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "rank": 4,
+              "raw_score": 0.011240669526159763
+            }
+          ],
+          "latency_ms": 865,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-850f-7d03-8a33-505baf1f9d56",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 794,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-21",
+          "query": "Did restoration trigger after the last admissible amount was paid, and what remains?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-RESTORE-01"
+          ],
+          "source_clause": "B.2.5 Secure Benefit; B.2.6 Automatic Restore Benefit",
+          "printed_pages": [
+            17,
+            18
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "score": 3,
+              "index": 7
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "score": 2,
+              "index": 5
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "score": 1,
+              "index": 8
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "raw_score": 0.5400069077499974
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "raw_score": 0.43168785943085053
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "raw_score": 0.4123007999639078
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.4007537621674557
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.39826609728131834
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "rank": 0,
+              "raw_score": 0.9997236728668213
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "rank": 1,
+              "raw_score": 0.03525263071060181
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "rank": 2,
+              "raw_score": 0.00499549088999629
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 3,
+              "raw_score": 0.004959968384355307
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 4,
+              "raw_score": 0.0003326118167024106
+            }
+          ],
+          "latency_ms": 878,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-886f-78d3-9c0f-9908b01ce59a",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 806,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-22",
+          "query": "Can a restored balance fund a later illness during the same policy year?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-RESTORE-01"
+          ],
+          "source_clause": "B.2.5 Secure Benefit; B.2.6 Automatic Restore Benefit",
+          "printed_pages": [
+            17,
+            18
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "score": 2,
+              "index": 7
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 1,
+              "index": 3
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "score": 1,
+              "index": 4
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "raw_score": 0.5992753528646042
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.5178227678641204
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "raw_score": 0.5055795626413199
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "raw_score": 0.49085429369907596
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.4726561276557951
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "rank": 0,
+              "raw_score": 0.9992164373397827
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 1,
+              "raw_score": 0.6391283273696899
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "rank": 2,
+              "raw_score": 0.08431749045848846
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "rank": 3,
+              "raw_score": 0.008493602275848389
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 4,
+              "raw_score": 0.005115906707942486
+            }
+          ],
+          "latency_ms": 882,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-8be6-7090-bbab-d0cc3e456769",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 755,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-23",
+          "query": "Can an unused restored amount carry forward into next year's cover?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-RESTORE-01"
+          ],
+          "source_clause": "B.2.5 Secure Benefit; B.2.6 Automatic Restore Benefit",
+          "printed_pages": [
+            17,
+            18
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "score": 1,
+              "index": 4
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "score": 1,
+              "index": 5
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "score": 1,
+              "index": 6
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "score": 1,
+              "index": 7
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "raw_score": 0.5605726947116104
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "raw_score": 0.527795988474386
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "raw_score": 0.48068366851320926
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "raw_score": 0.4704677385534645
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "raw_score": 0.42408235333659405
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "rank": 0,
+              "raw_score": 0.9066548347473145
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "rank": 1,
+              "raw_score": 0.056890398263931274
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "rank": 2,
+              "raw_score": 0.021781863644719124
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "rank": 3,
+              "raw_score": 0.0007615579525008798
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "rank": 4,
+              "raw_score": 0.00021178640599828213
+            }
+          ],
+          "latency_ms": 884,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-8f63-7412-911b-a9e52cf703ec",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 734,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-24",
+          "query": "May another insured family member use the restored sum after a prior claim?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-RESTORE-01"
+          ],
+          "source_clause": "B.2.5 Secure Benefit; B.2.6 Automatic Restore Benefit",
+          "printed_pages": [
+            17,
+            18
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 2,
+              "index": 1
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "score": 2,
+              "index": 7
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "score": 1,
+              "index": 5
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "score": 1,
+              "index": 8
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "raw_score": 0.5541729467126139
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "raw_score": 0.5238975467037646
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "raw_score": 0.45672480132475035
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.4545896319839385
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "raw_score": 0.4514896707274091
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "rank": 0,
+              "raw_score": 0.9974104166030884
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "rank": 1,
+              "raw_score": 0.9005810618400574
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 2,
+              "raw_score": 0.0049198041670024395
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "rank": 3,
+              "raw_score": 0.002642527688294649
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "rank": 4,
+              "raw_score": 0.0006416233372874558
+            }
+          ],
+          "latency_ms": 861,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-92c4-7a92-aa5a-e6c1fbade984",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 734,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-25",
+          "query": "How many days before admission can related medical bills be reviewed?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-PREPOST-01"
+          ],
+          "source_clause": "B.1.5-B.1.6; B.2.14-B.2.15",
+          "printed_pages": [
+            12,
+            13,
+            26
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 1,
+              "index": 3
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "score": 1,
+              "index": 9
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "score": 1,
+              "index": 10
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.5510735870392811
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "raw_score": 0.5338810529310614
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.5242221301961681
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.5012071017192858
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "raw_score": 0.48957132930243796
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "rank": 0,
+              "raw_score": 0.014381258748471737
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 1,
+              "raw_score": 0.004269193857908249
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 2,
+              "raw_score": 0.0023985549341887236
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 3,
+              "raw_score": 0.00205780821852386
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "rank": 4,
+              "raw_score": 0.0002947769535239786
+            }
+          ],
+          "latency_ms": 859,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-961d-7ba2-8469-0633c1f95852",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 778,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-26",
+          "query": "What is the post-discharge expense window in the selected version?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-PREPOST-01"
+          ],
+          "source_clause": "B.1.5-B.1.6; B.2.14-B.2.15",
+          "printed_pages": [
+            12,
+            13,
+            26
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "score": 3,
+              "index": 8
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 1,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "score": 1,
+              "index": 7
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.5539932897954984
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "raw_score": 0.47113797968099735
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "raw_score": 0.4675794934262267
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.46614153811708997
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.46139614647191296
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 0,
+              "raw_score": 0.9993163347244263
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 1,
+              "raw_score": 0.08428312093019485
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 2,
+              "raw_score": 0.08246549218893051
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "rank": 3,
+              "raw_score": 0.004874993581324816
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "rank": 4,
+              "raw_score": 0.0013533300952985883
+            }
+          ],
+          "latency_ms": 863,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-997a-7ae3-8570-b0fa5ece7ee3",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 810,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-27",
+          "query": "Do schedule options shorten the pre or post hospital day limits?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-PREPOST-01"
+          ],
+          "source_clause": "B.1.5-B.1.6; B.2.14-B.2.15",
+          "printed_pages": [
+            12,
+            13,
+            26
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "score": 4,
+              "index": 8
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 2,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 2,
+              "index": 3
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "score": 2,
+              "index": 9
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 1,
+              "index": 0
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.5998434471272999
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.5982564530755584
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.5198571761831049
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "raw_score": 0.5102743218204929
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.4520254231307645
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 0,
+              "raw_score": 0.9995204210281372
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 1,
+              "raw_score": 0.9546912908554077
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 2,
+              "raw_score": 0.9331889748573303
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 3,
+              "raw_score": 0.13124781847000122
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "rank": 4,
+              "raw_score": 0.021434178575873375
+            }
+          ],
+          "latency_ms": 862,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-9cde-7522-a7d8-1f262b79fe8c",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 796,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-28",
+          "query": "How should related follow-up visits be assessed against the policy's timing rules?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-PREPOST-01"
+          ],
+          "source_clause": "B.1.5-B.1.6; B.2.14-B.2.15",
+          "printed_pages": [
+            12,
+            13,
+            26
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "score": 1,
+              "index": 8
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 0,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 0,
+              "index": 3
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.53676791469198
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.5222913194482706
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "raw_score": 0.5162228720878254
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "raw_score": 0.467812630580447
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.45850235437301845
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 0,
+              "raw_score": 0.9731708765029907
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 1,
+              "raw_score": 0.08165159821510315
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "rank": 2,
+              "raw_score": 0.01591086946427822
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "rank": 3,
+              "raw_score": 0.004062345251441002
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 4,
+              "raw_score": 0.0011239286977797747
+            }
+          ],
+          "latency_ms": 859,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-a037-7ca2-b9ae-d711deaddb12",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 780,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-29",
+          "query": "How does earlier continuous cover affect a pre-existing disease waiting period?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-PED-WAIT-01"
+          ],
+          "source_clause": "C.1.a; B.2.12",
+          "printed_pages": [
+            25,
+            28
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "score": 5,
+              "index": 9
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 1,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "score": 1,
+              "index": 6
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "score": 1,
+              "index": 8
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "raw_score": 0.6071964572963866
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.49472414935893444
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.43573364814104715
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "raw_score": 0.4066836644748098
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "raw_score": 0.39012186492002876
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "rank": 0,
+              "raw_score": 0.9998760223388672
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 1,
+              "raw_score": 0.006777552422136068
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 2,
+              "raw_score": 0.005956816952675581
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "rank": 3,
+              "raw_score": 0.000667303625959903
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "rank": 4,
+              "raw_score": 0.0000636897748336196
+            }
+          ],
+          "latency_ms": 868,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-a395-7ed1-840b-a9c8bcff63fe",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 769,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-30",
+          "query": "What medical-history review is needed to identify a condition that existed before inception?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-PED-WAIT-01"
+          ],
+          "source_clause": "C.1.a; B.2.12",
+          "printed_pages": [
+            25,
+            28
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "score": 3,
+              "index": 9
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "score": 2,
+              "index": 10
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 0,
+              "index": 2
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "raw_score": 0.5167343619397452
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.4292516950261231
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "raw_score": 0.4228855839313227
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.4072719360562437
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "raw_score": 0.3712023372242069
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "rank": 0,
+              "raw_score": 0.9968477487564087
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "rank": 1,
+              "raw_score": 0.4135444164276123
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "rank": 2,
+              "raw_score": 0.0024195995647460222
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 3,
+              "raw_score": 0.0019555403850972652
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 4,
+              "raw_score": 0.0015870491042733192
+            }
+          ],
+          "latency_ms": 863,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-a6f9-7d52-b039-ea8537ea2062",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 780,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-31",
+          "query": "Can an increased sum insured restart the pre-existing-condition wait for part of the cover?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-PED-WAIT-01"
+          ],
+          "source_clause": "C.1.a; B.2.12",
+          "printed_pages": [
+            25,
+            28
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "score": 3,
+              "index": 9
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "score": 2,
+              "index": 7
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 1,
+              "index": 1
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "score": 1,
+              "index": 6
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "score": 1,
+              "index": 8
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "raw_score": 0.5375765301355033
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "raw_score": 0.5357265186613114
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.49502199220606097
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "raw_score": 0.4743874707642637
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "raw_score": 0.4712921391987625
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "rank": 0,
+              "raw_score": 0.9932302832603455
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "rank": 1,
+              "raw_score": 0.15121914446353912
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "rank": 2,
+              "raw_score": 0.018440520390868187
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 3,
+              "raw_score": 0.0016071952413767576
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "rank": 4,
+              "raw_score": 0.00014332932187244296
+            }
+          ],
+          "latency_ms": 869,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-aa6a-7cc1-a1f4-ad274ee5c0a6",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 799,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-32",
+          "query": "Which portability or policy modification changes the disease-specific wait period?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-PED-WAIT-01"
+          ],
+          "source_clause": "C.1.a; B.2.12",
+          "printed_pages": [
+            25,
+            28
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "score": 4,
+              "index": 9
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 2,
+              "index": 3
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 1,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 1,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "score": 1,
+              "index": 6
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "raw_score": 0.5332225969538671
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.46100351624507757
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.45929385911591514
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "raw_score": 0.4253763335243803
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.3827775301133656
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "rank": 0,
+              "raw_score": 0.9992910623550415
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 1,
+              "raw_score": 0.9064614176750183
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 2,
+              "raw_score": 0.0798211470246315
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "rank": 3,
+              "raw_score": 0.0097142169252038
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 4,
+              "raw_score": 0.004103468731045723
+            }
+          ],
+          "latency_ms": 853,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-adc0-7272-8109-de02e7fbebab",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 801,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-33",
+          "query": "Which general or condition-specific exclusion wording needs a clinical review?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-EXCL-01"
+          ],
+          "source_clause": "C.2-C.3; B.1.1",
+          "printed_pages": [
+            11,
+            30,
+            32
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "score": 4,
+              "index": 10
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 1,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ICU-01",
+              "score": 1,
+              "index": 3
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "score": 1,
+              "index": 5
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "score": 1,
+              "index": 6
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "raw_score": 0.6155412365677708
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "raw_score": 0.47049138584488737
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.44728112256993907
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "raw_score": 0.4425480247082851
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "raw_score": 0.42404730598932483
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "rank": 0,
+              "raw_score": 0.9995042085647583
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "rank": 1,
+              "raw_score": 0.2102687656879425
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "rank": 2,
+              "raw_score": 0.004485828336328268
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 3,
+              "raw_score": 0.003674323670566082
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "rank": 4,
+              "raw_score": 0.0005834138719365001
+            }
+          ],
+          "latency_ms": 870,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-b121-7413-975d-8b0cf2c6d56e",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 776,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-34",
+          "query": "Can a personal exclusion in an endorsement modify the main policy exclusion?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-EXCL-01"
+          ],
+          "source_clause": "C.2-C.3; B.1.1",
+          "printed_pages": [
+            11,
+            30,
+            32
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-PREPOST-01",
+              "score": 1,
+              "index": 8
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "score": 1,
+              "index": 10
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 0,
+              "index": 2
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "raw_score": 0.48809958214748117
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "raw_score": 0.44613225838140874
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "raw_score": 0.4252018282210397
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "raw_score": 0.4230961307484104
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "raw_score": 0.3992854849543272
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "rank": 0,
+              "raw_score": 0.09390746802091599
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "rank": 1,
+              "raw_score": 0.00470014987513423
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "rank": 2,
+              "raw_score": 0.00221045408397913
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "rank": 3,
+              "raw_score": 0.0021457120310515165
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "rank": 4,
+              "raw_score": 0.00018942200404126197
+            }
+          ],
+          "latency_ms": 867,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-b484-7ce0-a963-ab2b2b4cddfa",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 751,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-35",
+          "query": "Is a bill category alone enough to decide that an item is excluded?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-EXCL-01"
+          ],
+          "source_clause": "C.2-C.3; B.1.1",
+          "printed_pages": [
+            11,
+            30,
+            32
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "score": 2,
+              "index": 10
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 1,
+              "index": 2
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "score": 1,
+              "index": 5
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "score": 1,
+              "index": 7
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "raw_score": 0.5438546070071136
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "raw_score": 0.4787040998910073
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "raw_score": 0.44010175499399506
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "raw_score": 0.42821362836491095
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "raw_score": 0.42791324349390486
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "rank": 0,
+              "raw_score": 0.9647156000137329
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "rank": 1,
+              "raw_score": 0.010841302573680878
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-COPAY-01",
+              "rank": 2,
+              "raw_score": 0.009237667545676231
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "rank": 3,
+              "raw_score": 0.003774829674512148
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-RESTORE-01",
+              "rank": 4,
+              "raw_score": 0.0015957702416926622
+            }
+          ],
+          "latency_ms": 866,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-b7e3-7b22-bf91-71e4f2045630",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 762,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "held-clause-36",
+          "query": "What records and exceptions should a qualified reviewer consider before applying an exclusion?",
+          "expected_rule_ids": [
+            "HDFC-OS-FIN-EXCL-01"
+          ],
+          "source_clause": "C.2-C.3; B.1.1",
+          "printed_pages": [
+            11,
+            30,
+            32
+          ],
+          "lexical_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "score": 1,
+              "index": 4
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "score": 1,
+              "index": 10
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "score": 0,
+              "index": 0
+            },
+            {
+              "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+              "score": 0,
+              "index": 1
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-ROOM-01",
+              "score": 0,
+              "index": 2
+            }
+          ],
+          "sie_dense_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "raw_score": 0.5815332883845308
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "raw_score": 0.4904239964154619
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "raw_score": 0.46498975633395756
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "raw_score": 0.42771511595490175
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "raw_score": 0.42467019674923284
+            }
+          ],
+          "sie_rerank_top5": [
+            {
+              "rule_id": "HDFC-OS-FIN-EXCL-01",
+              "rank": 0,
+              "raw_score": 0.9980305433273315
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-PED-WAIT-01",
+              "rank": 1,
+              "raw_score": 0.02364194393157959
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-AGG-DED-01",
+              "rank": 2,
+              "raw_score": 0.02116852067410946
+            },
+            {
+              "rule_id": "HDFC-OS-FIN-SUBLIMIT-01",
+              "rank": 3,
+              "raw_score": 0.0032148563768714666
+            },
+            {
+              "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+              "rank": 4,
+              "raw_score": 0.002904253313317895
+            }
+          ],
+          "latency_ms": 851,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22d03-bb3b-7073-a612-d27d2375478b",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 760,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        }
+      ],
+      "metrics": {
+        "lexical": {
+          "relevant_hits": 34,
+          "relevant_total": 36,
+          "recall_at_5": 0.9444444444444444,
+          "top1_correct": 24,
+          "queries": 36,
+          "top1_accuracy": 0.6666666666666666,
+          "mean_reciprocal_rank": 0.7916666666666666
+        },
+        "sie_dense": {
+          "relevant_hits": 36,
+          "relevant_total": 36,
+          "recall_at_5": 1,
+          "top1_correct": 30,
+          "queries": 36,
+          "top1_accuracy": 0.8333333333333334,
+          "mean_reciprocal_rank": 0.9120370370370369
+        },
+        "sie_reranker": {
+          "relevant_hits": 36,
+          "relevant_total": 36,
+          "recall_at_5": 1,
+          "top1_correct": 32,
+          "queries": 36,
+          "top1_accuracy": 0.8888888888888888,
+          "mean_reciprocal_rank": 0.9444444444444444
+        }
+      }
+    }
+  },
+  "totals": {
+    "queries": 36,
+    "failures": 0,
+    "latency_ms": {
+      "n": 36,
+      "median": 867,
+      "p95": 1341
+    },
+    "reported_credits_debited": "36.000000",
+    "heldout_recall_at_5": 1,
+    "target_recall_at_5": 0.95,
+    "heldout_recall_gate": "MET"
+  },
+  "dataset_sha256": [
+    "72493e95e390d7fca5fb471258d37dac245944a2b00a5a815dacba944900be5a"
+  ],
+  "exit_status": "complete"
+}

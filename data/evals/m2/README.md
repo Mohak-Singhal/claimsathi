@@ -1,0 +1,3 @@
+# M2 synthetic evaluation fixtures
+
+All names, hospitals, invoices, amounts, dates and statements here are fabricated. `manifest.json` contains expected outcomes and must be loaded only by the evaluator after inference. Do not pass it to a model. Audio is generated locally with macOS `say` and converted to 16 kHz WAV; the other source files are reproducible with `python3 scripts/generate-m2-fixtures.py` (ReportLab and Pillow required). Abbreviated bill categories are suggestions requiring human confirmation. Settlement differences are exact integer paise calculations and do not establish insurer fault.

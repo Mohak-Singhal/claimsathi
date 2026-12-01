@@ -1,0 +1,81 @@
+{
+  "manifest_version": "1.0.0",
+  "checked_on": "2026-11-30",
+  "purpose": "Source-identified policy wording inventory and explicitly bounded rule profiles. A profile's presence does not establish an individual's coverage.",
+  "profiles": [
+    {
+      "id": "hdfc-ergo-optima-secure-legacy",
+      "insurer": "HDFC ERGO General Insurance Company Limited",
+      "product": "my: Optima Secure",
+      "uin": "HDFHLIP25041V062425",
+      "version": "legacy wording revision (UIN edition)",
+      "effective_from": "2024-12-19",
+      "effective_to": "2026-04-01",
+      "source_url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/health/optima-secure-revision/optima-secure-revision-pw-647504209314.pdf",
+      "source_sha256": "79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5",
+      "source_pages": 53,
+      "checked_on": "2026-11-30",
+      "rule_profile_supported": true,
+      "financial_review_contracts_file": "data/policies/financial-rules-legacy.json",
+      "financial_review_contracts_count": 9,
+      "financial_review_contracts_executable": false,
+      "supported_rules": [
+        {
+          "rule_id": "HDFC-OS-POLICY-PERIOD-01",
+          "clause": "A.1.2 Definitions 20 and 22; B.1.1 Hospitalization Expenses",
+          "pages": [10, 11],
+          "scope": "Date comparison only between claimant-confirmed hospitalization dates and claimant-confirmed schedule period; not coverage eligibility."
+        },
+        {
+          "rule_id": "HDFC-OS-INSURED-MEMBER-01",
+          "clause": "A.1.2 Definition 15; Policy Schedule definition 22",
+          "pages": [9, 10],
+          "scope": "Name string comparison only; source schedule values remain claimant-confirmed and schedule/premium status needs human verification."
+        },
+        {
+          "rule_id": "HDFC-OS-INITIAL-WAIT-EXCL03-SCREEN",
+          "clause": "C.1.c Excl03, subclauses i–iii",
+          "pages": [30],
+          "scope": "Calendar-day screening of the initial 30-day illness waiting provision and possible accident, continuity and enhancement exceptions; never a coverage/exclusion determination. First policy inception and cause are claimant-entered and not independently confirmed."
+        }
+      ],
+      "unsupported_conditions": ["coverage/admissibility", "premium status", "waiting-period adjudication", "room limits", "co-payment", "deductibles", "sub-limits", "exclusions", "benefit balances", "restoration", "endorsements", "continuity", "medical necessity"],
+      "selection_requirements": ["exact single UIN in attached schedule", "same claimant-confirmed UIN", "exactly one schedule", "no unresolved endorsement or renewal ambiguity"]
+    },
+    {
+      "id": "hdfc-ergo-optima-secure-2026",
+      "insurer": "HDFC ERGO General Insurance Company Limited",
+      "product": "my: Optima Secure",
+      "uin": "HDFHLIP26058V082526",
+      "version": "wording for policies commencing 2026-04-02 onwards",
+      "effective_from": "2026-04-02",
+      "effective_to": null,
+      "source_url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "source_sha256": "195eb0499db969c6789472e7f87ef1c72da110e2a8c7761ecb5add378fe964c1",
+      "source_pages": 69,
+      "checked_on": "2026-11-30",
+      "rule_profile_supported": false,
+      "supported_rules": [],
+      "unsupported_conditions": ["all policy-specific calculations and coverage conclusions pending separate rule review"],
+      "selection_requirements": ["exact single UIN in attached schedule", "same claimant-confirmed UIN", "exactly one schedule", "no unresolved endorsement or renewal ambiguity"]
+    },
+    {
+      "id": "star-health-family-health-optima-2026",
+      "insurer": "Star Health and Allied Insurance Company Limited",
+      "product": "Family Health Optima Insurance Plan",
+      "uin": "SHAHLIP26046V092526",
+      "version": "POL/FHO/V.26/2026",
+      "effective_from": "2026-02-09",
+      "effective_to": null,
+      "source_url": "https://d28c6jni2fmamz.cloudfront.net/Policy_Family_Health_Optima_Insurance_Plan_V_21_bbe089bd74.pdf",
+      "source_sha256": "033d6a9576c73efc25aae29c20e97a0cc89d43e43896269a4ed64d663798a54c",
+      "source_pages": 43,
+      "checked_on": "2026-11-30",
+      "rule_profile_supported": false,
+      "supported_rules": [],
+      "unsupported_conditions": ["all policy-specific calculations and coverage conclusions pending separate rule review"],
+      "selection_requirements": ["exact single UIN in attached schedule", "same claimant-confirmed UIN", "exactly one schedule", "no unresolved endorsement or renewal ambiguity"]
+    }
+  ],
+  "global_boundary": "Wording-level facts and any future calculations require the individual's schedule, options, endorsements, policy dates, applicable claim facts and qualified review. Government or public-insurance terminology references are not private-policy coverage rules."
+}

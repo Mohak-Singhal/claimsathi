@@ -1,0 +1,338 @@
+{
+  "schema_version": "1.0.0",
+  "applicability": "review_contracts_only_no_automatic_claim_adjudication",
+  "profile_id": "hdfc-ergo-optima-secure-legacy",
+  "uin": "HDFHLIP25041V062425",
+  "policy_version": "legacy wording revision (UIN edition)",
+  "source_sha256": "79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5",
+  "source_url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/health/optima-secure-revision/optima-secure-revision-pw-647504209314.pdf",
+  "source_checked_on": "2026-11-30",
+  "rules": [
+    {
+      "id": "HDFC-OS-FIN-ROOM-01",
+      "title": "Room rent and associated-expense proportionality",
+      "clause": "B.1.1 Hospitalization Expenses, note iii",
+      "printed_pages": [
+        11,
+        12
+      ],
+      "scope": "Room category and daily-rate ceilings depend on the schedule. Proportional treatment of associated expenses depends on differential hospital billing, with ICU/ICCU-specific treatment.",
+      "required_facts": [
+        {
+          "key": "schedule.room_limit",
+          "source_kind": "policy_schedule"
+        },
+        {
+          "key": "hospital.actual_room_daily_rate",
+          "source_kind": "hospital_bill"
+        },
+        {
+          "key": "hospital.room_occupancy_days",
+          "source_kind": "hospital_bill"
+        },
+        {
+          "key": "hospital.differential_associated_billing",
+          "source_kind": "hospital_bill"
+        },
+        {
+          "key": "review.associated_expense_allocation",
+          "source_kind": "hospital_bill"
+        }
+      ],
+      "unknowns": [
+        "Schedule option may modify at-actuals room limit",
+        "Whether hospital differential billing applies",
+        "Which billed items are associated medical expenses",
+        "Treatment-day allocation and medical necessity"
+      ],
+      "calculation_status": "not_implemented_requires_review"
+    },
+    {
+      "id": "HDFC-OS-FIN-ICU-01",
+      "title": "ICU/ICCU daily limit and proportionality",
+      "clause": "B.1.1 Hospitalization Expenses, note iii; B.2.13 Modification of Room Rent",
+      "printed_pages": [
+        11,
+        12,
+        25
+      ],
+      "scope": "ICU/ICCU day-specific room limit or chosen option is schedule-dependent; associated expenses during ICU/ICCU days are not proportionately reduced by this clause.",
+      "required_facts": [
+        {
+          "key": "schedule.icu_limit",
+          "source_kind": "policy_schedule"
+        },
+        {
+          "key": "hospital.icu_daily_rate",
+          "source_kind": "hospital_bill"
+        },
+        {
+          "key": "hospital.icu_occupancy_days",
+          "source_kind": "hospital_bill"
+        },
+        {
+          "key": "review.icu_day_allocation",
+          "source_kind": "hospital_bill"
+        }
+      ],
+      "unknowns": [
+        "Selected ICU/ICCU option in active schedule",
+        "Treatment days in ICU versus ordinary room",
+        "Other applicable caps and admissibility"
+      ],
+      "calculation_status": "not_implemented_requires_review"
+    },
+    {
+      "id": "HDFC-OS-FIN-AGG-DED-01",
+      "title": "Annual aggregate deductible",
+      "clause": "B.2.7 Aggregate Deductible",
+      "printed_pages": [
+        18,
+        19
+      ],
+      "scope": "An elected aggregate deductible is applied once per policy year, subject to admissibility assessment and individual/floater scope; certain covers are exceptions.",
+      "required_facts": [
+        {
+          "key": "schedule.aggregate_deductible",
+          "source_kind": "policy_schedule"
+        },
+        {
+          "key": "schedule.coverage_basis",
+          "source_kind": "policy_schedule"
+        },
+        {
+          "key": "history.admissible_spend_this_policy_year",
+          "source_kind": "prior_settlement"
+        },
+        {
+          "key": "history.policy_year_and_member_scope",
+          "source_kind": "prior_settlement"
+        },
+        {
+          "key": "review.claim_cover_section",
+          "source_kind": "hospital_bill"
+        }
+      ],
+      "unknowns": [
+        "Current deductible and waiver endorsements",
+        "Insurer-accepted admissible spend in the current policy year",
+        "Individual versus family floater pool",
+        "Specified carve-outs and benefit restrictions"
+      ],
+      "calculation_status": "not_implemented_requires_review"
+    },
+    {
+      "id": "HDFC-OS-FIN-COPAY-01",
+      "title": "Co-payment percentage",
+      "clause": "A.1.1 Standard Definition 8; D.1.24 Premium Tier",
+      "printed_pages": [
+        3,
+        40,
+        41
+      ],
+      "scope": "Co-payment is a percentage of the admissible claim amount, not necessarily the full billed amount; a concrete rate cannot be inferred from wording alone.",
+      "required_facts": [
+        {
+          "key": "schedule.copay_term",
+          "source_kind": "policy_schedule"
+        },
+        {
+          "key": "review.unadjudicated_claim_amount_basis",
+          "source_kind": "hospital_bill"
+        },
+        {
+          "key": "review.copay_applicability",
+          "source_kind": "policy_schedule"
+        },
+        {
+          "key": "insured.residence_city",
+          "source_kinds": ["policy_schedule", "endorsement"]
+        },
+        {
+          "key": "hospital.treatment_city",
+          "source_kind": "hospital_bill"
+        }
+      ],
+      "unknowns": [
+        "Applicable percentage and any option or endorsement exception",
+        "Wording exception: no co-payment applies for a Tier 2 insured receiving treatment in Tier 1 (D.1.24); residence and treatment locations need verification",
+        "The bill amount is unadjudicated; applicable admissible base and calculation ordering are not established"
+      ],
+      "calculation_status": "not_implemented_requires_review"
+    },
+    {
+      "id": "HDFC-OS-FIN-SUBLIMIT-01",
+      "title": "Cover-specific sublimits",
+      "clause": "A.1.2 Specific Definition 28; B.1 Base Coverage",
+      "printed_pages": [
+        10,
+        11
+      ],
+      "scope": "A sublimit is attached to a specified cover in the actual schedule; do not assume a standard numeric limit for every plan.",
+      "required_facts": [
+        {
+          "key": "schedule.cover_specific_sublimit",
+          "source_kind": "policy_schedule"
+        },
+        {
+          "key": "review.applicable_cover",
+          "source_kind": "hospital_bill"
+        },
+        {
+          "key": "history.current_cover_utilization",
+          "source_kind": "prior_settlement"
+        }
+      ],
+      "unknowns": [
+        "Active sublimit including endorsements",
+        "Correct cover mapping and in-year use",
+        "Interacting deductions and other caps"
+      ],
+      "calculation_status": "not_implemented_requires_review"
+    },
+    {
+      "id": "HDFC-OS-FIN-RESTORE-01",
+      "title": "Automatic restoration and available benefit balance",
+      "clause": "B.2.5 Secure Benefit; B.2.6 Automatic Restore Benefit",
+      "printed_pages": [
+        17,
+        18
+      ],
+      "scope": "Restoration depends on admissible paid claims, selected restore terms, eligible subsequent claims and policy-year utilization, not the schedule sum insured alone.",
+      "required_facts": [
+        {
+          "key": "schedule.restore_terms",
+          "source_kind": "policy_schedule"
+        },
+        {
+          "key": "schedule.base_sum_insured",
+          "source_kind": "policy_schedule"
+        },
+        {
+          "key": "history.prior_claims_and_payment_dates",
+          "source_kind": "prior_settlement"
+        },
+        {
+          "key": "history.policy_year_benefit_ledger",
+          "source_kind": "prior_settlement"
+        },
+        {
+          "key": "review.current_claim_sequence",
+          "source_kind": "hospital_bill"
+        }
+      ],
+      "unknowns": [
+        "Trigger and number of restorations",
+        "Prior admissible payments versus pending claims",
+        "Whether current claim is subsequent and eligible",
+        "Unused benefit balance for floater or individual"
+      ],
+      "calculation_status": "not_implemented_requires_review"
+    },
+    {
+      "id": "HDFC-OS-FIN-PREPOST-01",
+      "title": "Pre- and post-hospitalization expense periods",
+      "clause": "B.1.5 Pre-Hospitalization; B.1.6 Post-Hospitalization; B.2.14–B.2.15 options",
+      "printed_pages": [
+        12,
+        13,
+        26
+      ],
+      "scope": "Wording describes default look-back and follow-up periods, but selected schedule may modify periods; expenses require linkage to an admissible hospitalization.",
+      "required_facts": [
+        {
+          "key": "schedule.pre_post_periods",
+          "source_kind": "policy_schedule"
+        },
+        {
+          "key": "hospital.admission_and_discharge_dates",
+          "source_kind": "discharge_summary"
+        },
+        {
+          "key": "hospital.itemized_expense_dates",
+          "source_kind": "hospital_bill"
+        },
+        {
+          "key": "review.admissible_index_hospitalization",
+          "source_kind": "discharge_summary"
+        }
+      ],
+      "unknowns": [
+        "Relevant selected options and schedule limits",
+        "Medical relationship to index hospitalization",
+        "Admissibility and correct date boundary"
+      ],
+      "calculation_status": "not_implemented_requires_review"
+    },
+    {
+      "id": "HDFC-OS-FIN-PED-WAIT-01",
+      "title": "Pre-existing disease waiting period",
+      "clause": "C.1.a Pre-Existing Diseases; B.2.12 PED waiting-period modification",
+      "printed_pages": [
+        25,
+        28
+      ],
+      "scope": "PED waiting interval and any 12/24-month option require review of schedule, inception, continuity, declarations, and medical evidence; initial Excl03 screen is separate.",
+      "required_facts": [
+        {
+          "key": "schedule.ped_wait_option",
+          "source_kind": "policy_schedule"
+        },
+        {
+          "key": "history.insurance_continuity",
+          "source_kind": "prior_settlement"
+        },
+        {
+          "key": "review.ped_diagnosis_and_onset",
+          "source_kind": "discharge_summary"
+        },
+        {
+          "key": "review.first_inception_and_enhancement",
+          "source_kind": "policy_schedule"
+        }
+      ],
+      "unknowns": [
+        "Applicable PED treatment and lookback",
+        "Portability continuity and endorsements",
+        "Independent clinical classification",
+        "Approved reduction option"
+      ],
+      "calculation_status": "not_implemented_requires_review"
+    },
+    {
+      "id": "HDFC-OS-FIN-EXCL-01",
+      "title": "General exclusions and medical-necessity review",
+      "clause": "C.2 Standard Exclusions; C.3 Specific Exclusions; B.1.1 medical necessity",
+      "printed_pages": [
+        11,
+        30,
+        32
+      ],
+      "scope": "No exclusion is automatically applied based on a line-item label, diagnosis term, or model similarity alone.",
+      "required_facts": [
+        {
+          "key": "wording.applicable_exclusion_text",
+          "source_kind": "policy_wording"
+        },
+        {
+          "key": "schedule.personal_exclusions",
+          "source_kinds": ["policy_schedule", "endorsement"]
+        },
+        {
+          "key": "review.medical_records",
+          "source_kind": "discharge_summary"
+        },
+        {
+          "key": "review.human_applicability_opinion",
+          "source_kind": "qualified_review"
+        }
+      ],
+      "unknowns": [
+        "Full relevant wording and exceptions",
+        "Hospital diagnosis and clinical evidence; the bill line is never the clinical evidence",
+        "Benefit schedule and any endorsements"
+      ],
+      "calculation_status": "not_implemented_requires_review"
+    }
+  ]
+}

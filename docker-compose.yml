@@ -1,0 +1,16 @@
+services:
+  claimsathi:
+    build: .
+    ports:
+      - "127.0.0.1:${CLAIMSATHI_HOST_PORT:-3000}:3000"
+    volumes:
+      - claimsathi_data:/app/runtime
+    environment:
+      PORT: 3000
+      DATA_DIR: /app/runtime
+      # Synthetic-only container: bind to its Docker interface, not public host networks.
+      # Published port above remains loopback-only on the Mac.
+      CLAIMSATHI_ALLOW_NETWORK_DEMO: "true"
+    restart: unless-stopped
+volumes:
+  claimsathi_data:

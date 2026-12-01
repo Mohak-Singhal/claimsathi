@@ -1,0 +1,17 @@
+{
+  "synthetic_only": true,
+  "source_reference": "fictional-invoice-2026",
+  "policy_id": "DEMO-SHIELD-2026",
+  "invoice_id": "FS-INV-2026-001",
+  "date": "2026-11-25",
+  "claimant": "Fictional Demo Claimant",
+  "hospital": "Fictional Demo Hospital",
+  "bill_total_rupees": "24600.00",
+  "items": [
+    { "line_id": "L1", "description": "ROOM", "quantity": 2, "unit_amount_rupees": "4500.00", "amount_rupees": "9000.00" },
+    { "line_id": "L2", "description": "CONS FEE", "quantity": 1, "unit_amount_rupees": "3500.00", "amount_rupees": "3500.00" },
+    { "line_id": "L3", "description": "LAB", "quantity": 1, "unit_amount_rupees": "4200.00", "amount_rupees": "4200.00" },
+    { "line_id": "L4", "description": "MEDS", "quantity": 1, "unit_amount_rupees": "5900.00", "amount_rupees": "5900.00" },
+    { "line_id": "L5", "description": "ATTENDANT FOOD", "quantity": 1, "unit_amount_rupees": "2000.00", "amount_rupees": "2000.00" }
+  ]
+}

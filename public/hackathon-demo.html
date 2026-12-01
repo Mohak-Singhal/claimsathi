@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClaimSathi | Five-case hackathon evidence</title>
+  <link rel="stylesheet" href="/hackathon-demo.css">
+</head>
+<body>
+<main>
+  <header><a class="logo" href="/">✳ claimsathi</a><span class="flag">SYNTHETIC DEMO DATA</span></header>
+  <div class="eyebrow">Hackathon requirement evidence · 5 cases</div>
+  <h1>Every claim starts with evidence.<br>Every decision stays reviewable.</h1>
+  <p class="intro">Inspect source formats, typed extraction, matching and abstention, rule/history holds,
+     guarded replies, and explicit human approval. These are <strong>recorded hosted evaluations</strong>,
+     not live SIE calls triggered by opening this page. No insurer submission or payment occurs here.</p>
+  <p id="run-status" class="muted" role="status">Loading recorded evidence…</p>
+  <nav class="cases" id="case-tabs" role="tablist" aria-label="Synthetic claim cases"></nav>
+  <section id="details" class="panel" aria-live="polite">
+    <div class="empty">Run <code>npm run demo:hackathon</code> to create fresh verified evidence. The display does not synthesize missing results.</div>
+  </section>
+  <section id="fictional-live-policy" class="panel" aria-labelledby="fictional-policy-heading">
+    <div class="eyebrow">NEW · Live executable local rule engine · entirely fictional insurance plan</div>
+    <h2 id="fictional-policy-heading">Watch a policy decision execute, not just a recorded result.</h2>
+    <p>These are <strong>new calculations on deliberately invented source files</strong>, not fresh SIE OCR. The separate five cases above are recorded hosted SIE runs. No real insurer coverage or payable amount is asserted.</p>
+    <label for="fictional-policy-locale">Language of the claimant-side draft</label>
+    <select id="fictional-policy-locale">
+      <option value="en">English</option><option value="hi">Hindi</option>
+      <option value="hinglish">Hinglish</option>
+    </select>
+    <div id="fictional-policy-actions" class="fictional-actions" role="group" aria-label="Fictional live scenarios"></div>
+    <p id="fictional-policy-status" role="status" class="muted">Loading the fictional rule case...</p>
+    <div id="fictional-policy-result" class="fictional-result" aria-live="polite"></div>
+  </section>
+  <p class="muted">ClaimSathi prepares reviewable documents. It does not decide actual insurer coverage, authorize reimbursement, transmit claims, or certify professional conclusions.</p>
+</main>
+<script src="/hackathon-demo.js" defer></script>
+<script src="/fictional-policy-demo.js" defer></script>
+</body>
+</html>

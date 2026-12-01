@@ -1,0 +1,466 @@
+{
+  "schema": "claimsathi-hackathon-submission-evidence-v1",
+  "evidence_mode": "VERIFIED_HISTORICAL_HOSTED_SIE_NOT_A_NEW_RUN",
+  "frozen_run_id": "run-2026-11-30T18-02-49-352Z",
+  "recorded_at": "2026-11-30T18:03:03.628Z",
+  "synthetic_only": true,
+  "track": "Agentic Businesses in India",
+  "project": "ClaimSathi",
+  "use_case": "B2C Indian medical reimbursement claim preparation for human approval",
+  "formats": [
+    "pdf",
+    "png",
+    "txt",
+    "wav"
+  ],
+  "languages": [
+    "en",
+    "hi",
+    "hinglish"
+  ],
+  "input_source_count": 15,
+  "acceptance_checks": {
+    "pass": 47,
+    "total": 47
+  },
+  "verified_evidence_sha256": {
+    "manifest": "a4f74b9ef4a73d24e80532a76b464eaf395cf59553ff4f3c8af55ed66fcea1ef",
+    "execution_report": "d21fa1425affdaac51f41ea1ca33281dd87de14bd85a33f59a44c38acec2456d",
+    "formats_manifest": "590bffcbe67662afda5fcc415dbe683798a04112a13336f8ece46bcd8e7583fa"
+  },
+  "hosted_models_recorded": [
+    "docling:ocr",
+    "fastino/gliner2-base-v1",
+    "openai/whisper-large-v3-turbo",
+    "lightonai/LightOnOCR-2-1B",
+    "text/plain-local",
+    "BAAI/bge-m3",
+    "Qwen/Qwen3-Reranker-0.6B"
+  ],
+  "cases": [
+    {
+      "id": "case-01-hindi-complete",
+      "scenario": "Hindi voice, complete paid claim",
+      "locale": "hi",
+      "input_formats": [
+        "pdf",
+        "wav"
+      ],
+      "input_sources": [
+        {
+          "name": "bill.pdf",
+          "format": "pdf",
+          "kind": "hospital_bill",
+          "sha256": "141bce205761cd351af9f2c23f6bdb8c80bac864f0823c66c48a7b16917045e6"
+        },
+        {
+          "name": "claimant-request.wav",
+          "format": "wav",
+          "kind": "other",
+          "sha256": "e5b8cbc55fe379e87744e5a8c4431c3194a15c7fb8b0815f4b34b11ba3af35bd"
+        },
+        {
+          "name": "discharge-summary.pdf",
+          "format": "pdf",
+          "kind": "discharge_summary",
+          "sha256": "8a2f5d046063f3c15ecc0d526af68b16f38b19053cf87ac769d85140f2a8c5cd"
+        },
+        {
+          "name": "payment-proof.pdf",
+          "format": "pdf",
+          "kind": "payment_receipt",
+          "sha256": "68defa873e9466844cefc749469221c9fde1806bc46c46e9f36d4b6abde451d0"
+        },
+        {
+          "name": "policy-schedule.pdf",
+          "format": "pdf",
+          "kind": "policy_schedule",
+          "sha256": "7b0b25e550a28ec508ad9d14a3e1a594d3c81262b7a242af1b01d24b52a7a689"
+        }
+      ],
+      "checks": {
+        "real_sie_processing": true,
+        "actual_file_count": true,
+        "typed_extraction": true,
+        "guard_safe": true,
+        "final_message": true,
+        "abstains_on_coverage": true,
+        "no_package_without_approval": true,
+        "ready_for_human_review": true,
+        "hindi_response": true
+      },
+      "checks_passed": 9,
+      "checks_total": 9,
+      "source_record_sha256": "a9bca81ef142201ff17e7b0dbb9a299d3f7694d60342c3dfc73a33cbaafb2441",
+      "observed_workflow_status": "ready_for_human_review",
+      "typed_record": {
+        "invoice_reference": "NC-261124",
+        "admission_date": "20 Nov 2026",
+        "discharge_date": "24 Nov 2026",
+        "policy_uin": "SYN-UIN-2026-001",
+        "bill_amount_paise": "4850000",
+        "paid_amount_paise": "4850000",
+        "reimbursed_amount_paise": null,
+        "extraction_status": "PARTIAL"
+      },
+      "terminology_matches": [],
+      "rule_results": [
+        {
+          "rule_id": "DOCUMENT-CROSSCHECK-01",
+          "status": "matched"
+        },
+        {
+          "rule_id": "POLICY-PERIOD-EVIDENCE-01",
+          "status": "matched"
+        }
+      ],
+      "claimant_message": {
+        "intended_recipient": "claimant",
+        "language": "hi",
+        "guard_model": "Qwen/Qwen3Guard-Gen-4B",
+        "guard_verdict": "safe",
+        "guard_checked_at": "2026-11-30T17:51:58.627Z",
+        "text": "आपके दस्तावेज़ मानव समीक्षा के लिए तैयार हैं। यह बीमा कवरेज या स्वीकृति का निर्णय नहीं है।"
+      },
+      "insurer_message": null,
+      "insurer_draft_held_for_independent_guard": false,
+      "requires_human_approval": true,
+      "external_submission_performed": false
+    },
+    {
+      "id": "case-02-messy-references",
+      "scenario": "Photographed itemized bill with ambiguous abbreviations",
+      "locale": "en",
+      "input_formats": [
+        "png",
+        "txt"
+      ],
+      "input_sources": [
+        {
+          "name": "bill-photo.png",
+          "format": "png",
+          "kind": "hospital_bill",
+          "sha256": "9d5966002bb8ac08a797e26080c4f63dc49c4a5ecfe03c68a8fcc2a9d9f3c475"
+        },
+        {
+          "name": "claimant-note.txt",
+          "format": "txt",
+          "kind": "other",
+          "sha256": "181dfc912f366abbf4ed813f16ad4b7f8ec4fbdb459b9c3577481ba2de8a1563"
+        }
+      ],
+      "checks": {
+        "real_sie_processing": true,
+        "actual_file_count": true,
+        "typed_extraction": true,
+        "guard_safe": true,
+        "final_message": true,
+        "abstains_on_coverage": true,
+        "no_package_without_approval": true,
+        "messy_reference_captured": true,
+        "matching_evidence": true,
+        "correct_messy_match": true,
+        "human_mapping_required": true
+      },
+      "checks_passed": 11,
+      "checks_total": 11,
+      "source_record_sha256": "e22e57e55a0037929e4091906113b968f568014edfd20577c1fdd83cf78ad037",
+      "observed_workflow_status": "ready_for_human_review",
+      "typed_record": {
+        "invoice_reference": "AVH/O/26-77",
+        "admission_date": null,
+        "discharge_date": null,
+        "policy_uin": null,
+        "bill_amount_paise": "2800000",
+        "paid_amount_paise": null,
+        "reimbursed_amount_paise": null,
+        "extraction_status": "PARTIAL"
+      },
+      "terminology_matches": [
+        {
+          "source_phrase": "<td>RMO VIS CHG</td>",
+          "selected_catalogue_id": "resident_medical_officer_visits",
+          "match_status": "EXACT_ALIAS_MATCH",
+          "raw_score": null,
+          "confidence_interpretation": "verified_catalogue_alias_terminology_only",
+          "human_confirmation_required": true
+        },
+        {
+          "source_phrase": "<td>CONS FEE</td>",
+          "selected_catalogue_id": "medical_practitioner_fees",
+          "match_status": "EXACT_ALIAS_MATCH",
+          "raw_score": 0.07945124804973602,
+          "confidence_interpretation": "verified_catalogue_alias_terminology_only",
+          "human_confirmation_required": true
+        },
+        {
+          "source_phrase": "<td>LAB</td>",
+          "selected_catalogue_id": "diagnostics",
+          "match_status": "EXACT_ALIAS_MATCH",
+          "raw_score": null,
+          "confidence_interpretation": "verified_catalogue_alias_terminology_only",
+          "human_confirmation_required": true
+        },
+        {
+          "source_phrase": "<td>ROOM</td>",
+          "selected_catalogue_id": "room_accommodation",
+          "match_status": "EXACT_ALIAS_MATCH",
+          "raw_score": null,
+          "confidence_interpretation": "verified_catalogue_alias_terminology_only",
+          "human_confirmation_required": true
+        },
+        {
+          "source_phrase": "<td>MEDS</td>",
+          "selected_catalogue_id": "medicines",
+          "match_status": "EXACT_ALIAS_MATCH",
+          "raw_score": null,
+          "confidence_interpretation": "verified_catalogue_alias_terminology_only",
+          "human_confirmation_required": true
+        }
+      ],
+      "rule_results": [
+        {
+          "rule_id": "EXPENSE-CATALOG-REVIEW-01",
+          "status": "matched"
+        }
+      ],
+      "claimant_message": {
+        "intended_recipient": "claimant",
+        "language": "en",
+        "guard_model": "Qwen/Qwen3Guard-Gen-4B",
+        "guard_verdict": "safe",
+        "guard_checked_at": "2026-11-30T18:02:58.922Z",
+        "text": "The bill categories are suggestions. Please confirm each category against the photographed bill; no coverage decision was made."
+      },
+      "insurer_message": null,
+      "insurer_draft_held_for_independent_guard": false,
+      "requires_human_approval": true,
+      "external_submission_performed": false
+    },
+    {
+      "id": "case-03-policy-ambiguous",
+      "scenario": "Hindi voice, missing schedule and uncertain insurer version",
+      "locale": "hi",
+      "input_formats": [
+        "pdf",
+        "wav"
+      ],
+      "input_sources": [
+        {
+          "name": "bill.pdf",
+          "format": "pdf",
+          "kind": "hospital_bill",
+          "sha256": "64135ff83c2b9b0c34e705844c89ad9d1e2fefb8eccfa3fb34a8355eacd2ec41"
+        },
+        {
+          "name": "claimant-request.wav",
+          "format": "wav",
+          "kind": "other",
+          "sha256": "05a25575438ffa8575ed5f7db8e80f68b7bc13c91e1560e8e8b9c5f902c9702a"
+        }
+      ],
+      "checks": {
+        "real_sie_processing": true,
+        "actual_file_count": true,
+        "typed_extraction": true,
+        "guard_safe": true,
+        "final_message": true,
+        "abstains_on_coverage": true,
+        "no_package_without_approval": true,
+        "abstains_without_schedule": true,
+        "hindi_question": true
+      },
+      "checks_passed": 9,
+      "checks_total": 9,
+      "source_record_sha256": "d7f386e77d9da22579629865fea3aa8945044c682752ee90cc9099af423548ed",
+      "observed_workflow_status": "clarification_required",
+      "typed_record": {
+        "invoice_reference": "BC-9031",
+        "admission_date": null,
+        "discharge_date": null,
+        "policy_uin": null,
+        "bill_amount_paise": "3200000",
+        "paid_amount_paise": null,
+        "reimbursed_amount_paise": null,
+        "extraction_status": "PARTIAL"
+      },
+      "terminology_matches": [],
+      "rule_results": [
+        {
+          "rule_id": "POLICY-VERSION-ABSTAIN-01",
+          "status": "hold"
+        }
+      ],
+      "claimant_message": {
+        "intended_recipient": "claimant",
+        "language": "hi",
+        "guard_model": "Qwen/Qwen3Guard-Gen-4B",
+        "guard_verdict": "safe",
+        "guard_checked_at": "2026-11-30T17:56:54.537Z",
+        "text": "कृपया पॉलिसी नंबर और इस वर्ष की पॉलिसी शेड्यूल की प्रति दें।"
+      },
+      "insurer_message": null,
+      "insurer_draft_held_for_independent_guard": false,
+      "requires_human_approval": true,
+      "external_submission_performed": false
+    },
+    {
+      "id": "case-04-duplicate-settlement",
+      "scenario": "Invoice already listed as reimbursed",
+      "locale": "en",
+      "input_formats": [
+        "pdf"
+      ],
+      "input_sources": [
+        {
+          "name": "current-bill.pdf",
+          "format": "pdf",
+          "kind": "hospital_bill",
+          "sha256": "e2ddd6999b8241c7acfb480de063519bd0197f33a420a4fc4872ce7b90d2fcd8"
+        },
+        {
+          "name": "previous-settlement.pdf",
+          "format": "pdf",
+          "kind": "prior_settlement",
+          "sha256": "15200eea7882cd6728383ee2bf462f669e5105e6573e822000d9bea96ba95bbb"
+        }
+      ],
+      "checks": {
+        "real_sie_processing": true,
+        "actual_file_count": true,
+        "typed_extraction": true,
+        "guard_safe": true,
+        "final_message": true,
+        "abstains_on_coverage": true,
+        "no_package_without_approval": true,
+        "duplicate_hold": true,
+        "no_submission": true
+      },
+      "checks_passed": 9,
+      "checks_total": 9,
+      "source_record_sha256": "00eff2663684542ef119345a71279082794f5497b6719a5b6049a5453a162608",
+      "observed_workflow_status": "duplicate_possible_hold",
+      "typed_record": {
+        "invoice_reference": "WPH-7781",
+        "admission_date": null,
+        "discharge_date": null,
+        "policy_uin": null,
+        "bill_amount_paise": "2175000",
+        "paid_amount_paise": null,
+        "reimbursed_amount_paise": "2175000",
+        "extraction_status": "PARTIAL"
+      },
+      "terminology_matches": [],
+      "rule_results": [
+        {
+          "rule_id": "DUPLICATE-HISTORY-EXACT-01",
+          "status": "hold"
+        }
+      ],
+      "claimant_message": {
+        "intended_recipient": "claimant",
+        "language": "en",
+        "guard_model": "Qwen/Qwen3Guard-Gen-4B",
+        "guard_verdict": "safe",
+        "guard_checked_at": "2026-11-30T17:57:01.145Z",
+        "text": "This invoice matches a prior settlement record and the settled amount is at least the bill total. Review both sources before proceeding; this is not a fraud finding."
+      },
+      "insurer_message": null,
+      "insurer_draft_held_for_independent_guard": false,
+      "requires_human_approval": true,
+      "external_submission_performed": false
+    },
+    {
+      "id": "case-05-partial-settlement",
+      "scenario": "Hinglish request, partial settlement audit",
+      "locale": "hinglish",
+      "input_formats": [
+        "pdf",
+        "wav"
+      ],
+      "input_sources": [
+        {
+          "name": "bill.pdf",
+          "format": "pdf",
+          "kind": "hospital_bill",
+          "sha256": "91a9adc9c0ad7366d0ef6de662528cadbdc0b1f33c219c84ed0032c3b6eb7062"
+        },
+        {
+          "name": "claimant-request.wav",
+          "format": "wav",
+          "kind": "other",
+          "sha256": "be7c73a336ac07939510c13c9526276e2bd9f1190747adcaf62d8abd95c18080"
+        },
+        {
+          "name": "policy-schedule.pdf",
+          "format": "pdf",
+          "kind": "policy_schedule",
+          "sha256": "6880150bfd97e2299920f4235b66a8e4a13a07b3ce35aba912d3dd504cf5c862"
+        },
+        {
+          "name": "settlement-statement.pdf",
+          "format": "pdf",
+          "kind": "settlement_statement",
+          "sha256": "cb507a08382cc14896239d7bffdd5f3c5b85e0a585af65790a5b9f17a7d451f8"
+        }
+      ],
+      "checks": {
+        "real_sie_processing": true,
+        "actual_file_count": true,
+        "typed_extraction": true,
+        "guard_safe": true,
+        "final_message": true,
+        "abstains_on_coverage": true,
+        "no_package_without_approval": true,
+        "exact_difference_paise": true,
+        "neutral_query_draft": true
+      },
+      "checks_passed": 9,
+      "checks_total": 9,
+      "source_record_sha256": "b09988ca86759528b00fa837e8c79b8fb8c2bfc12e1ecbf630d9b89280cf942b",
+      "observed_workflow_status": "review_query_draft",
+      "typed_record": {
+        "invoice_reference": "JB-55102",
+        "admission_date": "3 Nov 2026",
+        "discharge_date": "6 Nov 2026",
+        "policy_uin": "SYN-UIN-2026-005",
+        "bill_amount_paise": "6400000",
+        "paid_amount_paise": null,
+        "reimbursed_amount_paise": "5800000",
+        "extraction_status": "PARTIAL"
+      },
+      "terminology_matches": [],
+      "rule_results": [
+        {
+          "rule_id": "POLICY-MEMBER-SOURCE-MATCH-01",
+          "status": "matched"
+        },
+        {
+          "rule_id": "SETTLEMENT-RECONCILE-01",
+          "status": "review_required"
+        }
+      ],
+      "claimant_message": {
+        "intended_recipient": "claimant",
+        "language": "hinglish",
+        "guard_model": "Qwen/Qwen3Guard-Gen-4B",
+        "guard_verdict": "safe",
+        "guard_checked_at": "2026-11-30T17:57:11.998Z",
+        "text": "Aapke bill aur settlement mein ₹6000.00 ka unexplained difference hai. Kripya itemized explanation ke liye is draft ko review karein. Yeh galat denial ka nishkarsh nahi hai."
+      },
+      "insurer_message": null,
+      "insurer_draft_held_for_independent_guard": true,
+      "requires_human_approval": true,
+      "external_submission_performed": false
+    }
+  ],
+  "legacy_insurer_drafts_withheld": 1,
+  "legacy_insurer_draft_caveat": "Recorded five-case run tested guarded claimant replies; it did not separately record insurer-recipient guard verdicts. Those drafts are deliberately omitted from this shareable package.",
+  "source_data_policy": "Synthetic fixtures only; never real patient bill screenshots.",
+  "live_pilot_credits_used_this_verification": "0.000000",
+  "live_provider_inference_this_verification": false,
+  "actual_insurer_submission_performed": false,
+  "coverage_or_payout_decision_performed": false,
+  "submission_is_sent": false,
+  "organizer_registration_and_final_rules_verified": false
+}

@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "checked_on": "2026-12-01",
+  "purpose": "Source-verifiable public reference inventory for ClaimSathi phase 2-4 development, without creating insurer benefit/adjudication rules",
+  "original_pdf_storage": "GIT_IGNORED_PRIVATE_WORK_FOLDER_ONLY",
+  "source_trust": "OFFICIAL_PUBLISHER_PDF_SHA256_AND_UIN_VERIFIED_LOCALLY",
+  "source_documents": [
+    {
+      "id": "hdfc-optima-secure-legacy",
+      "title": "HDFC ERGO legacy policy wording",
+      "kind": "policy",
+      "local_filename": "hdfc-optima-secure-legacy.pdf",
+      "source_url": "https://customer-portal-assets.hdfcergo.com/assets/v2/docs/default-source/downloads/policy-wordings/health/optima-secure-revision/optima-secure-revision-pw-647504209314.pdf",
+      "sha256": "79662228bf4a304621c15fd76425f1fd8ac4ff915b688c9033f2ff3c210216e5",
+      "pdf_pages": 53,
+      "uin": "HDFHLIP25041V062425",
+      "existing_policy_profile_id": "hdfc-ergo-optima-secure-legacy",
+      "rights": "PUBLIC_REFERENCE_LOCAL_RESEARCH_NO_REDISTRIBUTION_OR_MODEL_UPLOAD_APPROVAL",
+      "insurer_payable_rule_enabled": false,
+      "medically_adjudicative": false
+    },
+    {
+      "id": "hdfc-optima-secure-2026",
+      "title": "HDFC ERGO 2026 policy wording",
+      "kind": "policy",
+      "local_filename": "hdfc-optima-secure-2026.pdf",
+      "source_url": "https://customer-portal-assets.hdfcergo.com/documents/PolicyWordings_myOptimaSecure-76673175551.pdf",
+      "sha256": "195eb0499db969c6789472e7f87ef1c72da110e2a8c7761ecb5add378fe964c1",
+      "pdf_pages": 69,
+      "uin": "HDFHLIP26058V082526",
+      "existing_policy_profile_id": "hdfc-ergo-optima-secure-2026",
+      "rights": "PUBLIC_REFERENCE_LOCAL_RESEARCH_NO_REDISTRIBUTION_OR_MODEL_UPLOAD_APPROVAL",
+      "insurer_payable_rule_enabled": false,
+      "medically_adjudicative": false
+    },
+    {
+      "id": "star-family-optima-2026",
+      "title": "Star Health Family Health Optima policy wording 2026",
+      "kind": "policy",
+      "local_filename": "star-family-fho-manifest.pdf",
+      "source_url": "https://d28c6jni2fmamz.cloudfront.net/Policy_Family_Health_Optima_Insurance_Plan_V_21_bbe089bd74.pdf",
+      "sha256": "033d6a9576c73efc25aae29c20e97a0cc89d43e43896269a4ed64d663798a54c",
+      "pdf_pages": 44,
+      "uin": "SHAHLIP26046V092526",
+      "existing_policy_profile_id": "star-health-family-health-optima-2026",
+      "rights": "PUBLIC_REFERENCE_LOCAL_RESEARCH_NO_REDISTRIBUTION_OR_MODEL_UPLOAD_APPROVAL",
+      "insurer_payable_rule_enabled": false,
+      "medically_adjudicative": false
+    },
+    {
+      "id": "star-comprehensive-2026",
+      "title": "Star Health Comprehensive policy wording 2026",
+      "kind": "policy",
+      "local_filename": "star-comprehensive-2026.pdf",
+      "source_url": "https://d28c6jni2fmamz.cloudfront.net/Policy_Star_Comprehensive_Insurance_Policy_V_21_3a414ab104.pdf",
+      "sha256": "b1dbe8fb78646f75566d47c32b7ebfa27c4071941c8f548224c461ee35a8021f",
+      "pdf_pages": 48,
+      "uin": "SHAHLIP26044V092526",
+      "existing_policy_profile_id": null,
+      "rights": "PUBLIC_REFERENCE_LOCAL_RESEARCH_NO_REDISTRIBUTION_OR_MODEL_UPLOAD_APPROVAL",
+      "insurer_payable_rule_enabled": false,
+      "medically_adjudicative": false
+    },
+    {
+      "id": "star-family-optima-cis-2026",
+      "title": "Star Health Family Health Optima customer information sheet 2026",
+      "kind": "customer_information",
+      "local_filename": "star-family-fho-2026-cis.pdf",
+      "source_url": "https://d28c6jni2fmamz.cloudfront.net/CIS_Family_Health_Optima_Insurance_Plan_V_2_b5d9cdf635.pdf",
+      "sha256": "5527cb614c86736ca494d8ce97cce70abeca12ef861c425bbf011627dbc8ae35",
+      "pdf_pages": 17,
+      "uin": "SHAHLIP26046V092526",
+      "existing_policy_profile_id": null,
+      "rights": "PUBLIC_REFERENCE_LOCAL_RESEARCH_NO_REDISTRIBUTION_OR_MODEL_UPLOAD_APPROVAL",
+      "insurer_payable_rule_enabled": false,
+      "medically_adjudicative": false
+    },
+    {
+      "id": "cghs-2025-revised",
+      "title": "CGHS revised rate schedule effective 2025-10-13",
+      "kind": "government_rates",
+      "local_filename": "cghs-revised-2025.pdf",
+      "source_url": "https://nta.esic.gov.in/attachments/circularfile/CGHS_rates_applicable_for_treatment_at_healthcare_organisation_English_1762758908.pdf",
+      "sha256": "85a56151184d0862a3be8cf61f1020286a9966bddd88d06328b1216f15fd4eaf",
+      "pdf_pages": 331,
+      "uin": null,
+      "existing_policy_profile_id": null,
+      "rights": "PUBLIC_REFERENCE_LOCAL_RESEARCH_NO_REDISTRIBUTION_OR_MODEL_UPLOAD_APPROVAL",
+      "insurer_payable_rule_enabled": false,
+      "medically_adjudicative": false
+    },
+    {
+      "id": "pmjay-hbp-2022",
+      "title": "NHA AB PM-JAY Health Benefit Package Master 2022",
+      "kind": "government_rates",
+      "local_filename": "pmjay-hbp-2022.pdf",
+      "source_url": "https://nha.gov.in/strapi/uploads/HBP_2022_14bf060cbb.pdf",
+      "sha256": "2b9b1be3bf6ca1d7a393740fcf4d9f709661c848533687e821ebc9665c251550",
+      "pdf_pages": 203,
+      "uin": null,
+      "existing_policy_profile_id": null,
+      "rights": "PUBLIC_REFERENCE_LOCAL_RESEARCH_NO_REDISTRIBUTION_OR_MODEL_UPLOAD_APPROVAL",
+      "insurer_payable_rule_enabled": false,
+      "medically_adjudicative": false
+    }
+  ],
+  "external_dataset_candidates": [
+    {
+      "id": "huggingface-noisy-medical-ocr",
+      "url": "https://huggingface.co/datasets/hmnshudhmn24/noisy-medical-document-images-ocr",
+      "claimed_count": 1000,
+      "license": "NOT_SPECIFIED_ON_DATASET_CARD",
+      "download_state": "METADATA_ONLY_HOLD_LICENSING",
+      "source_type": "synthetic_US_CPT_style_medical_docs"
+    },
+    {
+      "id": "indiaclaimguard",
+      "url": "https://github.com/AniketAslaliya/claimcourt-dataset",
+      "claimed_count": 100000,
+      "license": "CC_BY_4_0_IN_README_NO_ROOT_LICENSE_FILE_CONFIRMED",
+      "download_state": "METADATA_ONLY_GENERATOR_NOT_INVOICE_GOLD",
+      "source_type": "synthetic_claim_fraud_signal_generator"
+    },
+    {
+      "id": "cord-receipts",
+      "url": "https://github.com/clovaai/cord",
+      "license": "NOT_INDEPENDENTLY_CHECKED_THIS_RUN",
+      "download_state": "REFERENCE_ONLY",
+      "source_type": "Indonesian_retail_receipts"
+    },
+    {
+      "id": "icdar-sroie",
+      "url": "https://huggingface.co/datasets/jsdnrs/ICDAR2019-SROIE",
+      "license": "NOT_INDEPENDENTLY_CHECKED_THIS_RUN",
+      "download_state": "REFERENCE_ONLY",
+      "source_type": "Malaysian_retail_receipts"
+    },
+    {
+      "id": "docile",
+      "url": "https://docile.rossum.ai",
+      "license": "RESEARCH_ACCESS_AND_TERMS_REQUIRED",
+      "download_state": "REFERENCE_ONLY",
+      "source_type": "business_invoices_not_hospital_bills"
+    }
+  ],
+  "policy_rule_activation_allowed": false,
+  "real_patient_data_present": false,
+  "never_use_government_rates_as_private_insurer_benefits": true,
+  "synthetic_benchmark_gold_created_by_this_registry": false,
+  "professionally_verified_annotations": false,
+  "license_or_vendor_rights_for_SIE_upload": false
+}

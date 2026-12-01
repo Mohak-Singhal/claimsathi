@@ -1,0 +1,48 @@
+# ClaimSathi — hackathon readiness and outstanding owner tasks
+
+**Prepared:** December 1, 2026. **Track:** Agentic Businesses in India. **Scope:** fictional-data demonstration, not real-patient production.
+
+| Item | Result | Evidence or remaining action |
+|---|---|---|
+| SIE actually used | **Done, historical recorded demo** | Recorded model calls and Qwen guard timestamps in `work/hackathon-final-evidence/run-2026-11-30T18-02-49-352Z/` |
+| ≥3 formats and ≥2 languages | **Done** | 4 formats: PDF, PNG, TXT, WAV; Hindi, English and Hinglish |
+| Typed structured JSON | **Done** | Five source-linked typed records, integer paise and date references |
+| Messy reference and confidence interpretation | **Done** | Case 2 RMO VIS CHG → exact catalogue alias; no calibrated probability claimed |
+| Clarification instead of guessing | **Done** | Case 3 missing policy version/schedule |
+| Rule/history hold | **Done** | Case 4 possible duplicate settlement |
+| Guarded claimant messages | **Done in historical five cases** | Five recorded safe Qwen3Guard claimant-message verdicts |
+| Complete outgoing-message guard engineering | **Hardened; test-covered** | Added route inventory, failure/timeout/depth/recipient tests and independent insurer guard; no new hosted five-case rerun |
+| Historical insurer query draft | **Withheld** | Original Case 5 lacks separate insurer-recipient guard receipt; suppressed from shareable preview |
+| Human approval / no payment | **Done in demo** | Preparation/export requires approval; no insurer submission or payment exists |
+| Source-hashed synthetic evidence | **Done, offline verified** | Run `node scripts/prepare-hackathon-submission.js` |
+| Closest real competitor | **Done** | ClaimBuddy official website and scoped evidence-based comparison in `CLAIMSATHI-SUBMISSION.md` |
+| Polished browser walkthrough | **Available on a clean checkout** | `http://localhost:3000/hackathon-demo.html` works with the versioned, fictional public evidence snapshot; individual five-case URL deep-links are supported |
+| Registration and eligibility | **Organizer/user required — NOT done** | Visit official Geek Room/Luma registration page and confirm team/track |
+| Updated final organizer brief | **Not yet published or not independently confirmed** | Organizer indicated December 5, 2026; recheck requirements and final submission link |
+| Narrated synthetic demo preview | **Created, not uploaded** | A 76-second screenshot-based actual-Chrome walkthrough with locally synthesized voice exists in ignored `work/hackathon-submission-final-20261201/claimsathi-five-case-synthetic-walkthrough.mp4`; user should review and upload, or record an uncut screen demo if required |
+| Video submitted to organizer | **NOT done** | Check final allowed format/link, review the private video and submit through organizer portal |
+| Public repository URL | **NOT done** | Audit and commit the dirty working tree; ensure .env, work/private bills, keys, patient scans cannot be published |
+| Actual submission | **NOT done** | Form/email/event-platform action required after final instructions |
+
+## Minimal offline reproducibility
+
+```sh
+node scripts/prepare-hackathon-submission.js
+node --test test-hackathon-outgoing-coverage.js test-outgoing-message-guard.js
+npm run verify
+npm run browser:acceptance
+npm run compose:check
+# only if Docker engine is operational:
+npm run docker:smoke
+```
+
+The historical five-case demonstration now loads from the bundled and verified `public/hackathon-recorded-evidence.json` on a clean checkout, even though the ignored original hosted evidence folder is not included. `npm run hackathon:package` automatically distinguishes the two situations: full original-run verification when private evidence exists, or pinned snapshot + fictional-fixture verification when it does not. Use the original evidence on an authorized demo machine for deeper audit. Do not commit private corpora, `.env.local` or production secrets.
+
+## Launch and rules
+
+- Organizer event: https://www.geekroom.co.in/event/infer-a-thon
+- Luma: https://luma.com/f7ef30j2
+- Source control: local branch `claimsathi/insurance-intelligence` (public repository URL not verified; never invent one)
+- Final organizer deadlines and upload fields: **must be verified on the current event page**. Registration was listed to close December 5, 2026.
+- The application is a **claim-preparation assistant**, not a TPA/insurer and not approved for real patient documents.
+- Historic 1,000 SIE credits apply only to a separate **conditional two-excerpt private OCR pilot**; no hackathon rerun should spend them.

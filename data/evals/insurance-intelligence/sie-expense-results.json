@@ -1,0 +1,4467 @@
+{
+  "generated_at": "2026-11-30T14:36:40.849Z",
+  "verification_date": "2026-11-30",
+  "synthetic_only": true,
+  "policy_coverage_or_admissibility": "not evaluated",
+  "annotation_policy": "Labels are terminology categories only and were not included in inference inputs.",
+  "service": "hosted-sie",
+  "models": {
+    "extraction": "fastino/gliner2-base-v1",
+    "embedding": "BAAI/bge-m3",
+    "reranker": "Qwen/Qwen3-Reranker-0.6B",
+    "transcription": "openai/whisper-large-v3-turbo",
+    "guard": "Qwen/Qwen3Guard-Gen-4B"
+  },
+  "catalog_version": "2026-11-30.1",
+  "splits": {
+    "dev": {
+      "dataset_sha256": "7a5a78a7050258ef20b0bd9f3b90100b857404320017275d87f4d021fbe655d3",
+      "cases": [
+        {
+          "id": "dev-exp-01",
+          "query": "RMO VIS CHG",
+          "expected": "resident_medical_officer_visits",
+          "exact_alias": "resident_medical_officer_visits",
+          "lexical_top1": "resident_medical_officer_visits",
+          "lexical_top5": [
+            {
+              "category": "resident_medical_officer_visits"
+            }
+          ],
+          "sie_dense_top1": "resident_medical_officer_visits",
+          "sie_dense_top5": [
+            {
+              "category": "resident_medical_officer_visits",
+              "raw_score": 0.5656882926789686
+            },
+            {
+              "category": "operating_theatre_charges",
+              "raw_score": 0.34547193847236163
+            },
+            {
+              "category": "implants",
+              "raw_score": 0.3401701261610383
+            },
+            {
+              "category": "oxygen_ventilator",
+              "raw_score": 0.3128054348633577
+            },
+            {
+              "category": "diagnostics",
+              "raw_score": 0.3087830581779033
+            }
+          ],
+          "sie_rerank_top1": "resident_medical_officer_visits",
+          "sie_rerank_top5": [
+            {
+              "category": "resident_medical_officer_visits",
+              "rank": 0,
+              "raw_score": 0.9999545216560364
+            },
+            {
+              "category": "operating_theatre_charges",
+              "rank": 1,
+              "raw_score": 0.01681916043162346
+            },
+            {
+              "category": "oxygen_ventilator",
+              "rank": 2,
+              "raw_score": 0.0016362190945073962
+            },
+            {
+              "category": "diagnostics",
+              "rank": 3,
+              "raw_score": 0.0011893091723322868
+            },
+            {
+              "category": "implants",
+              "rank": 4,
+              "raw_score": 0.0004322523600421846
+            }
+          ],
+          "latency_ms": 2147,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce2-fbbf-79a1-94d7-94a0d07c5ec2",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 659,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "dev-exp-02",
+          "query": "OT CHGS",
+          "expected": "operating_theatre_charges",
+          "exact_alias": "operating_theatre_charges",
+          "lexical_top1": "operating_theatre_charges",
+          "lexical_top5": [
+            {
+              "category": "operating_theatre_charges"
+            }
+          ],
+          "sie_dense_top1": "operating_theatre_charges",
+          "sie_dense_top5": [
+            {
+              "category": "operating_theatre_charges",
+              "raw_score": 0.4955194817415621
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "raw_score": 0.3453452315707393
+            },
+            {
+              "category": "oxygen_ventilator",
+              "raw_score": 0.33229143586399984
+            },
+            {
+              "category": "consumables",
+              "raw_score": 0.30642874824269273
+            },
+            {
+              "category": "surgery_charges",
+              "raw_score": 0.3004584685770974
+            }
+          ],
+          "sie_rerank_top1": "operating_theatre_charges",
+          "sie_rerank_top5": [
+            {
+              "category": "operating_theatre_charges",
+              "rank": 0,
+              "raw_score": 0.9996756315231323
+            },
+            {
+              "category": "oxygen_ventilator",
+              "rank": 1,
+              "raw_score": 0.31284990906715393
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "rank": 2,
+              "raw_score": 0.20410677790641785
+            },
+            {
+              "category": "consumables",
+              "rank": 3,
+              "raw_score": 0.03582976385951042
+            },
+            {
+              "category": "surgery_charges",
+              "rank": 4,
+              "raw_score": 0.024830050766468048
+            }
+          ],
+          "latency_ms": 1475,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce3-017e-7090-90c4-95a5b723717d",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 620,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "dev-exp-03",
+          "query": "ICU BED CHG",
+          "expected": "icu_charges",
+          "exact_alias": "icu_charges",
+          "lexical_top1": "icu_charges",
+          "lexical_top5": [
+            {
+              "category": "icu_charges"
+            }
+          ],
+          "sie_dense_top1": "icu_charges",
+          "sie_dense_top5": [
+            {
+              "category": "icu_charges",
+              "raw_score": 0.5403951517716845
+            },
+            {
+              "category": "operating_theatre_charges",
+              "raw_score": 0.4158222195411905
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "raw_score": 0.4038081415169214
+            },
+            {
+              "category": "implants",
+              "raw_score": 0.4004022836013165
+            },
+            {
+              "category": "diagnostics",
+              "raw_score": 0.399242394439553
+            }
+          ],
+          "sie_rerank_top1": "icu_charges",
+          "sie_rerank_top5": [
+            {
+              "category": "icu_charges",
+              "rank": 0,
+              "raw_score": 0.9998137354850769
+            },
+            {
+              "category": "operating_theatre_charges",
+              "rank": 1,
+              "raw_score": 0.0054395683109760284
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "rank": 2,
+              "raw_score": 0.003493737895041704
+            },
+            {
+              "category": "diagnostics",
+              "rank": 3,
+              "raw_score": 0.00022408709628507495
+            },
+            {
+              "category": "implants",
+              "rank": 4,
+              "raw_score": 0.00020383582159411162
+            }
+          ],
+          "latency_ms": 943,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce3-0551-7bd1-b439-79b563adc9f4",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 683,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "dev-exp-04",
+          "query": "ATTND FOOD",
+          "expected": "attendant_expenses",
+          "exact_alias": "attendant_expenses",
+          "lexical_top1": "attendant_expenses",
+          "lexical_top5": [
+            {
+              "category": "attendant_expenses"
+            }
+          ],
+          "sie_dense_top1": "attendant_expenses",
+          "sie_dense_top5": [
+            {
+              "category": "attendant_expenses",
+              "raw_score": 0.4734160147459298
+            },
+            {
+              "category": "food_and_accommodation",
+              "raw_score": 0.3908428942656377
+            },
+            {
+              "category": "consumables",
+              "raw_score": 0.3304338327375428
+            },
+            {
+              "category": "ambulance",
+              "raw_score": 0.3020028797965897
+            },
+            {
+              "category": "blood_transfusion",
+              "raw_score": 0.2959981238539347
+            }
+          ],
+          "sie_rerank_top1": "attendant_expenses",
+          "sie_rerank_top5": [
+            {
+              "category": "attendant_expenses",
+              "rank": 0,
+              "raw_score": 0.9993309378623962
+            },
+            {
+              "category": "food_and_accommodation",
+              "rank": 1,
+              "raw_score": 0.0766577422618866
+            },
+            {
+              "category": "consumables",
+              "rank": 2,
+              "raw_score": 0.0012853521620854735
+            },
+            {
+              "category": "ambulance",
+              "rank": 3,
+              "raw_score": 0.0006819969275966287
+            },
+            {
+              "category": "blood_transfusion",
+              "rank": 4,
+              "raw_score": 0.0005508800386451185
+            }
+          ],
+          "latency_ms": 1273,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce3-09f9-7d60-bad8-5c075ccc4269",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 576,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "dev-exp-05",
+          "query": "CBC",
+          "expected": "diagnostics",
+          "exact_alias": "diagnostics",
+          "lexical_top1": "diagnostics",
+          "lexical_top5": [
+            {
+              "category": "diagnostics"
+            }
+          ],
+          "sie_dense_top1": "diagnostics",
+          "sie_dense_top5": [
+            {
+              "category": "diagnostics",
+              "raw_score": 0.2534979156799675
+            },
+            {
+              "category": "blood_transfusion",
+              "raw_score": 0.23117433487065175
+            },
+            {
+              "category": "surgery_charges",
+              "raw_score": 0.22179381785741295
+            },
+            {
+              "category": "pre_hospitalization",
+              "raw_score": 0.22128538346208668
+            },
+            {
+              "category": "post_hospitalization",
+              "raw_score": 0.21732148387187736
+            }
+          ],
+          "sie_rerank_top1": "diagnostics",
+          "sie_rerank_top5": [
+            {
+              "category": "diagnostics",
+              "rank": 0,
+              "raw_score": 0.6320371031761169
+            },
+            {
+              "category": "blood_transfusion",
+              "rank": 1,
+              "raw_score": 0.0024407007731497288
+            },
+            {
+              "category": "surgery_charges",
+              "rank": 2,
+              "raw_score": 0.0009820123668760061
+            },
+            {
+              "category": "pre_hospitalization",
+              "rank": 3,
+              "raw_score": 0.0004456478636711836
+            },
+            {
+              "category": "post_hospitalization",
+              "rank": 4,
+              "raw_score": 0.0003036548150703311
+            }
+          ],
+          "latency_ms": 1201,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce3-0ee6-7d21-8774-268801685ebf",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 619,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "dev-exp-06",
+          "query": "MEDS",
+          "expected": "medicines",
+          "exact_alias": "medicines",
+          "lexical_top1": "medicines",
+          "lexical_top5": [
+            {
+              "category": "medicines"
+            }
+          ],
+          "sie_dense_top1": "medicines",
+          "sie_dense_top5": [
+            {
+              "category": "medicines",
+              "raw_score": 0.3949320269646637
+            },
+            {
+              "category": "medical_devices",
+              "raw_score": 0.3663462680109841
+            },
+            {
+              "category": "implants",
+              "raw_score": 0.3570154504029948
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "raw_score": 0.3431342067629199
+            },
+            {
+              "category": "consumables",
+              "raw_score": 0.3417033051092716
+            }
+          ],
+          "sie_rerank_top1": "medicines",
+          "sie_rerank_top5": [
+            {
+              "category": "medicines",
+              "rank": 0,
+              "raw_score": 0.8968359231948853
+            },
+            {
+              "category": "medical_devices",
+              "rank": 1,
+              "raw_score": 0.21132300794124603
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "rank": 2,
+              "raw_score": 0.0039704423397779465
+            },
+            {
+              "category": "implants",
+              "rank": 3,
+              "raw_score": 0.0021400798577815294
+            },
+            {
+              "category": "consumables",
+              "rank": 4,
+              "raw_score": 0.0018984428606927395
+            }
+          ],
+          "latency_ms": 882,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce3-1292-74a1-812e-d6c764267d17",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 593,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "dev-exp-07",
+          "query": "ROOM CHARGES",
+          "expected": "room_accommodation",
+          "exact_alias": "room_accommodation",
+          "lexical_top1": "room_accommodation",
+          "lexical_top5": [
+            {
+              "category": "room_accommodation"
+            }
+          ],
+          "sie_dense_top1": "room_accommodation",
+          "sie_dense_top5": [
+            {
+              "category": "room_accommodation",
+              "raw_score": 0.6061223597641558
+            },
+            {
+              "category": "icu_charges",
+              "raw_score": 0.5622147472541978
+            },
+            {
+              "category": "operating_theatre_charges",
+              "raw_score": 0.5388852912532867
+            },
+            {
+              "category": "nursing_charges",
+              "raw_score": 0.5225352582754315
+            },
+            {
+              "category": "attendant_expenses",
+              "raw_score": 0.5097524195446675
+            }
+          ],
+          "sie_rerank_top1": "room_accommodation",
+          "sie_rerank_top5": [
+            {
+              "category": "room_accommodation",
+              "rank": 0,
+              "raw_score": 0.9936948418617249
+            },
+            {
+              "category": "operating_theatre_charges",
+              "rank": 1,
+              "raw_score": 0.0958993211388588
+            },
+            {
+              "category": "icu_charges",
+              "rank": 2,
+              "raw_score": 0.026971708983182907
+            },
+            {
+              "category": "nursing_charges",
+              "rank": 3,
+              "raw_score": 0.004035707097500563
+            },
+            {
+              "category": "attendant_expenses",
+              "rank": 4,
+              "raw_score": 0.002773712854832411
+            }
+          ],
+          "latency_ms": 867,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce3-15f1-7433-95c7-3ac4b9838f82",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 611,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "dev-exp-08",
+          "query": "CONS FEE",
+          "expected": "medical_practitioner_fees",
+          "exact_alias": "medical_practitioner_fees",
+          "lexical_top1": "medical_practitioner_fees",
+          "lexical_top5": [
+            {
+              "category": "medical_practitioner_fees"
+            }
+          ],
+          "sie_dense_top1": "medical_practitioner_fees",
+          "sie_dense_top5": [
+            {
+              "category": "medical_practitioner_fees",
+              "raw_score": 0.4833490513718897
+            },
+            {
+              "category": "administrative_charges",
+              "raw_score": 0.4703701820078156
+            },
+            {
+              "category": "attendant_expenses",
+              "raw_score": 0.4365122216660477
+            },
+            {
+              "category": "anaesthesia",
+              "raw_score": 0.42237043306478145
+            },
+            {
+              "category": "food_and_accommodation",
+              "raw_score": 0.41941273556992736
+            }
+          ],
+          "sie_rerank_top1": "medical_practitioner_fees",
+          "sie_rerank_top5": [
+            {
+              "category": "medical_practitioner_fees",
+              "rank": 0,
+              "raw_score": 0.9313157796859741
+            },
+            {
+              "category": "administrative_charges",
+              "rank": 1,
+              "raw_score": 0.007281050551682711
+            },
+            {
+              "category": "food_and_accommodation",
+              "rank": 2,
+              "raw_score": 0.004494632128626108
+            },
+            {
+              "category": "anaesthesia",
+              "rank": 3,
+              "raw_score": 0.001446181908249855
+            },
+            {
+              "category": "attendant_expenses",
+              "rank": 4,
+              "raw_score": 0.0008403671090491116
+            }
+          ],
+          "latency_ms": 927,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce3-1987-78a1-a4a9-0b7701ba1aa4",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 600,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "dev-exp-09",
+          "query": "SURGERY CHARGES",
+          "expected": "surgery_charges",
+          "exact_alias": "surgery_charges",
+          "lexical_top1": "surgery_charges",
+          "lexical_top5": [
+            {
+              "category": "surgery_charges"
+            }
+          ],
+          "sie_dense_top1": "surgery_charges",
+          "sie_dense_top5": [
+            {
+              "category": "surgery_charges",
+              "raw_score": 0.6757103764680985
+            },
+            {
+              "category": "nursing_charges",
+              "raw_score": 0.5531928094586508
+            },
+            {
+              "category": "operating_theatre_charges",
+              "raw_score": 0.5482658188127181
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "raw_score": 0.5476884389245085
+            },
+            {
+              "category": "ambulance",
+              "raw_score": 0.5187973360856645
+            }
+          ],
+          "sie_rerank_top1": "surgery_charges",
+          "sie_rerank_top5": [
+            {
+              "category": "surgery_charges",
+              "rank": 0,
+              "raw_score": 0.9991341233253479
+            },
+            {
+              "category": "operating_theatre_charges",
+              "rank": 1,
+              "raw_score": 0.011504710651934147
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "rank": 2,
+              "raw_score": 0.00447464594617486
+            },
+            {
+              "category": "nursing_charges",
+              "rank": 3,
+              "raw_score": 0.0015412551583722234
+            },
+            {
+              "category": "ambulance",
+              "rank": 4,
+              "raw_score": 0.0007561822421848774
+            }
+          ],
+          "latency_ms": 892,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce3-1d14-79e3-9323-61f8a7b15380",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 611,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "dev-exp-10",
+          "query": "AMBULANCE",
+          "expected": "ambulance",
+          "exact_alias": "ambulance",
+          "lexical_top1": "ambulance",
+          "lexical_top5": [
+            {
+              "category": "ambulance"
+            }
+          ],
+          "sie_dense_top1": "ambulance",
+          "sie_dense_top5": [
+            {
+              "category": "ambulance",
+              "raw_score": 0.6195002909983917
+            },
+            {
+              "category": "attendant_expenses",
+              "raw_score": 0.4674609197334445
+            },
+            {
+              "category": "medical_devices",
+              "raw_score": 0.46648563842609664
+            },
+            {
+              "category": "nursing_charges",
+              "raw_score": 0.4636510683720593
+            },
+            {
+              "category": "anaesthesia",
+              "raw_score": 0.4503840114202611
+            }
+          ],
+          "sie_rerank_top1": "ambulance",
+          "sie_rerank_top5": [
+            {
+              "category": "ambulance",
+              "rank": 0,
+              "raw_score": 0.9822688102722168
+            },
+            {
+              "category": "medical_devices",
+              "rank": 1,
+              "raw_score": 0.007203309331089258
+            },
+            {
+              "category": "nursing_charges",
+              "rank": 2,
+              "raw_score": 0.00039513420779258013
+            },
+            {
+              "category": "attendant_expenses",
+              "rank": 3,
+              "raw_score": 0.0002134812530130148
+            },
+            {
+              "category": "anaesthesia",
+              "rank": 4,
+              "raw_score": 0.00018313646432943642
+            }
+          ],
+          "latency_ms": 857,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce3-206e-7780-ab8a-3c87c2e8780d",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 568,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        }
+      ],
+      "metrics": {
+        "exact_alias_accuracy": {
+          "correct": 10,
+          "evaluated": 10,
+          "covered": 10,
+          "accuracy": 1,
+          "coverage": 1
+        },
+        "lexical_top1_accuracy": {
+          "correct": 10,
+          "evaluated": 10,
+          "covered": 10,
+          "accuracy": 1,
+          "coverage": 1
+        },
+        "lexical_recall_at_5": {
+          "hits": 10,
+          "evaluated": 10,
+          "recall": 1
+        },
+        "sie_dense_top1_accuracy": {
+          "correct": 10,
+          "evaluated": 10,
+          "covered": 10,
+          "accuracy": 1,
+          "coverage": 1
+        },
+        "sie_dense_recall_at_5": {
+          "hits": 10,
+          "evaluated": 10,
+          "recall": 1
+        },
+        "sie_rerank_top1_accuracy": {
+          "correct": 10,
+          "evaluated": 10,
+          "covered": 10,
+          "accuracy": 1,
+          "coverage": 1
+        },
+        "sie_rerank_recall_at_5": {
+          "hits": 10,
+          "evaluated": 10,
+          "recall": 1
+        },
+        "exact_override_hybrid_accuracy": {
+          "correct": 10,
+          "evaluated": 10,
+          "covered": 10,
+          "accuracy": 1,
+          "coverage": 1
+        },
+        "ranker_disagreement_count": 0
+      }
+    },
+    "heldout": {
+      "dataset_sha256": "4346c14aa1e0cda94b4563ccd42194e80be2269454267c2eff73dc76121662b3",
+      "cases": [
+        {
+          "id": "hold-exp-01",
+          "query": "private ward room tariff for 3 nights",
+          "expected": "room_accommodation",
+          "exact_alias": null,
+          "lexical_top1": null,
+          "lexical_top5": [],
+          "sie_dense_top1": "room_accommodation",
+          "sie_dense_top5": [
+            {
+              "category": "room_accommodation",
+              "raw_score": 0.5049440089688971
+            },
+            {
+              "category": "icu_charges",
+              "raw_score": 0.4417326224438702
+            },
+            {
+              "category": "attendant_expenses",
+              "raw_score": 0.4356940726928941
+            },
+            {
+              "category": "post_hospitalization",
+              "raw_score": 0.42463616384782027
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "raw_score": 0.4229899442709107
+            }
+          ],
+          "sie_rerank_top1": "room_accommodation",
+          "sie_rerank_top5": [
+            {
+              "category": "room_accommodation",
+              "rank": 0,
+              "raw_score": 0.004235934000462294
+            },
+            {
+              "category": "icu_charges",
+              "rank": 1,
+              "raw_score": 0.0002151379594579339
+            },
+            {
+              "category": "post_hospitalization",
+              "rank": 2,
+              "raw_score": 0.0001270866923732683
+            },
+            {
+              "category": "attendant_expenses",
+              "rank": 3,
+              "raw_score": 0.000054750496929045767
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "rank": 4,
+              "raw_score": 0.000027225478334003128
+            }
+          ],
+          "latency_ms": 2009,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce3-eb02-7c10-9ced-4a73945d02c4",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 670,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-02",
+          "query": "bed rent in the general ward",
+          "expected": "room_accommodation",
+          "exact_alias": null,
+          "lexical_top1": null,
+          "lexical_top5": [],
+          "sie_dense_top1": "room_accommodation",
+          "sie_dense_top5": [
+            {
+              "category": "room_accommodation",
+              "raw_score": 0.5457666483171978
+            },
+            {
+              "category": "icu_charges",
+              "raw_score": 0.4628506871481545
+            },
+            {
+              "category": "anaesthesia",
+              "raw_score": 0.4399061158290115
+            },
+            {
+              "category": "nursing_charges",
+              "raw_score": 0.43546581614873686
+            },
+            {
+              "category": "food_and_accommodation",
+              "raw_score": 0.4334021335190232
+            }
+          ],
+          "sie_rerank_top1": "room_accommodation",
+          "sie_rerank_top5": [
+            {
+              "category": "room_accommodation",
+              "rank": 0,
+              "raw_score": 0.44743722677230835
+            },
+            {
+              "category": "food_and_accommodation",
+              "rank": 1,
+              "raw_score": 0.0017834254540503025
+            },
+            {
+              "category": "icu_charges",
+              "rank": 2,
+              "raw_score": 0.0014247993240132928
+            },
+            {
+              "category": "nursing_charges",
+              "rank": 3,
+              "raw_score": 0.00010534077591728419
+            },
+            {
+              "category": "anaesthesia",
+              "rank": 4,
+              "raw_score": 0.00006362032581819221
+            }
+          ],
+          "latency_ms": 1553,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce3-f125-7b20-91ca-01ddbdb22984",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 615,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-03",
+          "query": "intensive care bed daily charge",
+          "expected": "icu_charges",
+          "exact_alias": null,
+          "lexical_top1": "icu_charges",
+          "lexical_top5": [
+            {
+              "category": "icu_charges"
+            }
+          ],
+          "sie_dense_top1": "icu_charges",
+          "sie_dense_top5": [
+            {
+              "category": "icu_charges",
+              "raw_score": 0.5810484869017448
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "raw_score": 0.45550277838188574
+            },
+            {
+              "category": "post_hospitalization",
+              "raw_score": 0.44776607853973505
+            },
+            {
+              "category": "pre_hospitalization",
+              "raw_score": 0.44702846577587013
+            },
+            {
+              "category": "nursing_charges",
+              "raw_score": 0.4468785744061324
+            }
+          ],
+          "sie_rerank_top1": "icu_charges",
+          "sie_rerank_top5": [
+            {
+              "category": "icu_charges",
+              "rank": 0,
+              "raw_score": 0.968867301940918
+            },
+            {
+              "category": "pre_hospitalization",
+              "rank": 1,
+              "raw_score": 0.0008239801391027868
+            },
+            {
+              "category": "post_hospitalization",
+              "rank": 2,
+              "raw_score": 0.0005667844088748097
+            },
+            {
+              "category": "nursing_charges",
+              "rank": 3,
+              "raw_score": 0.0004371927061583847
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "rank": 4,
+              "raw_score": 0.00009971485997084528
+            }
+          ],
+          "latency_ms": 1187,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce3-f5a5-7231-943a-368682e255e7",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 648,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-04",
+          "query": "ICU bed ka daily charge",
+          "expected": "icu_charges",
+          "exact_alias": null,
+          "lexical_top1": "icu_charges",
+          "lexical_top5": [
+            {
+              "category": "icu_charges"
+            }
+          ],
+          "sie_dense_top1": "icu_charges",
+          "sie_dense_top5": [
+            {
+              "category": "icu_charges",
+              "raw_score": 0.618303637597033
+            },
+            {
+              "category": "room_accommodation",
+              "raw_score": 0.4607644192807341
+            },
+            {
+              "category": "pre_hospitalization",
+              "raw_score": 0.4589908182627073
+            },
+            {
+              "category": "post_hospitalization",
+              "raw_score": 0.457377010297473
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "raw_score": 0.45201182145774665
+            }
+          ],
+          "sie_rerank_top1": "icu_charges",
+          "sie_rerank_top5": [
+            {
+              "category": "icu_charges",
+              "rank": 0,
+              "raw_score": 0.9970026016235352
+            },
+            {
+              "category": "room_accommodation",
+              "rank": 1,
+              "raw_score": 0.029043953865766525
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "rank": 2,
+              "raw_score": 0.0028272990602999926
+            },
+            {
+              "category": "pre_hospitalization",
+              "rank": 3,
+              "raw_score": 0.001022070413455367
+            },
+            {
+              "category": "post_hospitalization",
+              "rank": 4,
+              "raw_score": 0.0008632166427560151
+            }
+          ],
+          "latency_ms": 956,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce3-f989-78c0-8a2e-c9e246fbfb57",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 657,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-05",
+          "query": "night shift nursing duty",
+          "expected": "nursing_charges",
+          "exact_alias": null,
+          "lexical_top1": "nursing_charges",
+          "lexical_top5": [
+            {
+              "category": "nursing_charges"
+            }
+          ],
+          "sie_dense_top1": "nursing_charges",
+          "sie_dense_top5": [
+            {
+              "category": "nursing_charges",
+              "raw_score": 0.5412790106545677
+            },
+            {
+              "category": "room_accommodation",
+              "raw_score": 0.43253176992307557
+            },
+            {
+              "category": "icu_charges",
+              "raw_score": 0.4308276660253898
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "raw_score": 0.4292004518619313
+            },
+            {
+              "category": "attendant_expenses",
+              "raw_score": 0.42883533741965263
+            }
+          ],
+          "sie_rerank_top1": "nursing_charges",
+          "sie_rerank_top5": [
+            {
+              "category": "nursing_charges",
+              "rank": 0,
+              "raw_score": 0.0008044414571486413
+            },
+            {
+              "category": "room_accommodation",
+              "rank": 1,
+              "raw_score": 0.000050028062105411664
+            },
+            {
+              "category": "attendant_expenses",
+              "rank": 2,
+              "raw_score": 0.00003959187597502023
+            },
+            {
+              "category": "icu_charges",
+              "rank": 3,
+              "raw_score": 0.000030133787731756456
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "rank": 4,
+              "raw_score": 0.000015418967450386845
+            }
+          ],
+          "latency_ms": 895,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce3-fcfd-7b92-88fd-eaacd1c5e805",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 631,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-06",
+          "query": "nursing care charges",
+          "expected": "nursing_charges",
+          "exact_alias": null,
+          "lexical_top1": "nursing_charges",
+          "lexical_top5": [
+            {
+              "category": "nursing_charges"
+            },
+            {
+              "category": "administrative_charges"
+            },
+            {
+              "category": "ambulance"
+            },
+            {
+              "category": "attendant_expenses"
+            },
+            {
+              "category": "diagnostics"
+            }
+          ],
+          "sie_dense_top1": "nursing_charges",
+          "sie_dense_top5": [
+            {
+              "category": "nursing_charges",
+              "raw_score": 0.6843232384230366
+            },
+            {
+              "category": "icu_charges",
+              "raw_score": 0.5465297386818693
+            },
+            {
+              "category": "surgery_charges",
+              "raw_score": 0.5193296232173152
+            },
+            {
+              "category": "ambulance",
+              "raw_score": 0.5049949466845912
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "raw_score": 0.5030556940342781
+            }
+          ],
+          "sie_rerank_top1": "nursing_charges",
+          "sie_rerank_top5": [
+            {
+              "category": "nursing_charges",
+              "rank": 0,
+              "raw_score": 0.9975887537002563
+            },
+            {
+              "category": "icu_charges",
+              "rank": 1,
+              "raw_score": 0.00827853474766016
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "rank": 2,
+              "raw_score": 0.003651326522231102
+            },
+            {
+              "category": "surgery_charges",
+              "rank": 3,
+              "raw_score": 0.001516167540103197
+            },
+            {
+              "category": "ambulance",
+              "rank": 4,
+              "raw_score": 0.0006523328484036028
+            }
+          ],
+          "latency_ms": 894,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-00a0-7822-9b6f-a9832685bf86",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 616,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-07",
+          "query": "consultant ward round fee",
+          "expected": "medical_practitioner_fees",
+          "exact_alias": null,
+          "lexical_top1": null,
+          "lexical_top5": [],
+          "sie_dense_top1": "medical_practitioner_fees",
+          "sie_dense_top5": [
+            {
+              "category": "medical_practitioner_fees",
+              "raw_score": 0.5330349640993549
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "raw_score": 0.45826039727966944
+            },
+            {
+              "category": "icu_charges",
+              "raw_score": 0.4357915483332159
+            },
+            {
+              "category": "surgery_charges",
+              "raw_score": 0.420125386178007
+            },
+            {
+              "category": "nursing_charges",
+              "raw_score": 0.4092284254659097
+            }
+          ],
+          "sie_rerank_top1": "medical_practitioner_fees",
+          "sie_rerank_top5": [
+            {
+              "category": "medical_practitioner_fees",
+              "rank": 0,
+              "raw_score": 0.1436508297920227
+            },
+            {
+              "category": "icu_charges",
+              "rank": 1,
+              "raw_score": 0.00435656076297164
+            },
+            {
+              "category": "surgery_charges",
+              "rank": 2,
+              "raw_score": 0.0020280012395232916
+            },
+            {
+              "category": "nursing_charges",
+              "rank": 3,
+              "raw_score": 0.001077893073670566
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "rank": 4,
+              "raw_score": 0.0003334728826303035
+            }
+          ],
+          "latency_ms": 1023,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-046e-7132-ad26-e120a6bd25dc",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 656,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-08",
+          "query": "doctor visit in inpatient ward",
+          "expected": "medical_practitioner_fees",
+          "exact_alias": null,
+          "lexical_top1": "medical_practitioner_fees",
+          "lexical_top5": [
+            {
+              "category": "medical_practitioner_fees"
+            }
+          ],
+          "sie_dense_top1": "resident_medical_officer_visits",
+          "sie_dense_top5": [
+            {
+              "category": "resident_medical_officer_visits",
+              "raw_score": 0.554713450395271
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "raw_score": 0.47565252127484287
+            },
+            {
+              "category": "icu_charges",
+              "raw_score": 0.46368552637818056
+            },
+            {
+              "category": "diagnostics",
+              "raw_score": 0.4559084441081461
+            },
+            {
+              "category": "implants",
+              "raw_score": 0.45325901418436026
+            }
+          ],
+          "sie_rerank_top1": "medical_practitioner_fees",
+          "sie_rerank_top5": [
+            {
+              "category": "medical_practitioner_fees",
+              "rank": 0,
+              "raw_score": 0.03232550248503685
+            },
+            {
+              "category": "icu_charges",
+              "rank": 1,
+              "raw_score": 0.006177105475217104
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "rank": 2,
+              "raw_score": 0.0008002906106412411
+            },
+            {
+              "category": "diagnostics",
+              "rank": 3,
+              "raw_score": 0.000355257565388456
+            },
+            {
+              "category": "implants",
+              "rank": 4,
+              "raw_score": 0.00003555846706149168
+            }
+          ],
+          "latency_ms": 888,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-0825-72b1-9fa1-1167dd9d102a",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 708,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-09",
+          "query": "RMO round charges",
+          "expected": "resident_medical_officer_visits",
+          "exact_alias": null,
+          "lexical_top1": "resident_medical_officer_visits",
+          "lexical_top5": [
+            {
+              "category": "resident_medical_officer_visits"
+            },
+            {
+              "category": "administrative_charges"
+            },
+            {
+              "category": "ambulance"
+            },
+            {
+              "category": "attendant_expenses"
+            },
+            {
+              "category": "diagnostics"
+            }
+          ],
+          "sie_dense_top1": "resident_medical_officer_visits",
+          "sie_dense_top5": [
+            {
+              "category": "resident_medical_officer_visits",
+              "raw_score": 0.4960420482701378
+            },
+            {
+              "category": "operating_theatre_charges",
+              "raw_score": 0.34623643706762647
+            },
+            {
+              "category": "oxygen_ventilator",
+              "raw_score": 0.34302525485502106
+            },
+            {
+              "category": "surgery_charges",
+              "raw_score": 0.33093673029137216
+            },
+            {
+              "category": "implants",
+              "raw_score": 0.32833094361285925
+            }
+          ],
+          "sie_rerank_top1": "resident_medical_officer_visits",
+          "sie_rerank_top5": [
+            {
+              "category": "resident_medical_officer_visits",
+              "rank": 0,
+              "raw_score": 0.9985337853431702
+            },
+            {
+              "category": "operating_theatre_charges",
+              "rank": 1,
+              "raw_score": 0.0013446361990645528
+            },
+            {
+              "category": "surgery_charges",
+              "rank": 2,
+              "raw_score": 0.0006211820291355252
+            },
+            {
+              "category": "oxygen_ventilator",
+              "rank": 3,
+              "raw_score": 0.0001442857610527426
+            },
+            {
+              "category": "implants",
+              "rank": 4,
+              "raw_score": 0.0000664731560391374
+            }
+          ],
+          "latency_ms": 1175,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-0cc0-7092-9a8d-795a02699efb",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 623,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-10",
+          "query": "resident medical officer ward visit",
+          "expected": "resident_medical_officer_visits",
+          "exact_alias": null,
+          "lexical_top1": "resident_medical_officer_visits",
+          "lexical_top5": [
+            {
+              "category": "resident_medical_officer_visits"
+            }
+          ],
+          "sie_dense_top1": "resident_medical_officer_visits",
+          "sie_dense_top5": [
+            {
+              "category": "resident_medical_officer_visits",
+              "raw_score": 0.6705804215233023
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "raw_score": 0.41485959788869237
+            },
+            {
+              "category": "implants",
+              "raw_score": 0.3730830021166285
+            },
+            {
+              "category": "diagnostics",
+              "raw_score": 0.37097936047745456
+            },
+            {
+              "category": "medical_devices",
+              "raw_score": 0.3705436408991796
+            }
+          ],
+          "sie_rerank_top1": "resident_medical_officer_visits",
+          "sie_rerank_top5": [
+            {
+              "category": "resident_medical_officer_visits",
+              "rank": 0,
+              "raw_score": 0.9989047050476074
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "rank": 1,
+              "raw_score": 0.0009641984943300486
+            },
+            {
+              "category": "diagnostics",
+              "rank": 2,
+              "raw_score": 0.00016296605463139713
+            },
+            {
+              "category": "medical_devices",
+              "rank": 3,
+              "raw_score": 0.000060429789300542325
+            },
+            {
+              "category": "implants",
+              "rank": 4,
+              "raw_score": 0.000040135586459655315
+            }
+          ],
+          "latency_ms": 880,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-1027-76c3-b79e-4be6756f00ff",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 681,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-11",
+          "query": "surgeon's professional fee for operation",
+          "expected": "surgery_charges",
+          "exact_alias": null,
+          "lexical_top1": "surgery_charges",
+          "lexical_top5": [
+            {
+              "category": "surgery_charges"
+            }
+          ],
+          "sie_dense_top1": "surgery_charges",
+          "sie_dense_top5": [
+            {
+              "category": "surgery_charges",
+              "raw_score": 0.5852215058820578
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "raw_score": 0.5505526313214382
+            },
+            {
+              "category": "operating_theatre_charges",
+              "raw_score": 0.46800151586581196
+            },
+            {
+              "category": "anaesthesia",
+              "raw_score": 0.46271758531020013
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "raw_score": 0.44438747169239046
+            }
+          ],
+          "sie_rerank_top1": "surgery_charges",
+          "sie_rerank_top5": [
+            {
+              "category": "surgery_charges",
+              "rank": 0,
+              "raw_score": 0.773418664932251
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "rank": 1,
+              "raw_score": 0.011882226914167404
+            },
+            {
+              "category": "operating_theatre_charges",
+              "rank": 2,
+              "raw_score": 0.0008711530826985836
+            },
+            {
+              "category": "anaesthesia",
+              "rank": 3,
+              "raw_score": 0.00036156337591819465
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "rank": 4,
+              "raw_score": 0.00008534311928087845
+            }
+          ],
+          "latency_ms": 895,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-139b-7731-aaad-39aec3f20200",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 654,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-12",
+          "query": "surgical procedure charges",
+          "expected": "surgery_charges",
+          "exact_alias": null,
+          "lexical_top1": "surgery_charges",
+          "lexical_top5": [
+            {
+              "category": "surgery_charges"
+            },
+            {
+              "category": "administrative_charges"
+            },
+            {
+              "category": "ambulance"
+            },
+            {
+              "category": "attendant_expenses"
+            },
+            {
+              "category": "consumables"
+            }
+          ],
+          "sie_dense_top1": "surgery_charges",
+          "sie_dense_top5": [
+            {
+              "category": "surgery_charges",
+              "raw_score": 0.6876866869660349
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "raw_score": 0.5598128664751618
+            },
+            {
+              "category": "operating_theatre_charges",
+              "raw_score": 0.5491373830138929
+            },
+            {
+              "category": "icu_charges",
+              "raw_score": 0.4970623102634403
+            },
+            {
+              "category": "nursing_charges",
+              "raw_score": 0.4960202104131453
+            }
+          ],
+          "sie_rerank_top1": "surgery_charges",
+          "sie_rerank_top5": [
+            {
+              "category": "surgery_charges",
+              "rank": 0,
+              "raw_score": 0.999596893787384
+            },
+            {
+              "category": "operating_theatre_charges",
+              "rank": 1,
+              "raw_score": 0.009405052289366722
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "rank": 2,
+              "raw_score": 0.00598676735535264
+            },
+            {
+              "category": "icu_charges",
+              "rank": 3,
+              "raw_score": 0.005848655942827463
+            },
+            {
+              "category": "nursing_charges",
+              "rank": 4,
+              "raw_score": 0.0005995688843540847
+            }
+          ],
+          "latency_ms": 912,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-1724-7333-80ba-e0a9b0fb3e62",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 631,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-13",
+          "query": "OT room usage charge",
+          "expected": "operating_theatre_charges",
+          "exact_alias": null,
+          "lexical_top1": "operating_theatre_charges",
+          "lexical_top5": [
+            {
+              "category": "operating_theatre_charges"
+            },
+            {
+              "category": "room_accommodation"
+            }
+          ],
+          "sie_dense_top1": "operating_theatre_charges",
+          "sie_dense_top5": [
+            {
+              "category": "operating_theatre_charges",
+              "raw_score": 0.5830940818048752
+            },
+            {
+              "category": "room_accommodation",
+              "raw_score": 0.5470543327026839
+            },
+            {
+              "category": "icu_charges",
+              "raw_score": 0.5023321501016833
+            },
+            {
+              "category": "attendant_expenses",
+              "raw_score": 0.49914484423291733
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "raw_score": 0.47779840448615024
+            }
+          ],
+          "sie_rerank_top1": "operating_theatre_charges",
+          "sie_rerank_top5": [
+            {
+              "category": "operating_theatre_charges",
+              "rank": 0,
+              "raw_score": 0.9932386875152588
+            },
+            {
+              "category": "room_accommodation",
+              "rank": 1,
+              "raw_score": 0.034997906535863876
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "rank": 2,
+              "raw_score": 0.007978993467986584
+            },
+            {
+              "category": "icu_charges",
+              "rank": 3,
+              "raw_score": 0.006177338305860758
+            },
+            {
+              "category": "attendant_expenses",
+              "rank": 4,
+              "raw_score": 0.0007394768763333559
+            }
+          ],
+          "latency_ms": 1135,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-1ab0-72a1-9f1a-6c01a186002e",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 651,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-14",
+          "query": "operation theatre facility fee",
+          "expected": "operating_theatre_charges",
+          "exact_alias": null,
+          "lexical_top1": "operating_theatre_charges",
+          "lexical_top5": [
+            {
+              "category": "operating_theatre_charges"
+            }
+          ],
+          "sie_dense_top1": "operating_theatre_charges",
+          "sie_dense_top5": [
+            {
+              "category": "operating_theatre_charges",
+              "raw_score": 0.6387521883921538
+            },
+            {
+              "category": "surgery_charges",
+              "raw_score": 0.458555510946131
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "raw_score": 0.39821725996595847
+            },
+            {
+              "category": "pre_hospitalization",
+              "raw_score": 0.3978094957917594
+            },
+            {
+              "category": "anaesthesia",
+              "raw_score": 0.39333719432823044
+            }
+          ],
+          "sie_rerank_top1": "operating_theatre_charges",
+          "sie_rerank_top5": [
+            {
+              "category": "operating_theatre_charges",
+              "rank": 0,
+              "raw_score": 0.8975916504859924
+            },
+            {
+              "category": "surgery_charges",
+              "rank": 1,
+              "raw_score": 0.004571038763970137
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "rank": 2,
+              "raw_score": 0.0023713207338005304
+            },
+            {
+              "category": "pre_hospitalization",
+              "rank": 3,
+              "raw_score": 0.0006197409238666296
+            },
+            {
+              "category": "anaesthesia",
+              "rank": 4,
+              "raw_score": 0.00017901444516610354
+            }
+          ],
+          "latency_ms": 913,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-1f25-7430-ad26-77f1f30ff4e0",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 623,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-15",
+          "query": "anaesthetist professional charges",
+          "expected": "anaesthesia",
+          "exact_alias": null,
+          "lexical_top1": "administrative_charges",
+          "lexical_top5": [
+            {
+              "category": "administrative_charges"
+            },
+            {
+              "category": "ambulance"
+            },
+            {
+              "category": "anaesthesia"
+            },
+            {
+              "category": "attendant_expenses"
+            },
+            {
+              "category": "diagnostics"
+            }
+          ],
+          "sie_dense_top1": "anaesthesia",
+          "sie_dense_top5": [
+            {
+              "category": "anaesthesia",
+              "raw_score": 0.5429206115077595
+            },
+            {
+              "category": "ambulance",
+              "raw_score": 0.4523431901981228
+            },
+            {
+              "category": "nursing_charges",
+              "raw_score": 0.45121308700924734
+            },
+            {
+              "category": "surgery_charges",
+              "raw_score": 0.44852151614589136
+            },
+            {
+              "category": "attendant_expenses",
+              "raw_score": 0.4472858241589552
+            }
+          ],
+          "sie_rerank_top1": "anaesthesia",
+          "sie_rerank_top5": [
+            {
+              "category": "anaesthesia",
+              "rank": 0,
+              "raw_score": 0.5056478977203369
+            },
+            {
+              "category": "surgery_charges",
+              "rank": 1,
+              "raw_score": 0.0018912625964730978
+            },
+            {
+              "category": "nursing_charges",
+              "rank": 2,
+              "raw_score": 0.00048263263306580484
+            },
+            {
+              "category": "ambulance",
+              "rank": 3,
+              "raw_score": 0.00015230213466566056
+            },
+            {
+              "category": "attendant_expenses",
+              "rank": 4,
+              "raw_score": 0.00011393661407055333
+            }
+          ],
+          "latency_ms": 956,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-22b3-7460-9ea1-bb9d41f181b6",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 576,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-16",
+          "query": "anesthesia administered during procedure",
+          "expected": "anaesthesia",
+          "exact_alias": null,
+          "lexical_top1": "anaesthesia",
+          "lexical_top5": [
+            {
+              "category": "anaesthesia"
+            },
+            {
+              "category": "surgery_charges"
+            }
+          ],
+          "sie_dense_top1": "anaesthesia",
+          "sie_dense_top5": [
+            {
+              "category": "anaesthesia",
+              "raw_score": 0.5913642473444284
+            },
+            {
+              "category": "blood_transfusion",
+              "raw_score": 0.49727954870477026
+            },
+            {
+              "category": "surgery_charges",
+              "raw_score": 0.485091785018845
+            },
+            {
+              "category": "implants",
+              "raw_score": 0.467459151281167
+            },
+            {
+              "category": "medical_devices",
+              "raw_score": 0.4514642808423741
+            }
+          ],
+          "sie_rerank_top1": "anaesthesia",
+          "sie_rerank_top5": [
+            {
+              "category": "anaesthesia",
+              "rank": 0,
+              "raw_score": 0.5885157585144043
+            },
+            {
+              "category": "surgery_charges",
+              "rank": 1,
+              "raw_score": 0.001367847085930407
+            },
+            {
+              "category": "medical_devices",
+              "rank": 2,
+              "raw_score": 0.00027221752679906785
+            },
+            {
+              "category": "blood_transfusion",
+              "rank": 3,
+              "raw_score": 0.0000975096263573505
+            },
+            {
+              "category": "implants",
+              "rank": 4,
+              "raw_score": 0.00005805310865980573
+            }
+          ],
+          "latency_ms": 901,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-2681-76f0-85e6-afec7d7c4c62",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 586,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-17",
+          "query": "blood test CBC panel",
+          "expected": "diagnostics",
+          "exact_alias": null,
+          "lexical_top1": "diagnostics",
+          "lexical_top5": [
+            {
+              "category": "diagnostics"
+            }
+          ],
+          "sie_dense_top1": "diagnostics",
+          "sie_dense_top5": [
+            {
+              "category": "diagnostics",
+              "raw_score": 0.5122876937988854
+            },
+            {
+              "category": "blood_transfusion",
+              "raw_score": 0.4622615945678936
+            },
+            {
+              "category": "medical_devices",
+              "raw_score": 0.34954439698660233
+            },
+            {
+              "category": "icu_charges",
+              "raw_score": 0.34642166481471776
+            },
+            {
+              "category": "implants",
+              "raw_score": 0.34159079276499293
+            }
+          ],
+          "sie_rerank_top1": "diagnostics",
+          "sie_rerank_top5": [
+            {
+              "category": "diagnostics",
+              "rank": 0,
+              "raw_score": 0.9395802021026611
+            },
+            {
+              "category": "medical_devices",
+              "rank": 1,
+              "raw_score": 0.00010297752305632457
+            },
+            {
+              "category": "blood_transfusion",
+              "rank": 2,
+              "raw_score": 0.00004383692066767253
+            },
+            {
+              "category": "implants",
+              "rank": 3,
+              "raw_score": 0.00003006974293384701
+            },
+            {
+              "category": "icu_charges",
+              "rank": 4,
+              "raw_score": 0.000024538394427509047
+            }
+          ],
+          "latency_ms": 923,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-2a2a-7ca0-82ab-16efbae14a0a",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 649,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-18",
+          "query": "radiology and lab investigations",
+          "expected": "diagnostics",
+          "exact_alias": null,
+          "lexical_top1": "diagnostics",
+          "lexical_top5": [
+            {
+              "category": "diagnostics"
+            }
+          ],
+          "sie_dense_top1": "diagnostics",
+          "sie_dense_top5": [
+            {
+              "category": "diagnostics",
+              "raw_score": 0.6018307838703233
+            },
+            {
+              "category": "implants",
+              "raw_score": 0.4193480801998048
+            },
+            {
+              "category": "blood_transfusion",
+              "raw_score": 0.4093689089357592
+            },
+            {
+              "category": "room_accommodation",
+              "raw_score": 0.39454143087991883
+            },
+            {
+              "category": "medical_devices",
+              "raw_score": 0.38775107245367263
+            }
+          ],
+          "sie_rerank_top1": "diagnostics",
+          "sie_rerank_top5": [
+            {
+              "category": "diagnostics",
+              "rank": 0,
+              "raw_score": 0.9899494647979736
+            },
+            {
+              "category": "medical_devices",
+              "rank": 1,
+              "raw_score": 0.0006921933381818235
+            },
+            {
+              "category": "blood_transfusion",
+              "rank": 2,
+              "raw_score": 0.00012220362259540707
+            },
+            {
+              "category": "implants",
+              "rank": 3,
+              "raw_score": 0.00006538892921525985
+            },
+            {
+              "category": "room_accommodation",
+              "rank": 4,
+              "raw_score": 0.00005725597293348983
+            }
+          ],
+          "latency_ms": 914,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-2dc1-77e3-8c2b-98e968299845",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 628,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-19",
+          "query": "pharmacy medicines dispensed",
+          "expected": "medicines",
+          "exact_alias": null,
+          "lexical_top1": "medicines",
+          "lexical_top5": [
+            {
+              "category": "medicines"
+            }
+          ],
+          "sie_dense_top1": "medicines",
+          "sie_dense_top5": [
+            {
+              "category": "medicines",
+              "raw_score": 0.6137292056293724
+            },
+            {
+              "category": "medical_devices",
+              "raw_score": 0.5162609440178
+            },
+            {
+              "category": "ambulance",
+              "raw_score": 0.4686603038320432
+            },
+            {
+              "category": "consumables",
+              "raw_score": 0.4660768383636703
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "raw_score": 0.45981527621067925
+            }
+          ],
+          "sie_rerank_top1": "medicines",
+          "sie_rerank_top5": [
+            {
+              "category": "medicines",
+              "rank": 0,
+              "raw_score": 0.8923549056053162
+            },
+            {
+              "category": "medical_devices",
+              "rank": 1,
+              "raw_score": 0.0036684521473944187
+            },
+            {
+              "category": "consumables",
+              "rank": 2,
+              "raw_score": 0.0007704533636569977
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "rank": 3,
+              "raw_score": 0.00028466377989389
+            },
+            {
+              "category": "ambulance",
+              "rank": 4,
+              "raw_score": 0.00016878305177669972
+            }
+          ],
+          "latency_ms": 882,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-3145-7681-b218-80dd2a70264d",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 597,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-20",
+          "query": "prescribed tablets from hospital pharmacy",
+          "expected": "medicines",
+          "exact_alias": null,
+          "lexical_top1": null,
+          "lexical_top5": [],
+          "sie_dense_top1": "medicines",
+          "sie_dense_top5": [
+            {
+              "category": "medicines",
+              "raw_score": 0.5067740800240258
+            },
+            {
+              "category": "medical_devices",
+              "raw_score": 0.45676878015527594
+            },
+            {
+              "category": "pre_hospitalization",
+              "raw_score": 0.4351827110091804
+            },
+            {
+              "category": "implants",
+              "raw_score": 0.4227579222361372
+            },
+            {
+              "category": "post_hospitalization",
+              "raw_score": 0.4169502246633452
+            }
+          ],
+          "sie_rerank_top1": "medicines",
+          "sie_rerank_top5": [
+            {
+              "category": "medicines",
+              "rank": 0,
+              "raw_score": 0.006803618744015694
+            },
+            {
+              "category": "medical_devices",
+              "rank": 1,
+              "raw_score": 0.0008411761955358088
+            },
+            {
+              "category": "implants",
+              "rank": 2,
+              "raw_score": 0.0004126331477891654
+            },
+            {
+              "category": "post_hospitalization",
+              "rank": 3,
+              "raw_score": 0.00030581618193536997
+            },
+            {
+              "category": "pre_hospitalization",
+              "rank": 4,
+              "raw_score": 0.00028781694709323347
+            }
+          ],
+          "latency_ms": 882,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-34c0-7ee1-a651-bdf5482a534a",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 598,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-21",
+          "query": "disposable gloves and syringes",
+          "expected": "consumables",
+          "exact_alias": null,
+          "lexical_top1": null,
+          "lexical_top5": [],
+          "sie_dense_top1": "consumables",
+          "sie_dense_top5": [
+            {
+              "category": "consumables",
+              "raw_score": 0.542909535465632
+            },
+            {
+              "category": "medical_devices",
+              "raw_score": 0.4900097011402755
+            },
+            {
+              "category": "implants",
+              "raw_score": 0.42692439604219296
+            },
+            {
+              "category": "ambulance",
+              "raw_score": 0.4177910920867193
+            },
+            {
+              "category": "oxygen_ventilator",
+              "raw_score": 0.41692697614133983
+            }
+          ],
+          "sie_rerank_top1": "medical_devices",
+          "sie_rerank_top5": [
+            {
+              "category": "medical_devices",
+              "rank": 0,
+              "raw_score": 0.006217602640390396
+            },
+            {
+              "category": "consumables",
+              "rank": 1,
+              "raw_score": 0.0014999971026554704
+            },
+            {
+              "category": "implants",
+              "rank": 2,
+              "raw_score": 0.00004637468373402953
+            },
+            {
+              "category": "oxygen_ventilator",
+              "rank": 3,
+              "raw_score": 0.00003906782512785867
+            },
+            {
+              "category": "ambulance",
+              "rank": 4,
+              "raw_score": 0.00003374637526576407
+            }
+          ],
+          "latency_ms": 876,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-3828-7511-8af0-eb7581894fe7",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 593,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-22",
+          "query": "single use surgical supplies",
+          "expected": "consumables",
+          "exact_alias": null,
+          "lexical_top1": null,
+          "lexical_top5": [],
+          "sie_dense_top1": "medical_devices",
+          "sie_dense_top5": [
+            {
+              "category": "medical_devices",
+              "raw_score": 0.4882173792483061
+            },
+            {
+              "category": "consumables",
+              "raw_score": 0.4685136530256085
+            },
+            {
+              "category": "ambulance",
+              "raw_score": 0.4243374039941898
+            },
+            {
+              "category": "surgery_charges",
+              "raw_score": 0.41833471466472993
+            },
+            {
+              "category": "implants",
+              "raw_score": 0.4084491588847973
+            }
+          ],
+          "sie_rerank_top1": "consumables",
+          "sie_rerank_top5": [
+            {
+              "category": "consumables",
+              "rank": 0,
+              "raw_score": 0.6172389388084412
+            },
+            {
+              "category": "surgery_charges",
+              "rank": 1,
+              "raw_score": 0.007892328314483166
+            },
+            {
+              "category": "medical_devices",
+              "rank": 2,
+              "raw_score": 0.006280948407948017
+            },
+            {
+              "category": "implants",
+              "rank": 3,
+              "raw_score": 0.0009684376418590546
+            },
+            {
+              "category": "ambulance",
+              "rank": 4,
+              "raw_score": 0.00012072359095327556
+            }
+          ],
+          "latency_ms": 871,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-3b96-7eb0-ae08-f0675cdfd59b",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 588,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-23",
+          "query": "infusion pump equipment hire",
+          "expected": "medical_devices",
+          "exact_alias": null,
+          "lexical_top1": "medical_devices",
+          "lexical_top5": [
+            {
+              "category": "medical_devices"
+            }
+          ],
+          "sie_dense_top1": "medical_devices",
+          "sie_dense_top5": [
+            {
+              "category": "medical_devices",
+              "raw_score": 0.5337150717011382
+            },
+            {
+              "category": "implants",
+              "raw_score": 0.43353485857220714
+            },
+            {
+              "category": "icu_charges",
+              "raw_score": 0.4202864909692793
+            },
+            {
+              "category": "ambulance",
+              "raw_score": 0.41878981163911294
+            },
+            {
+              "category": "blood_transfusion",
+              "raw_score": 0.4107611853343127
+            }
+          ],
+          "sie_rerank_top1": "medical_devices",
+          "sie_rerank_top5": [
+            {
+              "category": "medical_devices",
+              "rank": 0,
+              "raw_score": 0.9679175615310669
+            },
+            {
+              "category": "blood_transfusion",
+              "rank": 1,
+              "raw_score": 0.00014574910164810717
+            },
+            {
+              "category": "ambulance",
+              "rank": 2,
+              "raw_score": 0.00013883053907193244
+            },
+            {
+              "category": "icu_charges",
+              "rank": 3,
+              "raw_score": 0.00010579120134934783
+            },
+            {
+              "category": "implants",
+              "rank": 4,
+              "raw_score": 0.00008567854092689231
+            }
+          ],
+          "latency_ms": 891,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-3f0f-7910-8afd-d9b371fbe3ea",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 607,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-24",
+          "query": "oxygen monitor device rental",
+          "expected": "medical_devices",
+          "exact_alias": null,
+          "lexical_top1": "oxygen_ventilator",
+          "lexical_top5": [
+            {
+              "category": "oxygen_ventilator"
+            }
+          ],
+          "sie_dense_top1": "oxygen_ventilator",
+          "sie_dense_top5": [
+            {
+              "category": "oxygen_ventilator",
+              "raw_score": 0.47887018921475627
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "raw_score": 0.46049935036659373
+            },
+            {
+              "category": "medical_devices",
+              "raw_score": 0.45497902533821594
+            },
+            {
+              "category": "operating_theatre_charges",
+              "raw_score": 0.4139661856164293
+            },
+            {
+              "category": "room_accommodation",
+              "raw_score": 0.4036917279561118
+            }
+          ],
+          "sie_rerank_top1": "oxygen_ventilator",
+          "sie_rerank_top5": [
+            {
+              "category": "oxygen_ventilator",
+              "rank": 0,
+              "raw_score": 0.02289258874952793
+            },
+            {
+              "category": "medical_devices",
+              "rank": 1,
+              "raw_score": 0.0012454538373276591
+            },
+            {
+              "category": "room_accommodation",
+              "rank": 2,
+              "raw_score": 0.00016228752792812884
+            },
+            {
+              "category": "operating_theatre_charges",
+              "rank": 3,
+              "raw_score": 0.000049760128604248166
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "rank": 4,
+              "raw_score": 0.00004214517321088351
+            }
+          ],
+          "latency_ms": 873,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-4288-7162-bd46-5e989ee49422",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 628,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-25",
+          "query": "titanium bone plate implant",
+          "expected": "implants",
+          "exact_alias": null,
+          "lexical_top1": "implants",
+          "lexical_top5": [
+            {
+              "category": "implants"
+            }
+          ],
+          "sie_dense_top1": "implants",
+          "sie_dense_top5": [
+            {
+              "category": "implants",
+              "raw_score": 0.44985567485049155
+            },
+            {
+              "category": "medical_devices",
+              "raw_score": 0.3334890571465796
+            },
+            {
+              "category": "anaesthesia",
+              "raw_score": 0.30231576247685543
+            },
+            {
+              "category": "blood_transfusion",
+              "raw_score": 0.296822244136971
+            },
+            {
+              "category": "operating_theatre_charges",
+              "raw_score": 0.2935207769412533
+            }
+          ],
+          "sie_rerank_top1": "implants",
+          "sie_rerank_top5": [
+            {
+              "category": "implants",
+              "rank": 0,
+              "raw_score": 0.05460793524980545
+            },
+            {
+              "category": "medical_devices",
+              "rank": 1,
+              "raw_score": 0.00038331918767653406
+            },
+            {
+              "category": "anaesthesia",
+              "rank": 2,
+              "raw_score": 0.00004045423338538967
+            },
+            {
+              "category": "blood_transfusion",
+              "rank": 3,
+              "raw_score": 0.000028756167012033984
+            },
+            {
+              "category": "operating_theatre_charges",
+              "rank": 4,
+              "raw_score": 0.000018979711967404
+            }
+          ],
+          "latency_ms": 889,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-45fa-7943-bfcd-c2a26314fa88",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 590,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-26",
+          "query": "intraocular lens implant invoice",
+          "expected": "implants",
+          "exact_alias": null,
+          "lexical_top1": "implants",
+          "lexical_top5": [
+            {
+              "category": "implants"
+            }
+          ],
+          "sie_dense_top1": "implants",
+          "sie_dense_top5": [
+            {
+              "category": "implants",
+              "raw_score": 0.6192257022047726
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "raw_score": 0.46012871788160414
+            },
+            {
+              "category": "icu_charges",
+              "raw_score": 0.437997787295598
+            },
+            {
+              "category": "diagnostics",
+              "raw_score": 0.43328821019290925
+            },
+            {
+              "category": "medical_devices",
+              "raw_score": 0.4194637765661672
+            }
+          ],
+          "sie_rerank_top1": "implants",
+          "sie_rerank_top5": [
+            {
+              "category": "implants",
+              "rank": 0,
+              "raw_score": 0.9986902475357056
+            },
+            {
+              "category": "medical_devices",
+              "rank": 1,
+              "raw_score": 0.0024669065605849028
+            },
+            {
+              "category": "diagnostics",
+              "rank": 2,
+              "raw_score": 0.00016105147369671613
+            },
+            {
+              "category": "icu_charges",
+              "rank": 3,
+              "raw_score": 0.00006696467607980594
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "rank": 4,
+              "raw_score": 0.00003363186988281086
+            }
+          ],
+          "latency_ms": 947,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-497f-77d2-9815-98df2d782ab3",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 686,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-27",
+          "query": "hospital ambulance transport",
+          "expected": "ambulance",
+          "exact_alias": null,
+          "lexical_top1": "ambulance",
+          "lexical_top5": [
+            {
+              "category": "ambulance"
+            }
+          ],
+          "sie_dense_top1": "ambulance",
+          "sie_dense_top5": [
+            {
+              "category": "ambulance",
+              "raw_score": 0.5378351859045062
+            },
+            {
+              "category": "pre_hospitalization",
+              "raw_score": 0.4711826528780932
+            },
+            {
+              "category": "post_hospitalization",
+              "raw_score": 0.4657211328964472
+            },
+            {
+              "category": "medical_devices",
+              "raw_score": 0.4170763800763564
+            },
+            {
+              "category": "blood_transfusion",
+              "raw_score": 0.4100718200859037
+            }
+          ],
+          "sie_rerank_top1": "ambulance",
+          "sie_rerank_top5": [
+            {
+              "category": "ambulance",
+              "rank": 0,
+              "raw_score": 0.08041880279779434
+            },
+            {
+              "category": "medical_devices",
+              "rank": 1,
+              "raw_score": 0.00005826487540616654
+            },
+            {
+              "category": "post_hospitalization",
+              "rank": 2,
+              "raw_score": 0.000055294065532507375
+            },
+            {
+              "category": "pre_hospitalization",
+              "rank": 3,
+              "raw_score": 0.00003630079663707875
+            },
+            {
+              "category": "blood_transfusion",
+              "rank": 4,
+              "raw_score": 0.00003002524135808926
+            }
+          ],
+          "latency_ms": 901,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-4db9-7722-b4f7-95c2a1a4b5cd",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 589,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-28",
+          "query": "patient transfer by ambulance",
+          "expected": "ambulance",
+          "exact_alias": null,
+          "lexical_top1": "ambulance",
+          "lexical_top5": [
+            {
+              "category": "ambulance"
+            }
+          ],
+          "sie_dense_top1": "ambulance",
+          "sie_dense_top5": [
+            {
+              "category": "ambulance",
+              "raw_score": 0.544844127969488
+            },
+            {
+              "category": "blood_transfusion",
+              "raw_score": 0.4850737191436641
+            },
+            {
+              "category": "medical_devices",
+              "raw_score": 0.4736047004242571
+            },
+            {
+              "category": "pre_hospitalization",
+              "raw_score": 0.45975745528972806
+            },
+            {
+              "category": "implants",
+              "raw_score": 0.4569143445813982
+            }
+          ],
+          "sie_rerank_top1": "ambulance",
+          "sie_rerank_top5": [
+            {
+              "category": "ambulance",
+              "rank": 0,
+              "raw_score": 0.016441144049167633
+            },
+            {
+              "category": "blood_transfusion",
+              "rank": 1,
+              "raw_score": 0.0008917816448956728
+            },
+            {
+              "category": "medical_devices",
+              "rank": 2,
+              "raw_score": 0.00009158548346022144
+            },
+            {
+              "category": "pre_hospitalization",
+              "rank": 3,
+              "raw_score": 0.00006106851651566103
+            },
+            {
+              "category": "implants",
+              "rank": 4,
+              "raw_score": 0.000048276473535224795
+            }
+          ],
+          "latency_ms": 891,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-5139-7812-8bfb-c9586db54495",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 586,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-29",
+          "query": "admission registration desk fee",
+          "expected": "administrative_charges",
+          "exact_alias": null,
+          "lexical_top1": "administrative_charges",
+          "lexical_top5": [
+            {
+              "category": "administrative_charges"
+            }
+          ],
+          "sie_dense_top1": "administrative_charges",
+          "sie_dense_top5": [
+            {
+              "category": "administrative_charges",
+              "raw_score": 0.6132726623306548
+            },
+            {
+              "category": "attendant_expenses",
+              "raw_score": 0.43527851079217605
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "raw_score": 0.43232745396750816
+            },
+            {
+              "category": "room_accommodation",
+              "raw_score": 0.4218733521182801
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "raw_score": 0.40458691917708267
+            }
+          ],
+          "sie_rerank_top1": "administrative_charges",
+          "sie_rerank_top5": [
+            {
+              "category": "administrative_charges",
+              "rank": 0,
+              "raw_score": 0.9839056134223938
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "rank": 1,
+              "raw_score": 0.0007311144145205617
+            },
+            {
+              "category": "room_accommodation",
+              "rank": 2,
+              "raw_score": 0.000626718916464597
+            },
+            {
+              "category": "attendant_expenses",
+              "rank": 3,
+              "raw_score": 0.0001188293972518295
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "rank": 4,
+              "raw_score": 0.0000472793763037771
+            }
+          ],
+          "latency_ms": 884,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-54ad-74e1-bfd5-e458eb7fa9a8",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 633,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-30",
+          "query": "hospital file opening and registration",
+          "expected": "administrative_charges",
+          "exact_alias": null,
+          "lexical_top1": null,
+          "lexical_top5": [],
+          "sie_dense_top1": "pre_hospitalization",
+          "sie_dense_top5": [
+            {
+              "category": "pre_hospitalization",
+              "raw_score": 0.4796273179797587
+            },
+            {
+              "category": "post_hospitalization",
+              "raw_score": 0.4601137626982614
+            },
+            {
+              "category": "administrative_charges",
+              "raw_score": 0.45985743506839466
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "raw_score": 0.45836886943524185
+            },
+            {
+              "category": "implants",
+              "raw_score": 0.44987988059919976
+            }
+          ],
+          "sie_rerank_top1": "administrative_charges",
+          "sie_rerank_top5": [
+            {
+              "category": "administrative_charges",
+              "rank": 0,
+              "raw_score": 0.007381913717836142
+            },
+            {
+              "category": "pre_hospitalization",
+              "rank": 1,
+              "raw_score": 0.0016335404943674803
+            },
+            {
+              "category": "post_hospitalization",
+              "rank": 2,
+              "raw_score": 0.0009279125370085239
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "rank": 3,
+              "raw_score": 0.00009490961383562535
+            },
+            {
+              "category": "implants",
+              "rank": 4,
+              "raw_score": 0.00009224043606081977
+            }
+          ],
+          "latency_ms": 882,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-5824-78a3-a88e-d4ee0a71e8f4",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 626,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-31",
+          "query": "attendant meal expenses",
+          "expected": "attendant_expenses",
+          "exact_alias": null,
+          "lexical_top1": "attendant_expenses",
+          "lexical_top5": [
+            {
+              "category": "attendant_expenses"
+            }
+          ],
+          "sie_dense_top1": "attendant_expenses",
+          "sie_dense_top5": [
+            {
+              "category": "attendant_expenses",
+              "raw_score": 0.7061389745314582
+            },
+            {
+              "category": "food_and_accommodation",
+              "raw_score": 0.5574470752242433
+            },
+            {
+              "category": "room_accommodation",
+              "raw_score": 0.48348759010360687
+            },
+            {
+              "category": "administrative_charges",
+              "raw_score": 0.45395027343255584
+            },
+            {
+              "category": "pre_hospitalization",
+              "raw_score": 0.4532957715786195
+            }
+          ],
+          "sie_rerank_top1": "attendant_expenses",
+          "sie_rerank_top5": [
+            {
+              "category": "attendant_expenses",
+              "rank": 0,
+              "raw_score": 0.9992700219154358
+            },
+            {
+              "category": "food_and_accommodation",
+              "rank": 1,
+              "raw_score": 0.009014211595058441
+            },
+            {
+              "category": "pre_hospitalization",
+              "rank": 2,
+              "raw_score": 0.0035587032325565815
+            },
+            {
+              "category": "room_accommodation",
+              "rank": 3,
+              "raw_score": 0.0028526359237730503
+            },
+            {
+              "category": "administrative_charges",
+              "rank": 4,
+              "raw_score": 0.00020620574650820345
+            }
+          ],
+          "latency_ms": 878,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-5b8f-7a11-b0da-cf50c801f61c",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 590,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-32",
+          "query": "family caregiver food charge",
+          "expected": "attendant_expenses",
+          "exact_alias": null,
+          "lexical_top1": null,
+          "lexical_top5": [],
+          "sie_dense_top1": "food_and_accommodation",
+          "sie_dense_top5": [
+            {
+              "category": "food_and_accommodation",
+              "raw_score": 0.5499148936949627
+            },
+            {
+              "category": "attendant_expenses",
+              "raw_score": 0.5209447576543598
+            },
+            {
+              "category": "nursing_charges",
+              "raw_score": 0.5067989853076104
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "raw_score": 0.46481408600799773
+            },
+            {
+              "category": "surgery_charges",
+              "raw_score": 0.4595902410531735
+            }
+          ],
+          "sie_rerank_top1": "food_and_accommodation",
+          "sie_rerank_top5": [
+            {
+              "category": "food_and_accommodation",
+              "rank": 0,
+              "raw_score": 0.7625830173492432
+            },
+            {
+              "category": "nursing_charges",
+              "rank": 1,
+              "raw_score": 0.012392544187605381
+            },
+            {
+              "category": "attendant_expenses",
+              "rank": 2,
+              "raw_score": 0.007547568064182997
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "rank": 3,
+              "raw_score": 0.002320127794519067
+            },
+            {
+              "category": "surgery_charges",
+              "rank": 4,
+              "raw_score": 0.00033007096499204636
+            }
+          ],
+          "latency_ms": 877,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-5f03-7d80-9a4d-c59c22b46aa9",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 606,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-33",
+          "query": "patient diet provided by hospital",
+          "expected": "food_and_accommodation",
+          "exact_alias": null,
+          "lexical_top1": "food_and_accommodation",
+          "lexical_top5": [
+            {
+              "category": "food_and_accommodation"
+            }
+          ],
+          "sie_dense_top1": "food_and_accommodation",
+          "sie_dense_top5": [
+            {
+              "category": "food_and_accommodation",
+              "raw_score": 0.5354059975313015
+            },
+            {
+              "category": "pre_hospitalization",
+              "raw_score": 0.45158585891096453
+            },
+            {
+              "category": "post_hospitalization",
+              "raw_score": 0.4479746147532975
+            },
+            {
+              "category": "attendant_expenses",
+              "raw_score": 0.43943287386420515
+            },
+            {
+              "category": "consumables",
+              "raw_score": 0.4299676433476453
+            }
+          ],
+          "sie_rerank_top1": "food_and_accommodation",
+          "sie_rerank_top5": [
+            {
+              "category": "food_and_accommodation",
+              "rank": 0,
+              "raw_score": 0.9769452810287476
+            },
+            {
+              "category": "post_hospitalization",
+              "rank": 1,
+              "raw_score": 0.004190866369754076
+            },
+            {
+              "category": "consumables",
+              "rank": 2,
+              "raw_score": 0.0015865897294133902
+            },
+            {
+              "category": "pre_hospitalization",
+              "rank": 3,
+              "raw_score": 0.0014396840706467628
+            },
+            {
+              "category": "attendant_expenses",
+              "rank": 4,
+              "raw_score": 0.0005408325232565403
+            }
+          ],
+          "latency_ms": 856,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-6269-7e22-9b24-47fb727bcd9e",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 611,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-34",
+          "query": "meal charges for admitted patient",
+          "expected": "food_and_accommodation",
+          "exact_alias": null,
+          "lexical_top1": null,
+          "lexical_top5": [],
+          "sie_dense_top1": "food_and_accommodation",
+          "sie_dense_top5": [
+            {
+              "category": "food_and_accommodation",
+              "raw_score": 0.6032807485978804
+            },
+            {
+              "category": "attendant_expenses",
+              "raw_score": 0.5811905260265442
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "raw_score": 0.5207041714275525
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "raw_score": 0.5190586565906925
+            },
+            {
+              "category": "icu_charges",
+              "raw_score": 0.5147738236522592
+            }
+          ],
+          "sie_rerank_top1": "food_and_accommodation",
+          "sie_rerank_top5": [
+            {
+              "category": "food_and_accommodation",
+              "rank": 0,
+              "raw_score": 0.11992374807596207
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "rank": 1,
+              "raw_score": 0.01658765971660614
+            },
+            {
+              "category": "icu_charges",
+              "rank": 2,
+              "raw_score": 0.0068322960287332535
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "rank": 3,
+              "raw_score": 0.0015776612563058734
+            },
+            {
+              "category": "attendant_expenses",
+              "rank": 4,
+              "raw_score": 0.0005028658197261393
+            }
+          ],
+          "latency_ms": 1168,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-6a35-7c00-abf0-a306c112c6b8",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 675,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-35",
+          "query": "consultation before hospital admission",
+          "expected": "pre_hospitalization",
+          "exact_alias": null,
+          "lexical_top1": "medical_practitioner_fees",
+          "lexical_top5": [
+            {
+              "category": "medical_practitioner_fees"
+            }
+          ],
+          "sie_dense_top1": "pre_hospitalization",
+          "sie_dense_top5": [
+            {
+              "category": "pre_hospitalization",
+              "raw_score": 0.5659344705249852
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "raw_score": 0.4923288323910157
+            },
+            {
+              "category": "post_hospitalization",
+              "raw_score": 0.4698189203503093
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "raw_score": 0.4643922209017243
+            },
+            {
+              "category": "implants",
+              "raw_score": 0.46384095123258207
+            }
+          ],
+          "sie_rerank_top1": "pre_hospitalization",
+          "sie_rerank_top5": [
+            {
+              "category": "pre_hospitalization",
+              "rank": 0,
+              "raw_score": 0.17070165276527405
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "rank": 1,
+              "raw_score": 0.08430903404951096
+            },
+            {
+              "category": "post_hospitalization",
+              "rank": 2,
+              "raw_score": 0.0015876530669629574
+            },
+            {
+              "category": "resident_medical_officer_visits",
+              "rank": 3,
+              "raw_score": 0.0002126832550857216
+            },
+            {
+              "category": "implants",
+              "rank": 4,
+              "raw_score": 0.00012965987843926996
+            }
+          ],
+          "latency_ms": 861,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-6da5-7982-8bcb-a8812458f27b",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 649,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-36",
+          "query": "tests conducted prior to admission",
+          "expected": "pre_hospitalization",
+          "exact_alias": null,
+          "lexical_top1": null,
+          "lexical_top5": [],
+          "sie_dense_top1": "diagnostics",
+          "sie_dense_top5": [
+            {
+              "category": "diagnostics",
+              "raw_score": 0.46753185583167906
+            },
+            {
+              "category": "administrative_charges",
+              "raw_score": 0.45451754311567244
+            },
+            {
+              "category": "pre_hospitalization",
+              "raw_score": 0.45322228729834335
+            },
+            {
+              "category": "implants",
+              "raw_score": 0.4160308846614527
+            },
+            {
+              "category": "blood_transfusion",
+              "raw_score": 0.40792950527208394
+            }
+          ],
+          "sie_rerank_top1": "diagnostics",
+          "sie_rerank_top5": [
+            {
+              "category": "diagnostics",
+              "rank": 0,
+              "raw_score": 0.003533351933583617
+            },
+            {
+              "category": "administrative_charges",
+              "rank": 1,
+              "raw_score": 0.001452045631594956
+            },
+            {
+              "category": "pre_hospitalization",
+              "rank": 2,
+              "raw_score": 0.0008997077238745987
+            },
+            {
+              "category": "blood_transfusion",
+              "rank": 3,
+              "raw_score": 0.0004660723207052797
+            },
+            {
+              "category": "implants",
+              "rank": 4,
+              "raw_score": 0.00011439258378231898
+            }
+          ],
+          "latency_ms": 873,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-7112-74b1-b934-3dc596455956",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 622,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-37",
+          "query": "follow-up treatment after discharge",
+          "expected": "post_hospitalization",
+          "exact_alias": null,
+          "lexical_top1": null,
+          "lexical_top5": [],
+          "sie_dense_top1": "post_hospitalization",
+          "sie_dense_top5": [
+            {
+              "category": "post_hospitalization",
+              "raw_score": 0.5446169005365196
+            },
+            {
+              "category": "anaesthesia",
+              "raw_score": 0.45600355783561664
+            },
+            {
+              "category": "pre_hospitalization",
+              "raw_score": 0.45597112293489045
+            },
+            {
+              "category": "medical_devices",
+              "raw_score": 0.4366933944721916
+            },
+            {
+              "category": "nursing_charges",
+              "raw_score": 0.4364009121375699
+            }
+          ],
+          "sie_rerank_top1": "post_hospitalization",
+          "sie_rerank_top5": [
+            {
+              "category": "post_hospitalization",
+              "rank": 0,
+              "raw_score": 0.012919246219098568
+            },
+            {
+              "category": "medical_devices",
+              "rank": 1,
+              "raw_score": 0.00018869827908929437
+            },
+            {
+              "category": "nursing_charges",
+              "rank": 2,
+              "raw_score": 0.00016879400936886668
+            },
+            {
+              "category": "anaesthesia",
+              "rank": 3,
+              "raw_score": 0.00016096379840746522
+            },
+            {
+              "category": "pre_hospitalization",
+              "rank": 4,
+              "raw_score": 0.00014297068992163986
+            }
+          ],
+          "latency_ms": 885,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-748b-7ac3-88e3-3f48eb7df806",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 594,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-38",
+          "query": "post-discharge consultation and medicines",
+          "expected": "post_hospitalization",
+          "exact_alias": null,
+          "lexical_top1": null,
+          "lexical_top5": [],
+          "sie_dense_top1": "post_hospitalization",
+          "sie_dense_top5": [
+            {
+              "category": "post_hospitalization",
+              "raw_score": 0.5420249526112988
+            },
+            {
+              "category": "medicines",
+              "raw_score": 0.5108192814011363
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "raw_score": 0.49800290251912654
+            },
+            {
+              "category": "medical_devices",
+              "raw_score": 0.4744572807358342
+            },
+            {
+              "category": "pre_hospitalization",
+              "raw_score": 0.4715709173473719
+            }
+          ],
+          "sie_rerank_top1": "medicines",
+          "sie_rerank_top5": [
+            {
+              "category": "medicines",
+              "rank": 0,
+              "raw_score": 0.016455121338367462
+            },
+            {
+              "category": "post_hospitalization",
+              "rank": 1,
+              "raw_score": 0.01101437583565712
+            },
+            {
+              "category": "medical_practitioner_fees",
+              "rank": 2,
+              "raw_score": 0.003101895097643137
+            },
+            {
+              "category": "pre_hospitalization",
+              "rank": 3,
+              "raw_score": 0.0002632157411426306
+            },
+            {
+              "category": "medical_devices",
+              "rank": 4,
+              "raw_score": 0.0001989258744288236
+            }
+          ],
+          "latency_ms": 1189,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-7931-7190-83a4-216b672a542a",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 627,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-39",
+          "query": "oxygen cylinder supply",
+          "expected": "oxygen_ventilator",
+          "exact_alias": null,
+          "lexical_top1": "oxygen_ventilator",
+          "lexical_top5": [
+            {
+              "category": "oxygen_ventilator"
+            }
+          ],
+          "sie_dense_top1": "oxygen_ventilator",
+          "sie_dense_top5": [
+            {
+              "category": "oxygen_ventilator",
+              "raw_score": 0.5305768009518197
+            },
+            {
+              "category": "medical_devices",
+              "raw_score": 0.41748950052471556
+            },
+            {
+              "category": "ambulance",
+              "raw_score": 0.397327232280172
+            },
+            {
+              "category": "operating_theatre_charges",
+              "raw_score": 0.39169164281233215
+            },
+            {
+              "category": "blood_transfusion",
+              "raw_score": 0.3691993769843579
+            }
+          ],
+          "sie_rerank_top1": "oxygen_ventilator",
+          "sie_rerank_top5": [
+            {
+              "category": "oxygen_ventilator",
+              "rank": 0,
+              "raw_score": 0.03701945021748543
+            },
+            {
+              "category": "medical_devices",
+              "rank": 1,
+              "raw_score": 0.0003009764477610588
+            },
+            {
+              "category": "ambulance",
+              "rank": 2,
+              "raw_score": 0.00011786182585638016
+            },
+            {
+              "category": "blood_transfusion",
+              "rank": 3,
+              "raw_score": 0.00005260620673652738
+            },
+            {
+              "category": "operating_theatre_charges",
+              "rank": 4,
+              "raw_score": 0.000038400012272177264
+            }
+          ],
+          "latency_ms": 1158,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-7dbf-71c1-be7c-37d2787f9d82",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 582,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-40",
+          "query": "ventilator support equipment charges",
+          "expected": "oxygen_ventilator",
+          "exact_alias": null,
+          "lexical_top1": "medical_devices",
+          "lexical_top5": [
+            {
+              "category": "medical_devices"
+            },
+            {
+              "category": "oxygen_ventilator"
+            }
+          ],
+          "sie_dense_top1": "oxygen_ventilator",
+          "sie_dense_top5": [
+            {
+              "category": "oxygen_ventilator",
+              "raw_score": 0.5679597941691642
+            },
+            {
+              "category": "medical_devices",
+              "raw_score": 0.47280436729247116
+            },
+            {
+              "category": "ambulance",
+              "raw_score": 0.47061894315345576
+            },
+            {
+              "category": "attendant_expenses",
+              "raw_score": 0.4690393226317938
+            },
+            {
+              "category": "surgery_charges",
+              "raw_score": 0.44314775838110554
+            }
+          ],
+          "sie_rerank_top1": "oxygen_ventilator",
+          "sie_rerank_top5": [
+            {
+              "category": "oxygen_ventilator",
+              "rank": 0,
+              "raw_score": 0.9761285781860352
+            },
+            {
+              "category": "medical_devices",
+              "rank": 1,
+              "raw_score": 0.0015729941660538316
+            },
+            {
+              "category": "ambulance",
+              "rank": 2,
+              "raw_score": 0.0003616656467784196
+            },
+            {
+              "category": "surgery_charges",
+              "rank": 3,
+              "raw_score": 0.0001952264574356377
+            },
+            {
+              "category": "attendant_expenses",
+              "rank": 4,
+              "raw_score": 0.00004906277536065318
+            }
+          ],
+          "latency_ms": 1640,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-8432-7d72-857f-623090046196",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 592,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-41",
+          "query": "blood component processing charge",
+          "expected": "blood_transfusion",
+          "exact_alias": null,
+          "lexical_top1": "blood_transfusion",
+          "lexical_top5": [
+            {
+              "category": "blood_transfusion"
+            }
+          ],
+          "sie_dense_top1": "blood_transfusion",
+          "sie_dense_top5": [
+            {
+              "category": "blood_transfusion",
+              "raw_score": 0.5436389298133527
+            },
+            {
+              "category": "surgery_charges",
+              "raw_score": 0.47415064875343155
+            },
+            {
+              "category": "diagnostics",
+              "raw_score": 0.46775173053975244
+            },
+            {
+              "category": "icu_charges",
+              "raw_score": 0.4519696834017986
+            },
+            {
+              "category": "operating_theatre_charges",
+              "raw_score": 0.4274943763082602
+            }
+          ],
+          "sie_rerank_top1": "blood_transfusion",
+          "sie_rerank_top5": [
+            {
+              "category": "blood_transfusion",
+              "rank": 0,
+              "raw_score": 0.9294084310531616
+            },
+            {
+              "category": "diagnostics",
+              "rank": 1,
+              "raw_score": 0.14467261731624603
+            },
+            {
+              "category": "icu_charges",
+              "rank": 2,
+              "raw_score": 0.005340980365872383
+            },
+            {
+              "category": "surgery_charges",
+              "rank": 3,
+              "raw_score": 0.0047980244271457195
+            },
+            {
+              "category": "operating_theatre_charges",
+              "rank": 4,
+              "raw_score": 0.0016912376740947366
+            }
+          ],
+          "latency_ms": 895,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-87ad-7a82-8b38-4c54eccc606e",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 656,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        },
+        {
+          "id": "hold-exp-42",
+          "query": "packed red cell transfusion fee",
+          "expected": "blood_transfusion",
+          "exact_alias": null,
+          "lexical_top1": null,
+          "lexical_top5": [],
+          "sie_dense_top1": "blood_transfusion",
+          "sie_dense_top5": [
+            {
+              "category": "blood_transfusion",
+              "raw_score": 0.40686577351420344
+            },
+            {
+              "category": "icu_charges",
+              "raw_score": 0.3937992264926873
+            },
+            {
+              "category": "ambulance",
+              "raw_score": 0.392391745475058
+            },
+            {
+              "category": "implants",
+              "raw_score": 0.3748641751750818
+            },
+            {
+              "category": "surgery_charges",
+              "raw_score": 0.3676256525735447
+            }
+          ],
+          "sie_rerank_top1": "blood_transfusion",
+          "sie_rerank_top5": [
+            {
+              "category": "blood_transfusion",
+              "rank": 0,
+              "raw_score": 0.13003644347190857
+            },
+            {
+              "category": "icu_charges",
+              "rank": 1,
+              "raw_score": 0.00031561290961690247
+            },
+            {
+              "category": "surgery_charges",
+              "rank": 2,
+              "raw_score": 0.00019967206753790379
+            },
+            {
+              "category": "ambulance",
+              "rank": 3,
+              "raw_score": 0.00013741439033765346
+            },
+            {
+              "category": "implants",
+              "rank": 4,
+              "raw_score": 0.000043287756852805614
+            }
+          ],
+          "latency_ms": 917,
+          "usage": {
+            "embedding": {
+              "request_id": null,
+              "credits_debited": null,
+              "rate_book_version": null,
+              "input_tokens": null,
+              "output_tokens": null,
+              "served_by": null
+            },
+            "reranker": {
+              "request_id": "01a22ce4-8b33-7aa0-a215-91cf56258da5",
+              "credits_debited": "1.000000",
+              "rate_book_version": "2026-11-29-production-bootstrap-v63",
+              "input_tokens": 615,
+              "output_tokens": null,
+              "served_by": "local"
+            }
+          },
+          "error": null
+        }
+      ],
+      "metrics": {
+        "exact_alias_accuracy": {
+          "correct": 0,
+          "evaluated": 42,
+          "covered": 0,
+          "accuracy": 0,
+          "coverage": 0
+        },
+        "lexical_top1_accuracy": {
+          "correct": 25,
+          "evaluated": 42,
+          "covered": 29,
+          "accuracy": 0.5952380952380952,
+          "coverage": 0.6904761904761905
+        },
+        "lexical_recall_at_5": {
+          "hits": 27,
+          "evaluated": 42,
+          "recall": 0.6428571428571429
+        },
+        "sie_dense_top1_accuracy": {
+          "correct": 36,
+          "evaluated": 42,
+          "covered": 42,
+          "accuracy": 0.8571428571428571,
+          "coverage": 1
+        },
+        "sie_dense_recall_at_5": {
+          "hits": 42,
+          "evaluated": 42,
+          "recall": 1
+        },
+        "sie_rerank_top1_accuracy": {
+          "correct": 37,
+          "evaluated": 42,
+          "covered": 42,
+          "accuracy": 0.8809523809523809,
+          "coverage": 1
+        },
+        "sie_rerank_recall_at_5": {
+          "hits": 42,
+          "evaluated": 42,
+          "recall": 1
+        },
+        "exact_override_hybrid_accuracy": {
+          "correct": 37,
+          "evaluated": 42,
+          "covered": 42,
+          "accuracy": 0.8809523809523809,
+          "coverage": 1
+        },
+        "ranker_disagreement_count": 5
+      }
+    }
+  },
+  "totals": {
+    "requests": 52,
+    "failures": 0,
+    "latency_summary_ms": {
+      "n": 52,
+      "median": 895,
+      "p95": 1640
+    },
+    "reported_credits_debited": "52.000000",
+    "credits_metadata_missing": false
+  },
+  "exit_status": "complete"
+}

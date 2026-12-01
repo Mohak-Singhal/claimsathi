@@ -1,0 +1,592 @@
+{
+  "synthetic_only": true,
+  "historical_source_sha256": "9e2152c07a0bc9a2ade995a40c3b827cf4938d322b3ab8446bcebc705d3d004e",
+  "evaluation_design": "RETROSPECTIVE_POSTHOC_DIAGNOSTIC_NOT_INDEPENDENT_HELDOUT",
+  "strict_no_gold_inputs_to_selector": true,
+  "not_a_claim_of_improved_unbiased_accuracy": true,
+  "policy_coverage_or_admissibility": "never evaluated",
+  "labels_inspected_before_selector_freeze": true,
+  "original_heldout_top1": {
+    "correct": 37,
+    "evaluated": 42,
+    "covered": 42,
+    "accuracy": 0.8809523809523809,
+    "coverage": 1
+  },
+  "selector_heldout_diagnostic": {
+    "total": 42,
+    "suggestions": 37,
+    "held_for_human_review": 5,
+    "correct_suggestions": 34,
+    "selective_precision": 0.918918918918919,
+    "all_cases_correct_suggestion_fraction": 0.8095238095238095
+  },
+  "development_diagnostic": {
+    "total": 10,
+    "suggestions": 10,
+    "held_for_human_review": 0,
+    "correct_suggestions": 10,
+    "selective_precision": 1,
+    "all_cases_correct_suggestion_fraction": 1
+  },
+  "splits": {
+    "dev": {
+      "historical_model": {
+        "correct": 10,
+        "evaluated": 10,
+        "covered": 10,
+        "accuracy": 1,
+        "coverage": 1
+      },
+      "retrospective_selector": {
+        "total": 10,
+        "suggestions": 10,
+        "held_for_human_review": 0,
+        "correct_suggestions": 10,
+        "selective_precision": 1,
+        "all_cases_correct_suggestion_fraction": 1
+      },
+      "rows": [
+        {
+          "id": "dev-exp-01",
+          "expected": "resident_medical_officer_visits",
+          "original_rerank_top1": "resident_medical_officer_visits",
+          "original_correct": true,
+          "selected_category": "resident_medical_officer_visits",
+          "source_reason": "exact_catalog_alias",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "dev-exp-02",
+          "expected": "operating_theatre_charges",
+          "original_rerank_top1": "operating_theatre_charges",
+          "original_correct": true,
+          "selected_category": "operating_theatre_charges",
+          "source_reason": "exact_catalog_alias",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "dev-exp-03",
+          "expected": "icu_charges",
+          "original_rerank_top1": "icu_charges",
+          "original_correct": true,
+          "selected_category": "icu_charges",
+          "source_reason": "exact_catalog_alias",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "dev-exp-04",
+          "expected": "attendant_expenses",
+          "original_rerank_top1": "attendant_expenses",
+          "original_correct": true,
+          "selected_category": "attendant_expenses",
+          "source_reason": "exact_catalog_alias",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "dev-exp-05",
+          "expected": "diagnostics",
+          "original_rerank_top1": "diagnostics",
+          "original_correct": true,
+          "selected_category": "diagnostics",
+          "source_reason": "exact_catalog_alias",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "dev-exp-06",
+          "expected": "medicines",
+          "original_rerank_top1": "medicines",
+          "original_correct": true,
+          "selected_category": "medicines",
+          "source_reason": "exact_catalog_alias",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "dev-exp-07",
+          "expected": "room_accommodation",
+          "original_rerank_top1": "room_accommodation",
+          "original_correct": true,
+          "selected_category": "room_accommodation",
+          "source_reason": "exact_catalog_alias",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "dev-exp-08",
+          "expected": "medical_practitioner_fees",
+          "original_rerank_top1": "medical_practitioner_fees",
+          "original_correct": true,
+          "selected_category": "medical_practitioner_fees",
+          "source_reason": "exact_catalog_alias",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "dev-exp-09",
+          "expected": "surgery_charges",
+          "original_rerank_top1": "surgery_charges",
+          "original_correct": true,
+          "selected_category": "surgery_charges",
+          "source_reason": "exact_catalog_alias",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "dev-exp-10",
+          "expected": "ambulance",
+          "original_rerank_top1": "ambulance",
+          "original_correct": true,
+          "selected_category": "ambulance",
+          "source_reason": "exact_catalog_alias",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        }
+      ]
+    },
+    "heldout": {
+      "historical_model": {
+        "correct": 37,
+        "evaluated": 42,
+        "covered": 42,
+        "accuracy": 0.8809523809523809,
+        "coverage": 1
+      },
+      "retrospective_selector": {
+        "total": 42,
+        "suggestions": 37,
+        "held_for_human_review": 5,
+        "correct_suggestions": 34,
+        "selective_precision": 0.918918918918919,
+        "all_cases_correct_suggestion_fraction": 0.8095238095238095
+      },
+      "rows": [
+        {
+          "id": "hold-exp-01",
+          "expected": "room_accommodation",
+          "original_rerank_top1": "room_accommodation",
+          "original_correct": true,
+          "selected_category": "room_accommodation",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-02",
+          "expected": "room_accommodation",
+          "original_rerank_top1": "room_accommodation",
+          "original_correct": true,
+          "selected_category": "room_accommodation",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-03",
+          "expected": "icu_charges",
+          "original_rerank_top1": "icu_charges",
+          "original_correct": true,
+          "selected_category": "icu_charges",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-04",
+          "expected": "icu_charges",
+          "original_rerank_top1": "icu_charges",
+          "original_correct": true,
+          "selected_category": "icu_charges",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-05",
+          "expected": "nursing_charges",
+          "original_rerank_top1": "nursing_charges",
+          "original_correct": true,
+          "selected_category": "nursing_charges",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-06",
+          "expected": "nursing_charges",
+          "original_rerank_top1": "nursing_charges",
+          "original_correct": true,
+          "selected_category": "nursing_charges",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-07",
+          "expected": "medical_practitioner_fees",
+          "original_rerank_top1": "medical_practitioner_fees",
+          "original_correct": true,
+          "selected_category": "medical_practitioner_fees",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-08",
+          "expected": "medical_practitioner_fees",
+          "original_rerank_top1": "medical_practitioner_fees",
+          "original_correct": true,
+          "selected_category": null,
+          "source_reason": "dense_reranker_disagree",
+          "status": "NEEDS_HUMAN_TERMINOLOGY_REVIEW",
+          "selection_correct": false
+        },
+        {
+          "id": "hold-exp-09",
+          "expected": "resident_medical_officer_visits",
+          "original_rerank_top1": "resident_medical_officer_visits",
+          "original_correct": true,
+          "selected_category": "resident_medical_officer_visits",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-10",
+          "expected": "resident_medical_officer_visits",
+          "original_rerank_top1": "resident_medical_officer_visits",
+          "original_correct": true,
+          "selected_category": "resident_medical_officer_visits",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-11",
+          "expected": "surgery_charges",
+          "original_rerank_top1": "surgery_charges",
+          "original_correct": true,
+          "selected_category": "surgery_charges",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-12",
+          "expected": "surgery_charges",
+          "original_rerank_top1": "surgery_charges",
+          "original_correct": true,
+          "selected_category": "surgery_charges",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-13",
+          "expected": "operating_theatre_charges",
+          "original_rerank_top1": "operating_theatre_charges",
+          "original_correct": true,
+          "selected_category": "operating_theatre_charges",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-14",
+          "expected": "operating_theatre_charges",
+          "original_rerank_top1": "operating_theatre_charges",
+          "original_correct": true,
+          "selected_category": "operating_theatre_charges",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-15",
+          "expected": "anaesthesia",
+          "original_rerank_top1": "anaesthesia",
+          "original_correct": true,
+          "selected_category": "anaesthesia",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-16",
+          "expected": "anaesthesia",
+          "original_rerank_top1": "anaesthesia",
+          "original_correct": true,
+          "selected_category": "anaesthesia",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-17",
+          "expected": "diagnostics",
+          "original_rerank_top1": "diagnostics",
+          "original_correct": true,
+          "selected_category": "diagnostics",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-18",
+          "expected": "diagnostics",
+          "original_rerank_top1": "diagnostics",
+          "original_correct": true,
+          "selected_category": "diagnostics",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-19",
+          "expected": "medicines",
+          "original_rerank_top1": "medicines",
+          "original_correct": true,
+          "selected_category": "medicines",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-20",
+          "expected": "medicines",
+          "original_rerank_top1": "medicines",
+          "original_correct": true,
+          "selected_category": "medicines",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-21",
+          "expected": "consumables",
+          "original_rerank_top1": "medical_devices",
+          "original_correct": false,
+          "selected_category": null,
+          "source_reason": "dense_reranker_disagree",
+          "status": "NEEDS_HUMAN_TERMINOLOGY_REVIEW",
+          "selection_correct": false
+        },
+        {
+          "id": "hold-exp-22",
+          "expected": "consumables",
+          "original_rerank_top1": "consumables",
+          "original_correct": true,
+          "selected_category": null,
+          "source_reason": "dense_reranker_disagree",
+          "status": "NEEDS_HUMAN_TERMINOLOGY_REVIEW",
+          "selection_correct": false
+        },
+        {
+          "id": "hold-exp-23",
+          "expected": "medical_devices",
+          "original_rerank_top1": "medical_devices",
+          "original_correct": true,
+          "selected_category": "medical_devices",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-24",
+          "expected": "medical_devices",
+          "original_rerank_top1": "oxygen_ventilator",
+          "original_correct": false,
+          "selected_category": "oxygen_ventilator",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": false
+        },
+        {
+          "id": "hold-exp-25",
+          "expected": "implants",
+          "original_rerank_top1": "implants",
+          "original_correct": true,
+          "selected_category": "implants",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-26",
+          "expected": "implants",
+          "original_rerank_top1": "implants",
+          "original_correct": true,
+          "selected_category": "implants",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-27",
+          "expected": "ambulance",
+          "original_rerank_top1": "ambulance",
+          "original_correct": true,
+          "selected_category": "ambulance",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-28",
+          "expected": "ambulance",
+          "original_rerank_top1": "ambulance",
+          "original_correct": true,
+          "selected_category": "ambulance",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-29",
+          "expected": "administrative_charges",
+          "original_rerank_top1": "administrative_charges",
+          "original_correct": true,
+          "selected_category": "administrative_charges",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-30",
+          "expected": "administrative_charges",
+          "original_rerank_top1": "administrative_charges",
+          "original_correct": true,
+          "selected_category": null,
+          "source_reason": "dense_reranker_disagree",
+          "status": "NEEDS_HUMAN_TERMINOLOGY_REVIEW",
+          "selection_correct": false
+        },
+        {
+          "id": "hold-exp-31",
+          "expected": "attendant_expenses",
+          "original_rerank_top1": "attendant_expenses",
+          "original_correct": true,
+          "selected_category": "attendant_expenses",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-32",
+          "expected": "attendant_expenses",
+          "original_rerank_top1": "food_and_accommodation",
+          "original_correct": false,
+          "selected_category": "food_and_accommodation",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": false
+        },
+        {
+          "id": "hold-exp-33",
+          "expected": "food_and_accommodation",
+          "original_rerank_top1": "food_and_accommodation",
+          "original_correct": true,
+          "selected_category": "food_and_accommodation",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-34",
+          "expected": "food_and_accommodation",
+          "original_rerank_top1": "food_and_accommodation",
+          "original_correct": true,
+          "selected_category": "food_and_accommodation",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-35",
+          "expected": "pre_hospitalization",
+          "original_rerank_top1": "pre_hospitalization",
+          "original_correct": true,
+          "selected_category": "pre_hospitalization",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-36",
+          "expected": "pre_hospitalization",
+          "original_rerank_top1": "diagnostics",
+          "original_correct": false,
+          "selected_category": "diagnostics",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": false
+        },
+        {
+          "id": "hold-exp-37",
+          "expected": "post_hospitalization",
+          "original_rerank_top1": "post_hospitalization",
+          "original_correct": true,
+          "selected_category": "post_hospitalization",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-38",
+          "expected": "post_hospitalization",
+          "original_rerank_top1": "medicines",
+          "original_correct": false,
+          "selected_category": null,
+          "source_reason": "dense_reranker_disagree",
+          "status": "NEEDS_HUMAN_TERMINOLOGY_REVIEW",
+          "selection_correct": false
+        },
+        {
+          "id": "hold-exp-39",
+          "expected": "oxygen_ventilator",
+          "original_rerank_top1": "oxygen_ventilator",
+          "original_correct": true,
+          "selected_category": "oxygen_ventilator",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-40",
+          "expected": "oxygen_ventilator",
+          "original_rerank_top1": "oxygen_ventilator",
+          "original_correct": true,
+          "selected_category": "oxygen_ventilator",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-41",
+          "expected": "blood_transfusion",
+          "original_rerank_top1": "blood_transfusion",
+          "original_correct": true,
+          "selected_category": "blood_transfusion",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        },
+        {
+          "id": "hold-exp-42",
+          "expected": "blood_transfusion",
+          "original_rerank_top1": "blood_transfusion",
+          "original_correct": true,
+          "selected_category": "blood_transfusion",
+          "source_reason": "independent_model_rankers_agree_not_probability",
+          "status": "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          "selection_correct": true
+        }
+      ]
+    }
+  }
+}

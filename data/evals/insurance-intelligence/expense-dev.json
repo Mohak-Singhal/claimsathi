@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "split": "development",
+  "synthetic_only": true,
+  "annotation_basis": "Manually labeled terminology candidates; no policy coverage labels.",
+  "cases": [
+    {"id":"dev-exp-01","query":"RMO VIS CHG","expected":"resident_medical_officer_visits"},
+    {"id":"dev-exp-02","query":"OT CHGS","expected":"operating_theatre_charges"},
+    {"id":"dev-exp-03","query":"ICU BED CHG","expected":"icu_charges"},
+    {"id":"dev-exp-04","query":"ATTND FOOD","expected":"attendant_expenses"},
+    {"id":"dev-exp-05","query":"CBC","expected":"diagnostics"},
+    {"id":"dev-exp-06","query":"MEDS","expected":"medicines"},
+    {"id":"dev-exp-07","query":"ROOM CHARGES","expected":"room_accommodation"},
+    {"id":"dev-exp-08","query":"CONS FEE","expected":"medical_practitioner_fees"},
+    {"id":"dev-exp-09","query":"SURGERY CHARGES","expected":"surgery_charges"},
+    {"id":"dev-exp-10","query":"AMBULANCE","expected":"ambulance"}
+  ]
+}
