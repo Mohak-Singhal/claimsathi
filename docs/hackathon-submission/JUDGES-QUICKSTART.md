@@ -74,7 +74,7 @@ npm run hackathon:ablation
 npm run hackathon:package
 ```
 
-The upstream private source tree previously passed **624/624** automated tests and 229 insurance-intelligence assertions, but not all of that private/regulated work is distributed in the submission. The **public release has its own independently runnable test suite and passing GitHub Actions**.
+The upstream private source tree previously passed **643/643** automated tests and 229 insurance-intelligence assertions, but not all of that private/regulated work is distributed in the submission. The **public release has its own independently runnable test suite and passing GitHub Actions**.
 
 ## 8. Existing product and differentiation
 

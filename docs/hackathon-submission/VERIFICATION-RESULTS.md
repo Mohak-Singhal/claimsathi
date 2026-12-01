@@ -19,7 +19,7 @@
 
 | Check | Observed outcome |
 |---|---|
-| Full `npm run verify`, including executable fictional policy | **PASS: 624/624 tests**, deliverables PASS, 229 insurance-intelligence assertions across 38 scenarios |
+| Full `npm run verify`, including executable fictional policy | **PASS: 643/643 tests**, deliverables PASS, 229 insurance-intelligence assertions across 38 scenarios |
 | Final focused outgoing guard + source hash + clean checkout + live negative-route tests | **PASS: 32/32 tests** after the public snapshot modifications |
 | `npm run security:verify` | **PASS: 59/59 tests** on final application source |
 | Actual Chrome `npm run browser:acceptance` | **PASS**: five-case guided demo, Hindi/Hinglish, consent, human approval, four local file downloads, reload/lock and incompleteness checks |
@@ -28,7 +28,7 @@
 | Historical hosted run rerun with paid SIE after latest guard changes | **NOT PERFORMED**; no new budget authorized |
 | WhatsApp Business/PSTN, insurer API, bank transfer and real patient production | **NOT IMPLEMENTED/AUTHORIZED**; not required for mocked/synthetic demo |
 
-The initial 609-test run completed before a final few static-snapshot and capture-script improvements. Those final changes have been covered by focused, mocked HTTP, browser, source-integrity and security checks; **a second 609-test whole-suite run on the absolutely final source was not claimed**.
+The full original source verification completed after the historic SIE OCR-to-fictional-policy bridge tests were added: **643/643 automated tests passed**, including the 19 new bridge and operator-gate tests, followed by 229 insurance-intelligence assertions across 38 registered scenarios. The separate curated public release verifies 132/132 tests, the historical five-case evidence and 12 local scenario/language combinations. None of these constitute a fresh billable hosted-SIE inference or production medical authorization.
 
 ## Generated presentation artifact
 
