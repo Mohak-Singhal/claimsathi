@@ -19,7 +19,7 @@
 
 | Check | Observed outcome |
 |---|---|
-| Full `npm run verify`, before the final public-snapshot and video polish | **PASS: 609/609 tests**, deliverables PASS, 229 insurance-intelligence assertions across 38 scenarios |
+| Full `npm run verify`, including executable fictional policy | **PASS: 624/624 tests**, deliverables PASS, 229 insurance-intelligence assertions across 38 scenarios |
 | Final focused outgoing guard + source hash + clean checkout + live negative-route tests | **PASS: 32/32 tests** after the public snapshot modifications |
 | `npm run security:verify` | **PASS: 59/59 tests** on final application source |
 | Actual Chrome `npm run browser:acceptance` | **PASS**: five-case guided demo, Hindi/Hinglish, consent, human approval, four local file downloads, reload/lock and incompleteness checks |
@@ -32,19 +32,19 @@ The initial 609-test run completed before a final few static-snapshot and captur
 
 ## Generated presentation artifact
 
-- Screenshot-based five-case video with offline macOS narration, **75.668 seconds**, H.264 1280×720 with AAC audio. This is not an uncut live hosted inference recording.
+- Screenshot-based five-case video with offline macOS narration, **104.708 seconds**, H.264 1280×720 with AAC audio. This is not an uncut live hosted inference recording.
 - Video path: `work/hackathon-submission-final-20261201/claimsathi-five-case-synthetic-walkthrough.mp4`
-- Video SHA256: `7d2420cdedf37595390bb73c0e49583e910eadd932446377cc87d725d77af019`
+- Video SHA256: `32db825fd5ec15cf3b26539bfbd5dd45be95116f1b0013ac5e63363d83374c04`
 - Capture script: `scripts/capture-hackathon-video.sh`; repeat with `npm run hackathon:video` on a configured macOS machine (Chrome + local `say` + FFmpeg). The synthetic app process runs without SIE keys and never sends patient data.
 - Submission packet: `work/hackathon-submission-final-20261201/claimsathi-hackathon-application-packet.zip`. Contains project description, companion/competitor comparison, narration outline, submission checklist, verified synthetic JSON and narrated MP4. Validated by ZIP integrity check.
 - Key/secret scan over the relevant published app UI, evidence and submission docs: **no existing SIE API key appears**; the original private `.env.local`, `work/production-sie-secrets`, and private medical-corpus work directories are Git-ignored.
 
 ## Outstanding actions outside engineering
 
-1. **Register** for Infer-a-Thon before the **December 5, 2026** registration close stated by the [organizer](https://www.geekroom.co.in/event/infer-a-thon). Official problem statements go live December 5; check the actual Track 1 brief and whether pre-existing work is eligible.
+1. **Register** for Infer-a-Thon and verify team/reuse eligibility with the organizer. The final Google Doc specifies **December 7, 2026** as the project submission deadline.
 2. Confirm team eligibility, allowed source licenses and required form fields and demo duration.
-3. **Review the public repository** before committing/pushing. Existing working tree contains unrelated changes; do not blindly `git add .` or publish hidden source scans, API secrets, or private hospital bills. Link only the audited public GitHub commit.
-4. Watch the generated 76-second video before submitting; if an uncut live interaction demo is required, record that instead.
-5. Submit the GitHub link, demo video, project description and any required file references through the official submission route. **No registration, Git push, video upload or formal submission has been performed here.**
+3. **Public GitHub published and verified:** https://github.com/Mohak-Singhal/claimsathi. Sanitized snapshot is separate from the private local Git history.
+4. Watch the generated 105-second video before submitting; if an uncut live interaction demo is required, record that instead.
+5. Submit the GitHub link, demo video, project description and any required file references through the official submission route. **Public Git push completed. Organizer registration, video submission and formal event submission are still NOT done.**
 
 **Bottom line:** Hackathon technical package complete for local review and submission preparation; actual event enrollment/public release remains for the accountable team. The previous conditional 1,000-credit real-bill OCR pilot was not used.

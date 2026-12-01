@@ -19,9 +19,9 @@
 | Polished browser walkthrough | **Available on a clean checkout** | `http://localhost:3000/hackathon-demo.html` works with the versioned, fictional public evidence snapshot; individual five-case URL deep-links are supported |
 | Registration and eligibility | **Organizer/user required — NOT done** | Visit official Geek Room/Luma registration page and confirm team/track |
 | Updated final organizer brief | **Not yet published or not independently confirmed** | Organizer indicated December 5, 2026; recheck requirements and final submission link |
-| Narrated synthetic demo preview | **Created, not uploaded** | A 76-second screenshot-based actual-Chrome walkthrough with locally synthesized voice exists in ignored `work/hackathon-submission-final-20261201/claimsathi-five-case-synthetic-walkthrough.mp4`; user should review and upload, or record an uncut screen demo if required |
+| Narrated synthetic demo preview | **Created, not uploaded** | A 105-second screenshot-based actual-Chrome walkthrough with locally synthesized voice exists in ignored `work/hackathon-submission-final-20261201/claimsathi-five-case-synthetic-walkthrough.mp4`; user should review and upload, or record an uncut screen demo if required |
 | Video submitted to organizer | **NOT done** | Check final allowed format/link, review the private video and submit through organizer portal |
-| Public repository URL | **NOT done** | Audit and commit the dirty working tree; ensure .env, work/private bills, keys, patient scans cannot be published |
+| Public repository URL | **DONE — sanitized, separate-history snapshot** | https://github.com/Mohak-Singhal/claimsathi. Public CI passed; local original 279+ dirty changes/history remain private and were not pushed. |
 | Actual submission | **NOT done** | Form/email/event-platform action required after final instructions |
 
 ## Minimal offline reproducibility
@@ -42,7 +42,7 @@ The historical five-case demonstration now loads from the bundled and verified `
 
 - Organizer event: https://www.geekroom.co.in/event/infer-a-thon
 - Luma: https://luma.com/f7ef30j2
-- Source control: local branch `claimsathi/insurance-intelligence` (public repository URL not verified; never invent one)
-- Final organizer deadlines and upload fields: **must be verified on the current event page**. Registration was listed to close December 5, 2026.
+- Public source: https://github.com/Mohak-Singhal/claimsathi (a carefully curated **new-history public synthetic snapshot**, not a push of the private original branch). Original local branch remains `claimsathi/insurance-intelligence`.
+- Final problem statement Google Doc says **December 7, 2026 is the submission deadline**; the shortlist follows, mentoring is December 12 and final judging is December 20. Registration and upload fields must still be checked in the organizer's portal.
 - The application is a **claim-preparation assistant**, not a TPA/insurer and not approved for real patient documents.
 - Historic 1,000 SIE credits apply only to a separate **conditional two-excerpt private OCR pilot**; no hackathon rerun should spend them.
