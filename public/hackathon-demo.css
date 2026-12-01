@@ -74,6 +74,10 @@
     .review-controls input,.review-controls select,.review-controls textarea{min-width:0;border:1px solid #b9cabe;border-radius:8px;padding:10px 12px;background:white;font:inherit}
     #reviewer-workbench{border-color:#b8d3c1}
     #reviewer-workbench pre{max-height:310px}
+    #prospective-evidence-lab{border-color:#bad9cb}
+    #prospective-evidence-lab .prospective-pre{font-size:.73rem;max-height:230px;overflow:auto;background:#f3f7f5;border-radius:9px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+    #prospective-policy-evidence pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:255px}
+    #prospective-evidence-lab select{padding:9px 12px;border:1px solid #b8cbbe;border-radius:8px;min-width:0;background:white}
     @media(max-width:650px){.review-controls{grid-template-columns:1fr}}
     @media(max-width:460px){
       .bridge-stage-grid{grid-template-columns:1fr}

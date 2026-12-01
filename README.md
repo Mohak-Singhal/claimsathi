@@ -9,7 +9,24 @@ Superlinked has permission to republish this project as an example.
 
 A multilingual, multimodal insurance-claim *preparation* assistant. **Not an insurer or TPA. No real policy coverage, claim approval, payment or real-patient processing.**
 
-## New: reviewer corrections, unseen fictional OCR stress and v4 judging walkthrough
+## New v5: measured image OCR and exact-edition policy evidence
+
+The [new prospective evidence lab](docs/hackathon-submission/PROSPECTIVE-OCR-AND-POLICY-EVIDENCE.md) extends ClaimSathi beyond OCR text fixtures. **Actual macOS Apple Vision ran on 16 newly generated fictional PNG invoices**, including 12 held-out images. The fixed parser reconstructed **11/12** held-out invoices exactly (**51/57** source description/amount pairs); the remaining invoice contained the actual OCR error `LAB TESTS 1518 .00`, failed total reconciliation and was **held**, not silently repaired or exported. This is generated-image Apple Vision engineering evidence, **not Superlinked SIE OCR performance** or independent hospital-bill accuracy.
+
+Separately, **20 independently transcribed public English/Hindi IndicDLP text-block images** (onath; CC BY 4.0) were measured with offline Tesseract: **4.83% CER / 14.98% WER**. These are generic text crops, **not hospital bills**, and no source images/transcriptions were republished.
+
+The existing source-quoted retrieval engine was also challenged with **two new, invented policy editions and 15 authored questions**. All **15/15** produced the expected review/gap/conflict classification; exact source citations had **0** invalid offsets and **0** wrong-edition leaks. The intentionally contradictory home-oxygen clauses generate a human-review hold. No real policy was adjudicated.
+
+At `http://localhost:3000/hackathon-demo.html`, the **prospective evidence** panel shows a hashed original failed image beside its real OCR output and a positive synthetic comparison, plus both conflicting fictional policy clauses and the missing-edition hold. The data is recorded and source verified, not inference triggered by opening the page.
+
+```sh
+npm run eval:prospective:verify      # zero network/provider calls, verifies stored source receipts
+npm run hackathon:browser:prospective # Chrome-only acceptance on macOS
+```
+
+[Full first-pass image/policy/public-language results, limits and reproduction](docs/hackathon-submission/PROSPECTIVE-OCR-AND-POLICY-EVIDENCE.md). The earlier [v4 continuous real-browser release](https://github.com/Mohak-Singhal/claimsathi/releases/tag/inferathon-2026-v4) is preserved as the previous development checkpoint. No new paid Superlinked calls, real patients, insurer submissions or transfers were used.
+
+## Previous v4: reviewer corrections, unseen fictional OCR stress and judging walkthrough
 
 The current iteration adds a **source-preserving human review workbench**, newly authored fictional OCR-text challenges and safer policy cap allocation. At `http://localhost:3000/hackathon-demo.html`:
 

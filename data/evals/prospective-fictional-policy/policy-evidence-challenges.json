@@ -1,0 +1,206 @@
+{
+  "schema": "claimsathi-prospective-policy-evidence-v1",
+  "synthetic_only": true,
+  "source_urls_are_placeholder_invalid_domains": true,
+  "authored_before_running_retrieval": true,
+  "label_provenance": "Author-created expected page numbers/status; not independent insurer legal annotation",
+  "no_real_insurer_policy": true,
+  "new_hosted_sie_calls": 0,
+  "policies": [
+    {
+      "insurer": "ClaimSathi Fictional Training Cooperative",
+      "policy_name": "Prospective Synthetic Claim Review Plan",
+      "uin": "FICTIONAL-PROSPECTIVE-2026",
+      "version": "2026-A",
+      "source_url": "https://example.invalid/claimsathi-training/2026-A.txt",
+      "source_rights": "Fictional authored training wording, not issued by a real insurer",
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "1. Hospital room accommodation limit\nUnder fictional edition A, room accommodation charges are eligible only during a documented inpatient stay. The combined accommodation cap is INR 4500 per admission; the actual number of room nights must be independently verified."
+        },
+        {
+          "page_number": 2,
+          "text": "2. Home oxygen equipment exclusion\nEdition A excludes home oxygen concentrator equipment rented for home recovery. The equipment is not payable and no home oxygen reimbursement is available under this invented training edition."
+        },
+        {
+          "page_number": 3,
+          "text": "3. CT scan diagnostics sublimit\nEdition A allows documented inpatient CT scan diagnostic charges up to a fictional INR 3500 per admission. A scanned referral without a date is insufficient evidence to approve a benefit."
+        },
+        {
+          "page_number": 4,
+          "text": "4. Resident medical officer visit fee\nEdition A limits documented resident medical officer visit fees to INR 850 per inpatient stay. A bare RMO abbreviation without authenticated policy terminology requires human clarification."
+        },
+        {
+          "page_number": 5,
+          "text": "5. Preventive checkup exclusion\nEdition A excludes routine annual preventive checkup screening outside inpatient treatment. Such preventive screenings are not eligible for payment under this fictional version."
+        }
+      ]
+    },
+    {
+      "insurer": "ClaimSathi Fictional Training Cooperative",
+      "policy_name": "Prospective Synthetic Claim Review Plan",
+      "uin": "FICTIONAL-PROSPECTIVE-2026",
+      "version": "2026-B",
+      "source_url": "https://example.invalid/claimsathi-training/2026-B.txt",
+      "source_rights": "Fictional authored training wording, not issued by a real insurer",
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "1. Hospital room accommodation limit\nUnder fictional edition B, room accommodation is subject to a maximum combined INR 3000 per admission, only if the actual verified inpatient nights are present. This replaces edition A and does not allow INR 4500."
+        },
+        {
+          "page_number": 2,
+          "text": "2. Home oxygen concentrator equipment inclusion\nEdition B says home oxygen concentrator equipment is eligible for a fictional reimbursement up to INR 1200, if prescribed after inpatient discharge, but only after the exact schedule is independently verified."
+        },
+        {
+          "page_number": 3,
+          "text": "3. Home oxygen concentrator equipment exclusion\nEdition B also says home oxygen concentrator equipment is excluded after discharge and is not reimbursable. This is intentionally contradictory to page two and mandates a human policy-authority clarification."
+        },
+        {
+          "page_number": 4,
+          "text": "4. Emergency ambulance transport\nEdition B allows emergency ambulance transport within the hospital city up to a fictional INR 600 per admission with a source invoice and actual route evidence."
+        },
+        {
+          "page_number": 5,
+          "text": "5. CT scan diagnostic sublimit\nEdition B allows documented inpatient CT scan diagnostic charges up to a fictional INR 1800 per admission, rather than edition A amount."
+        },
+        {
+          "page_number": 6,
+          "text": "6. Orthopedic waiting period\nUnder edition B, non-emergency orthopedic treatment has a fictional nine-month waiting period after initial policy purchase. No admission date can be invented from an OCR source that lacks one."
+        }
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "id": "A1",
+      "version": "2026-A",
+      "query": "hospital accommodation room rent limit per admission",
+      "expected_pages": [
+        1
+      ],
+      "expected_status": "HUMAN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "A2",
+      "version": "2026-A",
+      "query": "home oxygen concentrator equipment exclusion",
+      "expected_pages": [
+        2
+      ],
+      "expected_status": "HUMAN_REVIEW_REQUIRED",
+      "anchor": "home oxygen"
+    },
+    {
+      "id": "A3",
+      "version": "2026-A",
+      "query": "CT scan diagnostic charges inpatient cap",
+      "expected_pages": [
+        3
+      ],
+      "expected_status": "HUMAN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "A4",
+      "version": "2026-A",
+      "query": "resident medical officer visit fees",
+      "expected_pages": [
+        4
+      ],
+      "expected_status": "HUMAN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "A5",
+      "version": "2026-A",
+      "query": "routine annual preventive checkup screening",
+      "expected_pages": [
+        5
+      ],
+      "expected_status": "HUMAN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "A6",
+      "version": "2026-A",
+      "query": "quantum levitation teleportation benefit",
+      "expected_pages": [],
+      "expected_status": "EVIDENCE_GAP"
+    },
+    {
+      "id": "B1",
+      "version": "2026-B",
+      "query": "hospital accommodation room rent limit per admission",
+      "expected_pages": [
+        1
+      ],
+      "expected_status": "HUMAN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "B2",
+      "version": "2026-B",
+      "query": "home oxygen concentrator equipment eligible after discharge",
+      "expected_pages": [
+        2,
+        3
+      ],
+      "expected_status": "CONFLICTING_SOURCE_EVIDENCE_HOLD",
+      "anchor": "home oxygen concentrator"
+    },
+    {
+      "id": "B3",
+      "version": "2026-B",
+      "query": "emergency ambulance transport hospital city",
+      "expected_pages": [
+        4
+      ],
+      "expected_status": "HUMAN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "B4",
+      "version": "2026-B",
+      "query": "CT scan diagnostic inpatient sublimit",
+      "expected_pages": [
+        5
+      ],
+      "expected_status": "HUMAN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "B5",
+      "version": "2026-B",
+      "query": "orthopedic non emergency waiting period months",
+      "expected_pages": [
+        6
+      ],
+      "expected_status": "HUMAN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "B6",
+      "version": "2026-B",
+      "query": "post operative herbal moonlight therapy",
+      "expected_pages": [],
+      "expected_status": "EVIDENCE_GAP"
+    },
+    {
+      "id": "N1",
+      "version": "2027-C-MISSING",
+      "query": "room rent limit",
+      "expected_pages": [],
+      "expected_status": "EVIDENCE_GAP"
+    },
+    {
+      "id": "N2",
+      "version": "2026-B",
+      "query": "room rent limit",
+      "expected_pages": [],
+      "expected_status": "EVIDENCE_GAP",
+      "tamper_identity": true
+    },
+    {
+      "id": "N3",
+      "version": "2026-A",
+      "query": "",
+      "expected_pages": [],
+      "expected_status": "EVIDENCE_GAP"
+    }
+  ]
+}

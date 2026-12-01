@@ -4,7 +4,18 @@
 **Project:** [ClaimSathi](https://github.com/Mohak-Singhal/claimsathi)
 **Problem:** Families preparing Indian health-insurance claims receive bills and policy information as phone audio, photographs, PDF documents and mixed-language text. Re-entering claims into forms is slow; coverage decisions are error-prone and should not be guessed.
 
-## 1. Start with the new v4 continuous reviewer-and-stress walkthrough
+## 1. New v5: measured image OCR and exact-source policy evidence
+
+Open `http://localhost:3000/hackathon-demo.html` and scroll to **Previously unseen fictional bill images and conflicting policy evidence**. This panel compares an actual generated PNG with offline Apple Vision OCR results, including **one real OCR failure that is held** rather than silently corrected, and shows exact source-page citations for deliberately conflicting fictional policy editions.
+
+- **Held-out rendered invoice images:** **11/12** fully exact, **51/57** exact item/amount pairs; **1 detected financial reconciliation hold**. This is local Apple Vision, not new Superlinked SIE performance or real hospital bills.
+- **Independently transcribed public-language OCR baseline:** 20 CC BY 4.0 IndicDLP English/Hindi text crops, **4.83% CER / 14.98% WER**, local Tesseract; **not medical bills**.
+- **Authored fictional policy retrieval:** **15/15** expected evidence-status outcomes, **0** invalid citations, **0** wrong-version passages, and an explicit conflicting home-oxygen wording hold. Not real coverage/legal accuracy.
+- **Paid inference/insurer actions:** **zero**. The original five hosted SIE cases are still historic, separate evidence.
+
+[Full v5 first-pass results and limitations](PROSPECTIVE-OCR-AND-POLICY-EVIDENCE.md) · [12-image held-out report](prospective-local-vision-image-results.json) · [policy evidence results](prospective-fictional-policy-results.json) · [independent public-text baseline](independent-public-indic-ocr-baseline.json).
+
+## Previous v4: continuous reviewer-and-stress walkthrough
 
 **[Watch v4: 26 real Chrome browser scenes](https://github.com/Mohak-Singhal/claimsathi/releases/tag/inferathon-2026-v4).** This adds visible reviewer category corrections, new SHA-256 digests and local corrected JSON export, a held unsupported OCR amount change, new fictional Devanagari OCR-text parsing, hostile HTML rejection, and the five historical hosted-SIE cases. The recording is one programmatically operated browser session with no new paid SIE calls.
 

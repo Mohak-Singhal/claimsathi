@@ -105,6 +105,33 @@
     <p id="stress-status" role="status" class="muted">Loading the independent fictional stress suite…</p>
     <div id="stress-results" class="fictional-result" aria-live="polite"></div>
   </section>
+  <section id="prospective-evidence-lab" class="panel" aria-labelledby="prospective-evidence-heading">
+    <div class="eyebrow">NEW · ACTUAL OFFLINE IMAGE OCR · SOURCE-VERIFIED POLICY CONFLICTS</div>
+    <h2 id="prospective-evidence-heading">Previously unseen fictional bill images and conflicting policy evidence</h2>
+    <p>Unlike the text-only challenge suite above, these are genuine <strong>rendered PNG images</strong> that were
+      freshly recognized with local Apple Vision. The twelve held-out images were measured after
+      development and the one OCR failure was deliberately retained as a hold.
+      No Superlinked credits were spent. These are generated test images, not real patient bills.</p>
+    <p id="prospective-summary" class="muted" role="status">Loading independent-source disclosure and first-pass OCR results…</p>
+    <div class="review-controls">
+      <label for="prospective-image-case">Visual OCR example</label>
+      <select id="prospective-image-case" aria-label="Choose a synthetic PNG with observed OCR"></select>
+      <label for="prospective-policy-case">Invented policy-page evidence</label>
+      <select id="prospective-policy-case" aria-label="Choose a source-cited fictional policy question"></select>
+    </div>
+    <div id="prospective-example" class="bridge-inspect" aria-live="polite">
+      <div class="bridge-source">
+        <h3>Original verified fictional PNG</h3>
+        <img id="prospective-original-image" src="" alt="Locally generated fictional hospital-bill image, not a patient bill">
+        <p id="prospective-image-state" class="muted"></p>
+        <pre id="prospective-vision-ocr" class="prospective-pre"></pre>
+      </div>
+      <div id="prospective-policy-evidence" class="bridge-explanation" aria-live="polite"></div>
+    </div>
+    <p class="muted">The separate CC BY 4.0 IndicDLP public OCR evaluation uses independently transcribed
+      <em>general Indian-language text crops</em>, not hospital bills. It measures local Tesseract,
+      not Superlinked SIE. Policy pages are entirely fictional; no coverage/payable decision is made.</p>
+  </section>
   <h2 class="case-title">Five recorded hosted SIE acceptance cases</h2>
   <p class="muted">These are snapshots of prior SIE processing, not inference triggered by opening this page.
     Their recorded claimant messages carry guard receipts. The historical insurer draft without its own guard remains withheld.</p>
@@ -132,6 +159,7 @@
 <script src="/hackathon-bridge.js" defer></script>
 <script src="/hackathon-review-workbench.js" defer></script>
 <script src="/hackathon-stress-lab.js" defer></script>
+<script src="/hackathon-prospective-evidence.js" defer></script>
 <script src="/fictional-policy-demo.js" defer></script>
 </body>
 </html>

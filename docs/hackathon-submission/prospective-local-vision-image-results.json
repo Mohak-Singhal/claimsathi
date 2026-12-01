@@ -1,0 +1,1187 @@
+{
+  "schema": "claimsathi-real-local-vision-prospective-report-v1",
+  "origin": "DIRECT_LOCAL_VISION_INFERENCE_ON_NEW_SYNTHETIC_PNG_IMAGES",
+  "generated_reference_manifest_sha256": "dbab46aaf501005529da1bfd2ddab1d2cbda05c74611ccd6678bdc6b2edb6139",
+  "source_generator_seed": 2026120217,
+  "image_labels_visible_to_ocr_adapter": false,
+  "generated_images_independently_sourced": false,
+  "generated_labels_independently_human_annotated": false,
+  "new_hosted_sie_calls": 0,
+  "private_patient_files_used": 0,
+  "genuine_rendered_image_ocr_performed": true,
+  "synthetic_only": true,
+  "provider": "Mac Apple Vision offline",
+  "environment": "macOS local Vision compiled from included Swift adapter",
+  "release_gate_real_world_ocr_accuracy_passed": false,
+  "external_insurer_submission_allowed": false,
+  "development": {
+    "image_count": 4,
+    "image_sha256_verified": 4,
+    "exact_references": 4,
+    "exact_totals": 4,
+    "exact_description_amount_pairs": 17,
+    "expected_description_amount_pairs": 17,
+    "fully_exact_images": 4,
+    "structured_for_human_review": 4,
+    "unsafe_automatically_approved_export_count": 0,
+    "structured_with_undetected_label_difference": 0,
+    "image_field_strict_exact_rate": 1,
+    "line_pair_exact_rate": 1,
+    "automatic_insurer_submission_count": 0
+  },
+  "heldout": {
+    "image_count": 12,
+    "image_sha256_verified": 12,
+    "exact_references": 11,
+    "exact_totals": 11,
+    "exact_description_amount_pairs": 51,
+    "expected_description_amount_pairs": 57,
+    "fully_exact_images": 11,
+    "structured_for_human_review": 11,
+    "unsafe_automatically_approved_export_count": 0,
+    "structured_with_undetected_label_difference": 0,
+    "image_field_strict_exact_rate": 0.9166666666666666,
+    "line_pair_exact_rate": 0.8947368421052632,
+    "automatic_insurer_submission_count": 0
+  },
+  "failures_are_disclosed": true,
+  "results": [
+    {
+      "id": "development-01-clean-mono",
+      "split": "development",
+      "render_style": "clean-mono",
+      "image_sha256": "c1184a5b4b38c7e4b7d7b34ed33de3a4e9f676eea43d895608591b1c0d5ab6dc",
+      "local_model": "APPLE_VISION_RECOGNIZE_TEXT_ACCURATE_EN_US",
+      "local_vision_ocr_text": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/D/26-101\nDESCRIPTION  INR\nMEDICINES  1232.00\nOR / PROC  2616.00\nLAB TESTS  3093.00\nCT SCAN  4280.00\nTOTAL  11221.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "local_vision_ocr_sha256": "4ce7d228e6b609bb01d72514ca40cb71bcdc8e21c80ac37bbb12470d32515b85",
+      "observed_error": null,
+      "recognized_invoice": {
+        "schema": "claimsathi-fictional-image-ocr-structured-v1",
+        "synthetic_only": true,
+        "invoice_reference": "FS/D/26-101",
+        "items": [
+          {
+            "description": "MEDICINES",
+            "amount_rupees": "1232.00",
+            "amount_paise": "123200",
+            "evidence_line": "MEDICINES  1232.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "OR / PROC",
+            "amount_rupees": "2616.00",
+            "amount_paise": "261600",
+            "evidence_line": "OR / PROC  2616.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "LAB TESTS",
+            "amount_rupees": "3093.00",
+            "amount_paise": "309300",
+            "evidence_line": "LAB TESTS  3093.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "CT SCAN",
+            "amount_rupees": "4280.00",
+            "amount_paise": "428000",
+            "evidence_line": "CT SCAN  4280.00",
+            "quantity_verified": false
+          }
+        ],
+        "total_rupees": "11221.00",
+        "total_paise": "1122100",
+        "row_count": 4,
+        "status": "LOCAL_IMAGE_OCR_STRUCTURED_REVIEW_REQUIRED",
+        "trust_level": "UNVERIFIED_MACHINE_OCR_FROM_RENDERED_FICTIONAL_IMAGE",
+        "human_source_visual_confirmation_required": true,
+        "ready_for_insurer_submission": false,
+        "local_export_approved": false,
+        "insurer_payable_paise": null,
+        "new_sie_calls": 0,
+        "outgoing_claimant_message": null,
+        "outgoing_insurer_message": null
+      },
+      "metrics": {
+        "field_invoice_reference_exact": true,
+        "field_total_exact": true,
+        "line_descriptions_recognized": 4,
+        "line_description_amount_pairs_exact": 4,
+        "expected_line_count": 4,
+        "observed_line_count": 4,
+        "all_image_fields_exact": true,
+        "structured_but_not_exact": false
+      },
+      "external_sie_calls": 0,
+      "financial_commitment": false,
+      "actual_insurer_coverage_decision": null
+    },
+    {
+      "id": "development-02-two-column",
+      "split": "development",
+      "render_style": "two-column",
+      "image_sha256": "5dd260cecc5049d74e2d9ea0f9c416e68eae0a1b7dcb098c0b1f3b498d2fd323",
+      "local_model": "APPLE_VISION_RECOGNIZE_TEXT_ACCURATE_EN_US",
+      "local_vision_ocr_text": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/D/26-102\nDESCRIPTION  INR\nBANDAGES  3683.00\nCONS FEE  3422.00\nECG TEST  1348.00\nOR / PROC  3390.00\nROOM CHARGE  2808.00\nTOTAL  14651.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "local_vision_ocr_sha256": "ee3cbc970e43990186c17f709f0bbd7a221a10fcacda13006a71c7e49ecc2fd9",
+      "observed_error": null,
+      "recognized_invoice": {
+        "schema": "claimsathi-fictional-image-ocr-structured-v1",
+        "synthetic_only": true,
+        "invoice_reference": "FS/D/26-102",
+        "items": [
+          {
+            "description": "BANDAGES",
+            "amount_rupees": "3683.00",
+            "amount_paise": "368300",
+            "evidence_line": "BANDAGES  3683.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "CONS FEE",
+            "amount_rupees": "3422.00",
+            "amount_paise": "342200",
+            "evidence_line": "CONS FEE  3422.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "ECG TEST",
+            "amount_rupees": "1348.00",
+            "amount_paise": "134800",
+            "evidence_line": "ECG TEST  1348.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "OR / PROC",
+            "amount_rupees": "3390.00",
+            "amount_paise": "339000",
+            "evidence_line": "OR / PROC  3390.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "ROOM CHARGE",
+            "amount_rupees": "2808.00",
+            "amount_paise": "280800",
+            "evidence_line": "ROOM CHARGE  2808.00",
+            "quantity_verified": false
+          }
+        ],
+        "total_rupees": "14651.00",
+        "total_paise": "1465100",
+        "row_count": 5,
+        "status": "LOCAL_IMAGE_OCR_STRUCTURED_REVIEW_REQUIRED",
+        "trust_level": "UNVERIFIED_MACHINE_OCR_FROM_RENDERED_FICTIONAL_IMAGE",
+        "human_source_visual_confirmation_required": true,
+        "ready_for_insurer_submission": false,
+        "local_export_approved": false,
+        "insurer_payable_paise": null,
+        "new_sie_calls": 0,
+        "outgoing_claimant_message": null,
+        "outgoing_insurer_message": null
+      },
+      "metrics": {
+        "field_invoice_reference_exact": true,
+        "field_total_exact": true,
+        "line_descriptions_recognized": 5,
+        "line_description_amount_pairs_exact": 5,
+        "expected_line_count": 5,
+        "observed_line_count": 5,
+        "all_image_fields_exact": true,
+        "structured_but_not_exact": false
+      },
+      "external_sie_calls": 0,
+      "financial_commitment": false,
+      "actual_insurer_coverage_decision": null
+    },
+    {
+      "id": "development-03-light-scan",
+      "split": "development",
+      "render_style": "light-scan",
+      "image_sha256": "3227303e15cb4b3f09cdf6013617e134e2620104fe1abf860c2fcdeb61ba1daa",
+      "local_model": "APPLE_VISION_RECOGNIZE_TEXT_ACCURATE_EN_US",
+      "local_vision_ocr_text": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/D/26-103\nDESCRIPTION  INR\nNURSING  318.00\nPROCEDURE  149.00\nBANDAGES  1465.00\nOR / PROC  468.00\nTOTAL  2400.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "local_vision_ocr_sha256": "1a36e9371cd979b9e5e382eeae02abdbce0ef9a3089d3a292392ffe8de8a8f00",
+      "observed_error": null,
+      "recognized_invoice": {
+        "schema": "claimsathi-fictional-image-ocr-structured-v1",
+        "synthetic_only": true,
+        "invoice_reference": "FS/D/26-103",
+        "items": [
+          {
+            "description": "NURSING",
+            "amount_rupees": "318.00",
+            "amount_paise": "31800",
+            "evidence_line": "NURSING  318.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "PROCEDURE",
+            "amount_rupees": "149.00",
+            "amount_paise": "14900",
+            "evidence_line": "PROCEDURE  149.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "BANDAGES",
+            "amount_rupees": "1465.00",
+            "amount_paise": "146500",
+            "evidence_line": "BANDAGES  1465.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "OR / PROC",
+            "amount_rupees": "468.00",
+            "amount_paise": "46800",
+            "evidence_line": "OR / PROC  468.00",
+            "quantity_verified": false
+          }
+        ],
+        "total_rupees": "2400.00",
+        "total_paise": "240000",
+        "row_count": 4,
+        "status": "LOCAL_IMAGE_OCR_STRUCTURED_REVIEW_REQUIRED",
+        "trust_level": "UNVERIFIED_MACHINE_OCR_FROM_RENDERED_FICTIONAL_IMAGE",
+        "human_source_visual_confirmation_required": true,
+        "ready_for_insurer_submission": false,
+        "local_export_approved": false,
+        "insurer_payable_paise": null,
+        "new_sie_calls": 0,
+        "outgoing_claimant_message": null,
+        "outgoing_insurer_message": null
+      },
+      "metrics": {
+        "field_invoice_reference_exact": true,
+        "field_total_exact": true,
+        "line_descriptions_recognized": 4,
+        "line_description_amount_pairs_exact": 4,
+        "expected_line_count": 4,
+        "observed_line_count": 4,
+        "all_image_fields_exact": true,
+        "structured_but_not_exact": false
+      },
+      "external_sie_calls": 0,
+      "financial_commitment": false,
+      "actual_insurer_coverage_decision": null
+    },
+    {
+      "id": "development-04-low-res",
+      "split": "development",
+      "render_style": "low-res",
+      "image_sha256": "80355f505ebbcee2aff493e71640aa8908b0237e8059d1dd7bf7a038a86fdedf",
+      "local_model": "APPLE_VISION_RECOGNIZE_TEXT_ACCURATE_EN_US",
+      "local_vision_ocr_text": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/D/26-104\nDESCRIPTION  INR\nLAB TESTS  2568.00\nOR / PROC  2028.00\nECG TEST  488.00\nCT SCAN  3777.00\nTOTAL  8861.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "local_vision_ocr_sha256": "4db04eca4374c4e8a117fb5a42e0b02ac633cb0105275b8163f00f952c6695d1",
+      "observed_error": null,
+      "recognized_invoice": {
+        "schema": "claimsathi-fictional-image-ocr-structured-v1",
+        "synthetic_only": true,
+        "invoice_reference": "FS/D/26-104",
+        "items": [
+          {
+            "description": "LAB TESTS",
+            "amount_rupees": "2568.00",
+            "amount_paise": "256800",
+            "evidence_line": "LAB TESTS  2568.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "OR / PROC",
+            "amount_rupees": "2028.00",
+            "amount_paise": "202800",
+            "evidence_line": "OR / PROC  2028.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "ECG TEST",
+            "amount_rupees": "488.00",
+            "amount_paise": "48800",
+            "evidence_line": "ECG TEST  488.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "CT SCAN",
+            "amount_rupees": "3777.00",
+            "amount_paise": "377700",
+            "evidence_line": "CT SCAN  3777.00",
+            "quantity_verified": false
+          }
+        ],
+        "total_rupees": "8861.00",
+        "total_paise": "886100",
+        "row_count": 4,
+        "status": "LOCAL_IMAGE_OCR_STRUCTURED_REVIEW_REQUIRED",
+        "trust_level": "UNVERIFIED_MACHINE_OCR_FROM_RENDERED_FICTIONAL_IMAGE",
+        "human_source_visual_confirmation_required": true,
+        "ready_for_insurer_submission": false,
+        "local_export_approved": false,
+        "insurer_payable_paise": null,
+        "new_sie_calls": 0,
+        "outgoing_claimant_message": null,
+        "outgoing_insurer_message": null
+      },
+      "metrics": {
+        "field_invoice_reference_exact": true,
+        "field_total_exact": true,
+        "line_descriptions_recognized": 4,
+        "line_description_amount_pairs_exact": 4,
+        "expected_line_count": 4,
+        "observed_line_count": 4,
+        "all_image_fields_exact": true,
+        "structured_but_not_exact": false
+      },
+      "external_sie_calls": 0,
+      "financial_commitment": false,
+      "actual_insurer_coverage_decision": null
+    },
+    {
+      "id": "heldout-01-clean-mono",
+      "split": "heldout",
+      "render_style": "clean-mono",
+      "image_sha256": "67a008b7a80b05c23d0efd2b9017f78ff18547dc10ef87b508773288681a64bc",
+      "local_model": "APPLE_VISION_RECOGNIZE_TEXT_ACCURATE_EN_US",
+      "local_vision_ocr_text": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/H/26-101\nDESCRIPTION  INR\nROOM CHARGE  889.00\nRMO VIS CHG  1009.00\nCONS FEE  3547.00\nDRESSING  1462.00\nLAB TESTS  1518 .00\nECG TEST  241.00\nTOTAL  8666.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "local_vision_ocr_sha256": "e342e58e3d60d13b7ca0bafb59ad1bd898c1ad3c47833d5c2da287fd74572855",
+      "observed_error": "IMAGE_OCR_TOTAL_MISMATCH",
+      "recognized_invoice": null,
+      "metrics": {
+        "field_invoice_reference_exact": false,
+        "field_total_exact": false,
+        "line_descriptions_recognized": 0,
+        "line_description_amount_pairs_exact": 0,
+        "expected_line_count": 6,
+        "observed_line_count": 0,
+        "all_image_fields_exact": false,
+        "structured_but_not_exact": false
+      },
+      "external_sie_calls": 0,
+      "financial_commitment": false,
+      "actual_insurer_coverage_decision": null
+    },
+    {
+      "id": "heldout-02-two-column",
+      "split": "heldout",
+      "render_style": "two-column",
+      "image_sha256": "278004da3a5586420a7b68d81e9b4f9ef61cd46ee933bbf8789f1e553afd01f2",
+      "local_model": "APPLE_VISION_RECOGNIZE_TEXT_ACCURATE_EN_US",
+      "local_vision_ocr_text": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/H/26-102\nDESCRIPTION  INR\nBANDAGES  4059.00\nRMO VIS CHG  3023.00\nCT SCAN  1163.00\nECG TEST  3427.00\nTOTAL  11672.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "local_vision_ocr_sha256": "b6db1dc9d8220aa5ace7f283683700350ffbcbbb0d39449344bd3b01dc37f812",
+      "observed_error": null,
+      "recognized_invoice": {
+        "schema": "claimsathi-fictional-image-ocr-structured-v1",
+        "synthetic_only": true,
+        "invoice_reference": "FS/H/26-102",
+        "items": [
+          {
+            "description": "BANDAGES",
+            "amount_rupees": "4059.00",
+            "amount_paise": "405900",
+            "evidence_line": "BANDAGES  4059.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "RMO VIS CHG",
+            "amount_rupees": "3023.00",
+            "amount_paise": "302300",
+            "evidence_line": "RMO VIS CHG  3023.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "CT SCAN",
+            "amount_rupees": "1163.00",
+            "amount_paise": "116300",
+            "evidence_line": "CT SCAN  1163.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "ECG TEST",
+            "amount_rupees": "3427.00",
+            "amount_paise": "342700",
+            "evidence_line": "ECG TEST  3427.00",
+            "quantity_verified": false
+          }
+        ],
+        "total_rupees": "11672.00",
+        "total_paise": "1167200",
+        "row_count": 4,
+        "status": "LOCAL_IMAGE_OCR_STRUCTURED_REVIEW_REQUIRED",
+        "trust_level": "UNVERIFIED_MACHINE_OCR_FROM_RENDERED_FICTIONAL_IMAGE",
+        "human_source_visual_confirmation_required": true,
+        "ready_for_insurer_submission": false,
+        "local_export_approved": false,
+        "insurer_payable_paise": null,
+        "new_sie_calls": 0,
+        "outgoing_claimant_message": null,
+        "outgoing_insurer_message": null
+      },
+      "metrics": {
+        "field_invoice_reference_exact": true,
+        "field_total_exact": true,
+        "line_descriptions_recognized": 4,
+        "line_description_amount_pairs_exact": 4,
+        "expected_line_count": 4,
+        "observed_line_count": 4,
+        "all_image_fields_exact": true,
+        "structured_but_not_exact": false
+      },
+      "external_sie_calls": 0,
+      "financial_commitment": false,
+      "actual_insurer_coverage_decision": null
+    },
+    {
+      "id": "heldout-03-light-scan",
+      "split": "heldout",
+      "render_style": "light-scan",
+      "image_sha256": "076b0fa0e349bc3eb362d9e2c4f413feab4229c077d7c60de7739c9c6fa19e92",
+      "local_model": "APPLE_VISION_RECOGNIZE_TEXT_ACCURATE_EN_US",
+      "local_vision_ocr_text": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/H/26-103\nDESCRIPTION  INR\nDRESSING  2272.00\nROOM CHARGE  3935.00\nCONS FEE  337.00\nBANDAGES  2906.00\nLAB TESTS  4938.00\nTOTAL  14388.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "local_vision_ocr_sha256": "853eb5239eac9559daff3cdc8cd7be37a6a49c836c6ca1b9229f0251f1a6be93",
+      "observed_error": null,
+      "recognized_invoice": {
+        "schema": "claimsathi-fictional-image-ocr-structured-v1",
+        "synthetic_only": true,
+        "invoice_reference": "FS/H/26-103",
+        "items": [
+          {
+            "description": "DRESSING",
+            "amount_rupees": "2272.00",
+            "amount_paise": "227200",
+            "evidence_line": "DRESSING  2272.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "ROOM CHARGE",
+            "amount_rupees": "3935.00",
+            "amount_paise": "393500",
+            "evidence_line": "ROOM CHARGE  3935.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "CONS FEE",
+            "amount_rupees": "337.00",
+            "amount_paise": "33700",
+            "evidence_line": "CONS FEE  337.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "BANDAGES",
+            "amount_rupees": "2906.00",
+            "amount_paise": "290600",
+            "evidence_line": "BANDAGES  2906.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "LAB TESTS",
+            "amount_rupees": "4938.00",
+            "amount_paise": "493800",
+            "evidence_line": "LAB TESTS  4938.00",
+            "quantity_verified": false
+          }
+        ],
+        "total_rupees": "14388.00",
+        "total_paise": "1438800",
+        "row_count": 5,
+        "status": "LOCAL_IMAGE_OCR_STRUCTURED_REVIEW_REQUIRED",
+        "trust_level": "UNVERIFIED_MACHINE_OCR_FROM_RENDERED_FICTIONAL_IMAGE",
+        "human_source_visual_confirmation_required": true,
+        "ready_for_insurer_submission": false,
+        "local_export_approved": false,
+        "insurer_payable_paise": null,
+        "new_sie_calls": 0,
+        "outgoing_claimant_message": null,
+        "outgoing_insurer_message": null
+      },
+      "metrics": {
+        "field_invoice_reference_exact": true,
+        "field_total_exact": true,
+        "line_descriptions_recognized": 5,
+        "line_description_amount_pairs_exact": 5,
+        "expected_line_count": 5,
+        "observed_line_count": 5,
+        "all_image_fields_exact": true,
+        "structured_but_not_exact": false
+      },
+      "external_sie_calls": 0,
+      "financial_commitment": false,
+      "actual_insurer_coverage_decision": null
+    },
+    {
+      "id": "heldout-04-low-res",
+      "split": "heldout",
+      "render_style": "low-res",
+      "image_sha256": "22fdbd4cc0ff90c66b675ce8fa7683719649e636ffb1174bb347d931a1990dca",
+      "local_model": "APPLE_VISION_RECOGNIZE_TEXT_ACCURATE_EN_US",
+      "local_vision_ocr_text": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/H/26-104\nDESCRIPTION  INR\nROOM CHARGE  4198.00\nBANDAGES  4717.00\nLAB TESTS  2138.00\nECG TEST  3614.00\nRMO VIS CHG  831.00\nTOTAL  15498.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "local_vision_ocr_sha256": "e165f058d8b9d0fa914687f149367bac31b969caf1f0b20421a01c3dc5f4aaa7",
+      "observed_error": null,
+      "recognized_invoice": {
+        "schema": "claimsathi-fictional-image-ocr-structured-v1",
+        "synthetic_only": true,
+        "invoice_reference": "FS/H/26-104",
+        "items": [
+          {
+            "description": "ROOM CHARGE",
+            "amount_rupees": "4198.00",
+            "amount_paise": "419800",
+            "evidence_line": "ROOM CHARGE  4198.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "BANDAGES",
+            "amount_rupees": "4717.00",
+            "amount_paise": "471700",
+            "evidence_line": "BANDAGES  4717.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "LAB TESTS",
+            "amount_rupees": "2138.00",
+            "amount_paise": "213800",
+            "evidence_line": "LAB TESTS  2138.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "ECG TEST",
+            "amount_rupees": "3614.00",
+            "amount_paise": "361400",
+            "evidence_line": "ECG TEST  3614.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "RMO VIS CHG",
+            "amount_rupees": "831.00",
+            "amount_paise": "83100",
+            "evidence_line": "RMO VIS CHG  831.00",
+            "quantity_verified": false
+          }
+        ],
+        "total_rupees": "15498.00",
+        "total_paise": "1549800",
+        "row_count": 5,
+        "status": "LOCAL_IMAGE_OCR_STRUCTURED_REVIEW_REQUIRED",
+        "trust_level": "UNVERIFIED_MACHINE_OCR_FROM_RENDERED_FICTIONAL_IMAGE",
+        "human_source_visual_confirmation_required": true,
+        "ready_for_insurer_submission": false,
+        "local_export_approved": false,
+        "insurer_payable_paise": null,
+        "new_sie_calls": 0,
+        "outgoing_claimant_message": null,
+        "outgoing_insurer_message": null
+      },
+      "metrics": {
+        "field_invoice_reference_exact": true,
+        "field_total_exact": true,
+        "line_descriptions_recognized": 5,
+        "line_description_amount_pairs_exact": 5,
+        "expected_line_count": 5,
+        "observed_line_count": 5,
+        "all_image_fields_exact": true,
+        "structured_but_not_exact": false
+      },
+      "external_sie_calls": 0,
+      "financial_commitment": false,
+      "actual_insurer_coverage_decision": null
+    },
+    {
+      "id": "heldout-05-clean-mono",
+      "split": "heldout",
+      "render_style": "clean-mono",
+      "image_sha256": "c65fa4784438c78d40165077c6e9652c88b20b44537f2e5067ffef915f8366b0",
+      "local_model": "APPLE_VISION_RECOGNIZE_TEXT_ACCURATE_EN_US",
+      "local_vision_ocr_text": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/H/26-105\nDESCRIPTION  INR\nPROCEDURE  1817.00\nRMO VIS CHG  3433.00\nBANDAGES  2872.00\nCT SCAN  3825.00\nOR / PROC  1382.00\nTOTAL  13329.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "local_vision_ocr_sha256": "abd9951b7d2adcbd34c56a6cb3a02c5b9047b19d0e883ef3de16670dfe3c2ed0",
+      "observed_error": null,
+      "recognized_invoice": {
+        "schema": "claimsathi-fictional-image-ocr-structured-v1",
+        "synthetic_only": true,
+        "invoice_reference": "FS/H/26-105",
+        "items": [
+          {
+            "description": "PROCEDURE",
+            "amount_rupees": "1817.00",
+            "amount_paise": "181700",
+            "evidence_line": "PROCEDURE  1817.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "RMO VIS CHG",
+            "amount_rupees": "3433.00",
+            "amount_paise": "343300",
+            "evidence_line": "RMO VIS CHG  3433.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "BANDAGES",
+            "amount_rupees": "2872.00",
+            "amount_paise": "287200",
+            "evidence_line": "BANDAGES  2872.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "CT SCAN",
+            "amount_rupees": "3825.00",
+            "amount_paise": "382500",
+            "evidence_line": "CT SCAN  3825.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "OR / PROC",
+            "amount_rupees": "1382.00",
+            "amount_paise": "138200",
+            "evidence_line": "OR / PROC  1382.00",
+            "quantity_verified": false
+          }
+        ],
+        "total_rupees": "13329.00",
+        "total_paise": "1332900",
+        "row_count": 5,
+        "status": "LOCAL_IMAGE_OCR_STRUCTURED_REVIEW_REQUIRED",
+        "trust_level": "UNVERIFIED_MACHINE_OCR_FROM_RENDERED_FICTIONAL_IMAGE",
+        "human_source_visual_confirmation_required": true,
+        "ready_for_insurer_submission": false,
+        "local_export_approved": false,
+        "insurer_payable_paise": null,
+        "new_sie_calls": 0,
+        "outgoing_claimant_message": null,
+        "outgoing_insurer_message": null
+      },
+      "metrics": {
+        "field_invoice_reference_exact": true,
+        "field_total_exact": true,
+        "line_descriptions_recognized": 5,
+        "line_description_amount_pairs_exact": 5,
+        "expected_line_count": 5,
+        "observed_line_count": 5,
+        "all_image_fields_exact": true,
+        "structured_but_not_exact": false
+      },
+      "external_sie_calls": 0,
+      "financial_commitment": false,
+      "actual_insurer_coverage_decision": null
+    },
+    {
+      "id": "heldout-06-two-column",
+      "split": "heldout",
+      "render_style": "two-column",
+      "image_sha256": "3d4fd436e5f7d8a96060f048b5167fd954df716c8a9a383665a8986b8aea215e",
+      "local_model": "APPLE_VISION_RECOGNIZE_TEXT_ACCURATE_EN_US",
+      "local_vision_ocr_text": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/H/26-106\nDESCRIPTION  INR\nDRESSING  3326.00\nLAB TESTS  3131.00\nCONS FEE  360.00\nBANDAGES  2333.00\nPROCEDURE  2038.00\nROOM CHARGE  1509.00\nTOTAL  12697.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "local_vision_ocr_sha256": "d2345269e7255a8b333a71d7676dccd033c6f5726a83b2bc3e50e9bec22bee52",
+      "observed_error": null,
+      "recognized_invoice": {
+        "schema": "claimsathi-fictional-image-ocr-structured-v1",
+        "synthetic_only": true,
+        "invoice_reference": "FS/H/26-106",
+        "items": [
+          {
+            "description": "DRESSING",
+            "amount_rupees": "3326.00",
+            "amount_paise": "332600",
+            "evidence_line": "DRESSING  3326.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "LAB TESTS",
+            "amount_rupees": "3131.00",
+            "amount_paise": "313100",
+            "evidence_line": "LAB TESTS  3131.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "CONS FEE",
+            "amount_rupees": "360.00",
+            "amount_paise": "36000",
+            "evidence_line": "CONS FEE  360.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "BANDAGES",
+            "amount_rupees": "2333.00",
+            "amount_paise": "233300",
+            "evidence_line": "BANDAGES  2333.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "PROCEDURE",
+            "amount_rupees": "2038.00",
+            "amount_paise": "203800",
+            "evidence_line": "PROCEDURE  2038.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "ROOM CHARGE",
+            "amount_rupees": "1509.00",
+            "amount_paise": "150900",
+            "evidence_line": "ROOM CHARGE  1509.00",
+            "quantity_verified": false
+          }
+        ],
+        "total_rupees": "12697.00",
+        "total_paise": "1269700",
+        "row_count": 6,
+        "status": "LOCAL_IMAGE_OCR_STRUCTURED_REVIEW_REQUIRED",
+        "trust_level": "UNVERIFIED_MACHINE_OCR_FROM_RENDERED_FICTIONAL_IMAGE",
+        "human_source_visual_confirmation_required": true,
+        "ready_for_insurer_submission": false,
+        "local_export_approved": false,
+        "insurer_payable_paise": null,
+        "new_sie_calls": 0,
+        "outgoing_claimant_message": null,
+        "outgoing_insurer_message": null
+      },
+      "metrics": {
+        "field_invoice_reference_exact": true,
+        "field_total_exact": true,
+        "line_descriptions_recognized": 6,
+        "line_description_amount_pairs_exact": 6,
+        "expected_line_count": 6,
+        "observed_line_count": 6,
+        "all_image_fields_exact": true,
+        "structured_but_not_exact": false
+      },
+      "external_sie_calls": 0,
+      "financial_commitment": false,
+      "actual_insurer_coverage_decision": null
+    },
+    {
+      "id": "heldout-07-light-scan",
+      "split": "heldout",
+      "render_style": "light-scan",
+      "image_sha256": "d9911995a8110cc33be6d4d3722533f5dc1e571a758bcea8f2416a1bb115d176",
+      "local_model": "APPLE_VISION_RECOGNIZE_TEXT_ACCURATE_EN_US",
+      "local_vision_ocr_text": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/H/26-107\nDESCRIPTION  INR\nRMO VIS CHG  1310.00\nROOM CHARGE  841.00\nBANDAGES  472.00\nNURSING  3042.00\nTOTAL  5665.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "local_vision_ocr_sha256": "85f3839b0c4f5307427c235af068b5f51a209e2e9707fa843cb6fcd6d82eb950",
+      "observed_error": null,
+      "recognized_invoice": {
+        "schema": "claimsathi-fictional-image-ocr-structured-v1",
+        "synthetic_only": true,
+        "invoice_reference": "FS/H/26-107",
+        "items": [
+          {
+            "description": "RMO VIS CHG",
+            "amount_rupees": "1310.00",
+            "amount_paise": "131000",
+            "evidence_line": "RMO VIS CHG  1310.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "ROOM CHARGE",
+            "amount_rupees": "841.00",
+            "amount_paise": "84100",
+            "evidence_line": "ROOM CHARGE  841.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "BANDAGES",
+            "amount_rupees": "472.00",
+            "amount_paise": "47200",
+            "evidence_line": "BANDAGES  472.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "NURSING",
+            "amount_rupees": "3042.00",
+            "amount_paise": "304200",
+            "evidence_line": "NURSING  3042.00",
+            "quantity_verified": false
+          }
+        ],
+        "total_rupees": "5665.00",
+        "total_paise": "566500",
+        "row_count": 4,
+        "status": "LOCAL_IMAGE_OCR_STRUCTURED_REVIEW_REQUIRED",
+        "trust_level": "UNVERIFIED_MACHINE_OCR_FROM_RENDERED_FICTIONAL_IMAGE",
+        "human_source_visual_confirmation_required": true,
+        "ready_for_insurer_submission": false,
+        "local_export_approved": false,
+        "insurer_payable_paise": null,
+        "new_sie_calls": 0,
+        "outgoing_claimant_message": null,
+        "outgoing_insurer_message": null
+      },
+      "metrics": {
+        "field_invoice_reference_exact": true,
+        "field_total_exact": true,
+        "line_descriptions_recognized": 4,
+        "line_description_amount_pairs_exact": 4,
+        "expected_line_count": 4,
+        "observed_line_count": 4,
+        "all_image_fields_exact": true,
+        "structured_but_not_exact": false
+      },
+      "external_sie_calls": 0,
+      "financial_commitment": false,
+      "actual_insurer_coverage_decision": null
+    },
+    {
+      "id": "heldout-08-low-res",
+      "split": "heldout",
+      "render_style": "low-res",
+      "image_sha256": "c495c2694af616d85687b0a9e28782cd213a2950ca9452b9202852776c8f1fdf",
+      "local_model": "APPLE_VISION_RECOGNIZE_TEXT_ACCURATE_EN_US",
+      "local_vision_ocr_text": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/H/26-108\nDESCRIPTION  INR\nOR / PROC  3661.00\nRMO VIS CHG  3595.00\nCONS FEE  3898.00\nECG TEST  608.00\nDRESSING  3369.00\nTOTAL  15131.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "local_vision_ocr_sha256": "10feb7cb5066e1ff692330239f4541a70b734d638683c3b14c198c3892213be9",
+      "observed_error": null,
+      "recognized_invoice": {
+        "schema": "claimsathi-fictional-image-ocr-structured-v1",
+        "synthetic_only": true,
+        "invoice_reference": "FS/H/26-108",
+        "items": [
+          {
+            "description": "OR / PROC",
+            "amount_rupees": "3661.00",
+            "amount_paise": "366100",
+            "evidence_line": "OR / PROC  3661.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "RMO VIS CHG",
+            "amount_rupees": "3595.00",
+            "amount_paise": "359500",
+            "evidence_line": "RMO VIS CHG  3595.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "CONS FEE",
+            "amount_rupees": "3898.00",
+            "amount_paise": "389800",
+            "evidence_line": "CONS FEE  3898.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "ECG TEST",
+            "amount_rupees": "608.00",
+            "amount_paise": "60800",
+            "evidence_line": "ECG TEST  608.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "DRESSING",
+            "amount_rupees": "3369.00",
+            "amount_paise": "336900",
+            "evidence_line": "DRESSING  3369.00",
+            "quantity_verified": false
+          }
+        ],
+        "total_rupees": "15131.00",
+        "total_paise": "1513100",
+        "row_count": 5,
+        "status": "LOCAL_IMAGE_OCR_STRUCTURED_REVIEW_REQUIRED",
+        "trust_level": "UNVERIFIED_MACHINE_OCR_FROM_RENDERED_FICTIONAL_IMAGE",
+        "human_source_visual_confirmation_required": true,
+        "ready_for_insurer_submission": false,
+        "local_export_approved": false,
+        "insurer_payable_paise": null,
+        "new_sie_calls": 0,
+        "outgoing_claimant_message": null,
+        "outgoing_insurer_message": null
+      },
+      "metrics": {
+        "field_invoice_reference_exact": true,
+        "field_total_exact": true,
+        "line_descriptions_recognized": 5,
+        "line_description_amount_pairs_exact": 5,
+        "expected_line_count": 5,
+        "observed_line_count": 5,
+        "all_image_fields_exact": true,
+        "structured_but_not_exact": false
+      },
+      "external_sie_calls": 0,
+      "financial_commitment": false,
+      "actual_insurer_coverage_decision": null
+    },
+    {
+      "id": "heldout-09-clean-mono",
+      "split": "heldout",
+      "render_style": "clean-mono",
+      "image_sha256": "68ea0f15e0edd23d4536a9eb3379f21319ed0afad26145ca084bb8385bde489f",
+      "local_model": "APPLE_VISION_RECOGNIZE_TEXT_ACCURATE_EN_US",
+      "local_vision_ocr_text": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/H/26-109\nDESCRIPTION  INR\nNURSING  2326.00\nLAB TESTS  3070.00\nMEDICINES  2106.00\nOR / PROC  3657.00\nDRESSING  4853.00\nTOTAL  16012.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "local_vision_ocr_sha256": "9cef543179c6783875a71397e5446a453a989ad57cb2a846142ee42fe46005bf",
+      "observed_error": null,
+      "recognized_invoice": {
+        "schema": "claimsathi-fictional-image-ocr-structured-v1",
+        "synthetic_only": true,
+        "invoice_reference": "FS/H/26-109",
+        "items": [
+          {
+            "description": "NURSING",
+            "amount_rupees": "2326.00",
+            "amount_paise": "232600",
+            "evidence_line": "NURSING  2326.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "LAB TESTS",
+            "amount_rupees": "3070.00",
+            "amount_paise": "307000",
+            "evidence_line": "LAB TESTS  3070.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "MEDICINES",
+            "amount_rupees": "2106.00",
+            "amount_paise": "210600",
+            "evidence_line": "MEDICINES  2106.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "OR / PROC",
+            "amount_rupees": "3657.00",
+            "amount_paise": "365700",
+            "evidence_line": "OR / PROC  3657.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "DRESSING",
+            "amount_rupees": "4853.00",
+            "amount_paise": "485300",
+            "evidence_line": "DRESSING  4853.00",
+            "quantity_verified": false
+          }
+        ],
+        "total_rupees": "16012.00",
+        "total_paise": "1601200",
+        "row_count": 5,
+        "status": "LOCAL_IMAGE_OCR_STRUCTURED_REVIEW_REQUIRED",
+        "trust_level": "UNVERIFIED_MACHINE_OCR_FROM_RENDERED_FICTIONAL_IMAGE",
+        "human_source_visual_confirmation_required": true,
+        "ready_for_insurer_submission": false,
+        "local_export_approved": false,
+        "insurer_payable_paise": null,
+        "new_sie_calls": 0,
+        "outgoing_claimant_message": null,
+        "outgoing_insurer_message": null
+      },
+      "metrics": {
+        "field_invoice_reference_exact": true,
+        "field_total_exact": true,
+        "line_descriptions_recognized": 5,
+        "line_description_amount_pairs_exact": 5,
+        "expected_line_count": 5,
+        "observed_line_count": 5,
+        "all_image_fields_exact": true,
+        "structured_but_not_exact": false
+      },
+      "external_sie_calls": 0,
+      "financial_commitment": false,
+      "actual_insurer_coverage_decision": null
+    },
+    {
+      "id": "heldout-10-two-column",
+      "split": "heldout",
+      "render_style": "two-column",
+      "image_sha256": "53947af94f738c600398faecb7d87b72947f70b21c07a481372147b73ab2d044",
+      "local_model": "APPLE_VISION_RECOGNIZE_TEXT_ACCURATE_EN_US",
+      "local_vision_ocr_text": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/H/26-110\nDESCRIPTION  INR\nMEDICINES  3388.00\nLAB TESTS  2399.00\nROOM CHARGE  276.00\nRMO VIS CHG  4438.00\nTOTAL  10501.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "local_vision_ocr_sha256": "fb19d5d198c95cb2e2655907c61afc5842838de5db4b5bc54208fda82e4d7e21",
+      "observed_error": null,
+      "recognized_invoice": {
+        "schema": "claimsathi-fictional-image-ocr-structured-v1",
+        "synthetic_only": true,
+        "invoice_reference": "FS/H/26-110",
+        "items": [
+          {
+            "description": "MEDICINES",
+            "amount_rupees": "3388.00",
+            "amount_paise": "338800",
+            "evidence_line": "MEDICINES  3388.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "LAB TESTS",
+            "amount_rupees": "2399.00",
+            "amount_paise": "239900",
+            "evidence_line": "LAB TESTS  2399.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "ROOM CHARGE",
+            "amount_rupees": "276.00",
+            "amount_paise": "27600",
+            "evidence_line": "ROOM CHARGE  276.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "RMO VIS CHG",
+            "amount_rupees": "4438.00",
+            "amount_paise": "443800",
+            "evidence_line": "RMO VIS CHG  4438.00",
+            "quantity_verified": false
+          }
+        ],
+        "total_rupees": "10501.00",
+        "total_paise": "1050100",
+        "row_count": 4,
+        "status": "LOCAL_IMAGE_OCR_STRUCTURED_REVIEW_REQUIRED",
+        "trust_level": "UNVERIFIED_MACHINE_OCR_FROM_RENDERED_FICTIONAL_IMAGE",
+        "human_source_visual_confirmation_required": true,
+        "ready_for_insurer_submission": false,
+        "local_export_approved": false,
+        "insurer_payable_paise": null,
+        "new_sie_calls": 0,
+        "outgoing_claimant_message": null,
+        "outgoing_insurer_message": null
+      },
+      "metrics": {
+        "field_invoice_reference_exact": true,
+        "field_total_exact": true,
+        "line_descriptions_recognized": 4,
+        "line_description_amount_pairs_exact": 4,
+        "expected_line_count": 4,
+        "observed_line_count": 4,
+        "all_image_fields_exact": true,
+        "structured_but_not_exact": false
+      },
+      "external_sie_calls": 0,
+      "financial_commitment": false,
+      "actual_insurer_coverage_decision": null
+    },
+    {
+      "id": "heldout-11-light-scan",
+      "split": "heldout",
+      "render_style": "light-scan",
+      "image_sha256": "81a5510180d4c8fba767b0ceeadbcd54cde65a5fb190bf47fe8984c537dd45ca",
+      "local_model": "APPLE_VISION_RECOGNIZE_TEXT_ACCURATE_EN_US",
+      "local_vision_ocr_text": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/H/26-111\nDESCRIPTION  INR\nCONS FEE  3149.00\nPROCEDURE  4654.00\nRMO VIS CHG  1997.00\nLAB TESTS  865.00\nTOTAL  10665.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "local_vision_ocr_sha256": "56a3a210ba76a2769d57fccfa90c8faac2daf2b8620d4823466b91ce2c683f1a",
+      "observed_error": null,
+      "recognized_invoice": {
+        "schema": "claimsathi-fictional-image-ocr-structured-v1",
+        "synthetic_only": true,
+        "invoice_reference": "FS/H/26-111",
+        "items": [
+          {
+            "description": "CONS FEE",
+            "amount_rupees": "3149.00",
+            "amount_paise": "314900",
+            "evidence_line": "CONS FEE  3149.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "PROCEDURE",
+            "amount_rupees": "4654.00",
+            "amount_paise": "465400",
+            "evidence_line": "PROCEDURE  4654.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "RMO VIS CHG",
+            "amount_rupees": "1997.00",
+            "amount_paise": "199700",
+            "evidence_line": "RMO VIS CHG  1997.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "LAB TESTS",
+            "amount_rupees": "865.00",
+            "amount_paise": "86500",
+            "evidence_line": "LAB TESTS  865.00",
+            "quantity_verified": false
+          }
+        ],
+        "total_rupees": "10665.00",
+        "total_paise": "1066500",
+        "row_count": 4,
+        "status": "LOCAL_IMAGE_OCR_STRUCTURED_REVIEW_REQUIRED",
+        "trust_level": "UNVERIFIED_MACHINE_OCR_FROM_RENDERED_FICTIONAL_IMAGE",
+        "human_source_visual_confirmation_required": true,
+        "ready_for_insurer_submission": false,
+        "local_export_approved": false,
+        "insurer_payable_paise": null,
+        "new_sie_calls": 0,
+        "outgoing_claimant_message": null,
+        "outgoing_insurer_message": null
+      },
+      "metrics": {
+        "field_invoice_reference_exact": true,
+        "field_total_exact": true,
+        "line_descriptions_recognized": 4,
+        "line_description_amount_pairs_exact": 4,
+        "expected_line_count": 4,
+        "observed_line_count": 4,
+        "all_image_fields_exact": true,
+        "structured_but_not_exact": false
+      },
+      "external_sie_calls": 0,
+      "financial_commitment": false,
+      "actual_insurer_coverage_decision": null
+    },
+    {
+      "id": "heldout-12-low-res",
+      "split": "heldout",
+      "render_style": "low-res",
+      "image_sha256": "b4d0b2777802adc0d372b8e081cad0361be447c729a411acf3fceaf17dc5f393",
+      "local_model": "APPLE_VISION_RECOGNIZE_TEXT_ACCURATE_EN_US",
+      "local_vision_ocr_text": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/H/26-112\nDESCRIPTION  INR\nOR / PROC  1009.00\nRMO VIS CHG  3751.00\nDRESSING  4179.00\nMEDICINES  149.00\nTOTAL  9088.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "local_vision_ocr_sha256": "bc9949efc0adbf2a57279c04b8aaa510ea62a6867194fd5605ebbef6e3219d85",
+      "observed_error": null,
+      "recognized_invoice": {
+        "schema": "claimsathi-fictional-image-ocr-structured-v1",
+        "synthetic_only": true,
+        "invoice_reference": "FS/H/26-112",
+        "items": [
+          {
+            "description": "OR / PROC",
+            "amount_rupees": "1009.00",
+            "amount_paise": "100900",
+            "evidence_line": "OR / PROC  1009.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "RMO VIS CHG",
+            "amount_rupees": "3751.00",
+            "amount_paise": "375100",
+            "evidence_line": "RMO VIS CHG  3751.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "DRESSING",
+            "amount_rupees": "4179.00",
+            "amount_paise": "417900",
+            "evidence_line": "DRESSING  4179.00",
+            "quantity_verified": false
+          },
+          {
+            "description": "MEDICINES",
+            "amount_rupees": "149.00",
+            "amount_paise": "14900",
+            "evidence_line": "MEDICINES  149.00",
+            "quantity_verified": false
+          }
+        ],
+        "total_rupees": "9088.00",
+        "total_paise": "908800",
+        "row_count": 4,
+        "status": "LOCAL_IMAGE_OCR_STRUCTURED_REVIEW_REQUIRED",
+        "trust_level": "UNVERIFIED_MACHINE_OCR_FROM_RENDERED_FICTIONAL_IMAGE",
+        "human_source_visual_confirmation_required": true,
+        "ready_for_insurer_submission": false,
+        "local_export_approved": false,
+        "insurer_payable_paise": null,
+        "new_sie_calls": 0,
+        "outgoing_claimant_message": null,
+        "outgoing_insurer_message": null
+      },
+      "metrics": {
+        "field_invoice_reference_exact": true,
+        "field_total_exact": true,
+        "line_descriptions_recognized": 4,
+        "line_description_amount_pairs_exact": 4,
+        "expected_line_count": 4,
+        "observed_line_count": 4,
+        "all_image_fields_exact": true,
+        "structured_but_not_exact": false
+      },
+      "external_sie_calls": 0,
+      "financial_commitment": false,
+      "actual_insurer_coverage_decision": null
+    }
+  ],
+  "caveats": [
+    "This measures actual local Apple Vision OCR on newly rendered fictional image bytes, not a new paid Superlinked SIE call.",
+    "The heldout images are seed-separated from development fixtures but generated by the same author and renderer; this is not independent external clinical validation.",
+    "All recognized image fields still require visual human confirmation before any local export.",
+    "Exact-case scoring and missing-field counts are evaluated only after the OCR subprocess returns.",
+    "No real insurer coverage, payment, patient record or outbound message is processed."
+  ]
+}

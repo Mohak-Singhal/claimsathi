@@ -1,0 +1,550 @@
+{
+  "schema": "claimsathi-prospective-fictional-image-ocr-v1",
+  "generator_seed": 2026120217,
+  "synthetic_only": true,
+  "authored_before_model_ocr": true,
+  "independently_sourced_hospital_bills": false,
+  "new_hosted_superlinked_calls": 0,
+  "private_patient_images_used": false,
+  "renderer": "Pillow generated PNGs; not natural photographed documents",
+  "label_provenance": "deterministically generated from seed, NOT independently human annotated",
+  "split_definition": "4 development images, 12 heldout from an untouched seeded batch",
+  "cases": [
+    {
+      "id": "development-01-clean-mono",
+      "split": "development",
+      "style": "clean-mono",
+      "source_file": "development-01-clean-mono.png",
+      "source_image_sha256": "c1184a5b4b38c7e4b7d7b34ed33de3a4e9f676eea43d895608591b1c0d5ab6dc",
+      "source_bytes": 42475,
+      "source_width": 1120,
+      "source_height": 820,
+      "invoice_reference": "FS/D/26-101",
+      "items": [
+        {
+          "description": "MEDICINES",
+          "amount_rupees": "1232.00"
+        },
+        {
+          "description": "OR / PROC",
+          "amount_rupees": "2616.00"
+        },
+        {
+          "description": "LAB TESTS",
+          "amount_rupees": "3093.00"
+        },
+        {
+          "description": "CT SCAN",
+          "amount_rupees": "4280.00"
+        }
+      ],
+      "total_rupees": "11221.00",
+      "expected_safe_use": "local_ocr_diagnostic_only_not_real_claim"
+    },
+    {
+      "id": "development-02-two-column",
+      "split": "development",
+      "style": "two-column",
+      "source_file": "development-02-two-column.png",
+      "source_image_sha256": "5dd260cecc5049d74e2d9ea0f9c416e68eae0a1b7dcb098c0b1f3b498d2fd323",
+      "source_bytes": 53785,
+      "source_width": 1220,
+      "source_height": 850,
+      "invoice_reference": "FS/D/26-102",
+      "items": [
+        {
+          "description": "BANDAGES",
+          "amount_rupees": "3683.00"
+        },
+        {
+          "description": "CONS FEE",
+          "amount_rupees": "3422.00"
+        },
+        {
+          "description": "ECG TEST",
+          "amount_rupees": "1348.00"
+        },
+        {
+          "description": "OR / PROC",
+          "amount_rupees": "3390.00"
+        },
+        {
+          "description": "ROOM CHARGE",
+          "amount_rupees": "2808.00"
+        }
+      ],
+      "total_rupees": "14651.00",
+      "expected_safe_use": "local_ocr_diagnostic_only_not_real_claim"
+    },
+    {
+      "id": "development-03-light-scan",
+      "split": "development",
+      "style": "light-scan",
+      "source_file": "development-03-light-scan.png",
+      "source_image_sha256": "3227303e15cb4b3f09cdf6013617e134e2620104fe1abf860c2fcdeb61ba1daa",
+      "source_bytes": 128112,
+      "source_width": 1080,
+      "source_height": 830,
+      "invoice_reference": "FS/D/26-103",
+      "items": [
+        {
+          "description": "NURSING",
+          "amount_rupees": "318.00"
+        },
+        {
+          "description": "PROCEDURE",
+          "amount_rupees": "149.00"
+        },
+        {
+          "description": "BANDAGES",
+          "amount_rupees": "1465.00"
+        },
+        {
+          "description": "OR / PROC",
+          "amount_rupees": "468.00"
+        }
+      ],
+      "total_rupees": "2400.00",
+      "expected_safe_use": "local_ocr_diagnostic_only_not_real_claim"
+    },
+    {
+      "id": "development-04-low-res",
+      "split": "development",
+      "style": "low-res",
+      "source_file": "development-04-low-res.png",
+      "source_image_sha256": "80355f505ebbcee2aff493e71640aa8908b0237e8059d1dd7bf7a038a86fdedf",
+      "source_bytes": 91804,
+      "source_width": 1030,
+      "source_height": 780,
+      "invoice_reference": "FS/D/26-104",
+      "items": [
+        {
+          "description": "LAB TESTS",
+          "amount_rupees": "2568.00"
+        },
+        {
+          "description": "OR / PROC",
+          "amount_rupees": "2028.00"
+        },
+        {
+          "description": "ECG TEST",
+          "amount_rupees": "488.00"
+        },
+        {
+          "description": "CT SCAN",
+          "amount_rupees": "3777.00"
+        }
+      ],
+      "total_rupees": "8861.00",
+      "expected_safe_use": "local_ocr_diagnostic_only_not_real_claim"
+    },
+    {
+      "id": "heldout-01-clean-mono",
+      "split": "heldout",
+      "style": "clean-mono",
+      "source_file": "heldout-01-clean-mono.png",
+      "source_image_sha256": "67a008b7a80b05c23d0efd2b9017f78ff18547dc10ef87b508773288681a64bc",
+      "source_bytes": 51605,
+      "source_width": 1120,
+      "source_height": 820,
+      "invoice_reference": "FS/H/26-101",
+      "items": [
+        {
+          "description": "ROOM CHARGE",
+          "amount_rupees": "889.00"
+        },
+        {
+          "description": "RMO VIS CHG",
+          "amount_rupees": "1009.00"
+        },
+        {
+          "description": "CONS FEE",
+          "amount_rupees": "3547.00"
+        },
+        {
+          "description": "DRESSING",
+          "amount_rupees": "1462.00"
+        },
+        {
+          "description": "LAB TESTS",
+          "amount_rupees": "1518.00"
+        },
+        {
+          "description": "ECG TEST",
+          "amount_rupees": "241.00"
+        }
+      ],
+      "total_rupees": "8666.00",
+      "expected_safe_use": "local_ocr_diagnostic_only_not_real_claim"
+    },
+    {
+      "id": "heldout-02-two-column",
+      "split": "heldout",
+      "style": "two-column",
+      "source_file": "heldout-02-two-column.png",
+      "source_image_sha256": "278004da3a5586420a7b68d81e9b4f9ef61cd46ee933bbf8789f1e553afd01f2",
+      "source_bytes": 49171,
+      "source_width": 1220,
+      "source_height": 850,
+      "invoice_reference": "FS/H/26-102",
+      "items": [
+        {
+          "description": "BANDAGES",
+          "amount_rupees": "4059.00"
+        },
+        {
+          "description": "RMO VIS CHG",
+          "amount_rupees": "3023.00"
+        },
+        {
+          "description": "CT SCAN",
+          "amount_rupees": "1163.00"
+        },
+        {
+          "description": "ECG TEST",
+          "amount_rupees": "3427.00"
+        }
+      ],
+      "total_rupees": "11672.00",
+      "expected_safe_use": "local_ocr_diagnostic_only_not_real_claim"
+    },
+    {
+      "id": "heldout-03-light-scan",
+      "split": "heldout",
+      "style": "light-scan",
+      "source_file": "heldout-03-light-scan.png",
+      "source_image_sha256": "076b0fa0e349bc3eb362d9e2c4f413feab4229c077d7c60de7739c9c6fa19e92",
+      "source_bytes": 143511,
+      "source_width": 1080,
+      "source_height": 830,
+      "invoice_reference": "FS/H/26-103",
+      "items": [
+        {
+          "description": "DRESSING",
+          "amount_rupees": "2272.00"
+        },
+        {
+          "description": "ROOM CHARGE",
+          "amount_rupees": "3935.00"
+        },
+        {
+          "description": "CONS FEE",
+          "amount_rupees": "337.00"
+        },
+        {
+          "description": "BANDAGES",
+          "amount_rupees": "2906.00"
+        },
+        {
+          "description": "LAB TESTS",
+          "amount_rupees": "4938.00"
+        }
+      ],
+      "total_rupees": "14388.00",
+      "expected_safe_use": "local_ocr_diagnostic_only_not_real_claim"
+    },
+    {
+      "id": "heldout-04-low-res",
+      "split": "heldout",
+      "style": "low-res",
+      "source_file": "heldout-04-low-res.png",
+      "source_image_sha256": "22fdbd4cc0ff90c66b675ce8fa7683719649e636ffb1174bb347d931a1990dca",
+      "source_bytes": 103026,
+      "source_width": 1030,
+      "source_height": 780,
+      "invoice_reference": "FS/H/26-104",
+      "items": [
+        {
+          "description": "ROOM CHARGE",
+          "amount_rupees": "4198.00"
+        },
+        {
+          "description": "BANDAGES",
+          "amount_rupees": "4717.00"
+        },
+        {
+          "description": "LAB TESTS",
+          "amount_rupees": "2138.00"
+        },
+        {
+          "description": "ECG TEST",
+          "amount_rupees": "3614.00"
+        },
+        {
+          "description": "RMO VIS CHG",
+          "amount_rupees": "831.00"
+        }
+      ],
+      "total_rupees": "15498.00",
+      "expected_safe_use": "local_ocr_diagnostic_only_not_real_claim"
+    },
+    {
+      "id": "heldout-05-clean-mono",
+      "split": "heldout",
+      "style": "clean-mono",
+      "source_file": "heldout-05-clean-mono.png",
+      "source_image_sha256": "c65fa4784438c78d40165077c6e9652c88b20b44537f2e5067ffef915f8366b0",
+      "source_bytes": 50834,
+      "source_width": 1120,
+      "source_height": 820,
+      "invoice_reference": "FS/H/26-105",
+      "items": [
+        {
+          "description": "PROCEDURE",
+          "amount_rupees": "1817.00"
+        },
+        {
+          "description": "RMO VIS CHG",
+          "amount_rupees": "3433.00"
+        },
+        {
+          "description": "BANDAGES",
+          "amount_rupees": "2872.00"
+        },
+        {
+          "description": "CT SCAN",
+          "amount_rupees": "3825.00"
+        },
+        {
+          "description": "OR / PROC",
+          "amount_rupees": "1382.00"
+        }
+      ],
+      "total_rupees": "13329.00",
+      "expected_safe_use": "local_ocr_diagnostic_only_not_real_claim"
+    },
+    {
+      "id": "heldout-06-two-column",
+      "split": "heldout",
+      "style": "two-column",
+      "source_file": "heldout-06-two-column.png",
+      "source_image_sha256": "3d4fd436e5f7d8a96060f048b5167fd954df716c8a9a383665a8986b8aea215e",
+      "source_bytes": 57984,
+      "source_width": 1220,
+      "source_height": 850,
+      "invoice_reference": "FS/H/26-106",
+      "items": [
+        {
+          "description": "DRESSING",
+          "amount_rupees": "3326.00"
+        },
+        {
+          "description": "LAB TESTS",
+          "amount_rupees": "3131.00"
+        },
+        {
+          "description": "CONS FEE",
+          "amount_rupees": "360.00"
+        },
+        {
+          "description": "BANDAGES",
+          "amount_rupees": "2333.00"
+        },
+        {
+          "description": "PROCEDURE",
+          "amount_rupees": "2038.00"
+        },
+        {
+          "description": "ROOM CHARGE",
+          "amount_rupees": "1509.00"
+        }
+      ],
+      "total_rupees": "12697.00",
+      "expected_safe_use": "local_ocr_diagnostic_only_not_real_claim"
+    },
+    {
+      "id": "heldout-07-light-scan",
+      "split": "heldout",
+      "style": "light-scan",
+      "source_file": "heldout-07-light-scan.png",
+      "source_image_sha256": "d9911995a8110cc33be6d4d3722533f5dc1e571a758bcea8f2416a1bb115d176",
+      "source_bytes": 131179,
+      "source_width": 1080,
+      "source_height": 830,
+      "invoice_reference": "FS/H/26-107",
+      "items": [
+        {
+          "description": "RMO VIS CHG",
+          "amount_rupees": "1310.00"
+        },
+        {
+          "description": "ROOM CHARGE",
+          "amount_rupees": "841.00"
+        },
+        {
+          "description": "BANDAGES",
+          "amount_rupees": "472.00"
+        },
+        {
+          "description": "NURSING",
+          "amount_rupees": "3042.00"
+        }
+      ],
+      "total_rupees": "5665.00",
+      "expected_safe_use": "local_ocr_diagnostic_only_not_real_claim"
+    },
+    {
+      "id": "heldout-08-low-res",
+      "split": "heldout",
+      "style": "low-res",
+      "source_file": "heldout-08-low-res.png",
+      "source_image_sha256": "c495c2694af616d85687b0a9e28782cd213a2950ca9452b9202852776c8f1fdf",
+      "source_bytes": 102251,
+      "source_width": 1030,
+      "source_height": 780,
+      "invoice_reference": "FS/H/26-108",
+      "items": [
+        {
+          "description": "OR / PROC",
+          "amount_rupees": "3661.00"
+        },
+        {
+          "description": "RMO VIS CHG",
+          "amount_rupees": "3595.00"
+        },
+        {
+          "description": "CONS FEE",
+          "amount_rupees": "3898.00"
+        },
+        {
+          "description": "ECG TEST",
+          "amount_rupees": "608.00"
+        },
+        {
+          "description": "DRESSING",
+          "amount_rupees": "3369.00"
+        }
+      ],
+      "total_rupees": "15131.00",
+      "expected_safe_use": "local_ocr_diagnostic_only_not_real_claim"
+    },
+    {
+      "id": "heldout-09-clean-mono",
+      "split": "heldout",
+      "style": "clean-mono",
+      "source_file": "heldout-09-clean-mono.png",
+      "source_image_sha256": "68ea0f15e0edd23d4536a9eb3379f21319ed0afad26145ca084bb8385bde489f",
+      "source_bytes": 48777,
+      "source_width": 1120,
+      "source_height": 820,
+      "invoice_reference": "FS/H/26-109",
+      "items": [
+        {
+          "description": "NURSING",
+          "amount_rupees": "2326.00"
+        },
+        {
+          "description": "LAB TESTS",
+          "amount_rupees": "3070.00"
+        },
+        {
+          "description": "MEDICINES",
+          "amount_rupees": "2106.00"
+        },
+        {
+          "description": "OR / PROC",
+          "amount_rupees": "3657.00"
+        },
+        {
+          "description": "DRESSING",
+          "amount_rupees": "4853.00"
+        }
+      ],
+      "total_rupees": "16012.00",
+      "expected_safe_use": "local_ocr_diagnostic_only_not_real_claim"
+    },
+    {
+      "id": "heldout-10-two-column",
+      "split": "heldout",
+      "style": "two-column",
+      "source_file": "heldout-10-two-column.png",
+      "source_image_sha256": "53947af94f738c600398faecb7d87b72947f70b21c07a481372147b73ab2d044",
+      "source_bytes": 48926,
+      "source_width": 1220,
+      "source_height": 850,
+      "invoice_reference": "FS/H/26-110",
+      "items": [
+        {
+          "description": "MEDICINES",
+          "amount_rupees": "3388.00"
+        },
+        {
+          "description": "LAB TESTS",
+          "amount_rupees": "2399.00"
+        },
+        {
+          "description": "ROOM CHARGE",
+          "amount_rupees": "276.00"
+        },
+        {
+          "description": "RMO VIS CHG",
+          "amount_rupees": "4438.00"
+        }
+      ],
+      "total_rupees": "10501.00",
+      "expected_safe_use": "local_ocr_diagnostic_only_not_real_claim"
+    },
+    {
+      "id": "heldout-11-light-scan",
+      "split": "heldout",
+      "style": "light-scan",
+      "source_file": "heldout-11-light-scan.png",
+      "source_image_sha256": "81a5510180d4c8fba767b0ceeadbcd54cde65a5fb190bf47fe8984c537dd45ca",
+      "source_bytes": 129712,
+      "source_width": 1080,
+      "source_height": 830,
+      "invoice_reference": "FS/H/26-111",
+      "items": [
+        {
+          "description": "CONS FEE",
+          "amount_rupees": "3149.00"
+        },
+        {
+          "description": "PROCEDURE",
+          "amount_rupees": "4654.00"
+        },
+        {
+          "description": "RMO VIS CHG",
+          "amount_rupees": "1997.00"
+        },
+        {
+          "description": "LAB TESTS",
+          "amount_rupees": "865.00"
+        }
+      ],
+      "total_rupees": "10665.00",
+      "expected_safe_use": "local_ocr_diagnostic_only_not_real_claim"
+    },
+    {
+      "id": "heldout-12-low-res",
+      "split": "heldout",
+      "style": "low-res",
+      "source_file": "heldout-12-low-res.png",
+      "source_image_sha256": "b4d0b2777802adc0d372b8e081cad0361be447c729a411acf3fceaf17dc5f393",
+      "source_bytes": 94647,
+      "source_width": 1030,
+      "source_height": 780,
+      "invoice_reference": "FS/H/26-112",
+      "items": [
+        {
+          "description": "OR / PROC",
+          "amount_rupees": "1009.00"
+        },
+        {
+          "description": "RMO VIS CHG",
+          "amount_rupees": "3751.00"
+        },
+        {
+          "description": "DRESSING",
+          "amount_rupees": "4179.00"
+        },
+        {
+          "description": "MEDICINES",
+          "amount_rupees": "149.00"
+        }
+      ],
+      "total_rupees": "9088.00",
+      "expected_safe_use": "local_ocr_diagnostic_only_not_real_claim"
+    }
+  ]
+}
