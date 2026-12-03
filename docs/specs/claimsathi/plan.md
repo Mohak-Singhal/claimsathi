@@ -81,7 +81,7 @@ claimsathi/
   test-e2e.js        Node API integration tests
   scripts/            deliverable validation scripts
   data/demo/         synthetic fixture description only
-  .relay/specs/       product specification and contracts
+  docs/specs/       product specification and contracts
   docker-compose.yml
   .env.example
 ```

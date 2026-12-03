@@ -15,7 +15,7 @@ data/demo
 data/.DS_Store
 assets
 outputs
-.relay
+docs/specs/
 GATES.md
 README.md
 .unlazy

@@ -38,6 +38,12 @@ Certain historical evidence tests in `npm test` need a separately controlled
 private archive and must never be treated as independent real-bill production
 validation.
 
+## Product specifications
+
+Versioned product specifications, task ledgers, API descriptions, and JSON Schema
+contracts now live in `docs/specs/claimsathi/`. The former tool-specific
+hidden directory has been removed.
+
 ## Private local evidence
 
 The following remain outside the public Git history: `work/`, `data/cases/`, `data/files/`, private root-level images in `data/`, `.env.local`, provider responses and development caches.

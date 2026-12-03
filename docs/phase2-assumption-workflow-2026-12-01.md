@@ -30,7 +30,7 @@ The existing Phase 2 tests additionally cover **15 independently authored synthe
 
 ## References and next limits
 
-- Existing Phase 2 contract: `.relay/specs/2026-11-30-claimsathi/insurance-intelligence/phase2-arithmetic-verification.md`.
+- Existing Phase 2 contract: `docs/specs/claimsathi/insurance-intelligence/phase2-arithmetic-verification.md`.
 - Code: `public/app.js`, existing `financial-scenario.js`, existing API in `server.js`.
 - New UI test: `test-phase2-scenario-ui.js`; registered in `package.json` check and full/portable test scripts.
 - Existing Phase 1 formal release gate: `work/ocr-upgrade/phase1-production-gate-v8.json` (**not approved**), plus independent source rights/accuracy and commercial/medical sign-off blockers.

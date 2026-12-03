@@ -63,7 +63,7 @@ node scripts/reviewer-assignments.js assign \
   work/prospective-expense/new-assignment-private
 
 # Collect and adjudicate real reviews with scripts/reviewer-assignments.js
-# (see .relay/specs/.../phase4d-reviewer-workflow.md for all modes)
+# (see docs/specs/.../phase4d-reviewer-workflow.md for all modes)
 
 # Freeze only after valid reviewer annotations exist:
 node scripts/prospective-expense-eval.js freeze \

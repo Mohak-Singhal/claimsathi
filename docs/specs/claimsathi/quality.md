@@ -4,7 +4,7 @@
 One-line pitch; workflow/input/action/proof disclosure; Docker quickstart; local/fixture/live mode distinction; architecture; configuration table; tests; synthetic-data warning; export/demo guide; limitations; license. Current README includes these sections.
 
 ## Docs set
-`.relay/specs/2026-11-30-claimsathi/` is the spec; `docs/adr/` and a production `docs/runbook.md` are deferred because this local demo has no hosted service or migration system. Before production, add runbook, backup/restore, incident response and deletion procedures.
+`docs/specs/claimsathi/` is the spec; `docs/adr/` and a production `docs/runbook.md` are deferred because this local demo has no hosted service or migration system. Before production, add runbook, backup/restore, incident response and deletion procedures.
 
 ## Code quality gates
 `node --check` validates JavaScript syntax; Node built-in `node:test` validates API and policy-rule behavior. `npm run verify` runs code checks, API tests and spec/PDF/secret-pattern deliverable checks. GitHub Actions runs install, syntax tests and `docker compose config`. No static type checker or coverage floor is configured because M1 uses plain JavaScript and has a small API surface; add typed contracts and coverage instrumentation before production use.

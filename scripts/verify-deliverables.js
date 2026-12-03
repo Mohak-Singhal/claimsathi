@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const root = path.resolve(__dirname, "..");
-const specDir = path.join(root, ".relay/specs/2026-11-30-claimsathi");
+const specDir = path.join(root, "docs/specs/claimsathi");
 const required = [
   "intent.md",
   "recon.md",

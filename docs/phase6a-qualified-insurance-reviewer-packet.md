@@ -215,4 +215,4 @@ Until the qualification, source verification, review rows, and signature fields 
 - `policy-rules.js:106-172`, `waiting-period.js:13-65` — policy identity selection, two narrow comparisons and initial waiting screen.
 - `financial-rule-definitions.js:9-115`, `source-evidence.js:30-145` — readiness and source-evidence/crosscheck boundaries.
 - `financial-ledger.js:21-109`, `financial-scenario.js:38-122`, `policy-clause-retrieval.js:14-56` — arithmetic-only ledger, explicit-assumption scenario and candidate retrieval.
-- `.relay/specs/2026-11-30-claimsathi/insurance-intelligence/phase1-rule-audit.md` — prior engineering/source audit and clause-to-contract rationale.
+- `docs/specs/claimsathi/insurance-intelligence/phase1-rule-audit.md` — prior engineering/source audit and clause-to-contract rationale.
