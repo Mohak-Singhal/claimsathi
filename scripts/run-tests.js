@@ -11,7 +11,7 @@ function testArgs() {
   if (!Array.isArray(files) || files.length < 50 ||
       new Set(files).size !== files.length ||
       files.some(file => typeof file !== "string" ||
-        !/^test-[a-z0-9-]+\.js$/.test(file) ||
+        !/^tests\/test-[a-z0-9-]+\.js$/.test(file) ||
         !fs.existsSync(path.join(root, file)))) {
     throw new Error("TEST_MANIFEST_INVALID");
   }

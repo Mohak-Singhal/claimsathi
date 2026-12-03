@@ -10,11 +10,11 @@ const {testArgs}=require("./run-tests");
 // These suites require separately controlled evidence under ignored work/.
  // They remain in npm test, but never run in a public, clean-checkout CI.
 const EXCLUDED=Object.freeze([
- "test-ocr-phase1-discovery.js",
- "test-ocr-phase1-hosted.js",
- "test-ocr-phase1-production-gate.js",
- "test-p0-evidence-audit.js",
- "test-p0-external-readiness.js"
+ "tests/test-ocr-phase1-discovery.js",
+ "tests/test-ocr-phase1-hosted.js",
+ "tests/test-ocr-phase1-production-gate.js",
+ "tests/test-p0-evidence-audit.js",
+ "tests/test-p0-external-readiness.js"
 ]);
 function portableCommand(scripts){
  if(scripts?.test!=="node scripts/run-tests.js")
@@ -25,10 +25,10 @@ function portableCommand(scripts){
   if(EXCLUDED.includes(arg)){removed.push(arg);return false;}
   return true;
  });
- if(removed.length!==EXCLUDED.length||kept.filter(x=>/^test-.*\.js$/.test(x)).length<50)
+ if(removed.length!==EXCLUDED.length||kept.filter(x=>/^tests\/test-.*\.js$/.test(x)).length<50)
   throw Error("PORTABLE_EVIDENCE_TEST_SELECTION_INVALID");
  return {args:kept,excluded:removed,
-  test_count:kept.filter(x=>/^test-.*\.js$/.test(x)).length};
+  test_count:kept.filter(x=>/^tests\/test-.*\.js$/.test(x)).length};
 }
 function main(){
  const selected=portableCommand(require("../package.json").scripts);
