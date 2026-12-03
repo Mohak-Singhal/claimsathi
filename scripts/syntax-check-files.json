@@ -278,5 +278,6 @@
   "tests/test-hackathon-sie-ocr-benchmark.js",
   "scripts/check-syntax.js",
   "scripts/run-security-tests.js",
-  "scripts/run-tests.js"
+  "scripts/run-tests.js",
+  "scripts/verify-typescript-migration.js"
 ]

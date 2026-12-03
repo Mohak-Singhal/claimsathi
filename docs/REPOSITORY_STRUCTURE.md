@@ -6,7 +6,7 @@ ClaimSathi uses one primary Git branch, `main`, and one normal working tree. Loc
 
 | Path | Purpose |
 | --- | --- |
-| `server.js` | HTTP server entry point |
+| `server.ts` | TypeScript HTTP server source (build emits ignored `server.js`) |
 | `src/` | Claim workflows, OCR/document extraction, review, policy references, security and provider interfaces |
 | `public/` | Browser application and synthetic demo |
 | `tests/` | Portable tests, browser-backed synthetic tests, and restricted-evidence tests |
@@ -16,6 +16,27 @@ ClaimSathi uses one primary Git branch, `main`, and one normal working tree. Loc
 | `.github/` | CI, dependency updates and collaboration templates |
 
 Do not copy private user files or secrets into the source directories. The Dockerfile copies only explicit runtime locations, not the whole development checkout.
+
+## TypeScript build and type safety
+
+Backend application modules (`src/`), CLI tools (`scripts/`), tests (`tests/`),
+and evaluation utilities (`external-eval/`) use TypeScript source. Run
+`npm run build` after `npm ci`; it compiles to ignored, colocated CommonJS
+`.js` files to preserve the existing Node module resolution and test fixtures.
+`npm run typecheck` enforces the strict TypeScript configuration and `npm run
+check` performs the build and checks the emitted JavaScript syntax.
+
+**Transitional type-safety limitation:** This first conversion preserved the
+existing JavaScript behavior rather than rewriting hundreds of inference
+boundaries. Files annotated `@ts-nocheck` are *not* statically type-checked,
+even though the compiler project is configured in strict mode. Their implicit
+types require subsequent incremental remediation. A green CI result does not
+mean every converted file is statically type-safe. Browser sources in
+`public/` remain JavaScript because browsers load the emitted script files
+directly.
+
+The Docker image has a compiler-enabled builder stage and a separate runtime
+stage containing only generated JavaScript and production dependencies.
 
 ## Recommended checks
 

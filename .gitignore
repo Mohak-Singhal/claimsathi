@@ -36,3 +36,12 @@ coverage/
 # locally generated OCR replay results are not source artifacts.
 /data/evals/hackathon-ocr-v1/sie-runs/
 /data/evals/hackathon-ocr-v1/local-tesseract-results.json
+
+# TypeScript emits runtime JavaScript alongside typed sources, preserving
+# historical CommonJS resolution and test fixture paths without checking in build output.
+/server.js
+/src/**/*.js
+/scripts/**/*.js
+/tests/**/*.js
+/external-eval/**/*.js
+/*.tsbuildinfo

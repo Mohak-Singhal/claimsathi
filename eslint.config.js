@@ -25,10 +25,10 @@ const browserGlobals = {
 
 module.exports = [
   {
-    ignores: ["node_modules/**", "work/**", "data/**", "coverage/**"],
+    ignores: ["node_modules/**", "work/**", "data/**", "coverage/**", "server.js", "src/**/*.js", "scripts/**/*.js", "tests/**/*.js", "external-eval/**/*.js"],
   },
   {
-    files: ["**/*.js"],
+    files: ["**/*.{js,ts}"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "commonjs",
@@ -46,6 +46,13 @@ module.exports = [
       "no-unused-vars": ["warn", { args: "none", caughtErrors: "none" }],
       "no-empty": ["warn", { allowEmptyCatch: true }],
     },
+  },
+  {
+    files: ["**/*.ts"],
+    languageOptions: { parser: require("@typescript-eslint/parser") },
+    // The TS parser exposes the Node crypto global in scopes differently from
+    // Espree; TypeScript itself rejects duplicate lexical declarations.
+    rules: { "no-redeclare": "off" },
   },
   {
     files: ["public/**/*.js"],

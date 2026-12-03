@@ -28,3 +28,10 @@ Run focused tests for any logic you modify. Browser and Docker acceptance checks
 Include a clear description, affected paths, test commands and their results, and documentation or tests for behavior changes. Explicitly identify any unverified clinical, insurance, privacy, or production assumption. Keep changes small enough to review. CI success is not external production approval.
 
 For private security reports, see [SECURITY.md](SECURITY.md).
+
+## TypeScript development
+
+Run `npm ci`, `npm run build`, `npm run typecheck`, and `npm run lint` before
+committing. Edit `.ts` source rather than compiler-generated `.js` files.
+Existing `@ts-nocheck` annotations identify legacy files requiring true
+TypeScript annotations; avoid adding suppressions to new code.

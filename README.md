@@ -22,6 +22,7 @@ ClaimSathi **does not** submit claims to insurers, adjudicate coverage, determin
 
 ```sh
 npm ci
+npm run build
 npm start
 ```
 
@@ -40,7 +41,7 @@ Stop the demo with `docker compose down`. Its runtime storage is for local demon
 ## Verify the repository
 
 ```sh
-npm run check            # JavaScript syntax
+npm run check            # TypeScript build/type checking + emitted JavaScript syntax
 npm run lint             # Correctness lint
 npm run test:portable    # Clean-checkout, synthetic tests
 npm run security:verify  # Security-focused regression tests
@@ -49,13 +50,18 @@ npm run compose:check    # Compose configuration checks
 
 `npm run verify` runs a broader suite, including tests and local evaluators whose historical-evidence requirements may differ. Some optional browser and container checks require Chrome or a Docker engine. Hosted SIE evaluation commands can incur charges; **do not run live evaluation or enable production dispatch as part of routine verification**.
 
+The Node.js runtime executes JavaScript built from TypeScript sources. Generated
+`server.js` and other backend JavaScript artifacts are excluded from Git.
+Browser-side JavaScript under `public/` remains browser-delivered JavaScript.
+See [TypeScript migration status](docs/REPOSITORY_STRUCTURE.md#typescript-build-and-type-safety).
+
 CI is defined in [GitHub Actions](.github/workflows/ci.yml). Passing automated tests validates the implemented engineering behavior only; it does not satisfy external release authorization.
 
 ## Project map
 
 | Location | Responsibility |
 | --- | --- |
-| `server.js` | HTTP application entry point |
+| `server.ts` | TypeScript HTTP application source (`server.js` generated) |
 | `src/` | Claim routes, OCR, document intelligence, policy evidence, security, and business logic |
 | `public/` | Claimant interface, review views, and synthetic demonstrations |
 | `tests/` | Unit, integration, synthetic browser, and security regression tests |

@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "server.ts",
+    "src/**/*.ts",
+    "scripts/check-production-sie-config.ts"
+  ]
+}

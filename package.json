@@ -5,7 +5,7 @@
   "description": "Voice-first Indian reimbursement claim preparation assistant (local demo)",
   "scripts": {
     "start": "node server.js",
-    "check": "node scripts/check-syntax.js",
+    "check": "npm run build && node scripts/verify-typescript-migration.js && node scripts/check-syntax.js",
     "test": "node scripts/run-tests.js",
     "verify": "npm run check && npm run lint && npm test && node scripts/verify-deliverables.js && npm run eval:insurance-intelligence && npm run hackathon:intake:verify && npm run eval:prospective:verify",
     "compose:check": "node scripts/check-compose.js",
@@ -93,7 +93,11 @@
     "eval:prospective:development": "node scripts/evaluate-prospective-image-ocr.js --development",
     "eval:prospective:image:mac": "node scripts/evaluate-prospective-image-ocr.js --execute",
     "eval:prospective:indic:run": "node scripts/evaluate-independent-public-indic-ocr.js --execute",
-    "hackathon:browser:prospective": "node scripts/check-prospective-browser.js"
+    "hackathon:browser:prospective": "node scripts/check-prospective-browser.js",
+    "build": "tsc --project tsconfig.json",
+    "build:production": "tsc --project tsconfig.production.json",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "typecheck:coverage": "npm run build && node scripts/verify-typescript-migration.js"
   },
   "engines": {
     "node": ">=22"
@@ -107,6 +111,9 @@
     "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "eslint": "^10.16.0"
+    "@types/node": "22.20.7",
+    "@typescript-eslint/parser": "8.74.0",
+    "eslint": "^10.16.0",
+    "typescript": "5.9.3"
   }
 }

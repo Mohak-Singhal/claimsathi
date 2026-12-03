@@ -59,4 +59,4 @@ No additional hosted inference was made during this audit. The full test run and
 - [OCR research and engineering upgrade](ocr-research-and-upgrade-2026-12-02.md)
 - [Hackathon readiness recheck](hackathon-submission/READINESS-RECHECK-2026-12-02.md)
 - [Current project gates](../GATES.md)
-- [Benchmark gate ledger](../.unlazy/ocr-hackathon-goal/GATES.md)
+- Benchmark gate ledger (private local archive, not published): `.unlazy/ocr-hackathon-goal/GATES.md`

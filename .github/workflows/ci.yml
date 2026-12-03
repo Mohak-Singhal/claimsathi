@@ -33,7 +33,7 @@ jobs:
           command -v pdfinfo
           command -v pdftotext
           command -v pdftoppm
-      - name: Syntax and lint
+      - name: Strict TypeScript build, generated JavaScript syntax, and lint
         run: |
           npm run check
           npm run lint
@@ -47,3 +47,7 @@ jobs:
           npm run eval:insurance-intelligence
       - name: Validate demo Compose configuration
         run: docker compose config --quiet
+      - name: Build production image and import compiled modules
+        run: |
+          docker build --tag claimsathi:ci .
+          docker run --rm --entrypoint node claimsathi:ci -e 'require("./src/security-foundation"); require("./src/ocr-pipeline"); console.log("COMPILED_CONTAINER_MODULES_OK")'

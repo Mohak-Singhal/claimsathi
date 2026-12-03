@@ -16,6 +16,17 @@ Changes are recorded here for maintainers and reviewers. A dated entry does **no
 - Isolated all 11 security test files into bounded processes, so a stuck CI fixture fails with a named error.
 - Updated GitHub checkout and Node setup actions to Node 24-based releases, pinned to verified commit SHAs.
 
+### TypeScript and spec migration
+- Moved all 37 versioned product specifications and JSON Schema contracts from
+  the hidden tool-specific directory into `docs/specs/claimsathi/`.
+- Converted 308 Node.js source, test and evaluation files to `.ts`; untracked
+  JavaScript is now emitted during the build for Node compatibility.
+- Added compiler settings, TypeScript lint parsing, a production builder stage,
+  and CI checks for compilation, tests and a Docker image build.
+- **Type-safety debt remains:** legacy dynamically typed modules carry explicit
+  `@ts-nocheck` markers pending interface and inference cleanup. The strict
+  compiler validates only non-suppressed TypeScript modules.
+
 ### Engineering
 - Updated synthetic PDF provider stubs to match the page-aware OCR interface.
 - Preserved actual provider model identity on page-aware PDF extraction, including same-model retry safeguards.

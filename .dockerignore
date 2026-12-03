@@ -42,3 +42,10 @@ external-eval
 CONTRIBUTING.md
 SECURITY.md
 tests/
+
+# Local TypeScript compiler artifacts must be produced inside the builder stage.
+/server.js
+/src/**/*.js
+/scripts/**/*.js
+/tests/**/*.js
+/external-eval/**/*.js
