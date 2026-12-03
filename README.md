@@ -4,7 +4,7 @@
 
 ClaimSathi helps a claimant or claims reviewer organize documents, reconcile bill amounts, identify missing information, and prepare a source-linked package for **human review**. The interface supports English, Hindi, and Hinglish workflows, with optional consent-controlled document intelligence.
 
-> **Release status — pilot candidate, not production-authorized.** This repository is suitable for a local **synthetic-data demo** and design-partner evaluation. It is **not approved for real patient data or a public production deployment**. Real-bill OCR accuracy, privacy/security approvals, and customer-specific operational validation remain open. See [commercial readiness](docs/commercial-mvp-readiness-2026-12-03.md) and the [release checklist](docs/RELEASE_CHECKLIST.md).
+> **Release status — pilot candidate, not production-authorized.** This repository is suitable for a local **synthetic-data demo** and design-partner evaluation. It is **not approved for real patient data or a public production deployment**. Real-bill OCR accuracy, privacy/security approvals, and customer-specific operational validation remain open. See [commercial readiness](docs/commercial-mvp-readiness-2026-12-03.md), the [production remediation tracker](docs/PRODUCTION_REMEDIATION_TRACKER.md), and the [release checklist](docs/RELEASE_CHECKLIST.md).
 
 ## What it does
 

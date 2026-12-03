@@ -1,4 +1,6 @@
-# Dependency changes are pull requests for review; they never auto-deploy.
+# Review dependency updates without introducing unsupported runtime/compiler majors.
+# TypeScript and Node type versions must stay within supported compiler/runtime
+# ranges until the parser and actual Node runtime are deliberately upgraded.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -6,6 +8,20 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      compatible-minor-patches:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+    ignore:
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
+      - dependency-name: "@types/node"
+        update-types:
+          - version-update:semver-major
   - package-ecosystem: github-actions
     directory: /
     schedule:

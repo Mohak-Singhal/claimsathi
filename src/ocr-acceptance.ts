@@ -1,4 +1,3 @@
-// @ts-nocheck -- legacy JavaScript migration; strict typing pending explicit types
 "use strict";
 
 // Explicit provisional engineering gate, not clinical or insurer certification.
@@ -7,8 +6,24 @@ const THRESHOLDS = Object.freeze({
   item_sum_exact_ratio: 0.99, stated_total_exact_ratio: 0.99,
   source_provenance_ratio: 1
 });
+type OcrMetric = { precision: number; recall: number };
+type AggregateMetrics = {
+  C_layout_normalization_exact_verification?: {
+    line_items?: OcrMetric;
+    fields?: Record<string, { f1: number }>;
+    item_sum_exact: number;
+    stated_total_exact: number;
+    source_quote_and_identity_valid: boolean;
+  };
+};
+type AcceptanceInput = {
+  aggregate?: AggregateMetrics;
+  document_count: number;
+  independent_annotations_verified?: boolean;
+  live_ocr_measured_in_this_run?: boolean;
+};
 function assessOcrAcceptance({ aggregate, document_count, independent_annotations_verified = false,
-  live_ocr_measured_in_this_run = false }) {
+  live_ocr_measured_in_this_run = false }: AcceptanceInput) {
   if (!aggregate || !Number.isInteger(document_count) || document_count < 1)
     throw Error("OCR_ACCEPTANCE_INPUT_INVALID");
   const output = aggregate.C_layout_normalization_exact_verification;

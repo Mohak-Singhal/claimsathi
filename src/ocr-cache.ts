@@ -1,9 +1,23 @@
-// @ts-nocheck -- legacy JavaScript migration; strict typing pending explicit types
 "use strict";
 const crypto = require("node:crypto");
 const { VERSION } = require("./ocr-pipeline");
 
-function ocrCacheKey(document, provider, env = process.env) {
+type CacheDocument = {
+  sha256?: string;
+  mime_type?: string;
+  kind?: string;
+  extraction?: {
+    ocr_config_sha256?: string;
+    text?: string;
+    ocr_json?: { schema_version?: string };
+  };
+};
+type CacheProvider = {
+  endpointOrigin?: string;
+  models?: { extraction?: string; transcription?: string };
+} | null;
+
+function ocrCacheKey(document: CacheDocument, provider: CacheProvider, env: typeof process.env = process.env): string {
   if (!/^[a-f0-9]{64}$/.test(document?.sha256 || "") ||
       typeof document.mime_type !== "string") throw Error("CACHE_SOURCE_IDENTITY_INVALID");
   const config = {
@@ -25,7 +39,7 @@ function ocrCacheKey(document, provider, env = process.env) {
   };
   return crypto.createHash("sha256").update(JSON.stringify(config)).digest("hex");
 }
-function reusableOcr(document, provider, env, sourceIntact) {
+function reusableOcr(document: CacheDocument, provider: CacheProvider, env: typeof process.env | undefined, sourceIntact: boolean): boolean {
   if (sourceIntact !== true || !document?.extraction || !document.extraction.ocr_config_sha256)
     return false;
   return document.extraction.ocr_config_sha256 === ocrCacheKey(document, provider, env) &&

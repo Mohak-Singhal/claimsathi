@@ -1,11 +1,15 @@
-// @ts-nocheck -- legacy JavaScript migration; strict typing pending explicit types
 "use strict";
 
 // Arithmetic-only claim ledger: never computes insurer admissibility or settlement.
 // Inputs are claimant-confirmed, source-attributed amounts, not OCR suggestions.
 const { resolveProfile } = require("./policy-rules");
 
-function paise(value) {
+type ConfirmedLine = {
+  id?: unknown; source_document_id?: unknown;
+  amount_rupees?: unknown; description?: unknown;
+};
+type ConfirmedClaim = { confirmed?: Record<string, string | null | undefined> };
+function paise(value: unknown): bigint {
   if (typeof value !== "string" || !/^(?:0|[1-9]\d*)(?:\.\d{1,2})?$/.test(value))
     throw new TypeError("INR amount must be a non-negative decimal string with at most two fractional digits");
   const [whole, fraction = ""] = value.split(".");
@@ -13,13 +17,13 @@ function paise(value) {
   if (result > 999999999999999999n) throw new RangeError("Amount exceeds ledger limit");
   return result;
 }
-function money(value) {
+function money(value: bigint | null): string | null {
   return value === null ? null : value.toString();
 }
-function sourceRequired(row) {
+function sourceRequired(row: ConfirmedLine | null | undefined): boolean {
   return typeof row?.source_document_id === "string" && row.source_document_id.trim().length > 0;
 }
-function ledger(claim, confirmedItems) {
+function ledger(claim: ConfirmedClaim | null | undefined, confirmedItems: ConfirmedLine[]) {
   const issues = [];
   const rows = [];
   const seenIds = new Set();
@@ -52,7 +56,7 @@ function ledger(claim, confirmedItems) {
     });
   }
   const confirmed = claim?.confirmed || {};
-  const monetary = {};
+  const monetary: Record<string, string | null> = {};
   for (const [key, field] of [
     ["total_billed_paise", "total_bill_rupees"],
     ["amount_paid_paise", "paid_rupees"],

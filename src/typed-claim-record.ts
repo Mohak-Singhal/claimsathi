@@ -1,17 +1,20 @@
-// @ts-nocheck -- legacy JavaScript migration; strict typing pending explicit types
 "use strict";
 // Exact decimal parsing; JSON represents paise as decimal integer strings to
 // preserve precision beyond Number.MAX_SAFE_INTEGER.
-function exactPaise(value) {
+type SourceRecord = {
+  kind?: string; name?: string; structured?: Record<string, unknown>;
+  source_ref?: string; extraction_model?: string; model?: string;
+};
+function exactPaise(value: unknown): string | null {
   if (value == null || String(value).trim() === "") return null;
   const text = String(value).trim().replace(/^(?:INR|Rs\.?|₹)\s*/iu, "").replace(/,/g, "");
   if (!/^\d+(?:\.\d{1,2})?$/.test(text)) return null;
   const [rupees, fraction = ""] = text.split(".");
   return (BigInt(rupees) * 100n + BigInt((fraction + "00").slice(0, 2))).toString();
 }
-function typedRecord(sources) {
-  const list = Array.isArray(sources) ? sources : [];
-  const byFilename = {
+function typedRecord(sources: unknown) {
+  const list: SourceRecord[] = Array.isArray(sources) ? sources as SourceRecord[] : [];
+  const byFilename: Record<string,RegExp> = {
     hospital_bill: /(?:^|-)bill(?:-photo)?\\.(?:pdf|png|txt)$/i,
     current_bill: /current-bill\\.pdf$/i,
     payment_receipt: /payment-proof\\.pdf$/i,
@@ -20,14 +23,14 @@ function typedRecord(sources) {
     policy_schedule: /policy-schedule\\.pdf$/i,
     discharge_summary: /discharge-summary\\.pdf$/i,
   };
-  const find = (...kinds) => list.find((s) => kinds.includes(s.kind)) ||
+  const find = (...kinds: string[]): SourceRecord | undefined => list.find((s) => kinds.includes(s.kind || "")) ||
     list.find((s) => kinds.some((k) => byFilename[k]?.test(s.name || "")));
   const bill = find("hospital_bill", "current_bill");
   const paid = find("payment_receipt");
   const settlement = find("settlement_statement", "prior_settlement");
   const schedule = find("policy_schedule");
   const discharge = find("discharge_summary");
-  const field = (source, key) => {
+  const field = (source: SourceRecord | undefined, key: string): string | null => {
     const v = source?.structured?.[key];
     return typeof v === "string" && v.trim() ? v.trim() : null;
   };
@@ -49,14 +52,14 @@ function typedRecord(sources) {
     unknown: null,
   };
   const validation_issues = [];
-  const pairs = [
+  const pairs: Array<[SourceRecord | undefined, string, keyof typeof fields]> = [
     [bill, "total_bill_rupees", "bill_amount_paise"],
     [paid, "paid_rupees", "paid_amount_paise"],
     [settlement, "reimbursed_rupees", "reimbursed_amount_paise"],
   ];
   for (const [source, input, output] of pairs) {
     if (field(source, input) && fields[output] === null)
-      validation_issues.push({ field: output, code: "UNPARSEABLE_AMOUNT", source_ref: source.source_ref });
+      validation_issues.push({ field: output, code: "UNPARSEABLE_AMOUNT", source_ref: source?.source_ref });
   }
   if (fields.bill_amount_paise !== null && fields.reimbursed_amount_paise !== null &&
     BigInt(fields.reimbursed_amount_paise) > BigInt(fields.bill_amount_paise))

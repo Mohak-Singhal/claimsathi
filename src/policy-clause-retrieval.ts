@@ -1,9 +1,27 @@
-// @ts-nocheck -- legacy JavaScript migration; strict typing pending explicit types
 "use strict";
 
 const contracts = require("../data/policies/financial-rules-legacy.json");
+type PolicyProfile = {
+  id?: string;
+  uin?: string;
+  version?: string;
+  source_sha256?: string;
+  source_url?: string;
+};
+type PolicyEvidence = {
+  source_url?: string;
+  source_sha256?: string;
+  clause?: string;
+};
+type PolicyCheck = {
+  rule_id?: string;
+  policy_uin?: string;
+  policy_version?: string;
+  condition?: string;
+  evidence_refs?: PolicyEvidence[];
+};
 
-function exactLegacyProfile(profile) {
+function exactLegacyProfile(profile: PolicyProfile | null | undefined): boolean {
   return Boolean(profile &&
     profile.id === contracts.profile_id &&
     profile.uin === contracts.uin &&
@@ -12,20 +30,20 @@ function exactLegacyProfile(profile) {
     profile.source_url === contracts.source_url);
 }
 
-function buildPolicyClausePool(policyChecks, selectedProfile) {
+function buildPolicyClausePool(policyChecks: unknown, selectedProfile: PolicyProfile | null | undefined) {
   if (!selectedProfile) return [];
-  const checks = (Array.isArray(policyChecks) ? policyChecks : [])
+  const checks = (Array.isArray(policyChecks) ? policyChecks as PolicyCheck[] : [])
     .filter((item) => item && item.rule_id !== "POLICY-VERSION-RESOLUTION-01" &&
       item.policy_uin === selectedProfile.uin &&
       item.policy_version === selectedProfile.version &&
-      Array.isArray(item.evidence_refs) && item.evidence_refs.some((ref) =>
+      Array.isArray(item.evidence_refs) && item.evidence_refs.some((ref: PolicyEvidence) =>
         ref.source_url === selectedProfile.source_url &&
         ref.source_sha256 === selectedProfile.source_sha256))
     .map((item) => {
       // Never show a source citation from an unrelated policy edition. A
       // candidate with several references must cite the exact matched hash,
       // not the first reference supplied by an untrusted prior component.
-      const matched = item.evidence_refs.filter((ref) =>
+      const matched = (item.evidence_refs || []).filter((ref: PolicyEvidence) =>
         ref?.source_url === selectedProfile.source_url &&
         ref?.source_sha256 === selectedProfile.source_sha256);
       return {
@@ -42,7 +60,7 @@ function buildPolicyClausePool(policyChecks, selectedProfile) {
     });
 
   if (!exactLegacyProfile(selectedProfile)) return checks;
-  const financial = contracts.rules.map((rule) => ({
+  const financial = contracts.rules.map((rule: { id:string; title:string; scope:string; clause:string; printed_pages:number[] }) => ({
     rule_id: rule.id,
     policy_uin: contracts.uin,
     policy_version: contracts.policy_version,
@@ -60,7 +78,7 @@ function buildPolicyClausePool(policyChecks, selectedProfile) {
     }],
   }));
   const seen = new Set(checks.map((item) => item.rule_id));
-  return [...checks, ...financial.filter((item) => !seen.has(item.rule_id))];
+  return [...checks, ...financial.filter((item: { rule_id: string }) => !seen.has(item.rule_id))];
 }
 
 module.exports = { buildPolicyClausePool, exactLegacyProfile };

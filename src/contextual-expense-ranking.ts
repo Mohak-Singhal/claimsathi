@@ -1,4 +1,3 @@
-// @ts-nocheck -- legacy JavaScript migration; strict typing pending explicit types
 "use strict";
 // Explicit context signals for medical-bill terminology, not policy eligibility.
 // Never infer coverage, payable, admission eligibility, or insurer rules.
@@ -6,21 +5,21 @@
 const {normalizeExpensePhrase}=require("./workflow-evaluator");
 const rules=Object.freeze([
   {id:"EXPLICIT_PRE_ADMISSION_CONTEXT",category:"pre_hospitalization",
-    test:t=>/\b(?:before|prior to|preceding|leading up to)\b.{0,80}\b(?:hospital|admission|admitted|hospitalization|hospitalisation|inpatient)\b/.test(t)
+    test:(t: string)=>/\b(?:before|prior to|preceding|leading up to)\b.{0,80}\b(?:hospital|admission|admitted|hospitalization|hospitalisation|inpatient)\b/.test(t)
       || /\b(?:pre admission|pre hospitalization|pre hospitalisation|preadmission)\b/.test(t)
       || /\b(?:in days|days|week|weeks)\b.{0,50}\b(?:before|prior to)\b.{0,50}\b(?:admission|hospitalization|hospitalisation)\b/.test(t)},
   {id:"EXPLICIT_POST_DISCHARGE_CONTEXT",category:"post_hospitalization",
-    test:t=>/\b(?:after|following)\b.{0,80}\b(?:discharge|discharged|leaving hospital|hospital discharge|hospital stay|hospital exit)\b/.test(t)
+    test:(t: string)=>/\b(?:after|following)\b.{0,80}\b(?:discharge|discharged|leaving hospital|hospital discharge|hospital stay|hospital exit)\b/.test(t)
       || /\b(?:post discharge|postdischarge|post hospitalization|post hospitalisation)\b/.test(t)
       || /\b(?:discharge|discharged)\b.{0,50}\b(?:follow up|followup|recovery|review|aftercare)\b/.test(t)},
   {id:"FAMILY_ATTENDANT_CONTEXT",category:"attendant_expenses",
-    test:t=>/\b(?:family|relative|spouse|parent|mother|father|caregiver|companion|attendant|accompanying|visitor)\b/.test(t)
+    test:(t: string)=>/\b(?:family|relative|spouse|parent|mother|father|caregiver|companion|attendant|accompanying|visitor)\b/.test(t)
       && /\b(?:cot|bed|bedding|stay|rent|lodging|accommodation|food|meal|diet|visitor pass|overnight|sleep|charges|fee)\b/.test(t)},
   {id:"EXPLICIT_NURSING_SERVICE",category:"nursing_charges",
-    test:t=>/\b(?:nurse|nurses|nursing)\b/.test(t)
+    test:(t: string)=>/\b(?:nurse|nurses|nursing)\b/.test(t)
       && /\b(?:monitoring|staff|care|shift|service|rounds|round|fee|charge|bedside|ward)\b/.test(t)},
 ]);
-function contextualTerm(raw){
+function contextualTerm(raw: unknown){
   if(typeof raw!=="string" || !raw.trim() || raw.length>400)return null;
   const t=normalizeExpensePhrase(raw).normalized_text;
   // Explicit negation and competing time periods are ambiguous: hold the override.

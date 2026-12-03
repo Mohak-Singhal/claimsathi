@@ -1,15 +1,26 @@
-// @ts-nocheck -- legacy JavaScript migration; strict typing pending explicit types
 "use strict";
 // Pure aggregation on already-scored, source-matched benchmark cases.
 // This module never calls a provider or decides monetary acceptance.
+type ScoreCounts = { true_positive: number; false_positive: number; false_negative: number };
+type ArmScore = {
+  line_items: ScoreCounts; fields?: Record<string, ScoreCounts>;
+  exact_row_count: boolean | number; exact_item_sum: boolean | number;
+  total_scored: boolean; exact_stated_total: boolean | number;
+};
+type BenchmarkRecord = {
+  quality_stratum?: string;
+  latency_ms?: number;
+  arm_a?: ArmScore; arm_b?: ArmScore;
+  arm_c?: { actual_retry_calls?: number; strategy?: string };
+};
 const FIELDS = ["description", "quantity", "unit_price_paise", "discount_paise", "tax_paise", "reported_total_paise"];
-function ratios(tp, fp, fn) {
+function ratios(tp: number, fp: number, fn: number) {
   const precision = tp + fp ? tp / (tp + fp) : 0;
   const recall = tp + fn ? tp / (tp + fn) : 0;
   const f1 = precision + recall ? 2 * precision * recall / (precision + recall) : 0;
   return { tp, fp, fn, precision, recall, f1 };
 }
-function wilson(successes, total, z = 1.96) {
+function wilson(successes: number, total: number, z = 1.96) {
   if (!total) return null;
   const p = successes / total, zz = z * z;
   const center = (p + zz / (2 * total)) / (1 + zz / total);
@@ -17,8 +28,8 @@ function wilson(successes, total, z = 1.96) {
     Math.sqrt(p * (1 - p) / total + zz / (4 * total * total));
   return { lower: Math.max(0, center - half), upper: Math.min(1, center + half) };
 }
-function summarizeArm(records, key) {
-  const rows = records.map(r => r[key]).filter(Boolean);
+function summarizeArm(records: BenchmarkRecord[], key: "arm_a" | "arm_b") {
+  const rows = records.map(r => r[key]).filter((r): r is ArmScore => r != null);
   if (!rows.length) return { measured_documents: 0, status: "NOT_MEASURED" };
   const counts = rows.reduce((s, r) => {
     s.tp += r.line_items.true_positive;
@@ -29,14 +40,15 @@ function summarizeArm(records, key) {
     if (r.total_scored) { s.totalCases++; s.exactTotals += Number(r.exact_stated_total); }
     return s;
   }, { tp: 0, fp: 0, fn: 0, exactRows: 0, exactSums: 0, totalCases: 0, exactTotals: 0 });
-  const fields = {};
+  const fields: Record<string, ReturnType<typeof ratios> & { labeled_documents: number }> = {};
   for (const field of FIELDS) {
     const withLabels = rows.filter(r => r.fields?.[field] != null);
     const sums = withLabels.reduce((s, r) => {
-      const x = r.fields[field];
+      const x = r.fields?.[field];
+      if (!x) return s;
       s[0] += x.true_positive; s[1] += x.false_positive; s[2] += x.false_negative;
       return s;
-    }, [0, 0, 0]);
+    }, [0, 0, 0] as [number, number, number]);
     fields[field] = { ...ratios(...sums), labeled_documents: withLabels.length };
   }
   return {
@@ -50,9 +62,9 @@ function summarizeArm(records, key) {
     status: "SYNTHETIC_DIAGNOSTIC_ONLY_NOT_ACCEPTED"
   };
 }
-function summarize(results) {
+function summarize(results: BenchmarkRecord[]) {
   const strata = [...new Set(results.map(r => r.quality_stratum || "unclassified"))];
-  const latency = results.map(r => r.latency_ms).filter(x => Number.isFinite(x));
+  const latency = results.map(r => r.latency_ms).filter((x): x is number => typeof x === "number" && Number.isFinite(x));
   const ordered = [...latency].sort((a, b) => a - b);
   const median = ordered.length ? ordered[Math.floor((ordered.length - 1) / 2)] : null;
   const p95 = ordered.length >= 20 ? ordered[Math.ceil(ordered.length * .95) - 1] : null;
@@ -61,7 +73,7 @@ function summarize(results) {
     arm_a: summarizeArm(results, "arm_a"),
     arm_b: summarizeArm(results, "arm_b"),
     arm_c: {
-      status: results.some(r => r.arm_c?.actual_retry_calls > 0) ?
+      status: results.some(r => (r.arm_c?.actual_retry_calls ?? 0) > 0) ?
         "HOSTED_ALTERNATIVE_PROPOSALS_UNVERIFIED_NOT_AUTOMERGED" : "NOT_MEASURED",
       actual_hosted_retry_requests: results.reduce((n, r) => n + (r.arm_c?.actual_retry_calls || 0), 0),
       local_reparse_cases: results.filter(r => r.arm_c?.strategy === "REPARSE_EXISTING_OCR").length,

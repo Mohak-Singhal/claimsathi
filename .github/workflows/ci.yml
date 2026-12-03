@@ -26,6 +26,8 @@ jobs:
           cache: npm
       - name: Install dependencies from lockfile
         run: npm ci
+      - name: Check dependency vulnerability advisories (fail on high/critical)
+        run: npm audit --audit-level=high
       - name: Install Poppler PDF utilities
         run: |
           sudo apt-get update -qq

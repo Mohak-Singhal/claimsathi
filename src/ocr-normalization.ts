@@ -1,4 +1,3 @@
-// @ts-nocheck -- legacy JavaScript migration; strict typing pending explicit types
 "use strict";
 
 // Constrained interpretation of invoice LABELS only. Never normalize values.
@@ -23,14 +22,14 @@ const CANONICAL = new Set(["GRAND TOTAL", "TOTAL AMOUNT", "SUBTOTAL", "NET AMOUN
 const MONEY_TEXT = "[-+]?(?:₹\\s*)?(?:[\\p{Nd}]{1,3}(?:,[\\p{Nd}]{2})*,[\\p{Nd}]{3}|[\\p{Nd}]+)(?:\\.[\\p{Nd}]{1,2})?";
 const TOTAL_LINE = new RegExp("^[\\s*•-]*([\\p{L}\\p{M}0-9 /|&-]{3,80}?)\\s*(?:[:=]|\\s)\\s*(" + MONEY_TEXT + ")\\s*$", "iu");
 
-function normalizeInvoiceLabel(label) {
+function normalizeInvoiceLabel(label: unknown) {
   const raw = String(label == null ? "" : label);
   const key = raw.trim().toUpperCase().replace(/\s+/g, " ");
   let normalized = ALIASES.get(key) || null;
   let composite = false;
   if (!normalized && !/\p{Nd}/u.test(key) && /[\\/|]/u.test(key)) {
     const parts = key.split(/[\\/|]/u).map(x=>x.trim()).filter(Boolean);
-    const meanings = [...new Set(parts.map(x=>ALIASES.get(x)).filter(Boolean))];
+    const meanings = [...new Set(parts.map(x=>ALIASES.get(x)).filter((x): x is string => Boolean(x)))];
     if (meanings.length === 1) { normalized=meanings[0]; composite=true; }
   }
   return { raw_label: raw, normalized_label: normalized,
@@ -40,7 +39,7 @@ function normalizeInvoiceLabel(label) {
       normalized && normalized !== key ? "INVOICE_LABEL_ALIASES_V1" : null,
     ambiguity: normalized ? null : "UNRECOGNIZED_INVOICE_LABEL" };
 }
-function parseInvoiceTotalLine(text) {
+function parseInvoiceTotalLine(text: unknown) {
   const raw = String(text == null ? "" : text);
   const match = TOTAL_LINE.exec(raw);
   if (!match) return null;

@@ -1,15 +1,25 @@
-// @ts-nocheck -- legacy JavaScript migration; strict typing pending explicit types
 "use strict";
 const crypto = require("node:crypto");
 const sharp = require("sharp");
 const { canonicalSourceRegion } = require("./ocr-source-preview");
-const sha256 = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
+const sha256 = (bytes: Buffer): string => crypto.createHash("sha256").update(bytes).digest("hex");
 
 // Original bytes or a SHA-verified rasterized PDF page only. Never convert a
 // textual OCR guess into a crop. Image decoding runs with libvips pixel limits.
+type CropSourceOptions = {
+  bytes?: unknown;
+  geometry?: unknown;
+  documentId?: string;
+  sourceSha256?: string;
+  physicalPage?: number;
+  maxPixels?: number;
+  margin?: number;
+  parentSourceSha256?: string | null;
+};
+
 async function cropSourceRegion({ bytes, geometry, documentId, sourceSha256,
   physicalPage = 1, maxPixels = 8_000_000, margin = 0.04,
-  parentSourceSha256 = null } = {}) {
+  parentSourceSha256 = null }: CropSourceOptions = {}) {
   if (!Buffer.isBuffer(bytes) || !bytes.length || bytes.length > 24 * 1024 * 1024)
     throw Object.assign(Error("Invalid crop source bytes"), { code: "CROP_SOURCE_INVALID" });
   if (sha256(bytes) !== sourceSha256)
