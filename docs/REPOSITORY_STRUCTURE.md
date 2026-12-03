@@ -28,7 +28,15 @@ npm run security:verify
 npm run compose:check
 ```
 
-The portable test suite runs without the ignored `work/` archive or a provider key. Certain historical evidence tests in `npm test` need a separately controlled private archive and must never be treated as independent real-bill production validation.
+The portable test suite runs without the ignored `work/` archive or a provider key.
+The security runner validates an explicit list of 11 test files, executes each
+in an isolated process, and fails on any failed assertion or three-minute per-file
+timeout. This prevents a dangling synthetic HTTP server or browser fixture from
+silently hanging the CI job.
+
+Certain historical evidence tests in `npm test` need a separately controlled
+private archive and must never be treated as independent real-bill production
+validation.
 
 ## Private local evidence
 

@@ -38,7 +38,7 @@ jobs:
           npm run lint
       - name: Portable synthetic regression tests
         run: npm run test:portable
-      - name: Security regression tests
+      - name: Isolated security regression suites (bounded per file)
         run: npm run security:verify
       - name: Deliverables and deterministic evaluation
         run: |

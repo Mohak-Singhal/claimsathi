@@ -1,0 +1,13 @@
+[
+  "tests/test-outgoing-message-guard.js",
+  "tests/test-hackathon-outgoing-coverage.js",
+  "tests/test-hackathon-guard-live-routes.js",
+  "tests/test-oidc-auth.js",
+  "tests/test-security-foundation.js",
+  "tests/test-phase7-secure-app.js",
+  "tests/test-phase7-secure-ui.js",
+  "tests/test-phase7-docker-runtime.js",
+  "tests/test-phase7-session-store.js",
+  "tests/test-phase7-retention.js",
+  "tests/test-phase7-maintenance.js"
+]

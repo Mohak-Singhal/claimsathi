@@ -277,5 +277,6 @@
   "scripts/run-hackathon-sie-ocr-benchmark.js",
   "tests/test-hackathon-sie-ocr-benchmark.js",
   "scripts/check-syntax.js",
+  "scripts/run-security-tests.js",
   "scripts/run-tests.js"
 ]
