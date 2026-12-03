@@ -14,6 +14,7 @@ Changes are recorded here for maintainers and reviewers. A dated entry does **no
 - Moved core modules into `src/`, 129 regression files into `tests/`, and architecture notes into `docs/engineering/`.
 - Relocated local-only evidence, private screenshots, and credentials outside the Git checkout.
 - Isolated all 11 security test files into bounded processes, so a stuck CI fixture fails with a named error.
+- Updated GitHub checkout and Node setup actions to Node 24-based releases, pinned to verified commit SHAs.
 
 ### Engineering
 - Updated synthetic PDF provider stubs to match the page-aware OCR interface.
