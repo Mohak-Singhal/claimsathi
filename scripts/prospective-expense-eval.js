@@ -6,10 +6,10 @@
 // No label input is accepted in the infer stage. All data synthetic.
 const fs = require("node:fs");
 const path = require("node:path");
-const { createSIEProvider } = require("../sie-provider");
+const { createSIEProvider } = require("../src/sie-provider");
 const {
   freezeManifest, runInference, scoreInference, verifyFreeze, scoreCsv, scoreMarkdown,
-} = require("../prospective-expense-benchmark");
+} = require("../src/prospective-expense-benchmark");
 function readJSON(file) { return JSON.parse(fs.readFileSync(file, "utf8")); }
 function writeNew(file, data) {
   const target = path.resolve(file);

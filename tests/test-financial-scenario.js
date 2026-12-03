@@ -1,8 +1,8 @@
 "use strict";
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { simulate, percentBasisPoints } = require("../financial-scenario");
-const { PROFILE } = require("../policy-rules");
+const { simulate, percentBasisPoints } = require("../src/financial-scenario");
+const { PROFILE } = require("../src/policy-rules");
 const H = (c) => c.repeat(64);
 function caseFile(uin = PROFILE.uin) {
   return {

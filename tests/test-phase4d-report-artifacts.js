@@ -3,7 +3,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const catalog = require("../data/expense-catalog/catalog.json");
-const { freezeManifest, runInference, scoreInference, scoreCsv, scoreMarkdown, minimumCases } = require("../prospective-expense-benchmark");
+const { freezeManifest, runInference, scoreInference, scoreCsv, scoreMarkdown, minimumCases } = require("../src/prospective-expense-benchmark");
 const idx = catalog.categories.findIndex((x) => x.id === "diagnostics");
 const category = catalog.categories[idx].id;
 function fixture() {

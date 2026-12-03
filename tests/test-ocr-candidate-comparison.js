@@ -1,7 +1,7 @@
 "use strict";
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { CANDIDATE_STATUS, compareCandidates, alignRows } = require("../ocr-candidate-comparison");
+const { CANDIDATE_STATUS, compareCandidates, alignRows } = require("../src/ocr-candidate-comparison");
 
 const total = (paise, raw) => ({ normalized_label: "GRAND TOTAL", amount_paise: paise,
   raw_amount: raw, normalization_method: "EXACT",

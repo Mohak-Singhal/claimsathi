@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 const fs=require("node:fs"),path=require("node:path");
-const {scoreModel}=require("../smart-classifier-benchmark");
+const {scoreModel}=require("../src/smart-classifier-benchmark");
 const args=process.argv.slice(2);
 const value=flag=>{const i=args.indexOf(flag);return i<0?null:args[i+1]||null;};
 function load(file){

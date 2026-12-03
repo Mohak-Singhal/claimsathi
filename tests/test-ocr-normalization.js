@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { normalizeInvoiceLabel, parseInvoiceTotalLine } = require("../ocr-normalization");
+const { normalizeInvoiceLabel, parseInvoiceTotalLine } = require("../src/ocr-normalization");
 test("label variants normalize narrowly with evidence and method", () => {
   const examples = [
     ["GRAND TOTAL", "GRAND TOTAL", "EXACT"],

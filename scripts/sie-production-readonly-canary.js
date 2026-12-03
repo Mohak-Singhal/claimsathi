@@ -8,9 +8,9 @@
  */
 const path=require("node:path");
 const { SIEClient }=require("@superlinked/sie-sdk");
-const { readSIECredential }=require("../sie-credential");
+const { readSIECredential }=require("../src/sie-credential");
 const {loadEnvironment}=require("./p0-sie-nonbillable-check");
-const {MODEL_CONFIG}=require("../sie-production-config");
+const {MODEL_CONFIG}=require("../src/sie-production-config");
 
 const TEXT="Fictional invoice: Sample Hospital, bed charge Rs 100, no patient.";
 const MODELS=[...new Set(Object.values(MODEL_CONFIG))];

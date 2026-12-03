@@ -133,7 +133,7 @@ test("consented OCR review survives a separate structured extractor outage",
     assert.equal(bill.extraction.structured, null);
     assert.equal(bill.extraction.structured_status, "STRUCTURED_EXTRACTION_UNAVAILABLE");
     assert.equal(bill.extraction.ocr_audit.primary.model, "synthetic-pdf-ocr-test-double");
-    assert.equal(bill.sha256, require("../document-intelligence").sha256(pdfBytes));
+    assert.equal(bill.sha256, require("../src/document-intelligence").sha256(pdfBytes));
     const replay = await post("/api/claims/" + claim.body.id + "/sie-analyze",
       { processing_consent: true });
     assert.equal(replay.status, 200);

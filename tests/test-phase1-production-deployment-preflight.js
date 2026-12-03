@@ -3,8 +3,8 @@
 const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 const test=require("node:test"),assert=require("node:assert/strict");
 const fs=require("node:fs"),path=require("node:path"),os=require("node:os");
-const {assertSecurityMode}=require("../security-foundation");
-const {MODEL_CONFIG}=require("../sie-production-config");
+const {assertSecurityMode}=require("../src/security-foundation");
+const {MODEL_CONFIG}=require("../src/sie-production-config");
 const {checkDeploymentEnv,checkDeploymentAssets,assessPreflight,genuineHttps}
   =require("../scripts/phase1-production-deployment-preflight");
 

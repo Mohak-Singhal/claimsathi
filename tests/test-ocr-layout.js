@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { tokenizeLayout, splitMarkdownCells, decodeEntities } = require("../ocr-layout");
+const { tokenizeLayout, splitMarkdownCells, decodeEntities } = require("../src/ocr-layout");
 const doc = (...pages) => ({ id: "synthetic-hospital", sha256: "a".repeat(64),
   pages: pages.map((text, i) => ({ page_number: i + 1, text, confidence: null })) });
 test("Markdown continuation tables retain page, original row and columns", () => {

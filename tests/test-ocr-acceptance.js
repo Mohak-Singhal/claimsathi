@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { assessOcrAcceptance } = require("../ocr-acceptance");
+const { assessOcrAcceptance } = require("../src/ocr-acceptance");
 function report(precision, recall, f1, sums = 4, totals = 4, verified = true) {
   return { document_count: 4, aggregate: {
     C_layout_normalization_exact_verification: {

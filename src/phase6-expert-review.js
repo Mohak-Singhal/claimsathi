@@ -1,4 +1,6 @@
 "use strict";
+// Source modules resolve bundled fixtures and repository assets from the project root.
+const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 
 // Offline evidence workflow for qualified review of financial-rule contracts.
 // This records reviewer assertions only. It cannot authenticate reviewers,
@@ -6,8 +8,8 @@
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const manifest = require("./data/policies/manifest.json");
-const registry = require("./data/policies/financial-rules-legacy.json");
+const manifest = require("../data/policies/manifest.json");
+const registry = require("../data/policies/financial-rules-legacy.json");
 const sha = (value) => crypto.createHash("sha256").update(value).digest("hex");
 const canonical = (value) => JSON.stringify(value);
 const profile = manifest.profiles.find((item) => item.id === registry.profile_id);
@@ -208,7 +210,7 @@ function parseBasisPoints(value) {
   return BigInt(match[1]) * 100n + BigInt((match[2] || "").padEnd(2, "0"));
 }
 function independentOracleSnapshot() {
-  const file = path.join(__dirname, "data/evals/financial-scenario-oracles.json");
+  const file = path.join(PROJECT_ROOT, "data/evals/financial-scenario-oracles.json");
   const bytes = fs.readFileSync(file);
   const input = JSON.parse(bytes.toString("utf8"));
   const outputs = input.cases.map((item) => {

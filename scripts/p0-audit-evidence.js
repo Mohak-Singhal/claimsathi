@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 const fs=require("node:fs"),path=require("node:path");
-const {evidenceAudit}=require("../p0-evidence-audit");
+const {evidenceAudit}=require("../src/p0-evidence-audit");
 const root=path.resolve(__dirname,"..");
 function load(relative){
  const resolved=path.resolve(root,relative);

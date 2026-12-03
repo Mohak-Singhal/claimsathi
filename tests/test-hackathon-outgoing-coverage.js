@@ -5,7 +5,7 @@ const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const path=require("node:path");
-const {guardMessage,guardGeneratedPayload,fixedFallback}=require("../outgoing-message-guard");
+const {guardMessage,guardGeneratedPayload,fixedFallback}=require("../src/outgoing-message-guard");
 
 const root=PROJECT_ROOT;
 const fakeGuard=(result,observed=[])=>({
@@ -177,7 +177,7 @@ test("parallel guard workers never release a draft before an individual safe ver
  for(let i=0;i<9;i++)if(i!==6)assert.equal(payload.questions[i],"DRAFT_"+i);
 });
 
-const routeCode=fs.readFileSync(path.join(root,"claim-routes.js"),"utf8");
+const routeCode=fs.readFileSync(path.join(root,"src/claim-routes.js"),"utf8");
 const serverCode=fs.readFileSync(path.join(root,"server.js"),"utf8");
 function handlerBody(name){
  const marker="async function "+name+"(";

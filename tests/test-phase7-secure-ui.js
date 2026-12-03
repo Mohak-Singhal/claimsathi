@@ -9,7 +9,7 @@ const html=fs.readFileSync(path.join(PROJECT_ROOT,"public/index.html"),"utf8");
 const app=fs.readFileSync(path.join(PROJECT_ROOT,"public/app.js"),"utf8");
 const server=fs.readFileSync(path.join(PROJECT_ROOT,"server.js"),"utf8")+
   // Claim action handlers live in claim-routes.js since the router split.
-  fs.readFileSync(path.join(PROJECT_ROOT,"claim-routes.js"),"utf8");
+  fs.readFileSync(path.join(PROJECT_ROOT,"src/claim-routes.js"),"utf8");
 
 test("secure browser bootstraps a real session and a CSRF token before protected requests",()=>{
   assert.match(html,/id="auth-action"/);

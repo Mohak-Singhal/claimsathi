@@ -1,4 +1,6 @@
 "use strict";
+// Source modules resolve bundled fixtures and repository assets from the project root.
+const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 /**
  * Stateless reviewer correction + exact digest re-evaluation for the fictional
  * SIE-backed sample. The original SIE OCR and PNG are NEVER modified.
@@ -15,7 +17,7 @@ const {recordedBridge,loadRecorded,parseSIEOcr,ALLOWED_VARIANTS,LOCALES}=
  require("./hackathon-sie-policy-bridge");
 const {evaluateFictionalPolicy}=require("./fictional-policy-demo");
 const {paise}=require("./financial-ledger");
-const root=__dirname;
+const root=PROJECT_ROOT;
 const fixture=path.join(root,"data","hackathon-fictional");
 const sha=x=>crypto.createHash("sha256").update(x).digest("hex");
 const need=(ok,code)=>{if(!ok)throw Error(code);};

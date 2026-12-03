@@ -1,8 +1,8 @@
 "use strict";
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { selectExpenseTerm, removeInvoiceFraming } = require("../expense-selection");
-const { normalizeExpensePhrase, getExpenseCandidates, evaluateWorkflow } = require("../workflow-evaluator");
+const { selectExpenseTerm, removeInvoiceFraming } = require("../src/expense-selection");
+const { normalizeExpensePhrase, getExpenseCandidates, evaluateWorkflow } = require("../src/workflow-evaluator");
 const dev = require("../data/evals/insurance-intelligence/expense-dev.json");
 const baseline = require("../data/evals/insurance-intelligence/sie-expense-results.json");
 

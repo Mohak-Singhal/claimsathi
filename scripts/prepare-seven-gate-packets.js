@@ -1,6 +1,6 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
-const {label}=require("../claim-readiness");
+const {label}=require("../src/claim-readiness");
 const ROOT=path.resolve(__dirname,"..");
 const sha=x=>crypto.createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const tasks=[

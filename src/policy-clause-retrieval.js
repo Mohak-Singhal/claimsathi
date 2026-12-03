@@ -1,6 +1,6 @@
 "use strict";
 
-const contracts = require("./data/policies/financial-rules-legacy.json");
+const contracts = require("../data/policies/financial-rules-legacy.json");
 
 function exactLegacyProfile(profile) {
   return Boolean(profile &&

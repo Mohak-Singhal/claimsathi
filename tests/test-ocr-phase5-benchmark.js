@@ -8,7 +8,7 @@ const crypto = require("node:crypto");
 const {
   parseArgs, readManifest, micro, credits, authorize, score, requestFor, planRun
 } = require("../scripts/evaluate-ocr-phase5-hosted");
-const { summarize, wilson } = require("../ocr-phase5-benchmark-metrics");
+const { summarize, wilson } = require("../src/ocr-phase5-benchmark-metrics");
 
 const sha = b => crypto.createHash("sha256").update(b).digest("hex");
 test("a 41-case synthetic-only frozen manifest contains source and code hashes", () => {

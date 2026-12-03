@@ -7,8 +7,8 @@
  */
 const fs=require("node:fs"),path=require("node:path");
 const {SIEClient}=require("@superlinked/sie-sdk");
-const {LABELS}=require("../sie-expense-classifier");
-const {safeDecisionPayload}=require("../privacy-screen");
+const {LABELS}=require("../src/sie-expense-classifier");
+const {safeDecisionPayload}=require("../src/privacy-screen");
 const MAX_CHARS=10000;
 function loadEnvironment(file=path.join(__dirname,"..",".env.local")){
  if(!fs.existsSync(file))return {};

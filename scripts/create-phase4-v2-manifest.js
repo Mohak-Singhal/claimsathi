@@ -2,7 +2,7 @@
 // Fresh synthetic descriptions authored independently of SIE predictions.
 // Each description is a terminology scenario, not policy truth or payer advice.
 const crypto=require("node:crypto"),fs=require("node:fs");
-const {assertUnlabeledManifest}=require("../prospective-expense-benchmark");
+const {assertUnlabeledManifest}=require("../src/prospective-expense-benchmark");
 const cases=[
 "Two-bed shared suite occupancy tariff on the hospital invoice",
 "Per-diem semi-private accommodation provided to admitted patient",

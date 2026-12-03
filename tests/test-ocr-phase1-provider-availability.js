@@ -1,7 +1,7 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict");
 const fs=require("node:fs"),os=require("node:os"),path=require("node:path");
-const {createSIEProvider}=require("../sie-provider");
+const {createSIEProvider}=require("../src/sie-provider");
 function withProductionCredential(action) {
  const root=fs.mkdtempSync(path.join(os.tmpdir(),"claimsathi-sie-prod-"));
  const file=path.join(root,"sie-api-key");
@@ -175,7 +175,7 @@ test("hosted PDF rejects invalid credit cap and unsupported model catalog",async
 
 test("production SIE transport pins all model calls to dedicated capacity", () => {
  withProductionCredential(env=>{
-  const { productionSIETransport } = require("../sie-provider");
+  const { productionSIETransport } = require("../src/sie-provider");
   const config = productionSIETransport(env, env.SIE_BASE_URL);
   assert.equal(config.hosted, true);
   assert.equal(config.primaryRemote, "forbid");
@@ -219,7 +219,7 @@ test("production SIE transport refuses missing file, unofficial endpoint, and re
 });
 
 test("hackathon non-production SIE model serving remains backward compatible", () => {
- const { productionSIETransport } = require("../sie-provider");
+ const { productionSIETransport } = require("../src/sie-provider");
  const env = hostedEnv({ NODE_ENV: "test" });
  const config = productionSIETransport(env, env.SIE_BASE_URL);
  assert.equal(config.primaryRemote, undefined);
@@ -231,7 +231,7 @@ test("hackathon non-production SIE model serving remains backward compatible", (
 });
 
 test("production SIE credential file rejects world-readable, symlinked and ambiguous keys", () => {
- const { readSIECredential, sieCredentialReady } = require("../sie-credential");
+ const { readSIECredential, sieCredentialReady } = require("../src/sie-credential");
  const folder=fs.mkdtempSync(path.join(os.tmpdir(),"claimsathi-sie-secret-policy-"));
  const file=path.join(folder,"key");
  const link=path.join(folder,"alias");

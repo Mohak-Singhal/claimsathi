@@ -55,17 +55,18 @@ CI is defined in [GitHub Actions](.github/workflows/ci.yml). Passing automated t
 
 | Location | Responsibility |
 | --- | --- |
-| `server.js`, `claim-routes.js` | API, routing, and request lifecycle |
+| `server.js` | HTTP application entry point |
+| `src/` | Claim routes, OCR, document intelligence, policy evidence, security, and business logic |
 | `public/` | Claimant interface, review views, and synthetic demonstrations |
-| `document-intelligence.js`, `ocr-*.js` | Extraction, verification, and uncertainty controls |
-| `financial-*.js`, `policy-*.js` | Arithmetic, policy-source handling, and evidence retrieval |
-| `security-foundation.js`, `oidc-auth.js` | Authentication and secure-mode foundations |
-| `scripts/`, `test-*.js` | CLI utilities, evaluation runners, and regression tests |
+| `tests/` | Unit, integration, synthetic browser, and security regression tests |
+| `scripts/` | Developer tooling, local evaluations, and operating preflights |
 | `data/policies/`, `data/expense-catalog/` | Versioned reference data, **not** authoritative coverage decisions |
-| `docs/` | Engineering evidence, operating notes, and pilot readiness |
+| `docs/` | Release and operating guides, architectural notes, and historical evidence |
+| `work/` (ignored, optional) | Local-only evidence archive; not part of the public repository |
 
 ## Documentation
 
+- [Repository structure and local evidence](docs/REPOSITORY_STRUCTURE.md)
 - [Release checklist and acceptance gates](docs/RELEASE_CHECKLIST.md) and [changelog](CHANGELOG.md)
 - [Commercial MVP readiness and current blockers](docs/commercial-mvp-readiness-2026-12-03.md)
 - [Pilot kit](docs/commercial-pilot-kit.md) and [customer discovery](docs/commercial-customer-discovery.md)

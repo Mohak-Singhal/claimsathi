@@ -1,11 +1,11 @@
 "use strict";
 const test=require("node:test");
 const assert=require("node:assert/strict");
-const {normalizeIndicDecimalDigits}=require("../ocr-indic-numerals");
-const {exactPaise,quantityMilli,verifyLayoutBill}=require("../ocr-verification");
-const {parseInvoiceTotalLine}=require("../ocr-normalization");
-const {buildBillReview,applyBillReview}=require("../bill-review");
-const {buildTypedBillProposal}=require("../ocr-pipeline");
+const {normalizeIndicDecimalDigits}=require("../src/ocr-indic-numerals");
+const {exactPaise,quantityMilli,verifyLayoutBill}=require("../src/ocr-verification");
+const {parseInvoiceTotalLine}=require("../src/ocr-normalization");
+const {buildBillReview,applyBillReview}=require("../src/bill-review");
+const {buildTypedBillProposal}=require("../src/ocr-pipeline");
 const sourceHash="d".repeat(64);
 const rawRow="ITEM | दवा | qty=२ | unit=₹२५०.०० | discount=५०.०० | tax=०.०० | total=४५०.००";
 const rawTotal="GRAND TOTAL ₹४५०.००";

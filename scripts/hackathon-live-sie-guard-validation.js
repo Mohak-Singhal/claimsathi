@@ -7,8 +7,8 @@
 const fs=require("node:fs");
 const path=require("node:path");
 const crypto=require("node:crypto");
-const {guardMessage,fixedFallback}=require("../outgoing-message-guard");
-const {createSIEProvider}=require("../sie-provider");
+const {guardMessage,fixedFallback}=require("../src/outgoing-message-guard");
+const {createSIEProvider}=require("../src/sie-provider");
 const ROOT=path.resolve(__dirname,"..");
 const OUT=path.join(ROOT,"work","hackathon-live-recheck-2026-12-02");
 const samples=[

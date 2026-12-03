@@ -28,7 +28,7 @@ test("live synthetic case exposes local multilingual readiness and privacy; mode
   'const Module=require("node:module"),fs=require("node:fs");',
   'const original=Module._load;',
   'Module._load=function(request,parent,isMain){',
-  'if(request==="./sie-provider"&&parent?.filename?.endsWith("/server.js"))',
+  'if(request==="./src/sie-provider"&&parent?.filename?.endsWith("/server.js"))',
   'return {createSIEProvider:()=>({configured:true,models:{guard:"mock-guard"},',
   'status:async()=>({configured:true,ready:true,mode:"mock-sie"}),',
   'decideReadiness:async report=>{fs.appendFileSync(process.env.READINESS_CALLS,"decide\\n");',

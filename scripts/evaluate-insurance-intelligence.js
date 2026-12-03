@@ -5,8 +5,8 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
-const { evaluatePolicyRules } = require("../policy-rules");
-const { evaluateWorkflow } = require("../workflow-evaluator");
+const { evaluatePolicyRules } = require("../src/policy-rules");
+const { evaluateWorkflow } = require("../src/workflow-evaluator");
 
 const root = path.resolve(__dirname, "../data/evals/insurance-intelligence");
 const day = new Date().toISOString().slice(0, 10);

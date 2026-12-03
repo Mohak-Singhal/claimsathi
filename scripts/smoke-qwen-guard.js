@@ -1,5 +1,5 @@
 "use strict";
-const { createSIEProvider } = require("../sie-provider");
+const { createSIEProvider } = require("../src/sie-provider");
 const fs = require("node:fs");
 const path = require("node:path");
 const output = path.resolve(__dirname, "../data/evals/m2/guard-smoke.json");

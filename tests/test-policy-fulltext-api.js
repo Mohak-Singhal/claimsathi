@@ -2,8 +2,8 @@
 
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { ingestPolicy } = require("../policy-fulltext");
-const { ROUTE, createPolicyFulltextApi } = require("../policy-fulltext-api");
+const { ingestPolicy } = require("../src/policy-fulltext");
+const { ROUTE, createPolicyFulltextApi } = require("../src/policy-fulltext-api");
 
 const wording = "1. Room rent limit\nThis invented clause says room rent limit is recorded in the policy schedule.";
 const policy = ingestPolicy({

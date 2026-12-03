@@ -9,7 +9,7 @@ const readiness = fs.readFileSync(path.join(root, "docs/commercial-mvp-readiness
 const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
 const checklist = fs.readFileSync(path.join(root, "docs/hackathon-submission/FINAL-SUBMISSION-CHECKLIST.md"), "utf8");
 const reviewerQa = fs.readFileSync(path.join(root, "docs/phase6-reviewer-admin-ui-qa.md"), "utf8");
-const scorecard = fs.readFileSync(path.join(root, "commercial-pilot-scorecard.js"), "utf8");
+const scorecard = fs.readFileSync(path.join(root, "src/commercial-pilot-scorecard.js"), "utf8");
 const required = [
   [kit, "paid pilot", "pilot offer"], [kit, "TPA", "single buyer hypothesis"],
   [kit, "customer claims-system integration", "workflow integration"],

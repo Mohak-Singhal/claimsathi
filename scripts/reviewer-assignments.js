@@ -7,7 +7,7 @@
 // NEVER publish packets/tokens/annotations or real claim data.
 const fs=require("node:fs");
 const path=require("node:path");
-const {generateAssignments,checkPlan,createAdjudicationPackets,assembleAnnotations}=require("../reviewer-assignments");
+const {generateAssignments,checkPlan,createAdjudicationPackets,assembleAnnotations}=require("../src/reviewer-assignments");
 function read(file){return JSON.parse(fs.readFileSync(file,"utf8"));}
 function writeNew(file,value){
   const target=path.resolve(file);
@@ -67,7 +67,7 @@ function main(){
       const subset=packet.items.filter((i)=>required.has(i.id));
       for(const i of subset){
         const assignment=plan.assignments.find((a)=>a.id===i.id)?.roles.adjudication;
-        const {tokenHash}=require("../reviewer-assignments");
+        const {tokenHash}=require("../src/reviewer-assignments");
         if(i.role!=="adjudication" || assignment?.reviewer_id!==packet.reviewer_id ||
            tokenHash(i.token)!==assignment.token_sha256)
           throw Error("Sealed adjudicator capability mismatch");

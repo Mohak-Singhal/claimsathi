@@ -4,7 +4,7 @@
 // obtaining a self-declared human acknowledgment do NOT establish independent
 // authenticity, policy applicability, medical judgment, or insurance eligibility.
 const { assessFinancialRuleReadiness } = require("./financial-rule-definitions");
-const registry = require("./data/policies/financial-rules-legacy.json");
+const registry = require("../data/policies/financial-rules-legacy.json");
 const { resolveProfile } = require("./policy-rules");
 
 const MAX_FACTS = 100;

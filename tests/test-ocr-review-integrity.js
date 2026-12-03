@@ -1,8 +1,8 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { buildBillReview, applyBillReview, refreshBillReview } = require("../bill-review");
-const { buildTypedBillProposal } = require("../ocr-pipeline");
+const { buildBillReview, applyBillReview, refreshBillReview } = require("../src/bill-review");
+const { buildTypedBillProposal } = require("../src/ocr-pipeline");
 const doc = (text, id = "synthetic") => ({
   id, sha256: "a".repeat(64), mime_type: "application/pdf",
   extraction: { engine: "fixture-ocr" }, page_count: 1,

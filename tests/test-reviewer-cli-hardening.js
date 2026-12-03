@@ -7,8 +7,8 @@ const fs=require("node:fs");
 const os=require("node:os");
 const path=require("node:path");
 const {execFileSync}=require("node:child_process");
-const {generateAssignments,assembleAnnotations}=require("../reviewer-assignments");
-const {freezeManifest,verifyFreeze}=require("../prospective-expense-benchmark");
+const {generateAssignments,assembleAnnotations}=require("../src/reviewer-assignments");
+const {freezeManifest,verifyFreeze}=require("../src/prospective-expense-benchmark");
 const manifest=()=>({schema_version:"1.0",synthetic_only:true,
   purpose:"prospective_expense_terminology",split:"new_blind",
   cases:Array.from({length:42},(_,i)=>({id:"secure-case-"+String(i+1).padStart(3,"0"),

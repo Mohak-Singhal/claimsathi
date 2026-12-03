@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { buildScorecard, PILOT_INPUT_SCHEMA } = require("../commercial-pilot-scorecard");
+const { buildScorecard, PILOT_INPUT_SCHEMA } = require("../src/commercial-pilot-scorecard");
 
 const h = character => character.repeat(64);
 function sample() {

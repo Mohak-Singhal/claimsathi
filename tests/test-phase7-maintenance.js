@@ -1,8 +1,8 @@
 "use strict";
 const {test}=require("node:test"),assert=require("node:assert/strict");
 const crypto=require("node:crypto"),fs=require("node:fs"),os=require("node:os"),path=require("node:path");
-const {encryptAtRest,appendAuditEntry}=require("../security-foundation");
-const {createBackup,readBackup,restoreBackup,rotateStorage}=require("../phase7-maintenance");
+const {encryptAtRest,appendAuditEntry}=require("../src/security-foundation");
+const {createBackup,readBackup,restoreBackup,rotateStorage}=require("../src/phase7-maintenance");
 const uuid="abcde012-3456-789a-bcde-0123456789ab";
 function setup(t){
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"claimsathi-backup-"));
@@ -72,8 +72,8 @@ test("offline storage key rotation requires verified current backup, retains aud
  assert.equal(fs.existsSync(sessions),false);
  const original=readBackup({...x,input:out});assert.equal(original.length,3);
  const claims=fs.readFileSync(path.join(x.dataDir,"cases",x.claim.id+".json"));
- assert.throws(()=>require("../security-foundation").decryptAtRest(claims,x.storageKey,"case:"+x.claim.id));
- const restored=JSON.parse(require("../security-foundation").decryptAtRest(claims,newStorageKey,"case:"+x.claim.id));
+ assert.throws(()=>require("../src/security-foundation").decryptAtRest(claims,x.storageKey,"case:"+x.claim.id));
+ const restored=JSON.parse(require("../src/security-foundation").decryptAtRest(claims,newStorageKey,"case:"+x.claim.id));
  assert.equal(restored.id,x.claim.id);
  assert.throws(()=>rotateStorage({...x,backup:out,newStorageKey:crypto.randomBytes(32)}),/ROTATION_REQUIRES_CURRENT_VERIFIED_BACKUP|bad decrypt|authentication|unable/i);
 });

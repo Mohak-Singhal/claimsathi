@@ -1,17 +1,19 @@
 "use strict";
+// Source modules resolve bundled fixtures and repository assets from the project root.
+const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 
 // Phase 4C: prospective, split-separated expense benchmarking.
 // Never use score/annotation inputs to select, tune, retrieve or infer.
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const catalog = require("./data/expense-catalog/catalog.json");
+const catalog = require("../data/expense-catalog/catalog.json");
 const { normalizeExpensePhrase, getExpenseCandidates } = require("./workflow-evaluator");
 const { selectExpenseTerm } = require("./expense-selection");
 
-const historicalDev = require("./data/evals/insurance-intelligence/expense-dev.json");
-const historicalHeldout = require("./data/evals/insurance-intelligence/expense-heldout.json");
-const lockfile = require("./package-lock.json");
+const historicalDev = require("../data/evals/insurance-intelligence/expense-dev.json");
+const historicalHeldout = require("../data/evals/insurance-intelligence/expense-heldout.json");
+const lockfile = require("../package-lock.json");
 const minimumCases = 42;
 const known = new Set(catalog.categories.map((c) => c.id));
 const historicalQueries = new Set([...historicalDev.cases, ...historicalHeldout.cases]
@@ -27,9 +29,9 @@ const inferenceConfig = {
 };
 const sieSdkVersion = lockfile.packages?.["node_modules/@superlinked/sie-sdk"]?.version || null;
 const pipelineFiles = [
-  "expense-selection.js", "workflow-evaluator.js",
-  "sie-provider.js", "scripts/prospective-expense-eval.js",
-  "prospective-expense-benchmark.js", "reviewer-assignments.js",
+  "src/expense-selection.js", "src/workflow-evaluator.js",
+  "src/sie-provider.js", "scripts/prospective-expense-eval.js",
+  "src/prospective-expense-benchmark.js", "src/reviewer-assignments.js",
   "scripts/reviewer-assignments.js", "data/expense-catalog/catalog.json", "package-lock.json"
 ];
 const sha = (value) => crypto.createHash("sha256").update(value).digest("hex");
@@ -41,7 +43,7 @@ function assertObject(value, label) {
 function manifestQuery(value) {
   return normalizeExpensePhrase(value).normalized_text;
 }
-function fingerprints(root = __dirname) {
+function fingerprints(root = PROJECT_ROOT) {
   return Object.fromEntries(pipelineFiles.map((name) =>
     [name, sha(fs.readFileSync(path.join(root, name)))]));
 }
@@ -71,7 +73,7 @@ function assertUnlabeledManifest(manifest, { minCases = minimumCases } = {}) {
   }
   return true;
 }
-function freezeManifest(manifest, { minCases = minimumCases, root = __dirname, annotations,
+function freezeManifest(manifest, { minCases = minimumCases, root = PROJECT_ROOT, annotations,
   models = {embedding:"BAAI/bge-m3",reranker:"Qwen/Qwen3-Reranker-0.6B"} } = {}) {
   assertUnlabeledManifest(manifest, { minCases });
   const snapshot = JSON.parse(JSON.stringify(manifest));
@@ -102,7 +104,7 @@ function freezeManifest(manifest, { minCases = minimumCases, root = __dirname, a
   frozen.committed_annotations_sha256 = sha(canonical(annotations));
   return frozen;
 }
-function verifyFreeze(frozen, { minCases = minimumCases, root = __dirname } = {}) {
+function verifyFreeze(frozen, { minCases = minimumCases, root = PROJECT_ROOT } = {}) {
   assertObject(frozen, "Frozen manifest");
   if (frozen.protocol !== "PROSPECTIVE_EXPENSE_TERMINOLOGY_NO_GOLD_IN_INFERENCE" ||
       frozen.gold_labels_present !== false ||

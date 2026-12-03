@@ -2,7 +2,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { analyzeRetryNeed, executeRetryPlan, proposalView, STRATEGY, REASON,
-  defaultBudget } = require("../ocr-retry");
+  defaultBudget } = require("../src/ocr-retry");
 
 function doc(overrides = {}) {
   return {

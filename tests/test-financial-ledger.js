@@ -1,8 +1,8 @@
 "use strict";
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { paise, ledger } = require("../financial-ledger");
-const { PROFILE } = require("../policy-rules");
+const { paise, ledger } = require("../src/financial-ledger");
+const { PROFILE } = require("../src/policy-rules");
 
 function fixture(overrides = {}) {
   return {

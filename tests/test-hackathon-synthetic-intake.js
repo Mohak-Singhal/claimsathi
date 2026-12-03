@@ -9,7 +9,7 @@ const net=require("node:net");
 const path=require("node:path");
 const {spawn}=require("node:child_process");
 const {parseSyntheticTranscript,runSyntheticTranscript,benchmark}=
- require("../hackathon-synthetic-intake");
+ require("../src/hackathon-synthetic-intake");
 const root=PROJECT_ROOT;
 const sample=JSON.parse(fs.readFileSync(path.join(root,
  "data/hackathon-fictional/synthetic-ocr-challenges.json"),"utf8"));

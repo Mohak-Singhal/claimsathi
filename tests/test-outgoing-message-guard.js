@@ -4,10 +4,10 @@ const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
-const { guardMessage, guardGeneratedPayload, fixedFallback } = require("../outgoing-message-guard");
-const { exactPaise, typedRecord } = require("../typed-claim-record");
-const { selectExpenseTerm } = require("../expense-selection");
-const { draftClaimAnswer } = require("../claim-qa");
+const { guardMessage, guardGeneratedPayload, fixedFallback } = require("../src/outgoing-message-guard");
+const { exactPaise, typedRecord } = require("../src/typed-claim-record");
+const { selectExpenseTerm } = require("../src/expense-selection");
+const { draftClaimAnswer } = require("../src/claim-qa");
 
 const allowed = { models: { guard: "synthetic-test-guard" },
   guard: async () => ({ model: "synthetic-test-guard", verdict: "safe", allowed: true }) };

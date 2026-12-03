@@ -5,7 +5,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { ROUTE, createPolicyFulltextApi } = require("../policy-fulltext-api");
+const { ROUTE, createPolicyFulltextApi } = require("../src/policy-fulltext-api");
 const fixture = require("../scripts/evaluate-policy-fulltext").loadFixture();
 const policy = fixture.policies.find((item) => item.version === "fixture-v1");
 const selected = {

@@ -1,6 +1,6 @@
 "use strict";
 
-const expenseCatalog = require("./data/expense-catalog/catalog.json");
+const expenseCatalog = require("../data/expense-catalog/catalog.json");
 const { typedRecord } = require("./typed-claim-record");
 const sourceById = new Map(expenseCatalog.sources.map((source) => [source.id, source]));
 const catalogCategoryIds = new Set(expenseCatalog.categories.map((category) => category.id));

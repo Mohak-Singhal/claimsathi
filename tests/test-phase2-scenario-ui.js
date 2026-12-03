@@ -3,8 +3,8 @@
 const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 const test=require("node:test"),assert=require("node:assert/strict");
 const fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
-const {simulate}=require("../financial-scenario");
-const {PROFILE}=require("../policy-rules");
+const {simulate}=require("../src/financial-scenario");
+const {PROFILE}=require("../src/policy-rules");
 const app=fs.readFileSync(path.join(PROJECT_ROOT,"public/app.js"),"utf8");
 const marker="function renderInsuranceIntelligence(c) {";
 const finish="async function reconcileSettlement() {";

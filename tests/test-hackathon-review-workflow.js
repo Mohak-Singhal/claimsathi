@@ -9,9 +9,9 @@ const fs=require("node:fs");
 const net=require("node:net");
 const os=require("node:os");
 const path=require("node:path");
-const {prepareReview,approveReview}=require("../hackathon-review-workflow");
-const {recordedBridge,loadRecorded}=require("../hackathon-sie-policy-bridge");
-const {evaluateFictionalPolicy}=require("../fictional-policy-demo");
+const {prepareReview,approveReview}=require("../src/hackathon-review-workflow");
+const {recordedBridge,loadRecorded}=require("../src/hackathon-sie-policy-bridge");
+const {evaluateFictionalPolicy}=require("../src/fictional-policy-demo");
 const root=PROJECT_ROOT;
 const hash=b=>crypto.createHash("sha256").update(b).digest("hex");
 const correction=(extra={})=>({

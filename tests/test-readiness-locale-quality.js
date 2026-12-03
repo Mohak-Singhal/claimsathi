@@ -1,8 +1,8 @@
 "use strict";
 const {test}=require("node:test"),assert=require("node:assert/strict");
-const {label,buildReadiness,localizedReadiness}=require("../claim-readiness");
-const {translationRequest,decodeTranslation}=require("../readiness-translation");
-const {scanPII}=require("../privacy-screen");
+const {label,buildReadiness,localizedReadiness}=require("../src/claim-readiness");
+const {translationRequest,decodeTranslation}=require("../src/readiness-translation");
+const {scanPII}=require("../src/privacy-screen");
 const keys=Object.keys(label);
 const technicalWords=/\b(?:OCR|SIE|UIN|policy|bill|ICU|claim|original|review|rescan)\b/i;
 test("all 13 generic checklist actions have aligned English, Hindi and Hinglish",()=>{

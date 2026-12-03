@@ -2,7 +2,7 @@
 // Offline scorer ONLY. Never loads SIE credentials or sends labels to an inference endpoint.
 // Historical synthetic labels and predictions must be separate files.
 const crypto=require("node:crypto");
-const catalog=require("./data/expense-catalog/catalog.json");
+const catalog=require("../data/expense-catalog/catalog.json");
 const known=new Set(catalog.categories.map(c=>c.id));
 const digest=x=>crypto.createHash("sha256").update(JSON.stringify(x)).digest("hex");
 function validateGold(dataset){

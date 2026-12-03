@@ -12,7 +12,7 @@ const {
   freezeManifest, verifyFreeze, assertUnlabeledManifest,
   runInference, scoreInference, minimumCases,
   scoreCsv, scoreMarkdown,
-} = require("../prospective-expense-benchmark");
+} = require("../src/prospective-expense-benchmark");
 const diagnostics = catalog.categories.findIndex((c) => c.id === "diagnostics");
 const label = catalog.categories[diagnostics].id;
 const manifest = () => ({
@@ -85,7 +85,7 @@ test("source-code fingerprint or frozen query tampering invalidates inference",(
   bad.manifest.cases[0].query="New changed query";
   assert.throws(()=>verifyFreeze(bad),/modified after freeze/);
   const badCode=structuredClone(f);
-  badCode.source_files_sha256["expense-selection.js"]="f".repeat(64);
+  badCode.source_files_sha256["src/expense-selection.js"]="f".repeat(64);
   assert.throws(()=>verifyFreeze(badCode),/modified after freeze/);
   assert.rejects(runInference(f,{models:{embedding:"different-model",reranker:f.model_ids.reranker},embedAndRank:async()=>({})}),/model IDs differ/);
   const badCommit=structuredClone(f);

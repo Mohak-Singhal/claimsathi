@@ -13,7 +13,7 @@ const crypto = require("node:crypto");
 const { execFile } = require("node:child_process");
 const { promisify } = require("node:util");
 const { SIEClient } = require("@superlinked/sie-sdk");
-const { usageMetadata, safeResultText } = require("../sie-provider");
+const { usageMetadata, safeResultText } = require("../src/sie-provider");
 function safeMarkdown(result) {
   const text=result?.data?.markdown ?? result?.data?.text ?? result?.text;
   return typeof text==="string"?text:"";

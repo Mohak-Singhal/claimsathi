@@ -1,4 +1,6 @@
 "use strict";
+// Source modules resolve bundled fixtures and repository assets from the project root.
+const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 /**
  * Frozen hosted-SIE OCR -> freshly executed local fictional rules -> JSON review.
  *
@@ -15,7 +17,7 @@ const crypto=require("node:crypto");
 const {paise}=require("./financial-ledger");
 const {evaluateFictionalPolicy}=require("./fictional-policy-demo");
 
-const ROOT=__dirname;
+const ROOT=PROJECT_ROOT;
 const FILES=path.join(ROOT,"data","hackathon-fictional");
 const EVIDENCE_FILE=path.join(FILES,"recorded-sie-case2-ocr.json");
 const POLICY_FILE=path.join(FILES,"sie-case2-policy.json");

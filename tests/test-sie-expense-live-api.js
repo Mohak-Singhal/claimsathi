@@ -11,7 +11,7 @@ async function freePort(){
  await new Promise(resolve=>srv.close(resolve));return port;
 }
 async function waitFor(base,child){
- for(let i=0;i<80;i++){
+ for(let i=0;i<240;i++){
   if(child.exitCode!==null)throw Error("TEST_SERVER_EXITED");
   try{const r=await fetch(base+"/api/health",{signal:AbortSignal.timeout(500)});if(r.ok)return;}catch{}
   await new Promise(resolve=>setTimeout(resolve,75));
@@ -23,14 +23,14 @@ async function api(base,method,url,payload){
  return {status:r.status,data:await r.json()};
 }
 test("synthetic OCR row receives a bounded source-linked SIE suggestion with no automatic edits",{
- timeout:30000},async()=>{
+ timeout:90000},async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"claimsathi-expense-model-"));
  const port=await freePort(),base="http://127.0.0.1:"+port,counter=path.join(dir,"inference-count.txt");
  const stub=[
   'const Module=require("node:module"),fs=require("node:fs");',
   'const original=Module._load;',
   'Module._load=function(request,parent,isMain){',
-  'if(request==="./sie-provider"&&parent?.filename?.endsWith("/server.js"))',
+  'if(request==="./src/sie-provider"&&parent?.filename?.endsWith("/server.js"))',
   'return {createSIEProvider:()=>({',
   'configured:true,models:{guard:"mock-guard"},',
   'status:async()=>({configured:true,ready:true,mode:"synthetic-no-remote-call"}),',

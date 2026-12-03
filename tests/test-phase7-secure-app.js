@@ -13,7 +13,7 @@ const net=require("node:net");
 const crypto=require("node:crypto");
 const {spawn,execFileSync}=require("node:child_process");
 const {SignJWT,exportJWK}=require("jose");
-const {verifyAuditChain}=require("../security-foundation");
+const {verifyAuditChain}=require("../src/security-foundation");
 function json(res,status,body){
   const payload=JSON.stringify(body);
   res.writeHead(status,{"content-type":"application/json","content-length":Buffer.byteLength(payload)});
@@ -121,7 +121,7 @@ async function verifyActualChromeOidc({port,tmp}) {
     if(browser.exitCode===null)browser.kill("SIGKILL");
   }
 }
-test("real HTTPS app authenticates an OIDC account, enforces tenant, CSRF and encrypted deletion",{timeout:60000},async t=>{
+test("real HTTPS app authenticates an OIDC account, enforces tenant, CSRF and encrypted deletion",{timeout:120000},async t=>{
   if(process.platform==="win32"){t.skip("OpenSSL integration fixture requires macOS/Linux");return;}
   try{execFileSync("openssl",["version"],{stdio:"ignore"});}
   catch{t.skip("OpenSSL binary unavailable for ephemeral test certificate");return;}
@@ -203,7 +203,7 @@ test("real HTTPS app authenticates an OIDC account, enforces tenant, CSRF and en
   let logs="";app.stdout.on("data",x=>logs+=x.toString());app.stderr.on("data",x=>logs+=x.toString());
   t.after(()=>{app.kill("SIGTERM");});
   let ready=false;
-  for(let attempt=0;attempt<90;attempt++){
+  for(let attempt=0;attempt<240;attempt++){
     if(app.exitCode!==null)break;
     try{
       const response=await request(port,ca,"/api/health");

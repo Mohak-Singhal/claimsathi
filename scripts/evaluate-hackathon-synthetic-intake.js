@@ -3,7 +3,7 @@
 const fs=require("node:fs");
 const path=require("node:path");
 const crypto=require("node:crypto");
-const {benchmark}=require("../hackathon-synthetic-intake");
+const {benchmark}=require("../src/hackathon-synthetic-intake");
 const root=path.join(__dirname,"..");
 const fixture=fs.readFileSync(path.join(root,"data/hackathon-fictional/synthetic-ocr-challenges.json"));
 const report=benchmark();

@@ -6,8 +6,8 @@
 const fs=require("node:fs");
 const path=require("node:path");
 const {SIEClient}=require("@superlinked/sie-sdk");
-const {createSIEProvider}=require("../sie-provider");
-const {readSIECredential}=require("../sie-credential");
+const {createSIEProvider}=require("../src/sie-provider");
+const {readSIECredential}=require("../src/sie-credential");
 const {BASE,sha}=require("./build-hackathon-ocr-benchmark");
 const {quote,micro,credits}=require("./evaluate-ocr-phase5-hosted");
 const {scoreImportedRun,compareImportedRuns}=require("./evaluate-hackathon-ocr-benchmark");

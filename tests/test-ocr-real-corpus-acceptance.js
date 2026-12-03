@@ -2,7 +2,7 @@
 const test=require("node:test"),assert=require("node:assert/strict");
 const fs=require("node:fs"),os=require("node:os"),path=require("node:path");
 const {validateSourceManifest,scoreLockedPredictions,wilsonLowerBound,
-  safeFile,hash,labelShape}=require("../ocr-real-corpus-acceptance");
+  safeFile,hash,labelShape}=require("../src/ocr-real-corpus-acceptance");
 const X="a".repeat(64);
 function sandbox(){
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),"claimsathi-real-corpus-tests-"));

@@ -5,8 +5,8 @@ const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const path=require("node:path");
-const {parseVisionResponse,compareVisualBill,visualReviewIsCurrent,paiseFromVisual}=require("../visual-bill-verification");
-const {QUESTIONS}=require("../sie-image-qa");
+const {parseVisionResponse,compareVisualBill,visualReviewIsCurrent,paiseFromVisual}=require("../src/visual-bill-verification");
+const {QUESTIONS}=require("../src/sie-image-qa");
 const sha="a".repeat(64);
 const document={id:"test-image",sha256:sha,mime_type:"image/png",kind:"hospital_bill",extraction:{text:"FINAL TOTAL INR 1200.00"}};
 const review={source_sha256:sha,totals_paise:{grand_total:"120000"},source_text_sha256:require("node:crypto").createHash("sha256").update(document.extraction.text).digest("hex")};
@@ -64,7 +64,7 @@ test("tampered PDF/image hash or changed OCR invalidates previous visual review"
 test("real routes enforce source integrity, consent, and human review before local package approval",()=>{
   const server=fs.readFileSync(path.join(PROJECT_ROOT,"server.js"),"utf8")+
   // Claim action handlers live in claim-routes.js since the router split.
-  fs.readFileSync(path.join(PROJECT_ROOT,"claim-routes.js"),"utf8");
+  fs.readFileSync(path.join(PROJECT_ROOT,"src/claim-routes.js"),"utf8");
   const app=fs.readFileSync(path.join(PROJECT_ROOT,"public/app.js"),"utf8");
   const docker=fs.readFileSync(path.join(PROJECT_ROOT,"Dockerfile"),"utf8");
   assert.match(server,/"POST sie-visual-bill": handleSieVisualBill,/);
@@ -77,5 +77,6 @@ test("real routes enforce source integrity, consent, and human review before loc
   assert.match(app,/data-visual-bill-run/);
   assert.match(app,/data-visual-bill-ack/);
   assert.match(app,/sie-visual-bill/);
-  assert.match(docker,/visual-bill-verification\.js/);
+  assert.match(docker,/COPY src\/ \.\/src\//);
+  assert.equal(fs.existsSync(path.join(PROJECT_ROOT,"src/visual-bill-verification.js")),true);
 });

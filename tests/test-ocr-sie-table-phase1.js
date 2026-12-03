@@ -1,10 +1,10 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict");
-const {tokenizeLayout,headerColumns}=require("../ocr-layout");
-const {verifyLayoutBill,exactPaise}=require("../ocr-verification");
-const {processDocument}=require("../ocr-pipeline");
-const {buildBillReview}=require("../bill-review");
-const {classifySummaryLabel,moneyCell,summaryRecordFromLine}=require("../ocr-sie-financial");
+const {tokenizeLayout,headerColumns}=require("../src/ocr-layout");
+const {verifyLayoutBill,exactPaise}=require("../src/ocr-verification");
+const {processDocument}=require("../src/ocr-pipeline");
+const {buildBillReview}=require("../src/bill-review");
+const {classifySummaryLabel,moneyCell,summaryRecordFromLine}=require("../src/ocr-sie-financial");
 
 const fakeDoc=(text,pages=null)=>({id:"fictional-ocr-bill",sha256:"a".repeat(64),
   pages:pages || [{page_number:1,text,markdown:text,confidence:null}]});

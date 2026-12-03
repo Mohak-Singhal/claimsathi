@@ -4,11 +4,11 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
-const { parseBillText } = require("../document-intelligence");
-const { tokenizeLayout } = require("../ocr-layout");
-const { verifyLayoutBill, toItem } = require("../ocr-verification");
-const { lineItemDetection, extractionMetrics } = require("../phase5a-ocr-evaluation");
-const { assessOcrAcceptance } = require("../ocr-acceptance");
+const { parseBillText } = require("../src/document-intelligence");
+const { tokenizeLayout } = require("../src/ocr-layout");
+const { verifyLayoutBill, toItem } = require("../src/ocr-verification");
+const { lineItemDetection, extractionMetrics } = require("../src/phase5a-ocr-evaluation");
+const { assessOcrAcceptance } = require("../src/ocr-acceptance");
 const root = path.resolve(__dirname, "..");
 const historyPath = path.join(root, "work/phase5a/final-unseen-v6.json");
 const manifestPath = path.join(root, "work/phase5a/holdout-v6/manifest.json");
@@ -66,7 +66,7 @@ for (const record of manifest.fixtures) {
             ["GRAND TOTAL", "TOTAL AMOUNT", "BILL TOTAL"].includes(x.total.normalized_label))?.total.raw_amount ?? null) :
         verified.verification.stated_total_paise;
     const actualTotal = name === "B_layout_parser_only" && stated != null ?
-      require("../ocr-verification").exactPaise(stated) : stated;
+      require("../src/ocr-verification").exactPaise(stated) : stated;
     variants[name] = { detected: line, fields, item_sum_exact:
       itemSum === expected.items.reduce((s, x) => s + BigInt(x.reported_total_paise), 0n).toString(),
       stated_total_exact: actualTotal === expected.stated_total_paise,

@@ -3,9 +3,9 @@
 const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 const {test}=require("node:test"),assert=require("node:assert/strict");
 const crypto=require("node:crypto"),fs=require("node:fs"),path=require("node:path");
-const {scanPII,safeDecisionPayload}=require("../privacy-screen");
-const {buildReadiness,localizedReadiness,askDecide}=require("../claim-readiness");
-const {translationRequest,decodeTranslation,translateWithSIE}=require("../readiness-translation");
+const {scanPII,safeDecisionPayload}=require("../src/privacy-screen");
+const {buildReadiness,localizedReadiness,askDecide}=require("../src/claim-readiness");
+const {translationRequest,decodeTranslation,translateWithSIE}=require("../src/readiness-translation");
 const hash=x=>crypto.createHash("sha256").update(x).digest("hex");
 const env={SIE_READINESS_DECIDE_MODEL:"mock/Decide",SIE_READINESS_DECIDE_MAX_ESTIMATED_CREDITS:"25",
  SIE_READINESS_TRANSLATION_MODEL:"mock/Translation",SIE_READINESS_TRANSLATION_MAX_ESTIMATED_CREDITS:"25"};
@@ -123,7 +123,7 @@ test("translation cannot dispatch over budget",async()=>{
  }
 });
 test("existing evidence enrichment uses local redaction before downstream model calls",async()=>{
- const {runEnrichment}=require("../sie-enrichment");
+ const {runEnrichment}=require("../src/sie-enrichment");
  const seen=[];
  const r=await runEnrichment({document:{id:"d",sha256:"a".repeat(64)},text:"Patient name: Ramesh Kumar\nRoom rent 2000",
   declaredKind:"hospital bill",adapters:{
@@ -139,7 +139,7 @@ test("existing evidence enrichment uses local redaction before downstream model 
 test("UI and route are present, protected, and explicit about review-only status",()=>{
  const server=fs.readFileSync(path.join(PROJECT_ROOT,"server.js"),"utf8")+
   // Claim action handlers live in claim-routes.js since the router split.
-  fs.readFileSync(path.join(PROJECT_ROOT,"claim-routes.js"),"utf8"),
+  fs.readFileSync(path.join(PROJECT_ROOT,"src/claim-routes.js"),"utf8"),
  app=fs.readFileSync(path.join(PROJECT_ROOT,"public/app.js"),"utf8"),
  html=fs.readFileSync(path.join(PROJECT_ROOT,"public/index.html"),"utf8");
  assert.match(server,/action==="readiness"/);

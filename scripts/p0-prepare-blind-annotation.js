@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
-const {assertUnlabeledManifest}=require("../prospective-expense-benchmark");
-const {LABELS}=require("../sie-expense-classifier");
+const {assertUnlabeledManifest}=require("../src/prospective-expense-benchmark");
+const {LABELS}=require("../src/sie-expense-classifier");
 const root=path.resolve(__dirname,"..");
 const src="work/prospective-expense/unlabeled.json";
 const sha=x=>crypto.createHash("sha256").update(x).digest("hex");

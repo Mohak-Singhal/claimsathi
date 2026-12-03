@@ -10,10 +10,10 @@ const fs=require("node:fs");
 const path=require("node:path");
 const crypto=require("node:crypto");
 const {spawnSync}=require("node:child_process");
-const {assertSecurityMode}=require("../security-foundation");
-const {sieCredentialReady}=require("../sie-credential");
-const {parseCredits}=require("../sie-budget-controller");
-const {reviewSIEProductionEnv}=require("../sie-production-config");
+const {assertSecurityMode}=require("../src/security-foundation");
+const {sieCredentialReady}=require("../src/sie-credential");
+const {parseCredits}=require("../src/sie-budget-controller");
+const {reviewSIEProductionEnv}=require("../src/sie-production-config");
 const ROOT=path.resolve(__dirname,"..");
 const OUTPUT=path.join(ROOT,"work/ocr-upgrade");
 function sha(bytes){return crypto.createHash("sha256").update(bytes).digest("hex");}

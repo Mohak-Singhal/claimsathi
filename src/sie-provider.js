@@ -1,4 +1,6 @@
 "use strict";
+// Source modules resolve bundled fixtures and repository assets from the project root.
+const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 
 const { SIEClient } = require("@superlinked/sie-sdk");
 const { readSIECredential } = require("./sie-credential");
@@ -193,7 +195,7 @@ function createSIEProvider(options = {}) {
       env.CLAIMSATHI_SIE_BUDGET_APPROVAL_REFERENCE));
   const controller = (production || demoAuthorized) ? (options.budgetController || createSIEBudgetController({
     directory:options.ledgerDirectory || require("node:path").resolve(
-      env.DATA_DIR || require("node:path").join(__dirname,"data"),"sie-usage"),
+      env.DATA_DIR || require("node:path").join(PROJECT_ROOT,"data"),"sie-usage"),
     auditKey:options.auditKey,
     limits:{
       call:env.CLAIMSATHI_SIE_CALL_MAX_CREDITS,

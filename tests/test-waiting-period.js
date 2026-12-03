@@ -1,8 +1,8 @@
 "use strict";
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { screenInitialWaitingPeriod, daysBetween } = require("../waiting-period");
-const { PROFILE } = require("../policy-rules");
+const { screenInitialWaitingPeriod, daysBetween } = require("../src/waiting-period");
+const { PROFILE } = require("../src/policy-rules");
 function claim(confirmed = {}, uin = PROFILE.uin) {
   return {
     confirmed: {

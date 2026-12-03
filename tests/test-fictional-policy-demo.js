@@ -8,9 +8,9 @@ const fs=require("node:fs");
 const os=require("node:os");
 const path=require("node:path");
 const net=require("node:net");
-const {evaluateFictionalPolicy,localDemo}=require("../fictional-policy-demo");
-const {normalizeExpensePhrase}=require("../workflow-evaluator");
-const {selectExpenseTerm}=require("../expense-selection");
+const {evaluateFictionalPolicy,localDemo}=require("../src/fictional-policy-demo");
+const {normalizeExpensePhrase}=require("../src/workflow-evaluator");
+const {selectExpenseTerm}=require("../src/expense-selection");
 
 const root=PROJECT_ROOT;
 const policy=JSON.parse(fs.readFileSync(path.join(root,"data/hackathon-fictional/policy.json")));

@@ -6,7 +6,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { evaluateFixture, loadFixture, toCsv, toMarkdown, verifyCitation, writeReports } = require("../scripts/evaluate-policy-fulltext");
-const { ingestPolicy, retrieveClauses } = require("../policy-fulltext");
+const { ingestPolicy, retrieveClauses } = require("../src/policy-fulltext");
 
 test("synthetic full-text harness reports fixture recall and exact source-resolving citations", () => {
   const report = evaluateFixture();

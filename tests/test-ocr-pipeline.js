@@ -5,10 +5,10 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { processDocument, buildTypedBillProposal } = require("../ocr-pipeline");
-const { createSIEProvider } = require("../sie-provider");
-const { buildBillReview, applyBillReview } = require("../bill-review");
-const { parseNativePdfFields, nativePdfFieldEvidence } = require("../document-intelligence");
+const { processDocument, buildTypedBillProposal } = require("../src/ocr-pipeline");
+const { createSIEProvider } = require("../src/sie-provider");
+const { buildBillReview, applyBillReview } = require("../src/bill-review");
+const { parseNativePdfFields, nativePdfFieldEvidence } = require("../src/document-intelligence");
 const png = Buffer.from("89504e470d0a1a0a", "hex");
 async function syntheticScan(text = "Scan fee | qty=1 | unit=70.00 | discount=0.00 | tax=0.00 | total=70.00") {
   const sharp = require("sharp");
@@ -131,7 +131,7 @@ test("offline PDF processing holds image-only pages without invoking OCR provide
   assert.equal(calls, 0);
 });
 test("conflicting native PDF totals abstain and keep monetary field evidence empty", () => {
-  const { nativePdfFieldEvidence } = require("../document-intelligence");
+  const { nativePdfFieldEvidence } = require("../src/document-intelligence");
   const text = "Invoice: X-1\nTotal: INR 64,000.00\nGrand Total: INR 63,500.00";
   assert.equal(parseNativePdfFields(text).total_bill_rupees, null);
   assert.equal(nativePdfFieldEvidence(text,{sourceSha256:"a".repeat(64)}).total_bill_rupees,null);

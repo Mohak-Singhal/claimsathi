@@ -9,7 +9,7 @@ const path=require("node:path");
 const {spawnSync}=require("node:child_process");
 const crypto=require("node:crypto");
 const {assessPhase4}=require("../scripts/phase4-acceptance");
-const {freezeManifest,runInference}=require("../prospective-expense-benchmark");
+const {freezeManifest,runInference}=require("../src/prospective-expense-benchmark");
 const catalog=require("../data/expense-catalog/catalog.json");
 const category=catalog.categories.findIndex(x=>x.id==="diagnostics");
 const manifest=()=>({schema_version:"1.0",synthetic_only:true,

@@ -1,7 +1,7 @@
 "use strict";
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
-const {generateAssignments,checkPlan,validateSubmissions,createAdjudicationPackets,assembleAnnotations}=require("../reviewer-assignments");
+const {generateAssignments,checkPlan,validateSubmissions,createAdjudicationPackets,assembleAnnotations}=require("../src/reviewer-assignments");
 
 function manifest(){return {schema_version:"1.0",synthetic_only:true,purpose:"prospective_expense_terminology",split:"new_blind",cases:Array.from({length:42},(_,i)=>({id:`review-${String(i+1).padStart(3,"0")}`,query:`Synthetic reviewer exercise for unseen hospital bill item ${i+1}`}))};}
 function submit(packet,category="diagnostics") {return {...packet,items:packet.items.map(item=>({...item,category,note:"Classified using the synthetic expense taxonomy.",independently_reviewed:true}))};}

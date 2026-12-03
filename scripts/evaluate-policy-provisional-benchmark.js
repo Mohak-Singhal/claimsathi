@@ -2,7 +2,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
-const { ingestPolicy, retrieveClauses, exactVersion, policyIntegrityValid, sha256 } = require("../policy-fulltext");
+const { ingestPolicy, retrieveClauses, exactVersion, policyIntegrityValid, sha256 } = require("../src/policy-fulltext");
 const root = path.join(__dirname, "../data/evals/phase5b");
 const BENCHMARK_SHA256 = "a9cbb4998c949065892598e8ec38ecfa911ffacb8d46dd3335626074b33ef234";
 const CONFIG = Object.freeze({ ranker: "existing lexical BM25-style", limit: 5, ambiguity_ratio: 0.95, hash_algorithm: "sha256" });

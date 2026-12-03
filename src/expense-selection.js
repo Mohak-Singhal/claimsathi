@@ -2,7 +2,7 @@
 
 // Conservative, source-preserving terminology advice. These are NOT coverage
 // decisions, and embedding/reranker scores are NOT calibrated probabilities.
-const catalog = require("./data/expense-catalog/catalog.json");
+const catalog = require("../data/expense-catalog/catalog.json");
 const { normalizeExpensePhrase, getExpenseCandidates, stripInvoiceFraming } = require("./workflow-evaluator");
 const ids = new Set(catalog.categories.map((category) => category.id));
 const labelById = new Map(catalog.categories.map((category) => [category.id, category.label]));

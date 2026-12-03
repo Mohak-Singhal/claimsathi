@@ -5,7 +5,7 @@ const path = require("node:path");
 const fs = require("node:fs");
 const os = require("node:os");
 const crypto = require("node:crypto");
-const { authorize, permissionsForClaimRoute, retentionExpiry, retentionExpired, purposeConsentActive, appendAuditEntry, verifyAuditChain, securityHeaders, secureUploadPath, auditEvent, cookieOptions, createRateLimiter, loadExternalStorageKey, encryptAtRest, decryptAtRest, assertSecurityMode } = require("../security-foundation");
+const { authorize, permissionsForClaimRoute, retentionExpiry, retentionExpired, purposeConsentActive, appendAuditEntry, verifyAuditChain, securityHeaders, secureUploadPath, auditEvent, cookieOptions, createRateLimiter, loadExternalStorageKey, encryptAtRest, decryptAtRest, assertSecurityMode } = require("../src/security-foundation");
 
 const claim = { tenant_id: "t1", owner_id: "u1", reviewer_ids: ["r1"] };
 

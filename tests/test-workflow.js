@@ -1,7 +1,7 @@
 "use strict";
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { evaluateWorkflow, normalizeExpensePhrase, getExpenseCandidates, expenseCatalog } = require("../workflow-evaluator");
+const { evaluateWorkflow, normalizeExpensePhrase, getExpenseCandidates, expenseCatalog } = require("../src/workflow-evaluator");
 
 function src(name, kind, structured, text = "") {
   return { name, kind, source_ref: "fixture/" + name, structured, text };

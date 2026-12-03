@@ -3,7 +3,7 @@
 // adjudicated private hospital invoice dataset. No OCR inference, no cloud.
 const fs=require("node:fs"),path=require("node:path"),
   crypto=require("node:crypto");
-const {scoreLockedPredictions}=require("../ocr-real-corpus-acceptance");
+const {scoreLockedPredictions}=require("../src/ocr-real-corpus-acceptance");
 const ROOT=path.resolve(__dirname,".."),WORK=path.join(ROOT,"work"),
   OUTPUT=path.join(WORK,"ocr-upgrade");
 function privateJson(file,maxBytes=4*1024*1024){

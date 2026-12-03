@@ -2,7 +2,7 @@
 // Test fixtures and subprocesses resolve from the application repository root.
 const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 const {test}=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
-const {makeVisionRequest,askImage}=require("../sie-image-qa");
+const {makeVisionRequest,askImage}=require("../src/sie-image-qa");
 const img=Buffer.from([137,80,78,71,13,10,26,10]);
 const env={SIE_IMAGE_QA_MODEL:"test/vision-image-qa",SIE_IMAGE_QA_MAX_ESTIMATED_CREDITS:"0.5"};
 function client(changes={}){
@@ -47,7 +47,7 @@ test("One authorized mock visual inference produces review-only source-neutral a
 test("ClaimSathi interface and route require explicit consent and verified image source",()=>{
  const server=fs.readFileSync(path.join(PROJECT_ROOT,"server.js"),"utf8")+
   // Claim action handlers live in claim-routes.js since the router split.
-  fs.readFileSync(path.join(PROJECT_ROOT,"claim-routes.js"),"utf8");
+  fs.readFileSync(path.join(PROJECT_ROOT,"src/claim-routes.js"),"utf8");
  const html=fs.readFileSync(path.join(PROJECT_ROOT,"public/index.html"),"utf8");
  const app=fs.readFileSync(path.join(PROJECT_ROOT,"public/app.js"),"utf8");
  assert.match(server,/"POST sie-image-qa": handleSieImageQa,/);

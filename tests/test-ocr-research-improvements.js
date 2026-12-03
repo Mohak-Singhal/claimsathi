@@ -4,11 +4,11 @@ const assert=require("node:assert/strict");
 const crypto=require("node:crypto");
 const {PDFDocument,degrees}=require("pdf-lib");
 const sharp=require("sharp");
-const {parseInvoiceTotalLine}=require("../ocr-normalization");
-const {tokenizeLayout}=require("../ocr-layout");
-const {verifyLayoutBill}=require("../ocr-verification");
-const {rasterizePdfPages,rasterScaleTo,RASTER_PROFILES}=require("../phase5a-pdf-raster");
-const {runHostedPDFRasterPrimary}=require("../hosted-pdf-raster-primary");
+const {parseInvoiceTotalLine}=require("../src/ocr-normalization");
+const {tokenizeLayout}=require("../src/ocr-layout");
+const {verifyLayoutBill}=require("../src/ocr-verification");
+const {rasterizePdfPages,rasterScaleTo,RASTER_PROFILES}=require("../src/phase5a-pdf-raster");
+const {runHostedPDFRasterPrimary}=require("../src/hosted-pdf-raster-primary");
 const sha=x=>crypto.createHash("sha256").update(x).digest("hex");
 const doc=text=>({id:"fictional-hindi-invoice",sha256:"c".repeat(64),mime_type:"image/png",
  pages:[{page_number:1,physical_page:1,markdown:text,text}]});
@@ -145,7 +145,7 @@ test("high-detail quoted primary preserves all-page preflight and source-provena
 });
 
 test("independent selective PDF page retry records high-detail provenance without replacing primary OCR",async()=>{
- const {analyzeRetryNeed,executeRetryPlan,defaultBudget}=require("../ocr-retry");
+ const {analyzeRetryNeed,executeRetryPlan,defaultBudget}=require("../src/ocr-retry");
  const pdf=await PDFDocument.create();
  pdf.addPage([595.28,841.89]).drawText("FICTIONAL WARD LINE 250.00",{x:25,y:810,size:6});
  const bytes=Buffer.from(await pdf.save()),originalHash=sha(bytes);

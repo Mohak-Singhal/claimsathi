@@ -41,4 +41,4 @@ external-eval
 .editorconfig
 CONTRIBUTING.md
 SECURITY.md
-test-*.js
+tests/

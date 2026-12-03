@@ -8,7 +8,7 @@
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const {promisify}=require("node:util"),{execFile}=require("node:child_process");
 const exec=promisify(execFile);
-const {buildDocumentRecord,parseBillText}=require("../document-intelligence");
+const {buildDocumentRecord,parseBillText}=require("../src/document-intelligence");
 const {scoreSelected,sourceKey,LABELS}=require("./evaluate-private-bill-screenshots");
 const ROOT=path.resolve(__dirname,".."),OUT=path.join(ROOT,"work/ocr-upgrade");
 const hash=x=>crypto.createHash("sha256").update(x).digest("hex");

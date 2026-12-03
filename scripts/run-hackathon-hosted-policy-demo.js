@@ -40,7 +40,7 @@ async function main(){
   throw Error("HACKATHON_UNKNOWN_FLAG");
  if(!cap||!["en","hi","hinglish"].includes(locale))
   throw Error("HACKATHON_SPEND_CAP_OR_LOCALE_REQUIRED");
- const {micro,runOnce}=require("../hackathon-authorized-sie-run");
+ const {micro,runOnce}=require("../src/hackathon-authorized-sie-run");
  const value=micro(cap);
  if(value<1n||value>250000000n)
   throw Error("HACKATHON_CREDIT_CAP_NOT_WITHIN_APPROVED_BOUNDS");
@@ -54,7 +54,7 @@ async function main(){
  process.env.SIE_OCR_IMAGE_MAX_ESTIMATED_CREDITS=cap;
  // No guard call: new claimant draft is still held until separately quoted
  // and approved. Never conflate OCR budget with guard+translation budget.
- const {createSIEProvider}=require("../sie-provider");
+ const {createSIEProvider}=require("../src/sie-provider");
  const provider=createSIEProvider();
  const dir=path.join(root,"work","hackathon-authorized-hosted-sie");
  try{

@@ -4,10 +4,10 @@ const assert=require("node:assert/strict");
 const os=require("node:os");
 const fs=require("node:fs");
 const path=require("node:path");
-const {reviewSIEProductionEnv,MODEL_CONFIG}=require("../sie-production-config");
+const {reviewSIEProductionEnv,MODEL_CONFIG}=require("../src/sie-production-config");
 const {probe,makeQuote,QUOTES}=require("../scripts/sie-production-readonly-canary");
-const {budgetedSIEClient}=require("../sie-budget-controller");
-const {createSIEProvider}=require("../sie-provider");
+const {budgetedSIEClient}=require("../src/sie-budget-controller");
+const {createSIEProvider}=require("../src/sie-provider");
 function readyEnvironment(overrides={}){
  return {...MODEL_CONFIG,
   NODE_ENV:"production",AUTH_MODE:"oidc",

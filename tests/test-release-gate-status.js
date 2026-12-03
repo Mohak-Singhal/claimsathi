@@ -3,7 +3,7 @@
 const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 const {test}=require("node:test"),assert=require("node:assert/strict");
 const fs=require("node:fs"),path=require("node:path"),os=require("node:os");
-const {collect,makeGateReport,input}=require("../release-gate-matrix");
+const {collect,makeGateReport,input}=require("../src/release-gate-matrix");
 const {markdown,write}=require("../scripts/release-gate-status");
 // Production gate reports inspect protected local evidence files. A public
 // checkout has none; those provenance assertions run only on the evidence host.

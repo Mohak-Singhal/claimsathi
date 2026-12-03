@@ -1,0 +1,51 @@
+# Repository structure and local-only evidence
+
+ClaimSathi uses one primary Git branch, `main`, and one normal working tree. Local experiments, private invoices, and generated provider outputs must not be committed or uploaded.
+
+## Source layout
+
+| Path | Purpose |
+| --- | --- |
+| `server.js` | HTTP server entry point |
+| `src/` | Claim workflows, OCR/document extraction, review, policy references, security and provider interfaces |
+| `public/` | Browser application and synthetic demo |
+| `tests/` | Portable tests, browser-backed synthetic tests, and restricted-evidence tests |
+| `scripts/` | Development commands, deterministic evaluation, preflights and operator utilities |
+| `data/` | Versioned public/synthetic reference data and test fixtures |
+| `docs/` | Current release/operations guidance, architecture notes and historical experiments |
+| `.github/` | CI, dependency updates and collaboration templates |
+
+Do not copy private user files or secrets into the source directories. The Dockerfile copies only explicit runtime locations, not the whole development checkout.
+
+## Recommended checks
+
+```sh
+npm ci
+npm run check
+npm run lint
+npm run test:portable
+npm run security:verify
+npm run compose:check
+```
+
+The portable test suite runs without the ignored `work/` archive or a provider key. Certain historical evidence tests in `npm test` need a separately controlled private archive and must never be treated as independent real-bill production validation.
+
+## Private local evidence
+
+The following remain outside the public Git history: `work/`, `data/cases/`, `data/files/`, private root-level images in `data/`, `.env.local`, provider responses and development caches.
+
+To temporarily replay a controlled local historical evaluation, a trusted operator may place an ignored `work/` directory in the checkout or link an existing archive:
+
+```sh
+ln -s "/absolute/path/to/private-evidence/work" work
+# Run only the explicitly authorized local replay
+unlink work
+```
+
+Do not put this private evidence in `data/` tracked fixtures, a Docker build context, GitHub Issues or an Actions artifact. A passing synthetic test is not authorization to process patient data. See [release approval gates](RELEASE_CHECKLIST.md) and [security guidelines](../SECURITY.md).
+
+## Git workflow
+
+Keep one checkout and `main` as the single permanent branch. Use a clean working tree and let GitHub Actions validate pushed changes. For collaborative changes, temporary fork branches or review branches can be deleted after merging; avoid maintaining parallel long-lived release branches. Never force-push to `main` as a routine workflow.
+
+The previous branch histories were preserved separately during the December 2026 consolidation. A Git bundle is a recovery artifact, not a second worktree or a branch in the active repository.

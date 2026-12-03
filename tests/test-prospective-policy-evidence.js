@@ -6,8 +6,8 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const path=require("node:path");
 const {benchmark,load,select,citationValid,reviewQuestion,sign}=
- require("../prospective-policy-evidence");
-const {policyIntegrityValid,retrieveClauses}=require("../policy-fulltext");
+ require("../src/prospective-policy-evidence");
+const {policyIntegrityValid,retrieveClauses}=require("../src/policy-fulltext");
 const root=PROJECT_ROOT;
 test("two different fictional policy editions are source-hashed and have distinct amounts",()=>{
  const {corpus,policies}=load();

@@ -6,7 +6,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { buildDocumentRecord, detectMissingPages, extractDocument, moneyToPaise, paiseToString, parseBillText, validateDocument } = require("../document-intelligence");
+const { buildDocumentRecord, detectMissingPages, extractDocument, moneyToPaise, paiseToString, parseBillText, validateDocument } = require("../src/document-intelligence");
 
 const fixture = fs.readFileSync(path.join(PROJECT_ROOT, "data/evals/phase5a/synthetic-hospital-bill.txt"), "utf8");
 const pdf = Buffer.from("%PDF-1.7 synthetic fixture");
@@ -94,7 +94,7 @@ test("page-count omissions are explicit", () => {
 test("joined PDF OCR rows retain original line anchors", () => {
   const text = "ITEM | Ward bed | qty=2 | unit=1000.00 | discount=0.00 | tax=100.00 | total=2100.00 ITEM | Lab test | qty=1 | unit=500.00 | discount=0.00 | tax=0.00 | total=500.00\nGRAND TOTAL 2600.00";
   const document = { id: "pdf-joined", sha256: "a".repeat(64), pages: [{page_number: 1, text, confidence: null}] };
-  const result = require("../document-intelligence").parseBillText(document);
+  const result = require("../src/document-intelligence").parseBillText(document);
   assert.equal(document.pages[0].text, text);
   assert.equal(result.items.length, 2);
   assert.deepEqual(result.items.map(x => x.description), ["Ward bed", "Lab test"]);
@@ -113,7 +113,7 @@ test("OCR HTML table rows preserve raw source and exact paise without auto-accep
     "</table>"
   ].join("\n");
   const doc = { id: "html-doc", sha256: "d".repeat(64), pages: [{ page_number: 1, text: raw, confidence: null }] };
-  const parsed = require("../document-intelligence").parseBillText(doc);
+  const parsed = require("../src/document-intelligence").parseBillText(doc);
   assert.equal(doc.pages[0].text, raw);
   assert.equal(parsed.items.length, 2);
   assert.deepEqual(parsed.items.map(i => i.description), ["Radiology scan", "Nursing care"]);
@@ -175,7 +175,7 @@ test("hosted HTML th cells are untrusted OCR rows with source quotes", () => {
 });
 
 test("pixel dimension preflight reports rescan while never certifying high-resolution OCR accuracy", () => {
-  const { inspectImageQuality } = require("../document-intelligence");
+  const { inspectImageQuality } = require("../src/document-intelligence");
   const makePngHeader = (w, h) => {
     const b = Buffer.alloc(24);
     Buffer.from("89504e470d0a1a0a", "hex").copy(b);

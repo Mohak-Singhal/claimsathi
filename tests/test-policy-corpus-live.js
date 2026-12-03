@@ -7,9 +7,9 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { PDFDocument, StandardFonts } = require("pdf-lib");
-const { ingestPolicyPdf } = require("../policy-pdf-ingestion");
-const { createPolicyCorpusStore } = require("../policy-corpus-store");
-const { ROUTE, createPolicyFulltextApi } = require("../policy-fulltext-api");
+const { ingestPolicyPdf } = require("../src/policy-pdf-ingestion");
+const { createPolicyCorpusStore } = require("../src/policy-corpus-store");
+const { ROUTE, createPolicyFulltextApi } = require("../src/policy-fulltext-api");
 
 async function syntheticPdf(dir, text = "SYNTHETIC UIN CLAIMS12345V012345\n\n1. Hospitalisation expenses. The policy pays fictional inpatient hospital charges subject to review.") {
   const doc = await PDFDocument.create();
@@ -75,7 +75,7 @@ test("actual server route serves persisted synthetic corpus after startup", asyn
   t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
   const pdf = await syntheticPdf(temp);
   const ingested = ingestPolicyPdf(meta(pdf.filename));
-  const { createPolicyCorpusStore: makeStore } = require("../policy-corpus-store");
+  const { createPolicyCorpusStore: makeStore } = require("../src/policy-corpus-store");
   makeStore({ directory: path.join(temp, "corpus") }).addPolicy(ingested.policy, pdf.bytes);
   const portServer = net.createServer(); portServer.listen(0, "127.0.0.1"); await once(portServer, "listening");
   const port = portServer.address().port; await new Promise((resolve) => portServer.close(resolve));

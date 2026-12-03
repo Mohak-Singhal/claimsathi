@@ -1,4 +1,6 @@
 "use strict";
+// Source modules resolve bundled fixtures and repository assets from the project root.
+const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 /**
  * Fresh OFFLINE synthetic OCR-transcript stress harness, independent of the
  * frozen hosted-SIE evidence. Three invented invoice-layout text formats and
@@ -12,7 +14,7 @@ const path=require("node:path");
 const crypto=require("node:crypto");
 const {paise}=require("./financial-ledger");
 const {evaluateFictionalPolicy}=require("./fictional-policy-demo");
-const root=__dirname;
+const root=PROJECT_ROOT;
 const fixture=path.join(root,"data","hackathon-fictional");
 const hash=b=>crypto.createHash("sha256").update(b).digest("hex");
 const need=(v,code)=>{if(!v)throw Error(code);};

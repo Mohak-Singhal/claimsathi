@@ -2,7 +2,7 @@
 
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { ingestPolicy, retrieveClauses, evaluateRecallAt5, sha256 } = require("../policy-fulltext");
+const { ingestPolicy, retrieveClauses, evaluateRecallAt5, sha256 } = require("../src/policy-fulltext");
 
 const body = [
   "1. Hospitalisation expenses\nThe insurer may reimburse eligible inpatient medical expenses subject to the policy terms and the schedule.",

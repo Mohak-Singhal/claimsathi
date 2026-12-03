@@ -4,8 +4,8 @@
 // Output files are new-only, private and never overwritten.
 const fs=require("node:fs");
 const path=require("node:path");
-const {createSIEProvider}=require("../sie-provider");
-const {freezeV2,verifyV2,inferV2,scoreV2}=require("../phase4-v2-benchmark");
+const {createSIEProvider}=require("../src/sie-provider");
+const {freezeV2,verifyV2,inferV2,scoreV2}=require("../src/phase4-v2-benchmark");
 const read=x=>JSON.parse(fs.readFileSync(x,"utf8"));
 function saveNew(target,obj){
   const f=path.resolve(target);

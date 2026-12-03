@@ -2,8 +2,8 @@
 
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { buildPolicyClausePool } = require("../policy-clause-retrieval");
-const { PROFILE, PROFILES, evaluatePolicyRules } = require("../policy-rules");
+const { buildPolicyClausePool } = require("../src/policy-clause-retrieval");
+const { PROFILE, PROFILES, evaluatePolicyRules } = require("../src/policy-rules");
 
 function claim(uin = PROFILE.uin, scheduleText = `UIN ${uin}`) {
   return {

@@ -2,7 +2,7 @@
 "use strict";
 const fs=require("node:fs");
 const path=require("node:path");
-const {benchmark,load,citationValid,reviewQuestion}=require("../prospective-policy-evidence");
+const {benchmark,load,citationValid,reviewQuestion}=require("../src/prospective-policy-evidence");
 const out=path.resolve(__dirname,"../docs/hackathon-submission/prospective-fictional-policy-results.json");
 function validate(result){
  if(result.reviewed_queries!==15||result.policy_versions.length!==2 ||

@@ -2,8 +2,8 @@
 
 // Reviewed wording contracts: source-linked applicability QUESTIONS, not executable
 // insurer decisions. Claimant-provided evidence references never prove eligibility.
-const manifest = require("./data/policies/manifest.json");
-const registry = require("./data/policies/financial-rules-legacy.json");
+const manifest = require("../data/policies/manifest.json");
+const registry = require("../data/policies/financial-rules-legacy.json");
 const { resolveProfile } = require("./policy-rules");
 
 function assertRegistry() {

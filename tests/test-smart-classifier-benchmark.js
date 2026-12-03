@@ -4,7 +4,7 @@ const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 const {test}=require("node:test"),assert=require("node:assert/strict");
 const fs=require("node:fs"),os=require("node:os"),path=require("node:path");
 const {spawnSync}=require("node:child_process");
-const {scoreModel,digest}=require("../smart-classifier-benchmark");
+const {scoreModel,digest}=require("../src/smart-classifier-benchmark");
 const historical=require("../data/evals/insurance-intelligence/expense-heldout.json");
 const toy={synthetic_only:true,split:"heldout",cases:[
  {id:"x1",query:"Room rent",expected:"room_accommodation"},

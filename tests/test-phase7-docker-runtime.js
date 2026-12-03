@@ -30,10 +30,10 @@ test("container packages every local Node module transitively required at startu
     }
   }
   visit("server.js");
-  assert.ok(visited.has("oidc-auth.js"));
-  assert.ok(visited.has("security-foundation.js"));
-  assert.ok(visited.has("bill-review.js"));
-  assert.ok(visited.has("document-intelligence.js"));
+  assert.ok(visited.has("src/oidc-auth.js"));
+  assert.ok(visited.has("src/security-foundation.js"));
+  assert.ok(visited.has("src/bill-review.js"));
+  assert.ok(visited.has("src/document-intelligence.js"));
 });
 test("synthetic Docker compose exposes only the Mac loopback port while binding internally",()=>{
   const compose=fs.readFileSync(path.join(root,"docker-compose.yml"),"utf8");

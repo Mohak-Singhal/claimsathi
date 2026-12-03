@@ -1,4 +1,6 @@
 "use strict";
+// Source modules resolve bundled fixtures and repository assets from the project root.
+const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 /**
  * Exact-edition fictional policy passage retrieval and non-adjudication gate.
  * An evidence candidate is never legal coverage proof or a payment decision.
@@ -10,7 +12,7 @@ const crypto=require("node:crypto");
 const {
  ingestPolicy,exactVersion,policyIntegrityValid,retrieveClauses,sha256
 }=require("./policy-fulltext");
-const FILE=path.join(__dirname,"data","evals","prospective-fictional-policy",
+const FILE=path.join(PROJECT_ROOT,"data","evals","prospective-fictional-policy",
  "policy-evidence-challenges.json");
 const hash=b=>crypto.createHash("sha256").update(b).digest("hex");
 function load(){

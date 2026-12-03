@@ -5,7 +5,7 @@ const http=require("node:http");
 const crypto=require("node:crypto");
 const fs=require("node:fs"),os=require("node:os"),path=require("node:path");
 const {SignJWT,exportJWK}=require("jose");
-const {createOidcRuntime,SESSION_COOKIE,TX_COOKIE}=require("../oidc-auth");
+const {createOidcRuntime,SESSION_COOKIE,TX_COOKIE}=require("../src/oidc-auth");
 
 function response(){return {headers:{},writeHead(status,headers={}){this.status=status;this.headers=headers;},end(body){this.body=body;}};}
 function request(url,method="GET",cookie="",headers={}){return {url,method,headers:{cookie,...headers}};}

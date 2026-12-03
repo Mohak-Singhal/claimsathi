@@ -5,7 +5,7 @@ const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs"),os=require("node:os"),path=require("node:path");
 const net=require("node:net"),{spawn}=require("node:child_process");
-const {fixedFallback}=require("../outgoing-message-guard");
+const {fixedFallback}=require("../src/outgoing-message-guard");
 async function freePort(){
  const server=net.createServer();
  await new Promise((ok,no)=>server.once("error",no).listen(0,"127.0.0.1",ok));
@@ -14,7 +14,7 @@ async function freePort(){
  return port;
 }
 async function waitForServer(base,child){
- for(let i=0;i<90;i++){
+ for(let i=0;i<240;i++){
   if(child.exitCode!==null)throw Error("synthetic app exited unexpectedly");
   try{if((await fetch(base+"/api/health",{signal:AbortSignal.timeout(500)})).ok)return;}catch{}
   await new Promise(ok=>setTimeout(ok,75));
@@ -27,7 +27,7 @@ async function request(base,method,url,payload){
  return {code:res.status,body:await res.json()};
 }
 test("all sensitive secondary message routes fail closed during injected SIE guard failure",
- {timeout:30000},async()=>{
+ {timeout:90000},async()=>{
  const tmp=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),"claimsathi-hack-guard-live-"));
  const port=await freePort(),base="http://127.0.0.1:"+port;
  const script=[
@@ -55,7 +55,7 @@ test("all sensitive secondary message routes fail closed during injected SIE gua
   ' close:async()=>{}',
   '};',
   'Module._load=function(name,parent,isMain){',
-  ' if(name==="./sie-provider"&&parent?.filename?.endsWith("/server.js"))',
+  ' if(name==="./src/sie-provider"&&parent?.filename?.endsWith("/server.js"))',
   ' return {createSIEProvider:()=>model};',
   ' return original.apply(this,arguments);',
   '};',

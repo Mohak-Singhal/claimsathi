@@ -1,7 +1,7 @@
 "use strict";
 const {test}=require("node:test"),assert=require("node:assert/strict");
 const fs=require("node:fs"),os=require("node:os"),path=require("node:path"),crypto=require("node:crypto");
-const {createSessionStore}=require("../phase7-session-store");
+const {createSessionStore}=require("../src/phase7-session-store");
 test("encrypted OIDC session survives restart; logout deletion and TTL survive restart",t=>{
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"claimsathi-sessions-"));
  t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));

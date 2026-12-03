@@ -73,7 +73,7 @@ function run(){
  verify("default_container_bound_to_localhost",
   compose.includes('127.0.0.1:${CLAIMSATHI_HOST_PORT:-3000}:3000')&&
    docker.includes("COPY public ./public")&&
-   docker.includes("hosted-pdf-raster-primary.js"),
+   docker.includes("COPY src/ ./src/")&&fs.existsSync(path.join(ROOT,"src/hosted-pdf-raster-primary.js")),
   "Synthetic container remains loopback-only by default; this is NOT public HTTPS.");
  verify("public_directory_has_no_env_or_key_files",
   !fs.readdirSync(path.join(ROOT,"public")).some(n=>

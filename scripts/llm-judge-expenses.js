@@ -11,7 +11,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const { SIEClient } = require("@superlinked/sie-sdk");
-const { assertUnlabeledManifest, sha } = require("../prospective-expense-benchmark");
+const { assertUnlabeledManifest, sha } = require("../src/prospective-expense-benchmark");
 const catalog = require("../data/expense-catalog/catalog.json");
 const defaults = [
   "zai-org/GLM-5.3-Flash:relay", "deepseek-ai/DeepSeek-V4.1-Flash-1017", "Qwen/Qwen3.5-4B"

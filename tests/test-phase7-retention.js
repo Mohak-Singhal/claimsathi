@@ -1,8 +1,8 @@
 "use strict";
 const {test}=require("node:test"),assert=require("node:assert/strict");
 const fs=require("node:fs"),path=require("node:path"),os=require("node:os"),crypto=require("node:crypto");
-const {encryptAtRest,appendAuditEntry,verifyAuditChain}=require("../security-foundation");
-const {sweepExpiredClaims}=require("../phase7-retention");
+const {encryptAtRest,appendAuditEntry,verifyAuditChain}=require("../src/security-foundation");
+const {sweepExpiredClaims}=require("../src/phase7-retention");
 const oldId="a1234567-1234-1234-1234-123456789abc";
 const recentId="b1234567-1234-1234-1234-123456789abc";
 function fixture(t){

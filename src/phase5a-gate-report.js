@@ -1,4 +1,6 @@
 "use strict";
+// Source modules resolve bundled fixtures and repository assets from the project root.
+const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 
 // Keep numeric acceptance, conditional high-quality performance, and external
 // independent validation separate. A low-quality exclusion must never inflate
@@ -70,7 +72,7 @@ function run(argv=process.argv.slice(2)) {
   if(argv.length!==2)throw Error("Usage: node phase5a-gate-report.js <existing-evaluation.json> <new-gate-report.json>");
   const [input,output]=argv;
   const real=path.resolve(input),target=path.resolve(output);
-  const work=path.resolve(__dirname,"work")+path.sep;
+  const work=path.resolve(PROJECT_ROOT,"work")+path.sep;
   if(!real.startsWith(work)||!target.startsWith(work)||fs.existsSync(target))
     throw Error("Existing evaluation and new output must be under ignored work/ and output cannot exist");
   const source=fs.readFileSync(real);

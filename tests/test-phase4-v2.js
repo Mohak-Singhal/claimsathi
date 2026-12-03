@@ -1,8 +1,8 @@
 "use strict";
 const {test}=require("node:test"),assert=require("node:assert/strict");
 const crypto=require("node:crypto"),fs=require("node:fs");
-const {contextualTerm}=require("../contextual-expense-ranking");
-const {freezeV2,verifyV2,inferV2,scoreV2}=require("../phase4-v2-benchmark");
+const {contextualTerm}=require("../src/contextual-expense-ranking");
+const {freezeV2,verifyV2,inferV2,scoreV2}=require("../src/phase4-v2-benchmark");
 const cat=require("../data/expense-catalog/catalog.json").categories;
 const manifest=()=>({schema_version:"1.0",synthetic_only:true,purpose:"prospective_expense_terminology",
   split:"new_blind",cases:Array.from({length:42},(_,i)=>({id:"v2-synthetic-"+i,

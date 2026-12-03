@@ -1,4 +1,6 @@
 "use strict";
+// Source modules resolve bundled fixtures and repository assets from the project root.
+const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 // Phase 4 v2: prospectively frozen all-catalog strong reranker plus
 // explicitly marked contextual terminology routing. AI-judged only.
 // NO coverage/payable decisions, NO human reviewer credentials.
@@ -6,7 +8,7 @@ const fs=require("node:fs");
 const path=require("node:path");
 const {assertUnlabeledManifest,verifyAnnotations,candidateTexts,sha}=require("./prospective-expense-benchmark");
 const {contextualTerm}=require("./contextual-expense-ranking");
-const catalog=require("./data/expense-catalog/catalog.json");
+const catalog=require("../data/expense-catalog/catalog.json");
 const known=new Set(catalog.categories.map(x=>x.id));
 const models=Object.freeze({embedding:"BAAI/bge-m3",reranker:"Qwen/Qwen3-Reranker-4B"});
 const config=Object.freeze({
@@ -16,13 +18,13 @@ const config=Object.freeze({
   no_labels_in_inference:true,
   no_insurer_coverage_or_payable:true,
 });
-const sources=["phase4-v2-benchmark.js","scripts/phase4-v2-eval.js",
-  "contextual-expense-ranking.js","sie-provider.js","prospective-expense-benchmark.js",
-  "workflow-evaluator.js","expense-selection.js","data/expense-catalog/catalog.json",
+const sources=["src/phase4-v2-benchmark.js","scripts/phase4-v2-eval.js",
+  "src/contextual-expense-ranking.js","src/sie-provider.js","src/prospective-expense-benchmark.js",
+  "src/workflow-evaluator.js","src/expense-selection.js","data/expense-catalog/catalog.json",
   "package-lock.json"];
-const snapshot=(root=__dirname)=>Object.fromEntries(sources.map(f=>[f,sha(fs.readFileSync(path.join(root,f)))]));
+const snapshot=(root=PROJECT_ROOT)=>Object.fromEntries(sources.map(f=>[f,sha(fs.readFileSync(path.join(root,f)))]));
 const hash=x=>sha(JSON.stringify(x));
-function freezeV2(manifest,annotations,{root=__dirname}={}){
+function freezeV2(manifest,annotations,{root=PROJECT_ROOT}={}){
   assertUnlabeledManifest(manifest);
   if(annotations.protocol!=="INDEPENDENT_AI_AGENT_DUAL_REVIEW_TERMINOLOGY")
     throw Error("V2 pilot requires explicit AI judge protocol; no human sign-off implied");
@@ -52,7 +54,7 @@ function freezeV2(manifest,annotations,{root=__dirname}={}){
     estimated_payable_paise:null,
   };
 }
-function verifyV2(frozen,{root=__dirname}={}){
+function verifyV2(frozen,{root=PROJECT_ROOT}={}){
   if(!frozen || frozen.protocol!=="PHASE4_V2_FROZEN_AI_JUDGE_NO_GOLD_IN_INFERENCE" ||
      frozen.schema_version!=="1.0" || frozen.gold_labels_present!==false ||
      frozen.independent_human_gold_verified!==false ||
@@ -81,7 +83,7 @@ function mapRerank(rows) {
     return {category:catalog.categories[n].id,raw_score:r.score,rank:r.rank};
   }).sort((a,b)=>a.rank-b.rank);
 }
-async function inferV2(frozen,provider,{root=__dirname}={}){
+async function inferV2(frozen,provider,{root=PROJECT_ROOT}={}){
   verifyV2(frozen,{root});
   if(!provider||provider.endpointOrigin!==frozen.provider_origin ||
      provider.models?.embedding!==models.embedding ||
@@ -115,7 +117,7 @@ async function inferV2(frozen,provider,{root=__dirname}={}){
     config_sha256:frozen.config_sha256,
     model_ids:{...models},queries};
 }
-function scoreV2(frozen,predictions,annotations,{root=__dirname}={}){
+function scoreV2(frozen,predictions,annotations,{root=PROJECT_ROOT}={}){
   verifyV2(frozen,{root});
   if(hash(annotations)!==frozen.annotations_sha256)
     throw Error("AI judge labels changed after pre-inference commitment");

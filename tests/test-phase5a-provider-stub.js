@@ -1,6 +1,6 @@
 "use strict";
 // Offline deterministic test double ONLY. Not an OCR accuracy source.
-const providerPath=require.resolve("../sie-provider");
+const providerPath=require.resolve("../src/sie-provider");
 const text="ITEM | Ward bed | qty=2 | unit=1000.00 | discount=0.00 | tax=100.00 | total=2100.00\nITEM | Lab test | qty=1 | unit=500.00 | discount=0.00 | tax=0.00 | total=500.00\nGRAND TOTAL 2600.00";
 const provider={
   configured:true,

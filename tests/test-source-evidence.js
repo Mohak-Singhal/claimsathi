@@ -1,8 +1,8 @@
 "use strict";
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { recordFact, crosscheckFact, summarizeEvidence } = require("../source-evidence");
-const { PROFILE } = require("../policy-rules");
+const { recordFact, crosscheckFact, summarizeEvidence } = require("../src/source-evidence");
+const { PROFILE } = require("../src/policy-rules");
 const SHA = (c) => c.repeat(64);
 function fixture(uin = PROFILE.uin) {
   return { confirmed: { uin }, documents: [
@@ -116,7 +116,7 @@ test("forged reviewer credential strings do not make a qualified insurance revie
 });
 
 test("Phase 3 rejects partial monetary tokens while permitting exact INR values",()=>{
- const {containsLiteralValue}=require("../source-evidence");
+ const {containsLiteralValue}=require("../src/source-evidence");
  assert.equal(containsLiteralValue("daily room charge 1,400.00","400.00"),false);
  assert.equal(containsLiteralValue("daily room charge 1400.00","400.00"),false);
  assert.equal(containsLiteralValue("daily room charge 400.00","400"),false);

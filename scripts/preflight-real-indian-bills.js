@@ -10,7 +10,7 @@
 const fs=require("node:fs");
 const path=require("node:path");
 const crypto=require("node:crypto");
-const {validateSourceManifest,scoreLockedPredictions}=require("../ocr-real-corpus-acceptance");
+const {validateSourceManifest,scoreLockedPredictions}=require("../src/ocr-real-corpus-acceptance");
 const ROOT=path.resolve(__dirname,"..");
 const outputRoot=path.join(ROOT,"work/ocr-upgrade");
 const hash=x=>crypto.createHash("sha256").update(x).digest("hex");

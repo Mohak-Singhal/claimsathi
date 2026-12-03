@@ -1,6 +1,6 @@
 "use strict";
 
-const { createSIEProvider } = require("../sie-provider");
+const { createSIEProvider } = require("../src/sie-provider");
 
 async function main() {
   const sie = createSIEProvider({ env: process.env });

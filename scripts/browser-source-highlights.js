@@ -50,7 +50,7 @@ async function main(){
     rotatedPage.drawText("SYNTHETIC ROTATED BILL PAGE",{x:40,y:495,size:16});
     const pdf=Buffer.from(await syntheticPdf.save());
     const pdfDoc=await post("/api/claims/"+claim.id+"/documents",{name:"synthetic-highlight.pdf",mime_type:"application/pdf",kind:"hospital_bill",data_base64:pdf.toString("base64")});
-    const {rasterizePdfPages}=require("../phase5a-pdf-raster");
+    const {rasterizePdfPages}=require("../src/phase5a-pdf-raster");
     const ras=await rasterizePdfPages(pdf,{pages:[1,2]});
     const pdfMeta=await sharp(ras.images[0].bytes).metadata();
     const pdfGeometry={document_id:pdfDoc.id,source_sha256:pdfDoc.sha256,physical_page:1,

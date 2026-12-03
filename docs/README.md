@@ -5,6 +5,7 @@ ClaimSathi's repository supports a **local synthetic-data demonstration and a co
 ## Start here
 
 - [Project overview, local setup and tests](../README.md)
+- [Repository layout and private evidence handling](REPOSITORY_STRUCTURE.md)
 - [Release criteria and current no-go gates](RELEASE_CHECKLIST.md)
 - [Commercial pilot readiness](commercial-mvp-readiness-2026-12-03.md)
 - [Contributing](../CONTRIBUTING.md) and [security reporting](../SECURITY.md)
@@ -21,6 +22,13 @@ ClaimSathi's repository supports a **local synthetic-data demonstration and a co
 | Human reviewer UX | [Reviewer administration and QA](phase6-reviewer-admin-ui-qa.md) |
 | Historical proof / demo | [Hackathon submission index](hackathon-submission/CLAIMSATHI-SUBMISSION.md) |
 | Prior technical README | [Engineering history archive](ENGINEERING_HISTORY.md) |
+
+## Technical architecture and security
+
+- [Policy full-text architecture](engineering/phase5b-fulltext-policy-intelligence.md)
+- [Arithmetic verification worksheet](engineering/phase6-independent-arithmetic-worksheet.md)
+- [Controlled reviewer process](engineering/phase6-controlled-expert-review.md)
+- [Secure-mode assessment](engineering/phase7a-security-assessment.md)
 
 ## Reading the evidence correctly
 

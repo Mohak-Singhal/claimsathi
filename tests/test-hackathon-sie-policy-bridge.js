@@ -12,7 +12,7 @@ const {spawn}=require("node:child_process");
 const {
  recordedBridge,approveSyntheticExport,loadRecorded,
  buildFromSIEOutput,parseSIEOcr
-}=require("../hackathon-sie-policy-bridge");
+}=require("../src/hackathon-sie-policy-bridge");
 const digest=b=>crypto.createHash("sha256").update(b).digest("hex");
 const samples=loadRecorded();
 const policyBytes=fs.readFileSync(path.join(PROJECT_ROOT,

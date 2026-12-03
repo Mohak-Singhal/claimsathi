@@ -3,7 +3,7 @@
 // Never invokes external endpoints or submits patient data.
 const fs = require("node:fs");
 const crypto = require("node:crypto");
-const sdkPath = require.resolve("../sie-provider");
+const sdkPath = require.resolve("../src/sie-provider");
 const hash = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
 const primaryPages = [
   "SYNTHETIC PAGE ONE", "SYNTHETIC PAGE TWO",

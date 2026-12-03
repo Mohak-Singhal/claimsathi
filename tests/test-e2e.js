@@ -8,7 +8,7 @@ const os = require("node:os");
 const path = require("node:path");
 const net = require("node:net");
 const { PDFDocument } = require("pdf-lib");
-const { prepareInsurerClaimForm } = require("../insurer-form");
+const { prepareInsurerClaimForm } = require("../src/insurer-form");
 let proc, base, temp;
 async function freePort() {
   const s = net.createServer();
@@ -538,7 +538,7 @@ test("form generator rejects a newer UIN even if an approved record is forced", 
 });
 
 test("form export requires the exact uploaded source and leaves non-English values blank", async () => {
-  const { PROFILE } = require("../insurer-form");
+  const { PROFILE } = require("../src/insurer-form");
   const source = await PDFDocument.create();
   for (let i = 0; i < 11; i++) source.addPage();
   const sourceBytes = Buffer.from(await source.save());

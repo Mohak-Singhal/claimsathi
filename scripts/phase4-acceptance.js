@@ -7,7 +7,7 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const {
   assertUnlabeledManifest, verifyFreeze, verifyAnnotations, scoreInference,
-} = require("../prospective-expense-benchmark");
+} = require("../src/prospective-expense-benchmark");
 const benchmarkHistory = require("../data/evals/insurance-intelligence/sie-expense-results.json");
 const clauseHistory = require("../data/evals/insurance-intelligence/sie-clause-results.json");
 const sha = (bytes) => crypto.createHash("sha256").update(bytes).digest("hex");

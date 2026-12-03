@@ -3,7 +3,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const registry = require("../data/policies/financial-rules-legacy.json");
-const { createReviewArtifact, recordExpertReview, validateReviewPlan, verifyReviewArtifact } = require("../phase6-expert-review");
+const { createReviewArtifact, recordExpertReview, validateReviewPlan, verifyReviewArtifact } = require("../src/phase6-expert-review");
 const hash = (s) => crypto.createHash("sha256").update(s).digest("hex");
 const doc = (id, kind, seed) => ({ document_id:id, kind, sha256:hash(seed) });
 function plan() {

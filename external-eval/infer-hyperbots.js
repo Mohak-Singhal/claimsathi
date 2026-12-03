@@ -4,8 +4,8 @@
 const fs=require('node:fs'),path=require('node:path');
 const {validateManifest,sha256,relativeFile}=require('./benchmark');
 const {DATASET_REVISION}=require('./hyperbots');
-const {createSIEProvider}=require('../sie-provider');
-const {extractDocument,parseBillText}=require('../document-intelligence');
+const {createSIEProvider}=require('../src/sie-provider');
+const {extractDocument,parseBillText}=require('../src/document-intelligence');
 const ALLOWLIST=Object.freeze({
  'hi-0001':'91aabc85d73d276f25258f5eeec50492f5330109ea18af3a83d7c0f54efa3fea',
  'hi-0008':'e59aa8dbcd2192292e0cdc51ac14955dc88ab21724852689fc5160aae1ea762f',

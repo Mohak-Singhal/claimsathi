@@ -1,7 +1,7 @@
 "use strict";
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { createSIEProvider, parseGuardResult, parseQwenGuardResult, usageMetadata } = require("../sie-provider");
+const { createSIEProvider, parseGuardResult, parseQwenGuardResult, usageMetadata } = require("../src/sie-provider");
 
 test("SIE classifier guard allows only a valid safe verdict", async () => {
   let seen;

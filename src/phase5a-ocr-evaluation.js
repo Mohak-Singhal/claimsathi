@@ -1,4 +1,6 @@
 "use strict";
+// Source modules resolve bundled fixtures and repository assets from the project root.
+const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 
 // Synthetic-only OCR evaluation harness. Ground truth is for engineering
 // measurement and has not been independently reviewed.
@@ -7,7 +9,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { extractDocument, parseBillText } = require("./document-intelligence");
 
-const DEFAULT_CORPUS = path.join(__dirname, "data/evals/phase5a/ocr-fixtures.json");
+const DEFAULT_CORPUS = path.join(PROJECT_ROOT, "data/evals/phase5a/ocr-fixtures.json");
 const FIELDS = ["description", "quantity", "unit_price_paise", "discount_paise", "tax_paise", "reported_total_paise"];
 const FIELD_MAP = Object.fromEntries(FIELDS.map((field) => [field, field]));
 const sha256 = (value) => crypto.createHash("sha256").update(value).digest("hex");

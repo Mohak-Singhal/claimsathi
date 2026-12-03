@@ -5,7 +5,7 @@ const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const path=require("node:path");
-const {evaluateFictionalPolicy}=require("../fictional-policy-demo");
+const {evaluateFictionalPolicy}=require("../src/fictional-policy-demo");
 const root=PROJECT_ROOT;
 const original=JSON.parse(fs.readFileSync(path.join(root,"data/hackathon-fictional/sie-case2-policy.json"),"utf8"));
 function assess(policy,rows){

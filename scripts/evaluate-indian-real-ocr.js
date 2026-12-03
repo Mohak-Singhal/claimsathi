@@ -9,7 +9,7 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const { execFile } = require("node:child_process");
 const { promisify } = require("node:util");
-const { processDocument } = require("../ocr-pipeline");
+const { processDocument } = require("../src/ocr-pipeline");
 const exec = promisify(execFile);
 const sha256 = b => crypto.createHash("sha256").update(b).digest("hex");
 const LANGS = Object.freeze({

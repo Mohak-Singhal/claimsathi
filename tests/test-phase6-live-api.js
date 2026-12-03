@@ -9,7 +9,7 @@ const path=require("node:path");
 const net=require("node:net");
 const {spawn}=require("node:child_process");
 const {once}=require("node:events");
-const {registry}=require("../phase6-expert-review");
+const {registry}=require("../src/phase6-expert-review");
 async function freePort(){const s=net.createServer();s.listen(0,"127.0.0.1");await once(s,"listening");const p=s.address().port;await new Promise(r=>s.close(r));return p;}
 test("authenticated synthetic live Phase6 routes prepare, assign distinct scopes, submit, reject stale state and preserve no-decision boundary",{timeout:30000},async t=>{
  const temp=fs.mkdtempSync(path.join(PROJECT_ROOT,".tmp-phase6-live-")); t.after(()=>fs.rmSync(temp,{recursive:true,force:true}));

@@ -1,6 +1,6 @@
 "use strict";
 
-const manifest = require("./data/policies/manifest.json");
+const manifest = require("../data/policies/manifest.json");
 const PROFILES = Object.freeze(manifest.profiles.map((p) => Object.freeze(p)));
 const PROFILE = PROFILES.find((p) => p.id === "hdfc-ergo-optima-secure-legacy");
 

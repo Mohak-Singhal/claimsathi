@@ -4,7 +4,7 @@
  * Does not load .env.local, print source environment values, contact SIE,
  * perform inference, set budgets, or approve a release.
  */
-const {reviewSIEProductionEnv}=require("../sie-production-config");
+const {reviewSIEProductionEnv}=require("../src/sie-production-config");
 function main(argv=process.argv.slice(2),env=process.env){
  if(argv.length)throw Error("SIE_CONFIG_AUDIT_NO_ARGS_ALLOWED");
  const result=reviewSIEProductionEnv(env);

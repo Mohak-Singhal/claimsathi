@@ -12,7 +12,7 @@ const fs=require("node:fs");
 const path=require("node:path");
 const crypto=require("node:crypto");
 const {loadEnvironment}=require("./p0-sie-nonbillable-check");
-const {readSIECredential}=require("../sie-credential");
+const {readSIECredential}=require("../src/sie-credential");
 
 function sameKey(a,b){
  const x=crypto.createHash("sha256").update(a).digest();

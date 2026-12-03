@@ -2,7 +2,7 @@
 // Deterministic synthetic test doubles. No ignored hosted evidence dependency.
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
-const {result}=require("../phase5a-gate-report");
+const {result}=require("../src/phase5a-gate-report");
 const FIELDS=["description","quantity","unit_price_paise","discount_paise","tax_paise","reported_total_paise"];
 const counts=(tp,fp,fn)=>{
   const precision=tp+fp?tp/(tp+fp):0,recall=tp+fn?tp/(tp+fn):0;

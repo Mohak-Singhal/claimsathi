@@ -4,7 +4,7 @@
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const {promisify}=require("node:util"),{execFile}=require("node:child_process");
 const runProcess=promisify(execFile);
-const {inspectImageQuality,buildDocumentRecord,parseBillText}=require("../document-intelligence");
+const {inspectImageQuality,buildDocumentRecord,parseBillText}=require("../src/document-intelligence");
 const ROOT=path.resolve(__dirname,".."),OUT=path.join(ROOT,"work/ocr-upgrade");
 const hash=b=>crypto.createHash("sha256").update(b).digest("hex");
 const LABELS=[

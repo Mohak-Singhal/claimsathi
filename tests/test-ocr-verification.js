@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { exactPaise, quantityMilli, verifyLayoutBill } = require("../ocr-verification");
+const { exactPaise, quantityMilli, verifyLayoutBill } = require("../src/ocr-verification");
 const line = "ITEM | Ward | qty=2 | unit=1000.00 | discount=100.00 | tax=0.00 | total=1900.00";
 const doc = text => ({ id: "synthetic", sha256: "b".repeat(64),
   pages: [{ page_number: 1, text, physical_page: null }] });

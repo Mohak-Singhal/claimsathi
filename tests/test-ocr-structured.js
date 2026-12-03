@@ -2,8 +2,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { BILL_SCHEMA, buildItemizedRequest, validateItemizedJson, decodeChatProposal } =
-  require("../ocr-structured");
-const { createSIEProvider } = require("../sie-provider");
+  require("../src/ocr-structured");
+const { createSIEProvider } = require("../src/sie-provider");
 const text = "SYNTHETIC ONLY | ITEM | X-ray | qty=1 | unit=500.00 | discount=0.00 | tax=0.00 | total=500.00 GRAND TOTAL 500.00";
 const quote = "ITEM | X-ray | qty=1 | unit=500.00 | discount=0.00 | tax=0.00 | total=500.00";
 const fields = { hospital_name: "", patient_name: "", invoice_number: "", invoice_date: "",

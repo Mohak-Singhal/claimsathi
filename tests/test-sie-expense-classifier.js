@@ -4,7 +4,7 @@ const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 const {test}=require("node:test"),assert=require("node:assert/strict");
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const {LABELS,taxonomyHash,cleanRowDescription,parsedCandidate,buildExpenseClassification,
- currentExpenseClassification,classifyExpenseRow}=require("../sie-expense-classifier");
+ currentExpenseClassification,classifyExpenseRow}=require("../src/sie-expense-classifier");
 const env={SIE_EXPENSE_CLASSIFY_MODEL:"mock/gliclass-instruct",SIE_EXPENSE_CLASSIFY_MAX_ESTIMATED_CREDITS:"25"};
 const hash="a".repeat(64),text="Room rent";
 const doc={id:"document",sha256:hash,extraction:{text:"room rent 1,200"},
@@ -105,7 +105,7 @@ test("one approved mock quote dispatches once with pinned taxonomy",async()=>{
 test("route, case-bound source validation and UI are wired together",()=>{
  const server=fs.readFileSync(path.join(PROJECT_ROOT,"server.js"),"utf8")+
   // Claim action handlers live in claim-routes.js since the router split.
-  fs.readFileSync(path.join(PROJECT_ROOT,"claim-routes.js"),"utf8");
+  fs.readFileSync(path.join(PROJECT_ROOT,"src/claim-routes.js"),"utf8");
  const app=fs.readFileSync(path.join(PROJECT_ROOT,"public/app.js"),"utf8");
  assert.match(server,/"POST sie-expense-classify": handleSieExpenseClassify,/);
  assert.match(server,/withCaseMutationLock\(id,\(\)=>/);

@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { extractionMetrics } = require('../phase5a-ocr-evaluation');
+const { extractionMetrics } = require('../src/phase5a-ocr-evaluation');
 const CATEGORIES = Object.freeze(['real_clinical','medical_ocr','indian_invoice','synthetic_hospital_bill']);
 const INVOICE_FIELDS = Object.freeze(['description','reported_total_paise']);
 const sha256 = bytes => crypto.createHash('sha256').update(bytes).digest('hex');

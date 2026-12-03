@@ -1,4 +1,6 @@
 "use strict";
+// Source modules resolve bundled fixtures and repository assets from the project root.
+const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 /**
  * STRICTLY FICTIONAL, executable insurance-rule evaluation.
  * Not a real insurer policy. This module never decides admissibility on an
@@ -14,7 +16,7 @@ const crypto=require("node:crypto");
 const {paise}=require("./financial-ledger");
 const {normalizeExpensePhrase}=require("./workflow-evaluator");
 
-const FIXTURE=path.join(__dirname,"data","hackathon-fictional");
+const FIXTURE=path.join(PROJECT_ROOT,"data","hackathon-fictional");
 const POLICY="policy.json";
 const INVOICE="invoice.json";
 const MAX=1000000000000n;

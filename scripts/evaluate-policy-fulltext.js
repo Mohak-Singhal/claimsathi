@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const {
   ingestPolicy, retrieveClauses, exactVersion, policyIntegrityValid, sha256,
-} = require("../policy-fulltext");
+} = require("../src/policy-fulltext");
 
 const fixturePath = path.join(__dirname, "../data/evals/phase5b/synthetic-fulltext-fixture.json");
 const csvEscape = (value) => `"${String(value ?? "").replaceAll('"', '""')}"`;

@@ -1,7 +1,7 @@
 "use strict";
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { evaluatePolicyRules, PROFILE } = require("../policy-rules");
+const { evaluatePolicyRules, PROFILE } = require("../src/policy-rules");
 
 function fixture(overrides = {}, scheduleText = "UIN HDFHLIP25041V062425") {
   return {
@@ -97,7 +97,7 @@ test("official wording citation is bound to the selected profile hash and schedu
 });
 
 test("profile manifest has source identities and refuses unsupported editions", () => {
-  const { PROFILES } = require("../policy-rules");
+  const { PROFILES } = require("../src/policy-rules");
   assert.equal(PROFILES.length, 3);
   assert.equal(PROFILES.filter((p) => p.rule_profile_supported).length, 1);
   assert.ok(PROFILES.every((p) => /^https:\/\//.test(p.source_url)));

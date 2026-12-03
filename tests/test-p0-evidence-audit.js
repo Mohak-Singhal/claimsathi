@@ -1,6 +1,6 @@
 "use strict";
 const {test}=require("node:test"),assert=require("node:assert/strict");
-const {evidenceAudit}=require("../p0-evidence-audit");
+const {evidenceAudit}=require("../src/p0-evidence-audit");
 const {prepare}=require("../scripts/p0-prepare-blind-annotation");
 const manifest=require("../work/prospective-expense/unlabeled.json");
 const insurance=require("../work/public-phase2-4/phase2-qualified-review-template-v1.json");

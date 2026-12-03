@@ -12,12 +12,12 @@ const { once } = require("node:events");
 const { spawn } = require("node:child_process");
 const { PDFDocument, degrees } = require("pdf-lib");
 const sharp = require("sharp");
-const { canonicalSourceRegion } = require("../ocr-source-preview");
-const { cropSourceRegion } = require("../ocr-image-crop");
-const { rasterizePdfPages } = require("../phase5a-pdf-raster");
+const { canonicalSourceRegion } = require("../src/ocr-source-preview");
+const { cropSourceRegion } = require("../src/ocr-image-crop");
+const { rasterizePdfPages } = require("../src/phase5a-pdf-raster");
 const { resolveRetryTargetPages, executeRetryPlan,
-  analyzeRetryNeed, defaultBudget, STRATEGY } = require("../ocr-retry");
-const { createSIEProvider } = require("../sie-provider");
+  analyzeRetryNeed, defaultBudget, STRATEGY } = require("../src/ocr-retry");
+const { createSIEProvider } = require("../src/sie-provider");
 const { sourceHighlightRect } = require("../public/source-highlight");
 const hash = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
 const DOC = "11111111-1111-1111-1111-111111111111";

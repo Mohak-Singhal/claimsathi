@@ -5,11 +5,11 @@ const fs=require("node:fs");
 const path=require("node:path");
 const os=require("node:os");
 const {setImmediate}=require("node:timers");
-const {createSIEProvider}=require("../sie-provider");
+const {createSIEProvider}=require("../src/sie-provider");
 const {
  createSIEBudgetController,budgetedSIEClient,withSIEScope,parseCredits,decimal,
  estimateRequest
-}=require("../sie-budget-controller");
+}=require("../src/sie-budget-controller");
 
 const actor=(user="u1",tenant="t1")=>({user_id:user,tenant_id:tenant});
 function fixture(fn,limits={call:"200",user:"300",tenant:"400",global:"500"}) {

@@ -2,9 +2,9 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { ingestPolicyPdf } = require("../policy-pdf-ingestion");
-const { createPolicyCorpusStore } = require("../policy-corpus-store");
-const { assertSecurityMode } = require("../security-foundation");
+const { ingestPolicyPdf } = require("../src/policy-pdf-ingestion");
+const { createPolicyCorpusStore } = require("../src/policy-corpus-store");
+const { assertSecurityMode } = require("../src/security-foundation");
 
 function main(argv) {
   const manifestArg = argv[2];

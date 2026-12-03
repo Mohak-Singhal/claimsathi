@@ -2,7 +2,7 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { buildScorecard, PILOT_INPUT_SCHEMA } = require("../commercial-pilot-scorecard");
+const { buildScorecard, PILOT_INPUT_SCHEMA } = require("../src/commercial-pilot-scorecard");
 
 function load(file) {
   const absolute = path.resolve(file), stat = fs.lstatSync(absolute);

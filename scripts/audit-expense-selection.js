@@ -6,7 +6,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
-const { selectExpenseTerm } = require("../expense-selection");
+const { selectExpenseTerm } = require("../src/expense-selection");
 
 const directory = path.join(__dirname, "..", "data/evals/insurance-intelligence");
 const source = path.join(directory, "sie-expense-results.json");

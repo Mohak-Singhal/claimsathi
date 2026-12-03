@@ -12,7 +12,7 @@ const crypto=require("node:crypto");
 const {execFile}=require("node:child_process");
 const {promisify}=require("node:util");
 const {PDFDocument}=require("pdf-lib");
-const {rasterizePdfPages}=require("../phase5a-pdf-raster");
+const {rasterizePdfPages}=require("../src/phase5a-pdf-raster");
 const run=promisify(execFile);
 const sha=x=>crypto.createHash("sha256").update(x).digest("hex");
 const rows=Array.from({length:18},(_,i)=>({

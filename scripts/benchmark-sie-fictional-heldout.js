@@ -9,8 +9,8 @@
 const fs=require("node:fs");
 const path=require("node:path");
 const crypto=require("node:crypto");
-const {createSIEProvider}=require("../sie-provider");
-const {parseText,scoreAgainstReference}=require("../prospective-image-ocr");
+const {createSIEProvider}=require("../src/sie-provider");
+const {parseText,scoreAgainstReference}=require("../src/prospective-image-ocr");
 const ROOT=path.resolve(__dirname,"..");
 const DATA=path.join(ROOT,"data/evals/prospective-fictional-vision");
 const OUT=path.join(ROOT,"work/hackathon-live-recheck-2026-12-02");

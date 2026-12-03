@@ -1,6 +1,8 @@
 "use strict";
+// Source modules resolve bundled fixtures and repository assets from the project root.
+const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
-const ROOT=__dirname;
+const ROOT=PROJECT_ROOT;
 const INPUTS=Object.freeze({
   manifest:"work/prospective-expense/unlabeled.json",
   insurance:"work/public-phase2-4/phase2-qualified-review-template-v1.json",

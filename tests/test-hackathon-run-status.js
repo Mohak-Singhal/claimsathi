@@ -1,7 +1,7 @@
 "use strict";
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { evaluateRunStatus } = require("../hackathon-run-status");
+const { evaluateRunStatus } = require("../src/hackathon-run-status");
 
 const requirements = { sie_used: true, input_format_count: 4, language_count: 3,
   structured_records: true, messy_matching: true, abstention: true,

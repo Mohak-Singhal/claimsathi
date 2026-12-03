@@ -1,8 +1,8 @@
 "use strict";
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { assessFinancialRuleReadiness, assertRegistry } = require("../financial-rule-definitions");
-const { PROFILE } = require("../policy-rules");
+const { assessFinancialRuleReadiness, assertRegistry } = require("../src/financial-rule-definitions");
+const { PROFILE } = require("../src/policy-rules");
 const registry = require("../data/policies/financial-rules-legacy.json");
 const H = (c) => c.repeat(64);
 function fixture(uin = PROFILE.uin, docs = null) {

@@ -3,7 +3,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { PII_LABELS, DOCUMENT_LABELS, chunkText, mergeSpans, redactText,
   classifyDocument, groundFields, needsTranslation, translationPlan,
-  applyTranslation, duplicateChargeCandidates, runEnrichment } = require("../sie-enrichment");
+  applyTranslation, duplicateChargeCandidates, runEnrichment } = require("../src/sie-enrichment");
 
 test("overlapping PII spans collapse to the widest region and redact deterministically", () => {
   const text = "Patient Ramesh Kumar, phone 9876543210, Aadhaar 1234 5678 9012";

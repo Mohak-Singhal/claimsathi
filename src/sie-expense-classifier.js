@@ -1,6 +1,6 @@
 "use strict";
 const crypto=require("node:crypto");
-const catalog=require("./data/expense-catalog/catalog.json");
+const catalog=require("../data/expense-catalog/catalog.json");
 const {selectExpenseTerm}=require("./expense-selection");
 const {exactMicrocredits}=require("./sie-image-qa");
 const categories=Object.freeze(catalog.categories.map(c=>Object.freeze({

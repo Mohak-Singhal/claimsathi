@@ -1,7 +1,7 @@
 "use strict";
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { applyBillReview, buildBillReview } = require("../bill-review");
+const { applyBillReview, buildBillReview } = require("../src/bill-review");
 
 const source = [
   "SYNTHETIC HOSPITAL BILL — NOT A REAL PATIENT RECORD",

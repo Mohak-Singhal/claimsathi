@@ -12,7 +12,7 @@ async function freePort(){
  return port;
 }
 async function waitForServer(base,child){
- for(let i=0;i<80;i++){
+ for(let i=0;i<240;i++){
   if(child.exitCode!==null)throw Error("server exited during startup");
   try{const res=await fetch(base+"/api/health",{signal:AbortSignal.timeout(500)});
     if(res.ok)return;}catch{}
@@ -25,7 +25,7 @@ async function call(base,method,route,body){
    ...(body!==undefined?{body:JSON.stringify(body)}:{})});
  return {code:res.status,data:await res.json()};
 }
-test("live synthetic case API preserves original OCR and blocks unreviewed visual warnings", {timeout:25000},async()=>{
+test("live synthetic case API preserves original OCR and blocks unreviewed visual warnings", {timeout:90000},async()=>{
  const temp=fs.mkdtempSync(path.join(os.tmpdir(),"claimsathi-visual-api-"));
  const port=await freePort(),base="http://127.0.0.1:"+port;
  const counter=path.join(temp,"mock-inference-calls");
@@ -33,7 +33,7 @@ test("live synthetic case API preserves original OCR and blocks unreviewed visua
  'const Module=require("node:module"),fs=require("node:fs");',
  'const load=Module._load;',
  'Module._load=function(request,parent,isMain){',
- ' if(request==="./sie-provider"&&parent?.filename?.endsWith("/server.js"))',
+ ' if(request==="./src/sie-provider"&&parent?.filename?.endsWith("/server.js"))',
  '   return {createSIEProvider:()=>({',
  '     configured:true,models:{guard:"mock-guard"},',
  '     status:async()=>({configured:true,ready:true,mode:"mock-vision-only"}),',

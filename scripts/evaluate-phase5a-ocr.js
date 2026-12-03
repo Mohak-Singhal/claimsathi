@@ -3,8 +3,8 @@
 // This command is intentionally opt-in; it may incur provider credits.
 const fs = require("node:fs");
 const path = require("node:path");
-const { createSIEProvider } = require("../sie-provider");
-const { csvReport, evaluateOcrCorpus, markdownReport } = require("../phase5a-ocr-evaluation");
+const { createSIEProvider } = require("../src/sie-provider");
+const { csvReport, evaluateOcrCorpus, markdownReport } = require("../src/phase5a-ocr-evaluation");
 function fail(message) { throw new Error(message); }
 function writeNew(file, text) {
   const target = path.resolve(file);

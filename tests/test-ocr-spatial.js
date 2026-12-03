@@ -1,9 +1,9 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { parseTesseractTsv, parseCghsCode, reconstructSpatialRateRows } = require("../ocr-spatial");
-const { reconstructInvoiceTableCandidates } = require("../ocr-spatial-invoice");
-const { buildTypedBillProposal } = require("../ocr-pipeline");
+const { parseTesseractTsv, parseCghsCode, reconstructSpatialRateRows } = require("../src/ocr-spatial");
+const { reconstructInvoiceTableCandidates } = require("../src/ocr-spatial-invoice");
+const { buildTypedBillProposal } = require("../src/ocr-pipeline");
 const header = "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext";
 const word = (x,y,text,c=90) =>
   ["5","1","1","1","1","1",x,y,Math.max(text.length*8,12),12,c,text].join("\t");

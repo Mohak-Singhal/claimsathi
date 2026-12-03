@@ -2,7 +2,7 @@
 const crypto=require("node:crypto");
 const {assertUnlabeledManifest}=require("./prospective-expense-benchmark");
 const {LABELS}=require("./sie-expense-classifier");
-const allowed=new Set(require("./data/expense-catalog/catalog.json").categories.map(c=>c.id));
+const allowed=new Set(require("../data/expense-catalog/catalog.json").categories.map(c=>c.id));
 const hash=x=>crypto.createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const roles=["reviewer_a","reviewer_b","independent_adjudicator"];
 function nonempty(x){return typeof x==="string"&&x.trim().length>=3&&x.length<=1024;}

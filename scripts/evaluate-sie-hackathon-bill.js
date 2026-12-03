@@ -4,7 +4,7 @@
  */
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const {SIEClient}=require("@superlinked/sie-sdk");
-const {usageMetadata}=require("../sie-provider");
+const {usageMetadata}=require("../src/sie-provider");
 const ROOT=path.resolve(__dirname,"..");
 const INPUT=path.join(ROOT,"work/ocr-upgrade/sie-hackathon-original-synthetic");
 const OUT=path.join(ROOT,"work/ocr-upgrade");

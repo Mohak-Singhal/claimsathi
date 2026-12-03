@@ -5,7 +5,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { DEFAULT_CORPUS, evaluateOcrCorpus, extractionMetrics, lineItemDetection, metricCounts, verifyCorpus } = require("../phase5a-ocr-evaluation");
+const { DEFAULT_CORPUS, evaluateOcrCorpus, extractionMetrics, lineItemDetection, metricCounts, verifyCorpus } = require("../src/phase5a-ocr-evaluation");
 const corpus = JSON.parse(fs.readFileSync(DEFAULT_CORPUS, "utf8"));
 const truth = "ITEM | Ward bed | qty=2 | unit=1000.00 | discount=0.00 | tax=100.00 | total=2100.00\nITEM | Lab test | qty=1 | unit=500.00 | discount=0.00 | tax=0.00 | total=500.00\nGRAND TOTAL 2600.00";
 const fakeProvider = {
@@ -69,7 +69,7 @@ test("malformed PDF is captured as extraction failure before the OCR provider is
   try {
     const bytes = Buffer.from("not a PDF");
     fs.writeFileSync(path.join(tmp, "malformed.pdf"), bytes);
-    const record = { ...corpus.fixtures[0], path: "malformed.pdf", sha256: require("../phase5a-ocr-evaluation").sha256(bytes) };
+    const record = { ...corpus.fixtures[0], path: "malformed.pdf", sha256: require("../src/phase5a-ocr-evaluation").sha256(bytes) };
     const localCorpus = { ...corpus, fixtures: [record] };
     const corpusFile = path.join(tmp, "corpus.json");
     fs.writeFileSync(corpusFile, JSON.stringify(localCorpus));
@@ -118,7 +118,7 @@ test("PDF raster review creates verifiable page images without changing PDF byte
   const cp = require("node:child_process");
   if (cp.spawnSync("pdftoppm", ["-v"], { encoding: "utf8" }).error?.code === "ENOENT") return t.skip("poppler unavailable");
   const { PDFDocument } = require("pdf-lib");
-  const { rasterizePdfPages } = require("../phase5a-pdf-raster");
+  const { rasterizePdfPages } = require("../src/phase5a-pdf-raster");
   const doc = await PDFDocument.create();
   const originalPng = fs.readFileSync(path.join(PROJECT_ROOT,"data/evals/phase5a/synthetic-photo.png"));
   const png = await doc.embedPng(originalPng);
@@ -133,7 +133,7 @@ test("PDF raster review creates verifiable page images without changing PDF byte
   assert.equal(actual.images[0].bytes.subarray(0,8).toString("hex"),"89504e470d0a1a0a");
 });
 test("more complete reconciled PDF raster OCR is a review-only candidate with both original texts retained", () => {
-  const { choosePdfOcrReviewCandidate } = require("../phase5a-pdf-raster");
+  const { choosePdfOcrReviewCandidate } = require("../src/phase5a-pdf-raster");
   const original = {text:"ITEM | Ward | qty=1 | unit=10.00 | discount=0.00 | tax=0.00 | total=10.00\nGRANDT0TAL 30.00"};
   const alternate = {text:"ITEM | Ward | qty=1 | unit=10.00 | discount=0.00 | tax=0.00 | total=10.00\nITEM | Lab | qty=1 | unit=20.00 | discount=0.00 | tax=0.00 | total=20.00\nGRAND TOTAL 30.00"};
   const before = structuredClone(original);
@@ -147,7 +147,7 @@ test("more complete reconciled PDF raster OCR is a review-only candidate with bo
 });
 
 test("low-quality hosted image preflight abstains before spending provider credits", async () => {
-  const { createSIEProvider } = require("../sie-provider");
+  const { createSIEProvider } = require("../src/sie-provider");
   const makePngHeader = (w, h) => {
     const b = Buffer.alloc(24);
     Buffer.from("89504e470d0a1a0a", "hex").copy(b);

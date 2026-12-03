@@ -25,10 +25,10 @@ function source(rel, expectedSha) {
 }
 function make() {
   const files = [
-    "ocr-pipeline.js", "ocr-layout.js", "ocr-structured.js", "ocr-normalization.js",
-    "ocr-verification.js", "ocr-retry.js", "ocr-candidate-comparison.js",
-    "ocr-image-crop.js", "ocr-source-preview.js", "sie-provider.js",
-    "phase5a-ocr-evaluation.js", "ocr-real-corpus-acceptance.js"
+    "src/ocr-pipeline.js", "src/ocr-layout.js", "src/ocr-structured.js", "src/ocr-normalization.js",
+    "src/ocr-verification.js", "src/ocr-retry.js", "src/ocr-candidate-comparison.js",
+    "src/ocr-image-crop.js", "src/ocr-source-preview.js", "src/sie-provider.js",
+    "src/phase5a-ocr-evaluation.js", "src/ocr-real-corpus-acceptance.js"
   ];
   const cases = [];
   const originalFolder = "work/ocr-upgrade/sie-hackathon-original-synthetic/";

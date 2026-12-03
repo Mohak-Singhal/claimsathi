@@ -5,7 +5,7 @@
 // qualifications, independence, consent, or professional sign-off.
 const crypto = require("node:crypto");
 const { assertUnlabeledManifest, sha } = require("./prospective-expense-benchmark");
-const catalog = require("./data/expense-catalog/catalog.json");
+const catalog = require("../data/expense-catalog/catalog.json");
 const allowedCategories = new Set(catalog.categories.map((c) => c.id));
 const roles = ["reviewer_a", "reviewer_b", "adjudication"];
 const idPattern = /^[a-zA-Z0-9_-]{4,64}$/;

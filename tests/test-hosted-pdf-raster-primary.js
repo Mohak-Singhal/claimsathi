@@ -6,9 +6,9 @@ const fs=require("node:fs");
 const os=require("node:os");
 const path=require("node:path");
 const {PDFDocument}=require("pdf-lib");
-const {runHostedPDFRasterPrimary}=require("../hosted-pdf-raster-primary");
-const {createSIEProvider}=require("../sie-provider");
-const {createSIEBudgetController,withSIEScope}=require("../sie-budget-controller");
+const {runHostedPDFRasterPrimary}=require("../src/hosted-pdf-raster-primary");
+const {createSIEProvider}=require("../src/sie-provider");
+const {createSIEBudgetController,withSIEScope}=require("../src/sie-budget-controller");
 const hash=b=>crypto.createHash("sha256").update(b).digest("hex");
 const fakePng=(suffix)=>{
  const b=Buffer.alloc(48,suffix);

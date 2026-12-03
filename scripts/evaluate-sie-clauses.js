@@ -5,9 +5,9 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
-const { createSIEProvider } = require("../sie-provider");
-const { PROFILE, PROFILES, evaluatePolicyRules } = require("../policy-rules");
-const { buildPolicyClausePool } = require("../policy-clause-retrieval");
+const { createSIEProvider } = require("../src/sie-provider");
+const { PROFILE, PROFILES, evaluatePolicyRules } = require("../src/policy-rules");
+const { buildPolicyClausePool } = require("../src/policy-clause-retrieval");
 const financial = require("../data/policies/financial-rules-legacy.json");
 const manifest = require("../data/policies/manifest.json");
 

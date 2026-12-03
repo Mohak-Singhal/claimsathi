@@ -1,4 +1,6 @@
 "use strict";
+// Source modules resolve bundled fixtures and repository assets from the project root.
+const PROJECT_ROOT = require("node:path").resolve(__dirname, "..");
 /**
  * Optional one-chargeable-call hosted OCR integration.
  * This has intentionally NOT been executed by the assistant.
@@ -71,7 +73,7 @@ async function runOnce({
   throw billedFailure("HACKATHON_LIVE_SIE_RECEIPT_MISSING_NO_FALSE_SUCCESS");
  if(micro(result.quote.estimated_credits)>cap)
   throw billedFailure("HACKATHON_QUOTE_OVER_OPERATOR_CAP");
- const policyBytes=fs.readFileSync(path.join(__dirname,
+ const policyBytes=fs.readFileSync(path.join(PROJECT_ROOT,
   "data/hackathon-fictional/sie-case2-policy.json"));
  const policy=JSON.parse(policyBytes);
  const text=String(result.text);

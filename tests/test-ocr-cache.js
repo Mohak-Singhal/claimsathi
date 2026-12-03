@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { ocrCacheKey, reusableOcr } = require("../ocr-cache");
+const { ocrCacheKey, reusableOcr } = require("../src/ocr-cache");
 const doc = { sha256: "b".repeat(64), kind: "hospital_bill",
   mime_type: "application/pdf" };
 const provider = { endpointOrigin: "https://api.superlinked.com",

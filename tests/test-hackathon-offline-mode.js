@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 const { spawnSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
-const { createSIEProvider } = require("../sie-provider");
+const { createSIEProvider } = require("../src/sie-provider");
 const { replay, DEFAULT_RUN } = require("../scripts/hackathon-offline-replay");
 
 test("offline provider cannot construct SDK even with credentials configured", async () => {

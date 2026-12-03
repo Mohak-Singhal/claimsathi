@@ -12,16 +12,16 @@ const fsp = require("node:fs/promises");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const { SIEClient } = require("@superlinked/sie-sdk");
-const { usageMetadata, safeResultText } = require("../sie-provider");
-const { processDocument } = require("../ocr-pipeline");
-const { parseBillText, buildDocumentRecord } = require("../document-intelligence");
-const { verifyLayoutBill } = require("../ocr-verification");
-const { lineItemDetection, extractionMetrics } = require("../phase5a-ocr-evaluation");
-const { analyzeRetryNeed, executeRetryPlan, proposalView, defaultBudget } = require("../ocr-retry");
-const { compareCandidates } = require("../ocr-candidate-comparison");
-const { summarize } = require("../ocr-phase5-benchmark-metrics");
-const { rasterizePdfPages } = require("../phase5a-pdf-raster");
-const { cropSourceRegion } = require("../ocr-image-crop");
+const { usageMetadata, safeResultText } = require("../src/sie-provider");
+const { processDocument } = require("../src/ocr-pipeline");
+const { parseBillText, buildDocumentRecord } = require("../src/document-intelligence");
+const { verifyLayoutBill } = require("../src/ocr-verification");
+const { lineItemDetection, extractionMetrics } = require("../src/phase5a-ocr-evaluation");
+const { analyzeRetryNeed, executeRetryPlan, proposalView, defaultBudget } = require("../src/ocr-retry");
+const { compareCandidates } = require("../src/ocr-candidate-comparison");
+const { summarize } = require("../src/ocr-phase5-benchmark-metrics");
+const { rasterizePdfPages } = require("../src/phase5a-pdf-raster");
+const { cropSourceRegion } = require("../src/ocr-image-crop");
 
 const ROOT = path.resolve(__dirname, "..");
 const MANIFEST = path.join(ROOT, "work/ocr-upgrade/phase5-synthetic-v1/manifest.json");
@@ -178,7 +178,7 @@ async function planRun(opts, m, manifestSha, dir) {
     schema_version: "1.0", run: opts.run, stage: opts.mode,
     manifest_sha256: manifestSha, manifest_path: path.relative(ROOT, MANIFEST),
     runner_sha256: sha(fs.readFileSync(__filename)),
-    metrics_sha256: sha(fs.readFileSync(path.join(ROOT, "ocr-phase5-benchmark-metrics.js"))),
+    metrics_sha256: sha(fs.readFileSync(path.join(ROOT, "src/ocr-phase5-benchmark-metrics.js"))),
     synthetic_only: true, independent_real_acceptance: false,
     models, cases: cases.map(c => ({
       id: c.id, track: c.track, source_sha256: c.source_sha256,
@@ -271,7 +271,7 @@ async function executeRun(opts, m, manifestSha, dir) {
   const planBytes = fs.readFileSync(path.join(dir, "plan.json"));
   const planSha = sha(planBytes), plan = JSON.parse(planBytes);
   if (plan.runner_sha256 !== sha(fs.readFileSync(__filename)) ||
-      plan.metrics_sha256 !== sha(fs.readFileSync(path.join(ROOT, "ocr-phase5-benchmark-metrics.js"))))
+      plan.metrics_sha256 !== sha(fs.readFileSync(path.join(ROOT, "src/ocr-phase5-benchmark-metrics.js"))))
     throw Error("BENCHMARK_RUNNER_CHANGED_SINCE_QUOTATION");
   const authFile = path.resolve(ROOT, opts.authorization);
   if (!authFile.startsWith(path.join(ROOT, "work") + path.sep))

@@ -1,7 +1,7 @@
 "use strict";
 // Offline nonbillable delayed SIE double. Only used by the cross-route
 // optimistic concurrency integration test. Never contacts an external host.
-const path=require.resolve("../sie-provider");
+const path=require.resolve("../src/sie-provider");
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const provider={
   configured:true, models:{extraction:"synthetic-ocr-race-test",embedding:"synthetic-embed",reranker:"synthetic-rerank"},

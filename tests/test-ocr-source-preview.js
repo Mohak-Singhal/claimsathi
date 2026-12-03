@@ -3,7 +3,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { isServable, validateSourceRequest, sanitiseFilename, sourceHeaders,
   clampPage, pdfFragment, validateCropRegion, fieldStatusFor, FIELD_STATUS,
-  SERVABLE } = require("../ocr-source-preview");
+  SERVABLE } = require("../src/ocr-source-preview");
 
 const CLAIM = "22222222-2222-2222-2222-222222222222";
 const DOC = "33333333-3333-3333-3333-333333333333";

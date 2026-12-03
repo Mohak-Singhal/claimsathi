@@ -3,7 +3,7 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const { PDFDocument } = require("pdf-lib");
-const { processDocument } = require("../ocr-pipeline");
+const { processDocument } = require("../src/ocr-pipeline");
 const { score } = require("./evaluate-indian-cghs-rates");
 const sha = value => crypto.createHash("sha256").update(value).digest("hex");
 const ROOT = path.resolve(__dirname, "../work/ocr-upgrade");

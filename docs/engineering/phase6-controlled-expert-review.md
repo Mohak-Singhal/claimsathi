@@ -4,7 +4,7 @@
 
 ## Human review handoff
 
-- Qualified insurance wording and applicability review: [Phase 6A qualified insurance reviewer packet](docs/phase6a-qualified-insurance-reviewer-packet.md). Status remains **PENDING** actual qualified reviewers, independent identity/credential verification, source-byte/hash verification, and completion of the blank disposition/signature fields. The packet's browser PDF cross-check is limited to visible identity labels and printed page references; it is not a professional validation or source-byte authentication.
+- Qualified insurance wording and applicability review: [Phase 6A qualified insurance reviewer packet](../phase6a-qualified-insurance-reviewer-packet.md). Status remains **PENDING** actual qualified reviewers, independent identity/credential verification, source-byte/hash verification, and completion of the blank disposition/signature fields. The packet's browser PDF cross-check is limited to visible identity labels and printed page references; it is not a professional validation or source-byte authentication.
 - Separate arithmetic-only review: [Phase 6B independent arithmetic worksheet](phase6-independent-arithmetic-worksheet.md). Internal recomputation is complete for the listed fixtures; qualified external arithmetic sign-off remains pending.
 
 These artifacts are review aids only. Neither creates approval or enables a policy, coverage, or payable decision.
@@ -23,7 +23,7 @@ These artifacts are review aids only. Neither creates approval or enables a poli
 
 The read-only review inventory is represented in the qualified reviewer packet: nine separate rule IDs, clause/page locations, source hashes, and required-fact keys, plus exact policy/UIN/version, one schedule, endorsement/prior-settlement evidence status, and the separate frozen calculation oracle. Identity, qualification and independence remain unverified; no acceptance or signature has been entered.
 
-The Phase 6 reviewer/admin UI now uses the integrated route contract: administrator prepare/assign, owner summary, assignment-scoped reviewer submissions, reviewer profile self-report, administrator evidence-reference recording (which remains pending), and redacted audit history. It binds writes to the backend revision and artifact hash, renders the nine returned rule contracts and distinct arithmetic oracle, and treats invalid audit integrity as a hold. Backend route tests and authenticated browser acceptance are pending. No UI path sets credential verification or an effective claim decision. Acceptance criteria are listed in [Phase 6 reviewer/admin UI QA](docs/phase6-reviewer-admin-ui-qa.md).
+The Phase 6 reviewer/admin UI now uses the integrated route contract: administrator prepare/assign, owner summary, assignment-scoped reviewer submissions, reviewer profile self-report, administrator evidence-reference recording (which remains pending), and redacted audit history. It binds writes to the backend revision and artifact hash, renders the nine returned rule contracts and distinct arithmetic oracle, and treats invalid audit integrity as a hold. Backend route tests and authenticated browser acceptance are pending. No UI path sets credential verification or an effective claim decision. Acceptance criteria are listed in [Phase 6 reviewer/admin UI QA](../phase6-reviewer-admin-ui-qa.md).
 
 ## Verification
 

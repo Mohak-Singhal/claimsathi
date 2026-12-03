@@ -8,8 +8,8 @@
 const fs=require("node:fs");
 const path=require("node:path");
 const crypto=require("node:crypto");
-const {createSIEBudgetController}=require("../sie-budget-controller");
-const {loadExternalStorageKey}=require("../security-foundation");
+const {createSIEBudgetController}=require("../src/sie-budget-controller");
+const {loadExternalStorageKey}=require("../src/security-foundation");
 function main(args=process.argv.slice(2),env=process.env) {
   if(args.length!==10 || args[0]!=="--attempt" ||
      args[2]!=="--charged" || args[4]!=="--statement-file" ||

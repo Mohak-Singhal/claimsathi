@@ -4,8 +4,8 @@
 // and the versioned public terminology candidates are sent to the model API.
 const fs = require("node:fs");
 const path = require("node:path");
-const { createSIEProvider } = require("../sie-provider");
-const { normalizeExpensePhrase, getExpenseCandidates } = require("../workflow-evaluator");
+const { createSIEProvider } = require("../src/sie-provider");
+const { normalizeExpensePhrase, getExpenseCandidates } = require("../src/workflow-evaluator");
 const catalog = require("../data/expense-catalog/catalog.json");
 
 const root = path.resolve(__dirname, "../data/evals/insurance-intelligence");

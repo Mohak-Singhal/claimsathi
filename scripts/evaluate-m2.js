@@ -1,8 +1,8 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const { createSIEProvider } = require("../sie-provider");
-const { evaluateWorkflow } = require("../workflow-evaluator");
+const { createSIEProvider } = require("../src/sie-provider");
+const { evaluateWorkflow } = require("../src/workflow-evaluator");
 
 const root = path.resolve(__dirname, "../data/evals/m2");
 const output = path.join(root, "results.json");

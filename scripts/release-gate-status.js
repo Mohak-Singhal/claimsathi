@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 const fs=require("node:fs"),path=require("node:path");
-const {collect}=require("../release-gate-matrix");
+const {collect}=require("../src/release-gate-matrix");
 function markdown(report){
  return [
   "# ClaimSathi — Seven remaining release gates",
