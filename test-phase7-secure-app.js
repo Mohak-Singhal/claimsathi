@@ -45,15 +45,21 @@ async function verifyActualChromeOidc({port,tmp}) {
     return;
   }
   const debugPort=await freePort();
+  // This ephemeral browser only visits synthetic loopback test services.
+  // Hosted Linux runners often disable Chrome user namespaces and have a
+  // small /dev/shm, so use the CI-specific headless launch flags there.
+  const linuxCiFlags = process.platform==="linux" && process.env.CI==="true" ?
+    ["--no-sandbox","--disable-dev-shm-usage"] : [];
   const browser=spawn(chrome,["--headless=new","--no-first-run","--no-default-browser-check",
     "--disable-background-networking","--disable-extensions","--ignore-certificate-errors",
+    ...linuxCiFlags,
     "--remote-allow-origins=*","--remote-debugging-port="+debugPort,
     "--user-data-dir="+path.join(tmp,"chrome-profile"),"about:blank"],
     {stdio:"ignore"});
   let ws;
   try {
     let page;
-    for(let i=0;i<120;i++){
+    for(let i=0;i<200;i++){
       try {
         const list=await fetch("http://127.0.0.1:"+debugPort+"/json/list").then(r=>r.json());
         page=list.find(item=>item.type==="page"&&item.webSocketDebuggerUrl);
@@ -113,7 +119,7 @@ async function verifyActualChromeOidc({port,tmp}) {
     if(browser.exitCode===null)browser.kill("SIGKILL");
   }
 }
-test("real HTTPS app authenticates an OIDC account, enforces tenant, CSRF and encrypted deletion",{timeout:30000},async t=>{
+test("real HTTPS app authenticates an OIDC account, enforces tenant, CSRF and encrypted deletion",{timeout:60000},async t=>{
   if(process.platform==="win32"){t.skip("OpenSSL integration fixture requires macOS/Linux");return;}
   try{execFileSync("openssl",["version"],{stdio:"ignore"});}
   catch{t.skip("OpenSSL binary unavailable for ephemeral test certificate");return;}
