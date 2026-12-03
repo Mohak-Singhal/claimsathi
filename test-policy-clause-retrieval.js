@@ -69,3 +69,46 @@ test("only source-matched, exact-version policy checks enter the retrieval pool"
   const pool = buildPolicyClausePool([...checks, unrelated], profile);
   assert.equal(pool.some((item) => item.rule_id === unrelated.rule_id), false);
 });
+
+test("Phase 4B policy candidates retain only exact source-hash citations",()=>{
+ const checks=evaluatePolicyRules(claim());
+ const profile=checks[0].resolution.selected_profile;
+ const item=checks.find(x=>x.rule_id&&x.rule_id!=="POLICY-VERSION-RESOLUTION-01"&&Array.isArray(x.evidence_refs));
+ assert.ok(item,"expected reviewable, source-anchored check");
+ const source=item.evidence_refs.find(ref=>ref.source_url===profile.source_url &&
+   ref.source_sha256===profile.source_sha256);
+ assert.ok(source);
+ const mixed={
+  ...item,
+  rule_id:"MIXED-SOURCE-SYNTHETIC",
+  evidence_refs:[
+   {source_url:"https://unrelated.invalid/wrong.pdf",source_sha256:"0".repeat(64),
+    clause:"WRONG-POLICY-CITATION"},
+   {...source,clause:"MATCHED-POLICY-CITATION"}
+  ]
+ };
+ const pool=buildPolicyClausePool([...checks,mixed],profile);
+ const candidate=pool.find(x=>x.rule_id===mixed.rule_id);
+ assert.ok(candidate);
+ assert.equal(candidate.candidate_kind,"reviewed_policy_comparison");
+ assert.equal(candidate.evidence_refs.length,1);
+ assert.equal(candidate.evidence_refs[0].source_sha256,profile.source_sha256);
+ assert.match(candidate.candidate_text,/MATCHED-POLICY-CITATION/);
+ assert.doesNotMatch(candidate.candidate_text,/WRONG-POLICY-CITATION/);
+ assert.equal(candidate.source_identity_matched_not_applicability_verified,true);
+});
+test("Phase 4B never exposes wrong-edition-only check or financial contract",()=>{
+ const checks=evaluatePolicyRules(claim());
+ const profile=checks[0].resolution.selected_profile;
+ const forged={
+  rule_id:"WRONG-EDITION-SYNTHETIC",
+  policy_uin:profile.uin,policy_version:profile.version,
+  condition:"Some hypothetical plan term",
+  evidence_refs:[{source_url:profile.source_url,source_sha256:"0".repeat(64),
+    clause:"UNRELATED"}]
+ };
+ const pool=buildPolicyClausePool([...checks,forged],profile);
+ assert.equal(pool.some(x=>x.rule_id===forged.rule_id),false);
+ assert.equal(pool.every(x=>x.applicability==="candidate_only_requires_human_review"),true);
+ assert.equal(pool.some(x=>x.financial_calculation_allowed===true),false);
+});

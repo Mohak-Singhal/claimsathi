@@ -40,6 +40,51 @@ function run(args, quiet = false) {
     }
     if (!healthy)
       throw Error(`ClaimSathi health endpoint and home page did not become ready on port ${port}`);
+    // Exercise native Sharp/libvips and Poppler inside Alpine rather than
+    // assuming a successful Node container boot means OCR crops are portable.
+    // The images and PDF are generated in-memory and contain no patient data.
+    run(["exec", "-T", "claimsathi", "node", "-e", String.raw`
+      const assert = require("node:assert/strict");
+      const crypto = require("node:crypto");
+      const sharp = require("sharp");
+      const { PDFDocument } = require("pdf-lib");
+      const { cropSourceRegion } = require("./ocr-image-crop");
+      const { rasterizePdfPages } = require("./phase5a-pdf-raster");
+      const hash = data => crypto.createHash("sha256").update(data).digest("hex");
+      (async () => {
+        const source = await sharp({create:{width:800,height:1000,channels:3,
+          background:{r:232,g:236,b:244}}}).png().toBuffer();
+        const digest = hash(source);
+        const geom = { document_id:"11111111-1111-1111-1111-111111111111",
+          source_sha256:digest,physical_page:1,bbox_format:"xywh",units:"pixels",
+          origin:"top-left",source_width:800,source_height:1000,
+          bbox:[100,150,230,160] };
+        const crop = await cropSourceRegion({bytes:source,geometry:geom,
+          documentId:geom.document_id,sourceSha256:digest,physicalPage:1,margin:0});
+        assert.equal(crop.crop_width,230);
+        assert.equal(crop.crop_height,160);
+        assert.equal(hash(crop.bytes),crop.sha256);
+        const pdf = await PDFDocument.create();
+        for(let i=1;i<=3;i++){
+          const page=pdf.addPage([400,600]);
+          page.drawText("SYNTHETIC PDF PAGE "+i,{x:30,y:250,size:16});
+        }
+        const pdfBytes=Buffer.from(await pdf.save());
+        const raster=await rasterizePdfPages(pdfBytes,{pages:[3]});
+        assert.equal(raster.page_count,3);
+        assert.deepEqual(raster.images.map(x=>x.page),[3]);
+        const image=raster.images[0];
+        const meta=await sharp(image.bytes).metadata();
+        const pdfCrop=await cropSourceRegion({bytes:image.bytes,documentId:geom.document_id,
+          sourceSha256:image.sha256,parentSourceSha256:hash(pdfBytes),physicalPage:3,
+          geometry:{...geom,source_sha256:hash(pdfBytes),physical_page:3,
+            source_width:meta.width,source_height:meta.height,bbox:[40,50,160,80]},
+          margin:0});
+        assert.equal(pdfCrop.crop_width,160);
+        assert.equal(pdfCrop.region.physical_page,3);
+        console.log("DOCKER_OCR_CROP_PASS: Sharp PNG, selected PDF page 3, Poppler, hashes");
+      })().catch(e=>{console.error(e.code || e.message);process.exit(1)});
+    `]);
     const demoResponse = await fetch(`http://127.0.0.1:${port}/api/demo`, {
       method: "POST", headers: { "content-type": "application/json" }, body: "{}",
     });

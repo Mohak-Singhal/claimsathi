@@ -1,0 +1,99 @@
+{
+  "schema": "claimsathi-ocr-gold-v1",
+  "synthetic_only": true,
+  "independently_annotated": false,
+  "authored_before_ocr": true,
+  "invoice_id": "invoice-18",
+  "stratum": "mixed_hindi_english",
+  "language": "Hindi-English",
+  "physical_pages": 1,
+  "line_items": [
+    {
+      "description": "LAB TEST",
+      "quantity": 2,
+      "unit_rate_paise": 37287,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 74574,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 1
+    },
+    {
+      "description": "CT SCAN",
+      "quantity": 3,
+      "unit_rate_paise": 96440,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 289320,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 2
+    },
+    {
+      "description": "DRESSING",
+      "quantity": 3,
+      "unit_rate_paise": 49303,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 147909,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 3
+    },
+    {
+      "description": "MEDICINES",
+      "quantity": 3,
+      "unit_rate_paise": 28585,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 85755,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 4
+    },
+    {
+      "description": "MEDICINES",
+      "quantity": 1,
+      "unit_rate_paise": 26160,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 26160,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 5
+    },
+    {
+      "description": "NURSING",
+      "quantity": 2,
+      "unit_rate_paise": 56633,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 113266,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 6
+    }
+  ],
+  "source_total_paise": 736984,
+  "printed_total_paise": 736984,
+  "scoring_note": "Generator truth for software evaluation only; not human or real-world billing gold."
+}

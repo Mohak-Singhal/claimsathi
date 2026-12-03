@@ -1,10 +1,23 @@
 "use strict";
 const http = require("node:http");
+const https = require("node:https");
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const { createSIEProvider } = require("./sie-provider");
+const { withSIEScope } = require("./sie-budget-controller");
+const { createClaimRoutes } = require("./claim-routes");
+const { guardMessage, guardGeneratedPayload } = require("./outgoing-message-guard");
+const { draftClaimAnswer } = require("./claim-qa");
 const { evaluateWorkflow } = require("./workflow-evaluator");
+const { localDemo: evaluateFictionalPolicyDemo } = require("./fictional-policy-demo");
+const {prepareReview: previewSyntheticReviewerCorrections,
+ approveReview: approveSyntheticReviewerCorrections} = require("./hackathon-review-workflow");
+const {runSyntheticTranscript: runUnseenFictionalOcrChallenge,
+ benchmark: benchmarkUnseenFictionalOcrChallenges} = require("./hackathon-synthetic-intake");
+const { recordedBridge: runHostedOCRPolicyBridge,
+  approveSyntheticExport: approveHostedOCRPolicyReview,
+  loadRecorded: verifiedHostedOCRSource } = require("./hackathon-sie-policy-bridge");
 const expenseCatalog = require("./data/expense-catalog/catalog.json");
 const { getExpenseCandidates, normalizeExpensePhrase } = require("./workflow-evaluator");
 const { selectExpenseTerm } = require("./expense-selection");
@@ -16,14 +29,76 @@ const { assessFinancialRuleReadiness } = require("./financial-rule-definitions")
 const { buildPolicyClausePool } = require("./policy-clause-retrieval");
 const { simulate: simulateFinancialScenario } = require("./financial-scenario");
 const { recordFact, crosscheckFact, summarizeEvidence } = require("./source-evidence");
+const { buildBillReview, applyBillReview, refreshBillReview } = require("./bill-review");
+const { processDocument, buildTypedBillProposal } = require("./ocr-pipeline");
+const { ocrCacheKey, reusableOcr } = require("./ocr-cache");
+const { analyzeRetryNeed, executeRetryPlan, defaultBudget, proposalView } = require("./ocr-retry");
+const { compareCandidates } = require("./ocr-candidate-comparison");
+const { validateSourceRequest, sourceHeaders } = require("./ocr-source-preview");
+const { rasterizePdfPages } = require("./phase5a-pdf-raster");
+const { runEnrichment } = require("./sie-enrichment");
+const { inspectImageQuality, parseNativePdfFields, nativePdfFieldEvidence } = require("./document-intelligence");
+const { cropSourceRegion } = require("./ocr-image-crop");
+const { createPolicyFulltextApi } = require("./policy-fulltext-api");
+const { createPolicyCorpusStore } = require("./policy-corpus-store");
+const { createPhase6ReviewService, SCOPES } = require("./phase6-review-service");
+const { securityHeaders, createRateLimiter, secureUploadPath, assertSecurityMode, encryptAtRest, decryptAtRest, appendAuditEntry, verifyAuditChain, permissionsForClaimRoute, retentionExpiry, retentionExpired, purposeConsentActive, loadExternalStorageKey } = require("./security-foundation");
+const { createOidcRuntime } = require("./oidc-auth");
+const { sweepExpiredClaims } = require("./phase7-retention");
 const root = __dirname;
+const securityConfig = assertSecurityMode();
+const storageKey = securityConfig.storageKey;
+const auditKey = securityConfig.auditKey || null;
+const phase6TestAuth = process.env.NODE_ENV === "test" && process.env.CLAIMSATHI_PHASE6_TEST_AUTH === "true" && securityConfig.mode === "local-demo";
+const phase6StorageKey = storageKey || (phase6TestAuth && process.env.CLAIMSATHI_PHASE6_TEST_STORAGE_KEY_FILE ? loadExternalStorageKey(process.env.CLAIMSATHI_PHASE6_TEST_STORAGE_KEY_FILE) : null);
+const phase6AuditKey = auditKey || (phase6TestAuth && process.env.CLAIMSATHI_PHASE6_TEST_AUDIT_KEY_FILE ? loadExternalStorageKey(process.env.CLAIMSATHI_PHASE6_TEST_AUDIT_KEY_FILE) : null);
+let authRuntime = null;
 const dataDir = path.resolve(process.env.DATA_DIR || path.join(root, "data"));
 const casesDir = path.join(dataDir, "cases");
 const filesDir = path.join(dataDir, "files");
+const globalAuditPath=path.join(dataDir,"audit-chain.jsonl");
 for (const dir of [casesDir, filesDir])
   fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+function checkStorageMode(directory) {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const full = path.join(directory, entry.name);
+    if (entry.isSymbolicLink()) throw new Error("DATA_STORE_SYMLINK_BLOCKED: storage directories may not contain symlinks");
+    if (entry.isDirectory()) checkStorageMode(full);
+    else if (entry.isFile() && entry.name !== ".DS_Store") {
+      const bytes = fs.readFileSync(full);
+      const encrypted = bytes.subarray(0, 7).toString("ascii") === "CSGCM1\0";
+      if (storageKey && !encrypted) throw new Error("STORAGE_MIGRATION_REQUIRED: plaintext data exists; no files were changed");
+      if (!storageKey && encrypted) throw new Error("STORAGE_KEY_REQUIRED: encrypted data exists but no external key was configured");
+    }
+  }
+}
+checkStorageMode(casesDir);
+checkStorageMode(filesDir);
 const PORT = Number(process.env.PORT || 3000);
-const sie = createSIEProvider();
+const sie = createSIEProvider({ auditKey, ledgerDirectory: path.join(dataDir,"sie-usage") });
+const apiRateLimiter = createRateLimiter();
+const policyCorpusStore = createPolicyCorpusStore({
+  directory: path.resolve(process.env.POLICY_CORPUS_DIR || path.join(dataDir, "policy-corpus")),
+  encryptionKey: storageKey,
+});
+let phase6ReviewService = null;
+if (phase6StorageKey && phase6AuditKey) {
+  phase6ReviewService = createPhase6ReviewService({
+    directory: path.join(dataDir, "phase6-review"), encryptionKey: phase6StorageKey, auditKey: phase6AuditKey,
+    readDocumentBytes: (claimId, documentId) => readUploadedBytes(claimId, documentId), now,
+  });
+}
+const policyFulltextApi = createPolicyFulltextApi({
+  getPolicies: async (_request, selectedIdentity) => policyCorpusStore.getPolicies(selectedIdentity),
+  authorize: async ({ body, actor }) => {
+    const claimId = String(body?.claim_id || "");
+    if (!/^[a-f0-9-]{36}$/.test(claimId)) return false;
+    const claim = readCase(claimId);
+    if (!claim) return false;
+    return !authRuntime || Boolean(actor && authRuntime.isAuthorized(actor, claim, ["claim:read_own", "claim:read_assigned", "claim:read_tenant"]));
+  },
+});
+const authRateLimiter = createRateLimiter({windowMs:60_000,apiLimit:30,expensiveLimit:30,maxKeys:10_000});
 const MAX_FILE = 20 * 1024 * 1024;
 const MAX_BODY = 28 * 1024 * 1024;
 const MIME = new Set([
@@ -96,28 +171,192 @@ function casePath(id) {
   if (!/^[a-f0-9-]{36}$/.test(id)) return null;
   return path.join(casesDir, `${id}.json`);
 }
+function appendGlobalAudit(action,metadata={}) {
+  if(!auditKey)return;
+  let rows=[];
+  if(fs.existsSync(globalAuditPath)) {
+    if(fs.lstatSync(globalAuditPath).isSymbolicLink())throw new Error("AUDIT_LOG_SYMLINK_BLOCKED");
+    const lines=fs.readFileSync(globalAuditPath,"utf8").split("\n").filter(Boolean);
+    rows=lines.map(line=>JSON.parse(line));
+    if(!verifyAuditChain(rows,auditKey))throw new Error("AUDIT_CHAIN_INTEGRITY_FAILURE");
+  }
+  const row=appendAuditEntry(rows,action,metadata,auditKey,now());
+  const fd=fs.openSync(globalAuditPath,"a",0o600);
+  try{fs.writeSync(fd,JSON.stringify(row)+"\n");}finally{fs.closeSync(fd);}
+}
 function readCase(id) {
   const p = casePath(id);
   if (!p || !fs.existsSync(p)) return null;
   try {
-    return JSON.parse(fs.readFileSync(p, "utf8"));
+    const bytes = fs.readFileSync(p);
+    const plaintext = storageKey ? decryptAtRest(bytes, storageKey, `case:${id}`) : bytes;
+    const record = JSON.parse(plaintext.toString("utf8"));
+    if (auditKey && !verifyAuditChain(record.audit || [], auditKey)) return null;
+    if(securityConfig.retentionDays) {
+      const expires=record.retention_expires_at || (Number.isFinite(Date.parse(record.created_at))?retentionExpiry(record.created_at,securityConfig.retentionDays):null);
+      if(expires&&retentionExpired(expires)) {
+        appendGlobalAudit("retention_data_purged",{claim_id:id,result:"retention_expired"});
+        const documentDir=path.join(filesDir,id);if(fs.existsSync(documentDir))fs.rmSync(documentDir,{recursive:true,force:false});
+        fs.rmSync(p,{force:false});return null;
+      }
+    }
+    return record;
   } catch {
     return null;
   }
 }
 function writeCase(c) {
   c.updated_at = now();
-  fs.writeFileSync(casePath(c.id), JSON.stringify(c, null, 2), { mode: 0o600 });
+  const bytes = Buffer.from(JSON.stringify(c, null, 2), "utf8");
+  fs.writeFileSync(casePath(c.id), storageKey ? encryptAtRest(bytes, storageKey, `case:${c.id}`) : bytes, { mode: 0o600 });
+}
+// An atomic FS reservation makes review revision checks and OCR budget slot
+// reservations race-free across cooperating Node processes. A crashed process
+// leaves a lock file (fail closed); an operator must inspect before removal.
+const mutationLocksDir = path.join(dataDir, "claim-mutation-locks");
+fs.mkdirSync(mutationLocksDir, { recursive: true, mode: 0o700 });
+// Atomic exclusive lease prevents concurrent paid selective retry inference
+// across cooperating processes and across different claims. If a process
+// crashes, the lock deliberately stays for operator billing reconciliation.
+const ocrInferenceLockPath = path.join(mutationLocksDir, "selective-ocr-inference.lock");
+function acquireOCRInferenceLease() {
+  let fd;
+  try { fd = fs.openSync(ocrInferenceLockPath, "wx", 0o600); }
+  catch (e) {
+    if (e.code === "EEXIST")
+      throw Object.assign(Error("Selective OCR is already running"),
+        { code: "OCR_CONCURRENT_INFERENCE_LIMIT" });
+    throw e;
+  }
+  return () => { fs.closeSync(fd); fs.unlinkSync(ocrInferenceLockPath); };
+}
+function withCaseMutationLock(id, operation) {
+  if (!casePath(id)) throw Error("INVALID_CLAIM_REFERENCE");
+  const lockPath = path.join(mutationLocksDir, id + ".lock");
+  let fd;
+  try { fd = fs.openSync(lockPath, "wx", 0o600); }
+  catch (e) {
+    if (e.code === "EEXIST")
+      throw Object.assign(Error("Claim mutation is already in progress"), { code: "CASE_MUTATION_BUSY" });
+    throw e;
+  }
+  try { return operation(); }
+  finally { fs.closeSync(fd); fs.unlinkSync(lockPath); }
+}
+function hasPurposeConsent(c,purpose,version) {
+  return purposeConsentActive(c.privacy?.consents||[],purpose,version);
+}
+// This boundary guards the actual response representation, not a caller-provided
+// verdict. Neither raw source documents nor confirmed facts are modified.
+async function deliverGuarded(res, status, c, payload = c) {
+  const consent = hasPurposeConsent(c, "third_party_document_processing", securityConfig.consentCopyVersion || "local-demo");
+  const { payload: safe, records } = await guardGeneratedPayload(payload, {
+    locale: c.locale, recipient: "claimant", consent, provider: sie,
+  });
+  if (records.length) {
+    c.message_guard_records ||= [];
+    c.message_guard_records.push(...records.map(({ source_sha256, ...record }) => ({ ...record, source_sha256 })));
+    c.message_guard_records = c.message_guard_records.slice(-150);
+    writeCase(c);
+  }
+  if (records.some((r) => r.guard.verdict !== "safe") && safe && typeof safe === "object") {
+    if (Object.hasOwn(safe, "workflow_preview") && safe.workflow_preview) safe.workflow_preview.message_held_for_review = true;
+  }
+  return json(res, status, safe);
+}
+function recordRequestConsent(c, b) {
+  if (b?.processing_consent !== true || securityConfig.mode !== "local-demo") return;
+  if (hasPurposeConsent(c, "third_party_document_processing", "local-demo")) return;
+  c.privacy ||= { consents: [] };
+  c.privacy.consents.push({ purpose: "third_party_document_processing", consented: true,
+    copy_version: "local-demo", recorded_at: now(), actor_id: "synthetic-local-demo" });
+}
+function uploadedPath(caseId, documentId) {
+  const target = secureUploadPath(filesDir, caseId, documentId);
+  const dir = path.dirname(target);
+  if (fs.existsSync(dir) && fs.lstatSync(dir).isSymbolicLink()) throw new Error("UPLOAD_SYMLINK_BLOCKED");
+  return target;
+}
+function readUploadedBytes(caseId, documentId) {
+  const target = uploadedPath(caseId, documentId);
+  const flags = fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW || 0);
+  const fd = fs.openSync(target, flags);
+  try {
+    if (!fs.fstatSync(fd).isFile()) throw new Error("UPLOAD_NOT_REGULAR_FILE");
+    const bytes = fs.readFileSync(fd);
+    return storageKey ? decryptAtRest(bytes, storageKey, `document:${caseId}:${documentId}`) : bytes;
+  } finally { fs.closeSync(fd); }
+}
+function writeUploadedBytes(caseId, documentId, data) {
+  const target = uploadedPath(caseId, documentId);
+  const dir = path.dirname(target);
+  fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+  if (fs.lstatSync(dir).isSymbolicLink()) throw new Error("UPLOAD_SYMLINK_BLOCKED");
+  const payload = storageKey ? encryptAtRest(data, storageKey, `document:${caseId}:${documentId}`) : data;
+  const fd = fs.openSync(target, "wx", 0o600);
+  try { fs.writeFileSync(fd, payload); } finally { fs.closeSync(fd); }
 }
 function event(c, action, detail = {}) {
-  c.audit.push({ id: crypto.randomUUID(), action, at: now(), detail });
+  if (auditKey) appendAuditEntry(c.audit, action, {
+    actor_id: detail.actor_id, claim_id: c.id, document_id: detail.document_id,
+    role: detail.role, result: detail.result, reason_code: detail.reason_code,
+  }, auditKey, now());
+  else c.audit.push({ id: crypto.randomUUID(), action, at: now(), detail });
+}
+// Rebuilds the layout document the retry planner reasons about, purely from the
+// stored OCR result. No inference and no mutation of the primary extraction.
+function retryDocumentView(doc) {
+  const analysis = doc.extraction?.ocr_json || null;
+  const pages = (analysis?.raw_extraction?.pages || []).map((p, index) => ({
+    page_number: Number.isInteger(p.ocr_page) ? p.ocr_page : index + 1,
+    physical_page: p.physical_page ?? null,
+    text: String(p.raw_text || ""), markdown: p.markdown ?? null,
+    extraction_method: p.method || doc.extraction?.model || "unknown",
+    source_width: p.source_width ?? null, source_height: p.source_height ?? null,
+    coordinate_origin: p.coordinate_origin ?? null, coordinate_units: p.coordinate_units ?? null,
+    bbox_format: p.bbox_format ?? null, exif_orientation: p.exif_orientation ?? null,
+    pdf_raster_already_rotated: p.pdf_raster_already_rotated === true,
+    pdf_rotation_degrees: p.pdf_rotation_degrees ?? null,
+    blocks: p.blocks || [], confidence: null,
+  }));
+  return {
+    id: doc.id, sha256: doc.sha256, mime_type: doc.mime_type,
+    // Physical page count was established with pdf-lib before the initial OCR.
+    // OCR page count is a separate, potentially incomplete sequence.
+    page_count: Number.isInteger(doc.extraction?.page_count_check?.expected_page_count) ?
+      doc.extraction.page_count_check.expected_page_count :
+      doc.mime_type === "application/pdf" ? null : 1,
+    ocr_page_count: analysis?.document?.page_count ?? pages.length,
+    pages, extraction: { engine: doc.extraction?.model || "unknown" },
+    latency_ms: doc.extraction?.latency_ms ?? null,
+    usage: doc.extraction?.usage || null,
+    quality_hold: doc.extraction?.quality_hold || null,
+    page_count_check: doc.extraction?.page_count_check || null,
+    ocr_audit: doc.extraction?.ocr_audit || null,
+  };
+}
+// Parses a retry candidate with the SAME deterministic layout parser, so the
+// comparison is between two readings of the source, not two model opinions.
+function candidateComparisonView(candidate, doc) {
+  const text = String(candidate.text || "").slice(0, 30000);
+  const pages = text.split(/\f/).map((value, index) => ({
+    page_number: index + 1, text: value,
+    extraction_method: candidate.origin || "retry", confidence: null,
+  }));
+  const parsed = proposalView(buildTypedBillProposal({
+    id: doc.id, sha256: doc.sha256, mime_type: doc.mime_type,
+    page_count: pages.length, pages,
+    extraction: { engine: candidate.model || candidate.origin || "retry" },
+  }, null));
+  return { totals: parsed.totals, items: parsed.line_items,
+    arithmetic_status: parsed.arithmetic_status };
 }
 function uploadedSourceBytesIntact(c, documentId) {
   const doc = (c.documents || []).find((d) => d.id === documentId);
   if (!doc || !/^[a-f0-9-]{36}$/.test(doc.id) ||
       !/^[a-f0-9]{64}$/.test(doc.sha256 || "")) return false;
   try {
-    const bytes = fs.readFileSync(path.join(filesDir, c.id, doc.id));
+    const bytes = readUploadedBytes(c.id, doc.id);
     return crypto.createHash("sha256").update(bytes).digest("hex") === doc.sha256;
   } catch { return false; }
 }
@@ -167,29 +406,76 @@ async function bodyJson(req, res) {
     return null;
   }
 }
+const UUID_REVIEW = /^[a-f0-9-]{36}$/;
+function phase6Status(error) {
+  if (["PHASE6_CONFLICT", "PHASE6_SOURCE_STALE"].includes(error.code)) return 409;
+  if (["PHASE6_FORBIDDEN", "PHASE6_SEPARATION_OF_DUTIES"].includes(error.code)) return 403;
+  if (error.code === "PHASE6_NOT_FOUND") return 404;
+  if (error.code === "PHASE6_INTEGRITY_FAILURE") return 503;
+  return 422;
+}
+function phase6DisplayContracts(row, scope = null) {
+  if (scope === "calculation_independent") return [];
+  return row.artifact.plan.rule_reviews.map((review) => {
+    const rule = require("./data/policies/financial-rules-legacy.json").rules.find((item) => item.id === review.rule_id);
+    return { id: review.rule_id, title: rule.title, clause: review.clause, printed_pages: review.printed_pages,
+      source_sha256: review.rule_source_sha256,
+      required_facts: rule.required_facts.map((fact) => ({ key: fact.key, source_kinds: fact.source_kinds || [fact.source_kind] })),
+      present_source_fact_count: Object.values(review.evidence_bindings).filter((binding) => binding.status === "source_present").length,
+      missing_facts: Object.entries(review.evidence_bindings).filter(([, binding]) => binding.status === "missing").map(([key]) => key),
+      calculation_status: "not_implemented_requires_review" };
+  });
+}
+function phase6AdminView(row) {
+  return { status: "pending_external_review", revision: row.revision, artifact_sha256: row.artifact.artifact_sha256,
+    claim_evidence_sha256: row.artifact.claim_binding.claim_evidence_sha256,
+    policy: { profile_id: row.artifact.plan.policy.profile_id, uin: row.artifact.plan.policy.uin, version: row.artifact.plan.policy.version, source_sha256: row.artifact.plan.policy.source_sha256, source_url: require("./data/policies/financial-rules-legacy.json").source_url },
+    schedule: { document_id: row.artifact.plan.schedule.document_id, sha256: row.artifact.plan.schedule.sha256, uin: row.artifact.plan.schedule.schedule_uin, byte_integrity: row.artifact.plan.schedule.byte_integrity },
+    source_integrity: row.artifact.claim_binding.source_integrity,
+    source_inventory: row.artifact.plan.sources.map(({ document_id, kind, sha256, byte_integrity }) => ({ document_id, kind, sha256, byte_integrity })),
+    review_contracts: phase6DisplayContracts(row), arithmetic_oracle: row.artifact.plan.calculation_oracle,
+    assignments: row.assignments.map(({ reviewer_subject, scope, active, credential_status, independence_status }) => ({ reviewer_subject, scope, active, credential_status, independence_status })),
+    submissions: row.artifact.reviews.map((r) => ({ target_id: r.rule_id, decision: r.decision, submitted_at: r.submitted_at, effective: false, credential_status: r.credential_status || "pending_verification" })),
+    coverage_decision: null, estimated_payable_paise: null };
+}
+function phase6View(row, actor, { admin, owner, activeMine, staleEvidence }) {
+  const base = { status: staleEvidence ? "stale_evidence_review_blocked" : "pending_external_review", revision: row.revision, artifact_sha256: row.artifact.artifact_sha256,
+    claim_evidence_sha256: row.artifact.claim_binding.claim_evidence_sha256,
+    source_integrity: { uploaded_documents_verified: !staleEvidence, official_wording_bytes_verified: false },
+    review_status: { insurance_domain: "pending", calculation_independent: "pending", formal_acceptance: "pending_external_domain_acceptance" },
+    policy: { uin: row.artifact.plan.policy.uin, version: row.artifact.plan.policy.version, source_sha256: row.artifact.plan.policy.source_sha256 },
+    submissions: row.artifact.reviews.map((r) => ({ target_id: r.rule_id, decision: r.decision, submitted_at: r.submitted_at, effective: false })) };
+  if (owner) return { ...base, schedule_status: "uploaded_source_bytes_hash_verified", coverage_decision: null, estimated_payable_paise: null };
+  if (admin) return phase6AdminView(row);
+  const scopes = activeMine.map((a) => a.scope);
+  const scope = scopes[0];
+  return { ...base,
+    my_assignments: activeMine.map((a) => ({ scope: a.scope, active: a.active, credential_status: a.credential_status, independence_status: a.independence_status })),
+    review_contracts: phase6DisplayContracts(row, scope),
+    arithmetic_oracle: scope === "calculation_independent" ? row.artifact.plan.calculation_oracle : undefined,
+    source_inventory: row.artifact.plan.sources.filter((s) => s.kind !== "policy_wording").map(({ document_id, kind, sha256, byte_integrity }) => ({ document_id, kind, sha256, byte_integrity })),
+    submissions: row.artifact.reviews.filter((r) => r.oidc_subject === actor.user_id).map((r) => ({ target_id: r.rule_id, decision: r.decision, submitted_at: r.submitted_at, effective: false, rationale: r.rationale })),
+    coverage_decision: null, estimated_payable_paise: null };
+}
 function listCases() {
   return fs
     .readdirSync(casesDir)
     .filter((f) => f.endsWith(".json"))
-    .map((f) => {
-      try {
-        return JSON.parse(fs.readFileSync(path.join(casesDir, f), "utf8"));
-      } catch {
-        return null;
-      }
-    })
+    .map((f) => readCase(path.basename(f, ".json")))
     .filter(Boolean)
     .sort((a, b) => b.updated_at.localeCompare(a.updated_at));
 }
-function createCase(input = {}) {
+function createCase(input = {}, actor = null) {
   const c = {
     id: crypto.randomUUID(),
+    ...(actor ? { owner_id:actor.user_id, tenant_id:actor.tenant_id } : {}),
     status: "INTAKE",
     locale: ["hi", "en", "hinglish"].includes(input.locale)
       ? input.locale
       : "en",
     created_at: now(),
     updated_at: now(),
+    ...(securityConfig.retentionDays?{retention_policy_id:securityConfig.retentionPolicyId,retention_expires_at:retentionExpiry(now(),securityConfig.retentionDays)}:{ }),
     intake_text: safeText(input.intake_text),
     confirmed: {
       patient_name: "",
@@ -216,6 +502,7 @@ function createCase(input = {}) {
     approved_at: null,
     inference_runs: [],
     audit: [],
+    privacy: { consents: [] },
   };
   event(c, "claim_created", { mode: "local" });
   writeCase(c);
@@ -429,30 +716,327 @@ function processCase(c, persist = true) {
 }
 async function route(req, res) {
   const u = new URL(req.url, "http://localhost");
+  const phase6Json = async () => {
+    if (!phase6ReviewService) { error(res, 503, "PHASE6_SECURE_STORAGE_REQUIRED", "Secure Phase 6 storage keys are not configured."); return null; }
+    return await bodyJson(req, res);
+  };
+  const phase6PublicProfile = (profile) => profile && ({ profile_id: profile.profile_id, claimed_professional_role: profile.claimed_professional_role,
+    credential_summary: profile.credential_summary, scope: profile.scope, verification_status: profile.verification_status,
+    qualification_status: profile.qualification_status, independence_status: profile.independence_status,
+    qualification_reference: profile.qualification_reference, credential_issuer: profile.credential_issuer,
+    credential_expires_at: profile.credential_expires_at, verification_method: profile.verification_method,
+    verifier_subject: profile.verifier_subject, verifier_evidence_reference: profile.verifier_evidence_reference,
+    independence_declaration: profile.independence_declaration, conflict_declaration: profile.conflict_declaration,
+    account_status: profile.account_status, created_at: profile.created_at, updated_at: profile.updated_at });
+  if (u.pathname === "/api/expert-review/profile" && req.method === "GET") {
+    if (!phase6ReviewService) return error(res, 503, "PHASE6_SECURE_STORAGE_REQUIRED", "Secure Phase 6 storage keys are not configured.");
+    if (req.claimsathiActor?.role !== "reviewer") return error(res, 403, "PHASE6_FORBIDDEN", "Reviewer account required.");
+    return json(res, 200, { profile: phase6PublicProfile(phase6ReviewService.getProfile(req.claimsathiActor)) });
+  }
+  if (u.pathname === "/api/expert-review/profile" && req.method === "POST") {
+    const b = await phase6Json(); if (!b) return;
+    try { const profile = phase6ReviewService.registerProfile(req.claimsathiActor, b); return json(res, 201, { profile: phase6PublicProfile(profile) }); }
+    catch (e) { return error(res, 400, e.code || "PHASE6_INVALID", "Reviewer profile could not be recorded."); }
+  }
+  const verificationMatch = u.pathname.match(/^\/api\/expert-review\/profiles\/([^/]+)\/verification-evidence$/);
+  if (verificationMatch && req.method === "POST") {
+    const b = await phase6Json(); if (!b) return;
+    try {
+      const profile = phase6ReviewService.recordVerificationEvidence(req.claimsathiActor, req.claimsathiActor?.tenant_id, decodeURIComponent(verificationMatch[1]), b);
+      return json(res, 200, { profile: phase6PublicProfile(profile), verification_effective: false });
+    } catch (e) { return error(res, e.code === "PHASE6_FORBIDDEN" || e.code === "PHASE6_SEPARATION_OF_DUTIES" ? 403 : 400, e.code || "PHASE6_INVALID", "Verification evidence remains pending and could not promote reviewer status."); }
+  }
+  if (u.pathname === "/api/expert-review/assignments" && req.method === "GET") {
+    if (!phase6ReviewService) return error(res, 503, "PHASE6_SECURE_STORAGE_REQUIRED", "Secure Phase 6 storage keys are not configured.");
+    if (req.claimsathiActor?.role !== "reviewer") return error(res, 403, "PHASE6_FORBIDDEN", "Reviewer account required.");
+    return json(res, 200, { assignments: phase6ReviewService.listAssignments(req.claimsathiActor) });
+  }
+  const phase6Match = u.pathname.match(/^\/api\/claims\/([a-f0-9-]{36})\/expert-review(?:\/(prepare|assign|submit|revoke|audit))?$/);
+  if (phase6Match) {
+    if (!phase6ReviewService) return error(res, 503, "PHASE6_SECURE_STORAGE_REQUIRED", "Secure Phase 6 storage keys are not configured.");
+    const [, claimId, action] = phase6Match, actor = req.claimsathiActor, claim = readCase(claimId);
+    if (!claim) return error(res, 404, "CLAIM_NOT_FOUND", "Claim not found.");
+    if (!actor || actor.tenant_id !== claim.tenant_id) return error(res, 403, "PHASE6_FORBIDDEN", "You cannot access this review.");
+    if (req.method === "POST") { /* CSRF is enforced in secureApiAuthorization before routing. */ }
+    if (req.method === "POST" && action === "prepare") {
+      const b = await phase6Json(); if (!b) return;
+      if (actor.role !== "administrator" || !UUID_REVIEW.test(b.schedule_document_id || "")) return error(res, 403, "PHASE6_FORBIDDEN", "Administrator and an exact schedule document are required.");
+      try { const row = phase6ReviewService.prepare(actor, claim, b); return json(res, 201, phase6AdminView(row)); }
+      catch (e) { return error(res, phase6Status(e), e.code || "PHASE6_INVALID", "Review preparation failed closed; confirm exact policy identity and source evidence."); }
+    }
+    let row;
+    try { row = phase6ReviewService.read(claim); } catch { return error(res, 503, "PHASE6_INTEGRITY_FAILURE", "Review integrity verification failed."); }
+    if (!row) return error(res, 404, "PHASE6_REVIEW_NOT_FOUND", "No expert review has been prepared for this claim.");
+    const admin = actor.role === "administrator", owner = actor.role === "claimant" && actor.user_id === claim.owner_id;
+    const activeMine = row.assignments.filter((a) => a.active && a.reviewer_subject === actor.user_id);
+    const reviewer = actor.role === "reviewer" && activeMine.length > 0;
+    if (action === "assign" && req.method === "POST") {
+      const b = await phase6Json(); if (!b) return;
+      if (!admin) return error(res, 403, "PHASE6_FORBIDDEN", "Same-tenant administrator required.");
+      try { const result = phase6ReviewService.assign(actor, claim, b); return json(res, 201, { status: "pending_external_review", ...result, effective: false }); }
+      catch (e) { return error(res, phase6Status(e), e.code || "PHASE6_INVALID", "Reviewer assignment failed closed."); }
+    }
+    if (action === "revoke" && req.method === "POST") {
+      const b = await phase6Json(); if (!b) return;
+      if (!admin) return error(res, 403, "PHASE6_FORBIDDEN", "Same-tenant administrator required.");
+      try { const result = phase6ReviewService.revoke(actor, claim, b); return json(res, 200, { status: "pending_external_review", ...result }); }
+      catch (e) { return error(res, phase6Status(e), e.code || "PHASE6_INVALID", "Reviewer assignment could not be revoked."); }
+    }
+    if (action === "submit" && req.method === "POST") {
+      const b = await phase6Json(); if (!b) return;
+      if (!reviewer) return error(res, 403, "PHASE6_FORBIDDEN", "An active reviewer assignment is required.");
+      try { const result = phase6ReviewService.submit(actor, claim, b); return json(res, 201, { status: "assertion_recorded_pending_verification", ...result, effective: false, coverage_decision: null, estimated_payable_paise: null }); }
+      catch (e) { return error(res, phase6Status(e), e.code || "PHASE6_INVALID", "Review assertion could not be recorded."); }
+    }
+    if (req.method !== "GET") return error(res, 405, "METHOD_NOT_ALLOWED", "Method not allowed.");
+    if (action === "audit") {
+      if (!admin && !reviewer && !owner) return error(res, 403, "PHASE6_FORBIDDEN", "You cannot access this audit trail.");
+      const events = admin ? row.audit : owner ? row.audit.map(({ sequence, at, action: eventAction, artifact_revision }) => ({ sequence, at, action: eventAction, artifact_revision })) : row.audit.filter((e) => e.actor_subject === actor.user_id).map((e) => ({ sequence: e.sequence, at: e.at, action: e.action, artifact_revision: e.artifact_revision, artifact_sha256: e.artifact_sha256, previous_hash: e.previous_hash, hash: e.hash }));
+      return json(res, 200, { integrity: { valid: phase6ReviewService.auditValid(row), algorithm: "HMAC-SHA256", events } });
+    }
+    if (!admin && !owner && !reviewer) return error(res, 403, "PHASE6_FORBIDDEN", "You cannot access this review.");
+    const staleEvidence = row.artifact.claim_binding.claim_evidence_sha256 !== phase6ReviewService.currentEvidenceHash(claim) || !phase6ReviewService.verifyBoundSources(claim, row);
+    return json(res, 200, phase6View(row, actor, { admin, owner, activeMine, staleEvidence }));
+  }
   if (req.method === "GET" && u.pathname === "/api/health")
     return json(res, 200, {
       status: "ok",
-      mode: "local-demo",
+      mode: securityConfig.mode,
       external_submission: false,
     });
   if (req.method === "GET" && u.pathname === "/api/sie/status")
     return json(res, 200, await sie.status());
+  if (req.method === "POST" && u.pathname === "/api/policy/retrieve") {
+    const body = await bodyJson(req, res);
+    if (!body) return;
+    const result = await policyFulltextApi({ method: req.method, pathname: u.pathname, body, actor: req.claimsathiActor });
+    return json(res, result.status, result.body);
+  }
   if (req.method === "GET" && u.pathname === "/api/claims")
     return json(res, 200, {
-      items: listCases().map((c) => ({
+      items: (authRuntime ? authRuntime.filterClaims(req.claimsathiActor,listCases()) : listCases()).map((c) => ({
         id: c.id,
         status: c.status,
         locale: c.locale,
         updated_at: c.updated_at,
       })),
     });
+  if (req.method === "GET" && u.pathname === "/api/privacy/consent") {
+    const c=readCase(u.searchParams.get("claim_id"));
+    if(!c) return error(res,404,"CLAIM_NOT_FOUND","Claim not found.");
+    if(authRuntime&&!authRuntime.isAuthorized(req.claimsathiActor,c,["claim:read_own"]))return error(res,403,"FORBIDDEN","You cannot access this claim.");
+    return json(res,200,{copy_version:securityConfig.consentCopyVersion || null,consents:c.privacy?.consents || []});
+  }
+  if (req.method === "POST" && u.pathname === "/api/privacy/consent") {
+    const b=await bodyJson(req,res);if(!b)return;
+    const c=readCase(b.claim_id);if(!c)return error(res,404,"CLAIM_NOT_FOUND","Claim not found.");
+    if(authRuntime&&!authRuntime.isAuthorized(req.claimsathiActor,c,["claim:write_own"]))return error(res,403,"FORBIDDEN","You cannot change consent for this claim.");
+    const purpose=b.purpose;
+    if(!["third_party_document_processing","claim_preparation"].includes(purpose)||typeof b.consented!=="boolean")
+      return error(res,400,"INVALID_CONSENT","Choose a supported purpose and explicit consent value.");
+    if(securityConfig.mode==="oidc"&&b.copy_version!==securityConfig.consentCopyVersion)
+      return error(res,409,"CONSENT_COPY_VERSION_MISMATCH","Review the current consent notice before recording consent.");
+    c.privacy ||= {consents:[]};
+    c.privacy.consents.push({purpose,consented:b.consented,copy_version:securityConfig.consentCopyVersion || b.copy_version || "local-demo",recorded_at:now(),actor_id:req.claimsathiActor?.user_id || "synthetic-local-demo"});
+    appendGlobalAudit("consent_recorded",{actor_id:req.claimsathiActor?.user_id,claim_id:c.id,result:b.consented?"granted":"withdrawn",reason_code:purpose});
+    event(c,"consent_recorded",{actor_id:req.claimsathiActor?.user_id,role:req.claimsathiActor?.role,result:b.consented?"granted":"withdrawn"});
+    writeCase(c);return json(res,200,{status:"recorded",purpose,consented:b.consented});
+  }
+  if (req.method === "GET" && u.pathname === "/api/privacy/export") {
+    const c=readCase(u.searchParams.get("claim_id"));if(!c)return error(res,404,"CLAIM_NOT_FOUND","Claim not found.");
+    if(authRuntime&&!authRuntime.isAuthorized(req.claimsathiActor,c,["claim:export_own"]))return error(res,403,"FORBIDDEN","You cannot export this claim.");
+    const docs=[];
+    for(const doc of c.documents||[]) { try { docs.push({...doc,content_base64:readUploadedBytes(c.id,doc.id).toString("base64")}); } catch { return error(res,409,"EXPORT_DOCUMENT_UNAVAILABLE","A document could not be read; export stopped."); } }
+    event(c,"privacy_export_created",{actor_id:req.claimsathiActor?.user_id,role:req.claimsathiActor?.role,result:"success"});writeCase(c);
+    appendGlobalAudit("privacy_export_created",{actor_id:req.claimsathiActor?.user_id,claim_id:c.id,result:"success"});
+    return deliverGuarded(res,200,c,{format:"claimsathi-user-export-v1",exported_at:now(),claim:c,documents:docs});
+  }
+  if (req.method === "DELETE" && u.pathname === "/api/privacy/data") {
+    if(securityConfig.mode!=="oidc"||!securityConfig.retentionPolicyId)
+      return error(res,503,"RETENTION_POLICY_UNCONFIGURED","A reviewed retention policy is required before deletion requests can be processed.");
+    const b=await bodyJson(req,res);if(!b)return;
+    const c=readCase(b.claim_id);if(!c)return error(res,404,"CLAIM_NOT_FOUND","Claim not found.");
+    if(authRuntime&&!authRuntime.isAuthorized(req.claimsathiActor,c,["claim:write_own"]))return error(res,403,"FORBIDDEN","You cannot delete this claim.");
+    const claimFile=casePath(c.id),documentDir=path.join(filesDir,c.id);
+    event(c,"privacy_deletion_confirmed",{actor_id:req.claimsathiActor?.user_id,role:req.claimsathiActor?.role,result:"success"});writeCase(c);
+    appendGlobalAudit("privacy_deletion_confirmed",{actor_id:req.claimsathiActor?.user_id,claim_id:c.id,result:"success"});
+    if(fs.existsSync(documentDir))fs.rmSync(documentDir,{recursive:true,force:false});
+    fs.rmSync(claimFile,{force:false});
+    return json(res,200,{status:"deleted",claim_id:c.id,policy_id:securityConfig.retentionPolicyId,deleted_at:now(),backup_expiry_status:"not_managed_by_this_app"});
+  }
   if (req.method === "POST" && u.pathname === "/api/claims") {
     const b = await bodyJson(req, res);
     if (!b) return;
-    const c = createCase(b);
+    const c = createCase(b,req.claimsathiActor || null);
     return json(res, 201, c);
   }
+  if (req.method === "GET" && u.pathname === "/api/demo/sie-policy-bridge/source-image") {
+    if(authRuntime) return error(res,404,"NOT_FOUND","Synthetic evidence not enabled in secure mode.");
+    try {
+      const {record,sourceBytes}=verifiedHostedOCRSource();
+      res.writeHead(200,{
+        "Content-Type":"image/png",
+        "Content-Length":sourceBytes.length,
+        "Cache-Control":"no-store",
+        "X-Content-Type-Options":"nosniff",
+        "X-Synthetic-Evidence-Source-SHA256":record.source_sha256
+      });
+      return res.end(sourceBytes);
+    }catch {
+      return error(res,503,"SYNTHETIC_IMAGE_EVIDENCE_NOT_VERIFIED",
+        "The sample source image did not pass its integrity check.");
+    }
+  }
+  if (req.method === "GET" && u.pathname === "/api/demo/sie-policy-bridge") {
+    if(authRuntime) return error(res,404,"NOT_FOUND","Synthetic evidence not enabled in secure mode.");
+    try{
+      return json(res,200,runHostedOCRPolicyBridge(
+        u.searchParams.get("variant")||"complete",
+        u.searchParams.get("locale")||"en"));
+    }catch(e){
+      if(["BRIDGE_VARIANT_UNSUPPORTED","BRIDGE_LOCALE_UNSUPPORTED"].includes(e.message))
+        return error(res,400,e.message,"Select a supported fictional example.");
+      return error(res,503,"SIE_POLICY_BRIDGE_EVIDENCE_NOT_VERIFIED",
+        "Synthetic evidence or policy could not be verified. No claim was prepared.");
+    }
+  }
+  if (req.method === "POST" && u.pathname === "/api/demo/sie-policy-bridge/approve") {
+    if(authRuntime) return error(res,404,"NOT_FOUND","Synthetic approval is disabled in secure mode.");
+    const b=await bodyJson(req,res);if(!b)return;
+    try {
+      const result=approveHostedOCRPolicyReview({
+        variant:b.variant,locale:b.locale,
+        expected_review_digest_sha256:b.expected_review_digest_sha256,
+        confirmed:b.confirmed,reviewer_alias:b.reviewer_alias
+      });
+      // A synthetic approval only authorizes a local JSON download. It does
+      // not mark any real claim approved or send money or external messages.
+      return json(res,200,result);
+    }catch(e){
+      const known=[
+        "BRIDGE_EXPLICIT_HUMAN_CONFIRMATION_REQUIRED",
+        "BRIDGE_SYNTHETIC_REVIEWER_ALIAS_INVALID",
+        "BRIDGE_SOURCE_OR_REVIEW_STATE_STALE",
+        "BRIDGE_CLARIFICATION_REQUIRED_NO_EXPORT",
+      ];
+      if(known.includes(e.message))
+        return error(res,409,e.message,"No synthetic export approved; review the latest evidence.");
+      if(["BRIDGE_VARIANT_UNSUPPORTED","BRIDGE_LOCALE_UNSUPPORTED"].includes(e.message))
+        return error(res,400,e.message,"Select a supported fictional example.");
+      return error(res,503,"BRIDGE_APPROVAL_SAFETY_CHECK_FAILED",
+        "No synthetic export was approved.");
+    }
+  }
+  if (req.method === "GET" && u.pathname === "/api/demo/intake/challenges") {
+    if(authRuntime) return error(res,404,"NOT_FOUND","Synthetic stress lab unavailable in secure mode.");
+    try{
+      return json(res,200,benchmarkUnseenFictionalOcrChallenges());
+    }catch {
+      return error(res,503,"INTAKE_STRESS_EVIDENCE_NOT_VERIFIED","No synthetic benchmark is available.");
+    }
+  }
+  if (req.method === "GET" && u.pathname === "/api/demo/intake/challenge") {
+    if(authRuntime) return error(res,404,"NOT_FOUND","Synthetic stress lab unavailable in secure mode.");
+    try{
+      return json(res,200,runUnseenFictionalOcrChallenge({
+       name:u.searchParams.get("name"),locale:u.searchParams.get("locale")||"en"
+      }));
+    }catch(e){
+      if(/^INTAKE_(?:UNKNOWN_CHALLENGE|CASE_NAME_INVALID|LOCALE_UNSUPPORTED)$/.test(e.message))
+       return error(res,400,e.message,"Select a published fictional challenge name.");
+      return error(res,503,"INTAKE_STRESS_CASE_UNAVAILABLE","No synthetic challenge was evaluated.");
+    }
+  }
+  if (req.method === "POST" && u.pathname === "/api/demo/reviewer/preview") {
+    if(authRuntime) return error(res,404,"NOT_FOUND","Fictional reviewer lab unavailable in secure mode.");
+    const b=await bodyJson(req,res);if(!b)return;
+    try{
+      return json(res,200,previewSyntheticReviewerCorrections({
+       variant:b.variant,locale:b.locale,corrections:b.corrections
+      }));
+    }catch(e){
+      if(/^REVIEW_/.test(e.message))
+       return error(res,422,e.message,"Invalid fictional correction or insufficient evidence.");
+      return error(res,503,"REVIEW_PREVIEW_FAILED_CLOSED","No synthetic review was prepared.");
+    }
+  }
+  if (req.method === "POST" && u.pathname === "/api/demo/reviewer/approve") {
+    if(authRuntime) return error(res,404,"NOT_FOUND","Fictional reviewer lab unavailable in secure mode.");
+    const b=await bodyJson(req,res);if(!b)return;
+    try{
+      return json(res,200,approveSyntheticReviewerCorrections({
+       variant:b.variant,locale:b.locale,corrections:b.corrections,
+       expected_revision_digest_sha256:b.expected_revision_digest_sha256,
+       confirmed:b.confirmed,reviewer_alias:b.reviewer_alias
+      }));
+    }catch(e){
+      if(/^REVIEW_/.test(e.message))
+       return error(res,409,e.message,"The revision was not verified or approval is blocked.");
+      return error(res,503,"REVIEW_APPROVAL_FAILED_CLOSED","No synthetic export was approved.");
+    }
+  }
+  if (req.method === "GET" && u.pathname === "/api/demo/fictional-policy") {
+    // Public synthetic example only. LIVE deterministic rule execution
+    // (not hosted SIE inference, not a real insurer/policy decision).
+    if (authRuntime) return error(res,404,"NOT_FOUND","Fictional demo disabled in secure mode.");
+    const variant=u.searchParams.get("variant")||"complete";
+    const locale=u.searchParams.get("locale")||"en";
+    try {
+      const result=evaluateFictionalPolicyDemo(variant,locale);
+      return json(res,200,{...result,
+        mode:"LIVE_LOCAL_FICTIONAL_RULES_NOT_SIE_INFERENCE",
+        external_messages_sent:0,sie_inference_calls:0});
+    }catch(e){
+      if(/^FICTIONAL_(?:DEMO_VARIANT_UNSUPPORTED|LOCALE_UNSUPPORTED)$/.test(e.message))
+        return error(res,400,e.message,"Choose a supported fictional scenario or language.");
+      return error(res,503,"FICTIONAL_DEMO_UNAVAILABLE",
+        "The fictional sources could not be safely evaluated.");
+    }
+  }
+  if (req.method === "GET" && u.pathname === "/api/demo/hackathon") {
+    if (authRuntime) return error(res, 404, "NOT_FOUND", "Synthetic local demo is disabled in secure mode.");
+    const directory = path.join(root, "work/hackathon-final-evidence");
+    const runs = fs.existsSync(directory) ? fs.readdirSync(directory)
+      .filter((item) => /^run-\d{4}-/.test(item) &&
+        fs.existsSync(path.join(directory, item, "evidence-manifest.json"))).sort().reverse() : [];
+    if (!runs.length) return json(res, 200, { status: "NO_RECORDED_RUN",
+      synthetic_only: true, cases: [], note: "Run npm run demo:hackathon with configured SIE to produce recorded live evidence." });
+    const dir = path.join(directory, runs[0]);
+    const manifest = JSON.parse(fs.readFileSync(path.join(dir, "evidence-manifest.json"), "utf8"));
+    if (manifest.synthetic_only !== true) return error(res, 409, "NOT_SYNTHETIC", "Recorded evidence is not synthetic.");
+    const report = JSON.parse(fs.readFileSync(path.join(dir, "execution-report.json"), "utf8"));
+    const cases = (report.cases || []).map((row) => {
+      const filename = row.id.replace("case-", "case_").replaceAll("-", "_") + ".json";
+      if (!/^case_[a-z0-9_]+\.json$/.test(filename)) return null;
+      const filepath = path.join(dir, filename);
+      if (!fs.existsSync(filepath)) return null;
+      const result = JSON.parse(fs.readFileSync(filepath, "utf8"));
+      const preview = result.outcome?.workflow_preview || {};
+      return { id: row.id, scenario: row.scenario, locale: row.locale,
+        sources: row.sources, workflow_status: row.workflow_status,
+        checked_at: report.finished_at, checks: row.checks,
+        typed_record: preview.typed_record || null,
+        matching: preview.expense_mappings || [],
+        rules: preview.rule_results || [],
+        guard: preview.guard || null, questions: preview.questions || [],
+        final_message: preview.guard?.allowed === true ? preview.outgoing_message : null,
+        // Recorded older runs guard the claimant reply but did not separately
+        // guard the insurer draft. Never expose that unverified second message.
+        query_draft: preview.query_guard?.allowed === true ? preview.query_draft : null,
+        insurer_draft_requires_guard: Boolean(preview.query_draft && !preview.query_guard?.allowed),
+        human_approval_required: preview.human_approval_required,
+        external_submission_allowed: preview.submission_allowed,
+      };
+    }).filter(Boolean);
+    return json(res, 200, {
+      mode: "recorded_hosted_evaluation", synthetic_only: true,
+      run_id: report.run_id, run_at: report.finished_at,
+      overall_status: report.overall_status, cases,
+      note: "Recorded results from actual synthetic HTTP uploads and configured SIE processing. This is not a live inference triggered by viewing the page.",
+    });
+  }
   if (req.method === "POST" && u.pathname === "/api/demo") {
+    if (authRuntime) return error(res, 404, "NOT_FOUND", "Synthetic local demo endpoint is disabled in OIDC mode.");
     const c = createCase({
       locale: "hi",
       intake_text:
@@ -496,10 +1080,8 @@ async function route(req, res) {
       ],
     ]) {
       const docId = crypto.randomUUID(),
-        buf = Buffer.from(text, "utf8"),
-        dir = path.join(filesDir, c.id);
-      fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
-      fs.writeFileSync(path.join(dir, docId), buf, { mode: 0o600, flag: "wx" });
+        buf = Buffer.from(text, "utf8");
+      writeUploadedBytes(c.id, docId, buf);
       c.documents.push({
         id: docId,
         name,
@@ -514,544 +1096,44 @@ async function route(req, res) {
     event(c, "synthetic_fixture_loaded", { fixture_id: "M1-COMPLETE-HI-001" });
     writeCase(c);
     processCase(c);
-    return json(res, 201, c);
+    return deliverGuarded(res, 201, c);
   }
-  const m = u.pathname.match(
-    /^\/api\/claims\/([a-f0-9-]{36})(?:\/(documents|process|answers|approval|package|sie-analyze|sie-guard|reconcile|financial-ledger|financial-scenario|source-evidence|source-evidence-review|insurer-form))?$/,
+  // Authorised original-document bytes for human verification. The path never
+  // exposes a filesystem location: the case id and document id are resolved
+  // through the existing encrypted upload store.
+  const sourceMatch = u.pathname.match(
+    /^\/api\/claims\/([a-f0-9-]{36})\/document-source\/([a-f0-9-]{36})$/,
   );
-  if (m) {
-    const [, id, action] = m;
-    const c = readCase(id);
-    if (!c) return error(res, 404, "CLAIM_NOT_FOUND", "Claim not found.");
-    if (req.method === "GET" && !action) return json(res, 200, c);
-    if (req.method === "POST" && action === "sie-analyze") {
-      if (c.approved_at)
-        return error(res, 409, "CLAIM_LOCKED", "This approved package is locked.");
-      const b = await bodyJson(req, res);
-      if (!b) return;
-      if (b.processing_consent !== true)
-        return error(res, 422, "PROCESSING_CONSENT_REQUIRED", "Confirm that these files may be processed by the configured SIE service.");
-      const status = await sie.status();
-      if (!status.ready)
-        return error(res, 503, "SIE_UNAVAILABLE", "SIE is not configured or not ready. No document was sent.");
-      const started = Date.now();
-      const results = [];
-      for (const doc of c.documents) {
-        const filePath = path.join(filesDir, id, doc.id);
-        const bytes = fs.readFileSync(filePath);
-        let extraction;
-        if (doc.mime_type === "text/plain") extraction = { text: doc.text_content || bytes.toString("utf8"), model: "text/plain-local", latency_ms: 0 };
-        else if (doc.mime_type === "application/pdf") extraction = await sie.ocrPdf(bytes);
-        else if (doc.mime_type.startsWith("image/")) extraction = await sie.ocrImage(bytes, doc.mime_type.slice(6));
-        else if (doc.mime_type.startsWith("audio/")) extraction = await sie.transcribe(bytes, doc.mime_type.slice(6));
-        else continue;
-        const text = String(extraction.text || "").slice(0, 30000);
-        let structured;
-        try {
-          structured = text ? await sie.extract(text, {
-          type: "object",
-          properties: {
-            patient_name: { type: "string", description: "Patient or insured person name" },
-            policy_number: { type: "string", description: "Policy number" },
-            uin: { type: "string", description: "Insurance product UIN" },
-            hospital: { type: "string", description: "Hospital name" },
-            admission_date: { type: "string", description: "Hospital admission date exactly as printed" },
-            discharge_date: { type: "string", description: "Hospital discharge date exactly as printed" },
-            invoice_number: { type: "string", description: "Invoice or receipt number" },
-            total_bill_rupees: { type: "string", description: "Final grand or bill total payable, labeled total; ignore individual line item amounts" },
-            paid_rupees: { type: "string", description: "Amount explicitly paid by the claimant, distinct from billed total" },
-            reimbursed_rupees: { type: "string", description: "Amount explicitly reimbursed or settled by the insurer, distinct from bill total" },
-          },
-          }) : { data: null, model: sie.models.extraction, latency_ms: 0 };
-        } catch {
-          structured = { data: null, model: sie.models.extraction, latency_ms: 0,
-            usage: null, error_code: "STRUCTURED_EXTRACTION_UNAVAILABLE" };
-        }
-        doc.extraction = { text, model: extraction.model, latency_ms: extraction.latency_ms, usage: extraction.usage || null, ocr_audit: extraction.ocr_audit || null, quality_hold: extraction.quality_hold || null, structured: structured.data, structured_status: structured.error_code || (structured.data ? "MEASURED" : "NEEDS_REVIEW"), extraction_model: structured.model, extraction_latency_ms: structured.latency_ms, extraction_usage: structured.usage || null, processed_at: now() };
-        results.push({ document_id: doc.id, kind: doc.kind, text: doc.extraction.text, structured: doc.extraction.structured, models: [extraction.model, structured.model], latency_ms: extraction.latency_ms + structured.latency_ms });
-        c.inference_runs.push({ id: crypto.randomUUID(), operation: doc.mime_type.startsWith("audio/") ? "transcription_and_extraction" : "document_ocr_and_extraction", document_id: doc.id, models: [extraction.model, structured.model], latency_ms: extraction.latency_ms + structured.latency_ms, usage: { input: extraction.usage || null, extraction: structured.usage || null }, status: text && structured.data ? "success" : "needs_review", at: now() });
-      }
-      const workflowSources = c.documents.map((doc) => ({ name: doc.name, source_ref: doc.id, kind: doc.kind, text: doc.extraction?.text || doc.text_content || "", structured: doc.extraction?.structured || null, model: doc.extraction?.model || (doc.mime_type === "text/plain" ? "plain-text" : null), extraction_model: doc.extraction?.extraction_model || null, latency_ms: doc.extraction?.latency_ms || 0, extraction_latency_ms: doc.extraction?.extraction_latency_ms || 0 }));
-      const matching = { rows: [] };
-      for (const source of workflowSources) {
-        for (const mention of findExpenseMentions(source.text)) {
-          const baseline = normalizeExpensePhrase(mention.alias_phrase);
-          const candidates = getExpenseCandidates(mention.source_phrase, 5);
-          if (baseline.normalized_category && !candidates.some((candidate) => candidate.category === baseline.normalized_category)) {
-            candidates.unshift(getExpenseCandidates(mention.alias_phrase, 1)[0]);
-          }
-          let ranked = null;
-          try { if (candidates.length > 1) ranked = await sie.embedAndRank(mention.source_phrase, candidates.map((candidate) => candidate.label)); }
-          catch { /* Catalog suggestions remain reviewable when SIE is unavailable. */ }
-          const denseRanked = [...(ranked?.candidates || [])]
-            .sort((a, b) => (b.score ?? -Infinity) - (a.score ?? -Infinity))
-            .map((item) => ({ category: candidates[Number(item.id)]?.category || null }));
-          const rerankRanked = [...(ranked?.scores || [])]
-            .sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999))
-            .map((item) => ({ category: candidates[Number(item.itemId)]?.category || null }));
-          const terminologySelection = selectExpenseTerm(mention.source_phrase, {
-            rankedDense: denseRanked, rankedRerank: rerankRanked,
-          });
-          const top = [...(ranked?.scores || [])].sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999))[0];
-          matching.rows.push({
-            source_phrase: mention.source_phrase,
-            alias_phrase: mention.alias_phrase,
-            present_in_source: true,
-            terminology_selection: terminologySelection,
-            baseline: baseline.normalized_category ? { category: baseline.normalized_category, method: baseline.match_method } : null,
-            sie: ranked ? { category: candidates[Number(top?.itemId)]?.category || null, score: top?.score ?? null } : null,
-          });
-          if (ranked) c.inference_runs.push({ id: crypto.randomUUID(), operation: "expense_alias_ranking", document_id: source.source_ref, models: ranked.models, latency_ms: ranked.latency_ms, usage: ranked.usage || null, status: "success", at: now() });
-        }
-      }
-      c.workflow_preview = evaluateWorkflow({ id: c.id, sources: workflowSources, matching: matching.rows.length ? matching : null }, c.locale);
-      const versionResolution = c.policy_checks.find((item) => item.kind === "policy_version_resolution")?.resolution;
-      const selectedProfile = versionResolution?.selected_profile;
-      const clausePool = buildPolicyClausePool(c.policy_checks, selectedProfile);
-      if (clausePool.length) {
-        try {
-          const rankedClauses = await sie.embedAndRank(c.intake_text || "policy period and insured member comparison", clausePool.map((item) => item.candidate_text));
-          const scores = [...(rankedClauses.scores || [])].sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
-          c.workflow_preview.policy_clause_candidates = scores.map((score) => {
-            const item = clausePool[Number(score.itemId)];
-            return item ? {
-              rule_id: item.rule_id,
-              policy_uin: selectedProfile.uin,
-              policy_version: selectedProfile.version,
-              score: score.score ?? null,
-              score_kind: "raw_model_rank_not_probability_or_applicability",
-              applicability: "candidate_only_requires_human_review",
-              evidence_refs: item.evidence_refs,
-            } : null;
-          }).filter(Boolean);
-          c.inference_runs.push({ id: crypto.randomUUID(), operation: "policy_clause_candidate_retrieval", document_id: versionResolution.schedule_document_id, models: rankedClauses.models, latency_ms: rankedClauses.latency_ms, usage: rankedClauses.usage || null, status: "success", at: now() });
-        } catch {
-          c.workflow_preview.policy_clause_candidates = [];
-          c.inference_runs.push({ id: crypto.randomUUID(), operation: "policy_clause_candidate_retrieval", document_id: versionResolution.schedule_document_id, models: [sie.models.embedding, sie.models.reranker], latency_ms: 0, usage: null, status: "unavailable", at: now() });
-        }
-      } else {
-        c.workflow_preview.policy_clause_candidates = [];
-      }
-      const guarded = await sie.guard(c.workflow_preview.outgoing_message || "", c.locale);
-      c.inference_runs.push({ id: crypto.randomUUID(), operation: "message_guard", model: guarded.model, latency_ms: guarded.latency_ms, usage: guarded.usage || null, status: guarded.allowed ? "safe" : "held", at: now() });
-      c.workflow_preview.guard = { verdict: guarded.verdict, reason: guarded.reason, model: guarded.model, latency_ms: guarded.latency_ms, held_for_review: !guarded.allowed };
-      if (!guarded.allowed) {
-        c.workflow_preview.status = "ON_HOLD";
-        c.workflow_preview.outgoing_message = null;
-        c.workflow_preview.query_draft = null;
-        c.workflow_preview.message_held_for_review = true;
-      }
-      delete c.financial_scenario;
-      if (c.financial_context?.facts) {
-        delete c.financial_context;
-        event(c, "source_evidence_invalidated_after_reextraction", { reason: "model_extraction_replaced_source_text" });
-      }
-      c.financial_rule_readiness = assessFinancialRuleReadiness(c);
-      c.source_evidence_review = summarizeEvidence(c);
-      event(c, "sie_document_processing_completed", { count: results.length, duration_ms: Date.now() - started, mode: "configured_sie" });
-      writeCase(c);
-      return json(res, 200, { claim_id: c.id, status: c.status, inference_runs: c.inference_runs, documents: results, workflow_preview: c.workflow_preview, note: "SIE results are model suggestions. Verify every value against the original file before using it. No policy coverage decision is made." });
+  if (req.method === "GET" && sourceMatch) {
+    const owner = readCase(sourceMatch[1]);
+    if (!owner) return error(res, 404, "CLAIM_NOT_FOUND", "Claim not found.");
+    const doc = (owner.documents || []).find((d) => d.id === sourceMatch[2]) || null;
+    const checked = validateSourceRequest({ claimId: sourceMatch[1],
+      documentId: sourceMatch[2], document: doc, mimeType: doc?.mime_type || null });
+    if (!checked.ok)
+      return error(res, checked.code === "DOCUMENT_NOT_FOUND" ? 404 : 415,
+        checked.code, "This document cannot be displayed.");
+    let bytes;
+    try { bytes = readUploadedBytes(owner.id, doc.id); }
+    catch { return error(res, 404, "SOURCE_UNAVAILABLE", "The original document could not be read."); }
+    if (!Buffer.isBuffer(bytes) || !bytes.length)
+      return error(res, 404, "SOURCE_UNAVAILABLE", "The original document could not be read.");
+    if (crypto.createHash("sha256").update(bytes).digest("hex") !== doc.sha256)
+      return error(res, 409, "SOURCE_HASH_MISMATCH", "The uploaded source bytes no longer match the stored source hash.");
+    const pageCount = Number.isInteger(doc.extraction?.page_count_check?.expected_page_count)
+      ? doc.extraction.page_count_check.expected_page_count : null;
+    try {
+      res.writeHead(200, sourceHeaders({ mimeType: checked.mime_type,
+        filename: doc.name || null, pageCount }));
+    } catch {
+      return error(res, 415, "SOURCE_PREVIEW_UNSUPPORTED_TYPE", "This document cannot be displayed.");
     }
-    if (req.method === "POST" && action === "sie-guard") {
-      const b = await bodyJson(req, res);
-      if (!b) return;
-      if (b.processing_consent !== true)
-        return error(res, 422, "PROCESSING_CONSENT_REQUIRED", "Confirm that this text may be processed by the configured SIE service.");
-      const result = await sie.guard(safeText(b.text, 6000), c.locale);
-      if (result.verdict === "unavailable")
-        return error(res, 503, "SIE_GUARD_UNAVAILABLE", "The guard did not return a valid safety classification; hold this message for human review.");
-      c.inference_runs.push({ id: crypto.randomUUID(), operation: "message_guard", model: result.model, latency_ms: result.latency_ms, status: result.allowed ? "safe" : "held", at: now() });
-      event(c, "sie_message_guard_completed", { verdict: result.verdict, model: result.model, latency_ms: result.latency_ms });
-      writeCase(c);
-      return json(res, 200, { ...result, message: result.allowed ? safeText(b.text, 6000) : null, held_for_review: !result.allowed });
-    }
-    if (req.method === "POST" && action === "source-evidence") {
-      if (c.approved_at)
-        return error(res, 409, "CLAIM_LOCKED", "Approved claims are immutable.");
-      const submitted = await bodyJson(req, res);
-      if (!submitted) return;
-      if (!uploadedSourceBytesIntact(c, submitted.source_document_id))
-        return json(res, 422, {
-          status: "HOLD", code: "SOURCE_FILE_INTEGRITY_HOLD",
-          reason: "Original uploaded file bytes are missing or differ from the recorded SHA-256.",
-          insurer_decision: null, estimated_payable_paise: null,
-        });
-      const eventId = crypto.randomUUID(), timestamp = now();
-      const result = recordFact(c, submitted, eventId, timestamp);
-      if (!result.submitted) return json(res, 422, result);
-      delete c.financial_scenario;
-      c.financial_rule_readiness = assessFinancialRuleReadiness(c);
-      c.source_evidence_review = summarizeEvidence(c);
-      event(c, "source_evidence_recorded_for_review", {
-        fact_key: result.fact_key, source_document_id: result.record.source_document_id,
-        record_id: eventId, status: result.status, coverage_decision: null,
-      });
-      writeCase(c);
-      return json(res, 200, { ...result, review: c.source_evidence_review });
-    }
-    if (req.method === "POST" && action === "source-evidence-review") {
-      if (c.approved_at)
-        return error(res, 409, "CLAIM_LOCKED", "Approved claims are immutable.");
-      const input = await bodyJson(req, res);
-      if (!input) return;
-      const sourceId = c.financial_context?.facts?.[input.fact_key]?.source_document_id;
-      if (sourceId && !uploadedSourceBytesIntact(c, sourceId))
-        return json(res, 422, {
-          status: "HOLD", code: "SOURCE_FILE_INTEGRITY_HOLD",
-          reason: "The uploaded file no longer matches the source record; human review is blocked.",
-          insurer_decision: null, estimated_payable_paise: null,
-        });
-      const eventId = crypto.randomUUID(), timestamp = now();
-      const result = crosscheckFact(c, input, eventId, timestamp);
-      if (!result.submitted) return json(res, 422, result);
-      delete c.financial_scenario;
-      c.financial_rule_readiness = assessFinancialRuleReadiness(c);
-      c.source_evidence_review = summarizeEvidence(c);
-      event(c, "source_evidence_human_crosschecked", {
-        fact_key: result.fact_key, record_id: result.record.record_id,
-        review_event_id: eventId, status: result.status, qualified_signoff: false,
-      });
-      writeCase(c);
-      return json(res, 200, { ...result, review: c.source_evidence_review });
-    }
-    if (req.method === "POST" && action === "financial-scenario") {
-      if (c.approved_at)
-        return error(res, 409, "CLAIM_LOCKED", "This approved package is locked.");
-      const input = await bodyJson(req, res);
-      if (!input) return;
-      const result = simulateFinancialScenario(c, input);
-      // Persist a held state, not unvalidated scenario numbers or a claim decision.
-      if (result.status === "ON_HOLD")
-        return json(res, 422, result);
-      c.financial_scenario = result;
-      event(c, "hypothetical_financial_arithmetic_reviewed", {
-        step_count: result.steps.length, policy_order_verified: false,
-        decision: "none", simulated_only: true,
-      });
-      writeCase(c);
-      return json(res, 200, result);
-    }
-    if (req.method === "POST" && action === "financial-ledger") {
-      if (c.approved_at)
-        return error(res, 409, "CLAIM_LOCKED", "This approved package is locked.");
-      const b = await bodyJson(req, res);
-      if (!b) return;
-      if (!Array.isArray(b.confirmed_line_items) || b.confirmed_line_items.length < 1 || b.confirmed_line_items.length > 200)
-        return error(res, 422, "LINE_ITEMS_REQUIRED", "Provide 1 to 200 claimant-confirmed bill line items.");
-      const billIds = new Set(c.documents.filter((doc) => doc.kind === "hospital_bill").map((doc) => doc.id));
-      if (b.confirmed_line_items.some((line) => !billIds.has(line?.source_document_id)))
-        return error(res, 422, "BILL_SOURCE_REQUIRED", "Each item must reference an uploaded hospital bill document.");
-      const confirmed = {
-        ...c.confirmed,
-        requested_reimbursement_rupees: b.requested_reimbursement_rupees ?? null,
-        prior_reimbursement_rupees: b.prior_reimbursement_rupees ?? null,
-      };
-      const lineItems = b.confirmed_line_items.map((line) => ({
-        id: safeText(line.id, 90),
-        description: safeText(line.description, 400),
-        amount_rupees: line.amount_rupees,
-        source_document_id: line.source_document_id,
-      }));
-      c.financial_ledger = createFinancialLedger({ ...c, confirmed }, lineItems);
-      event(c, "financial_ledger_reviewed", {
-        status: c.financial_ledger.status,
-        line_count: lineItems.length,
-        issue_count: c.financial_ledger.issues.length,
-      });
-      writeCase(c);
-      return json(res, 200, c.financial_ledger);
-    }
-    if (req.method === "POST" && action === "reconcile") {
-      if (c.approved_at)
-        return error(res, 409, "CLAIM_LOCKED", "This approved package is locked.");
-      const b = await bodyJson(req, res);
-      if (!b) return;
-      const bill = amountPaise(b.bill_total_rupees);
-      const reimbursed = amountPaise(b.reimbursed_rupees);
-      if (bill === null || reimbursed === null || reimbursed > bill)
-        return error(res, 422, "INVALID_SETTLEMENT_AMOUNTS", "Provide valid rupee amounts with at most two decimal places; reimbursement must not exceed the bill.");
-      const billSourceId = String(b.bill_source_document_id || "");
-      const settlementSourceId = String(b.settlement_source_document_id || "");
-      if (!c.documents.some((doc) => doc.id === billSourceId) || !c.documents.some((doc) => doc.id === settlementSourceId))
-        return error(res, 422, "SETTLEMENT_SOURCES_REQUIRED", "Select the uploaded bill and settlement statement that support these amounts.");
-      const deductions = Array.isArray(b.supported_deductions) ? b.supported_deductions : [];
-      if (deductions.length > 100)
-        return error(res, 422, "TOO_MANY_DEDUCTIONS", "Review deductions in smaller groups.");
-      let supported = 0n;
-      const reviewed = [];
-      for (const d of deductions) {
-        const amount = amountPaise(d.amount_rupees);
-        const sourceId = String(d.source_document_id || "");
-        if (amount === null || !c.documents.some((doc) => doc.id === sourceId))
-          return error(res, 422, "UNSUPPORTED_DEDUCTION_EVIDENCE", "Each deduction needs a valid amount and an uploaded source document reference.");
-        supported += amount;
-        reviewed.push({
-          amount_paise: amount.toString(), source_document_id: sourceId,
-          label: safeText(d.label || "Documented adjustment", 120),
-          deduction_reason: safeText(d.reason || "", 500) || null,
-          bill_item_reference: safeText(d.bill_item_reference || "", 120) || null,
-          policy_rule_id: safeText(d.policy_rule_id || "", 80) || null,
-          classification: "requires_policy_interpretation",
-          policy_basis_status: "not_verified",
-        });
-      }
-      const difference = bill - reimbursed;
-      const unexplained = difference - supported;
-      const status = unexplained === 0n ? "reconciled" : unexplained > 0n ? "review_required" : "inconsistent_values_hold";
-      const formatPaise = (amount) => `${amount < 0n ? "-" : ""}${(amount < 0n ? -amount : amount) / 100n}.${String((amount < 0n ? -amount : amount) % 100n).padStart(2, "0")}`;
-      c.reconciliation = {
-        claim_id: c.id,
-        bill_total_paise: bill.toString(), reimbursed_paise: reimbursed.toString(),
-        evidence: [{ role: "bill_total", document_id: billSourceId }, { role: "settlement_statement", document_id: settlementSourceId }, ...reviewed.map((d) => ({ role: "supported_deduction", document_id: d.source_document_id }))],
-        difference_paise: difference.toString(), supported_deductions: reviewed,
-        supported_deductions_paise: supported.toString(), unexplained_paise: unexplained.toString(),
-        deduction_assessments: reviewed.map((item) => ({ ...item, assessment: item.deduction_reason && item.bill_item_reference ? "requires_policy_interpretation" : "insufficiently_documented", policy_reference: null, explanation: item.deduction_reason || "No deduction reason was supplied; an itemized explanation is needed." })),
-        classification: status === "reconciled" ? "arithmetically_reconciled_policy_basis_unverified" : status === "review_required" ? "unexplained_difference_requires_clarification" : "arithmetically_inconsistent_hold",
-        status, conclusion: status === "reconciled" ? "Supplied amounts reconcile arithmetically. The policy basis and admissibility of each documented adjustment remain unverified." : status === "review_required" ? "An amount remains unexplained in the supplied documents. Ask the insurer for an itemized explanation; no fault or wrongful denial is inferred." : "Documented adjustments exceed the bill-to-reimbursement difference. Hold for human review.",
-        suggested_query: status === "review_required" ? `For claim ${c.id.slice(0, 8)}, could you provide an itemized explanation for the INR ${formatPaise(unexplained)} difference between the bill total of INR ${formatPaise(bill)} and settlement amount of INR ${formatPaise(reimbursed)}? Please identify each affected bill item, the policy clause relied on, and the calculation. This request does not assert that the deduction was incorrect.` : null,
-        at: now(),
-      };
-      event(c, "settlement_reconciled", { status, difference_paise: difference.toString(), unexplained_paise: unexplained.toString() });
-      writeCase(c);
-      return json(res, 200, c.reconciliation);
-    }
-    if (req.method === "POST" && action === "documents") {
-      if (c.approved_at)
-        return error(
-          res,
-          409,
-          "CLAIM_LOCKED",
-          "This approved package is locked. Start a new claim to make changes.",
-        );
-      const b = await bodyJson(req, res);
-      if (!b) return;
-      const name = safeText(path.basename(String(b.name || "document")), 120);
-      const mime = String(b.mime_type || "");
-      const kind = kinds.includes(b.kind) ? b.kind : "other";
-      if (!MIME.has(mime))
-        return error(
-          res,
-          415,
-          "UNSUPPORTED_TYPE",
-          "Upload a PDF, PNG, JPEG, WebP, audio recording or plain text file.",
-        );
-      if (typeof b.data_base64 !== "string")
-        return error(res, 422, "MISSING_FILE", "Choose a file first.");
-      if (
-        !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(
-          b.data_base64,
-        )
-      )
-        return error(
-          res,
-          422,
-          "INVALID_ENCODING",
-          "The file could not be read. Please choose it again.",
-        );
-      const data = Buffer.from(b.data_base64, "base64");
-      if (data.length > MAX_FILE)
-        return error(
-          res,
-          413,
-          "FILE_TOO_LARGE",
-          "Each file must be 20 MB or smaller.",
-        );
-      if (!findFileType(data, mime))
-        return error(
-          res,
-          415,
-          "FILE_SIGNATURE_MISMATCH",
-          "File contents do not match the selected file type.",
-        );
-      const docId = crypto.randomUUID();
-      const dir = path.join(filesDir, id);
-      fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
-      fs.writeFileSync(path.join(dir, docId), data, {
-        mode: 0o600,
-        flag: "wx",
-      });
-      const doc = {
-        id: docId,
-        name,
-        mime_type: mime,
-        kind,
-        size_bytes: data.length,
-        sha256: crypto.createHash("sha256").update(data).digest("hex"),
-        created_at: now(),
-        text_content: extractTextFile(data, mime),
-      };
-      c.documents.push(doc);
-      delete c.financial_scenario;
-      c.financial_rule_readiness = assessFinancialRuleReadiness(c);
-      c.source_evidence_review = summarizeEvidence(c);
-      c.status = "COLLECTING_DOCUMENTS";
-      event(c, "document_added", {
-        document_id: docId,
-        kind,
-        mime_type: mime,
-        size_bytes: data.length,
-      });
-      writeCase(c);
-      return json(res, 201, { ...doc, text_content: undefined });
-    }
-    if (req.method === "POST" && action === "answers") {
-      if (c.approved_at)
-        return error(
-          res,
-          409,
-          "CLAIM_LOCKED",
-          "This approved package is locked. Start a new claim to make changes.",
-        );
-      const b = await bodyJson(req, res);
-      if (!b) return;
-      const fields = [
-        "patient_name",
-        "policy_number",
-        "uin",
-        "hospital",
-        "admission_date",
-        "discharge_date",
-        "total_bill_rupees",
-        "paid_rupees",
-        "bill_number",
-        "bill_issue_date",
-        "insured_person_name",
-        "policy_start_date",
-        "policy_end_date",
-        "first_policy_commencement_date",
-        "treatment_cause",
-      ];
-      const policyIdentityChanged = Object.hasOwn(b, "uin") &&
-        safeText(b.uin, 80) !== c.confirmed.uin;
-      for (const f of fields)
-        if (Object.hasOwn(b, f))
-          c.confirmed[f] = safeText(
-            b[f],
-            f.includes("name") || f === "hospital" ? 160 : 80,
-          );
-      c.intake_text = safeText(b.intake_text || c.intake_text);
-      delete c.financial_scenario;
-      if (policyIdentityChanged) {
-        delete c.financial_context;
-        event(c, "source_evidence_identity_invalidated", { reason: "claimant_confirmed_uin_changed" });
-      }
-      c.financial_rule_readiness = assessFinancialRuleReadiness(c);
-      c.source_evidence_review = summarizeEvidence(c);
-      event(c, "claimant_fields_saved", {
-        fields: Object.keys(b).filter((k) => fields.includes(k)),
-      });
-      writeCase(c);
-      return json(res, 200, c);
-    }
-    if (req.method === "POST" && action === "process") {
-      if (c.approved_at)
-        return error(
-          res,
-          409,
-          "CLAIM_LOCKED",
-          "This approved package is locked. Start a new claim to make changes.",
-        );
-      const b = await bodyJson(req, res);
-      if (!b) return;
-      if (sie.configured) {
-        if (b.processing_consent !== true)
-          return error(res, 422, "PROCESSING_CONSENT_REQUIRED", "Confirm that claim details may be processed by the configured SIE service.");
-        const status = await sie.status();
-        if (!status.ready)
-          return error(res, 503, "SIE_UNAVAILABLE", "SIE is not ready. No claim messages were generated.");
-      }
-      const out = processCase(c, !sie.configured);
-      if (sie.configured) {
-        const targets = [
-          ...c.questions.map((item) => ({ item, field: "question" })),
-          ...c.findings.map((item) => ({ item, field: "summary" })),
-        ];
-        for (const { item, field } of targets) {
-          const result = await sie.guard(item[field], c.locale);
-          c.inference_runs.push({ id: crypto.randomUUID(), operation: "message_guard", model: result.model, latency_ms: result.latency_ms, status: result.allowed ? "safe" : "held", at: now() });
-          if (!result.allowed) {
-            c.status = "ON_HOLD";
-            item[field] = "This item is held for human review.";
-          }
-        }
-        event(c, "sie_outgoing_messages_guarded", { count: targets.length, held: c.inference_runs.filter((run) => run.operation === "message_guard" && run.status === "held").length });
-        writeCase(c);
-      }
-      return json(res, 200, out);
-    }
-    if (req.method === "POST" && action === "approval") {
-      if (c.approved_at)
-        return json(res, 200, { status: c.status, approved_at: c.approved_at });
-      if (c.status !== "READY_FOR_REVIEW")
-        return error(
-          res,
-          409,
-          "NOT_REVIEW_READY",
-          "Resolve questions and review findings before approval.",
-        );
-      const b = await bodyJson(req, res);
-      if (!b) return;
-      if (b.confirmed !== true)
-        return error(
-          res,
-          422,
-          "APPROVAL_REQUIRED",
-          "Explicit confirmation is required.",
-        );
-      c.status = "USER_APPROVED";
-      c.approved_at = now();
-      event(c, "user_approved", { scope: "local_package_only" });
-      writeCase(c);
-      return json(res, 200, { status: c.status, approved_at: c.approved_at });
-    }
-    if (req.method === "GET" && action === "insurer-form") {
-      let result;
-      try {
-        const formSource = c.documents.find((doc) => doc.kind === "claim_form");
-        const sourceBytes = formSource
-          ? fs.readFileSync(path.join(filesDir, id, formSource.id))
-          : null;
-        result = await prepareInsurerClaimForm(c, sourceBytes);
-      } catch (e) {
-        const status = e.code === "APPROVAL_REQUIRED" ? 409 : e.code ? 422 : 500;
-        return error(res, status, e.code || "FORM_EXPORT_FAILED", e.message || "The insurer form could not be prepared.");
-      }
-      event(c, "insurer_form_exported", {
-        profile_id: result.profile.id,
-        uin: result.profile.uin,
-        form_version: result.profile.formVersion,
-        populated_field_keys: result.fields.map((field) => field.key),
-        unfilled_field_keys: result.unfilled_fields.map((field) => field.key),
-        source_document_ids: result.source_document_ids,
-      });
-      writeCase(c);
-      res.writeHead(200, {
-        "content-type": "application/pdf",
-        "content-length": result.bytes.length,
-        "content-disposition": `attachment; filename=\"claimsathi-hdfc-ergo-${id.slice(0, 8)}-draft.pdf\"`,
-        "cache-control": "no-store",
-        "x-content-type-options": "nosniff",
-        "x-unfilled-field-keys": result.unfilled_fields.map((field) => field.key).join(","),
-      });
-      return res.end(result.bytes);
-    }
-    if (req.method === "GET" && action === "package") {
-      if (!["USER_APPROVED", "PACKAGE_EXPORTED"].includes(c.status))
-        return error(
-          res,
-          409,
-          "APPROVAL_REQUIRED",
-          "Approve this review-ready package before exporting.",
-        );
-      if (c.status !== "PACKAGE_EXPORTED") {
-        c.status = "PACKAGE_EXPORTED";
-        event(c, "package_exported", {
-          files: ["claim.json", "evidence-index.md", "claim-summary.html"],
-        });
-        writeCase(c);
-      }
-      return json(res, 200, c);
-    }
+    return res.end(bytes);
+  }
+  // Claim subroutes live in claim-routes.js; null means nothing matched here.
+  if (u.pathname.startsWith("/api/claims/")) {
+    const settled = await claimRoutesForRequest()(req, res, u);
+    if (settled !== null) return settled;
   }
   if (req.method === "GET" && u.pathname.startsWith("/api/"))
     return error(res, 404, "NOT_FOUND", "API route not found.");
@@ -1070,6 +1152,7 @@ async function route(req, res) {
     const types = {
       ".html": "text/html; charset=utf-8",
       ".js": "text/javascript; charset=utf-8",
+      ".mjs": "text/javascript; charset=utf-8",
       ".css": "text/css; charset=utf-8",
       ".svg": "image/svg+xml",
     };
@@ -1077,24 +1160,182 @@ async function route(req, res) {
       "content-type": types[ext] || "application/octet-stream",
       "x-content-type-options": "nosniff",
       "content-security-policy":
-        "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+        "default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
       "referrer-policy": "no-referrer",
     });
     if (req.method === "HEAD") res.end();
     else res.end(data);
   });
 }
-const server = http.createServer((req, res) => {
-  route(req, res).catch((err) => {
+function secureApiAuthorization(req,pathname) {
+  if (pathname === "/api/health") return null;
+  if (!authRuntime) {
+    if (phase6TestAuth && pathname.startsWith("/api/")) {
+      const subject = req.headers["x-phase6-test-subject"], tenant = req.headers["x-phase6-test-tenant"], role = req.headers["x-phase6-test-role"];
+      if (typeof subject !== "string" || typeof tenant !== "string" || !["claimant", "reviewer", "administrator"].includes(role))
+        return { status: 401, code: "PHASE6_TEST_IDENTITY_REQUIRED", message: "Synthetic test identity required." };
+      if (!new Set(["GET", "HEAD", "OPTIONS"]).has(req.method)) {
+        const expectedOrigin = `${req.socket.encrypted ? "https" : "http"}://${req.headers.host || ""}`;
+        if (req.headers.origin !== expectedOrigin || req.headers["x-csrf-token"] !== "phase6-synthetic-test-csrf")
+          return { status: 403, code: "CSRF_VALIDATION_FAILED", message: "Request security check failed." };
+      }
+      req.claimsathiActor = { user_id: subject, tenant_id: tenant, role };
+    }
+    return null;
+  }
+  const actor=authRuntime.authenticate(req);
+  if (!actor) return {status:401,code:"AUTHENTICATION_REQUIRED",message:"Sign in to continue."};
+  if (!authRuntime.verifyCsrf(req)) return {status:403,code:"CSRF_VALIDATION_FAILED",message:"Request security check failed."};
+  if (/^\/api\/(?:expert-review(?:\/|$)|claims\/[a-f0-9-]{36}\/expert-review(?:\/|$))/.test(pathname)) { req.claimsathiActor=actor; return null; }
+  if(pathname.startsWith("/api/privacy/")) { req.claimsathiActor=actor; return null; }
+  if(pathname === "/api/policy/retrieve" && req.method === "POST") { req.claimsathiActor=actor; return null; }
+  if (pathname === "/api/claims" && req.method === "GET") { req.claimsathiActor=actor; return null; }
+  if (pathname === "/api/claims" && req.method === "POST") {
+    const draft={owner_id:actor.user_id,tenant_id:actor.tenant_id};
+    if (!authRuntime.isAuthorized(actor,draft,["claim:create"])) return {status:403,code:"FORBIDDEN",message:"You are not allowed to create a claim."};
+    req.claimsathiActor=actor; return null;
+  }
+  if (pathname === "/api/sie/status" && req.method === "GET") { req.claimsathiActor=actor; return null; }
+  const m=pathname.match(/^\/api\/claims\/([a-f0-9-]{36})(?:\/([a-z-]+)(?:\/([a-f0-9-]{36}))?)?$/);
+  if (!m) return {status:403,code:"FORBIDDEN",message:"This action is not available."};
+  const claim=readCase(m[1]);
+  if (!claim) { req.claimsathiActor=actor; return null; }
+  const permissions=permissionsForClaimRoute(req.method,m[2]);
+  if (!permissions.length || !authRuntime.isAuthorized(actor,claim,permissions)) return {status:403,code:"FORBIDDEN",message:"You are not allowed to access this claim."};
+  req.claimsathiActor=actor;
+  return null;
+}
+const handleRequest = async (req,res) => {
+  for (const [name, value] of Object.entries(securityHeaders({ secureTransport: Boolean(req.socket.encrypted) })))
+    res.setHeader(name, value);
+  let requestPath = "/";
+  try { requestPath = new URL(req.url, "http://localhost").pathname; } catch {}
+  if (authRuntime && requestPath.startsWith("/auth/")) {
+    const limit=authRateLimiter.check({address:req.socket.remoteAddress,pathname:requestPath});
+    if(!limit.allowed) {
+      res.setHeader("retry-after",String(limit.retry_after_seconds));
+      return error(res,429,"AUTH_RATE_LIMITED","Too many authentication requests. Try again shortly.");
+    }
+    try { if (await authRuntime.handleAuthRequest(req,res)) return; }
+    catch { if (!res.headersSent) return error(res,400,"AUTHENTICATION_FAILED","Sign-in could not be completed."); }
+  }
+  if (requestPath === "/api" || requestPath.startsWith("/api/")) {
+    const rate = apiRateLimiter.check({ address: req.socket.remoteAddress, pathname: requestPath });
+    if (!rate.allowed) {
+      res.setHeader("retry-after", String(rate.retry_after_seconds));
+      return error(res, 429, "RATE_LIMITED", "Too many requests. Please wait before trying again.");
+    }
+    const denied=secureApiAuthorization(req,requestPath);
+    if(denied) return error(res,denied.status,denied.code,denied.message);
+  }
+  // Scope every downstream SIE dispatch to the authenticated request.
+  // AsyncLocalStorage follows awaited OCR, enrichment and guard calls.
+  const serve = () => route(req,res).catch(() => {
     if (!res.headersSent)
-      error(
-        res,
-        500,
-        "INTERNAL_ERROR",
-        "Something went wrong. The local case was not processed.",
-      );
+      error(res,500,"INTERNAL_ERROR","Something went wrong. The local case was not processed.");
   });
+  if(process.env.NODE_ENV==="production" && req.claimsathiActor)
+    return withSIEScope(req.claimsathiActor,serve);
+  return serve();
+};
+// Lazily built so each dependency above is already initialised.
+let claimRoutes = null;
+const claimRoutesForRequest = () =>
+  (claimRoutes ??= createClaimRoutes({
+    MAX_FILE,
+    MIME,
+    acquireOCRInferenceLease,
+    amountPaise,
+    analyzeRetryNeed,
+    appendGlobalAudit,
+    applyBillReview,
+    assessFinancialRuleReadiness,
+    bodyJson,
+    buildBillReview,
+    buildPolicyClausePool,
+    buildTypedBillProposal,
+    candidateComparisonView,
+    compareCandidates,
+    createFinancialLedger,
+    cropSourceRegion,
+    crosscheckFact,
+    defaultBudget,
+    deliverGuarded,
+    draftClaimAnswer,
+    error,
+    evaluateWorkflow,
+    event,
+    executeRetryPlan,
+    extractTextFile,
+    findExpenseMentions,
+    findFileType,
+    getExpenseCandidates,
+    guardMessage,
+    hasPurposeConsent,
+    inspectImageQuality,
+    json,
+    kinds,
+    normalizeExpensePhrase,
+    now,
+    ocrCacheKey,
+    path,
+    prepareInsurerClaimForm,
+    processCase,
+    processDocument,
+    parseNativePdfFields,
+    nativePdfFieldEvidence,
+    proposalView,
+    rasterizePdfPages,
+    readCase,
+    readUploadedBytes,
+    recordFact,
+    recordRequestConsent,
+    refreshBillReview,
+    retryDocumentView,
+    reusableOcr,
+    runEnrichment,
+    safeText,
+    securityConfig,
+    selectExpenseTerm,
+    sie,
+    simulateFinancialScenario,
+    summarizeEvidence,
+    uploadedSourceBytesIntact,
+    withCaseMutationLock,
+    writeCase,
+    writeUploadedBytes,
+    getAuthRuntime: () => authRuntime,
+  }));
+
+const server = securityConfig.mode === "oidc"
+  ? https.createServer({key:securityConfig.tlsKey,cert:securityConfig.tlsCert,minVersion:"TLSv1.2"},handleRequest)
+  : http.createServer(handleRequest);
+async function start() {
+  if(securityConfig.mode === "oidc") {
+    const oidcEnv={...process.env,OIDC_CLIENT_SECRET:securityConfig.oidcClientSecret,
+      OIDC_SESSION_STORE_DIR:process.env.OIDC_SESSION_STORE_DIR||path.join(dataDir,"oidc-sessions")};
+    authRuntime=await createOidcRuntime(oidcEnv);
+    const interval=Number(process.env.CLAIMSATHI_RETENTION_SWEEP_MS||3600000);
+    if(!Number.isSafeInteger(interval)||interval<60000||interval>24*60*60*1000)
+      throw Error("RETENTION_SWEEP_INTERVAL_MUST_BE_1_MIN_TO_24_HOURS");
+    const sweep=()=>{
+      try {
+        const report=sweepExpiredClaims({dataDir,storageKey,auditKey,
+          days:securityConfig.retentionDays,dryRun:false});
+        if(report.deleted)console.log("Retention sweep purged synthetic/expired cases:",report.deleted);
+        if(report.errors.length)console.error("Retention sweep blocked on invalid cases:",report.errors.length);
+      }catch(e){console.error("Retention sweep failed closed:",String(e.message||e).slice(0,80));}
+    };
+    sweep();
+    setInterval(sweep,interval).unref();
+  }
+  const bindAddress=securityConfig.mode==="oidc"?"0.0.0.0":(process.env.CLAIMSATHI_ALLOW_NETWORK_DEMO==="true"?"0.0.0.0":"127.0.0.1");
+  if(securityConfig.mode==="local-demo"&&bindAddress==="0.0.0.0") console.warn("WARNING: network-accessible synthetic demo enabled; never use real patient data.");
+  server.listen(PORT, bindAddress, () =>
+    console.log(`ClaimSathi ${securityConfig.mode} listening on ${PORT}`),
+  );
+}
+start().catch((err)=>{
+  console.error(`ClaimSathi startup blocked: ${String(err?.message||err)}`);
+  process.exitCode=1;
 });
-server.listen(PORT, "0.0.0.0", () =>
-  console.log(`ClaimSathi local demo listening on ${PORT}`),
-);

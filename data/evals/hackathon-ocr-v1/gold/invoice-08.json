@@ -1,0 +1,85 @@
+{
+  "schema": "claimsathi-ocr-gold-v1",
+  "synthetic_only": true,
+  "independently_annotated": false,
+  "authored_before_ocr": true,
+  "invoice_id": "invoice-08",
+  "stratum": "low_resolution",
+  "language": "English",
+  "physical_pages": 1,
+  "line_items": [
+    {
+      "description": "LAB TEST",
+      "quantity": 1,
+      "unit_rate_paise": 45759,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 45759,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 1
+    },
+    {
+      "description": "LAB TEST",
+      "quantity": 2,
+      "unit_rate_paise": 86908,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 173816,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 2
+    },
+    {
+      "description": "CONSULTATION",
+      "quantity": 1,
+      "unit_rate_paise": 74050,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 74050,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 3
+    },
+    {
+      "description": "RMO VIS CHG",
+      "quantity": 2,
+      "unit_rate_paise": 68599,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 137198,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 4
+    },
+    {
+      "description": "CONSULTATION",
+      "quantity": 3,
+      "unit_rate_paise": 16047,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 48141,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 5
+    }
+  ],
+  "source_total_paise": 478964,
+  "printed_total_paise": 478964,
+  "scoring_note": "Generator truth for software evaluation only; not human or real-world billing gold."
+}

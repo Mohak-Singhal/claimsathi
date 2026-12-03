@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "benchmark_status": "synthetic_provisional_engineering_only",
+  "independently_verified": false,
+  "label_provenance": "Hand-authored synthetic engineering labels; not qualified human or professional review.",
+  "policies_fixture": "synthetic-fulltext-fixture.json",
+  "dev": [
+    {"id":"dev-1","version":"fixture-v1","query":"inpatient medical expenses hospital treatment","relevant_clause_ids":["1 Hospitalisation expenses"]},
+    {"id":"dev-2","version":"fixture-v1","query":"waiting period named condition","relevant_clause_ids":["3 Waiting period"]}
+  ],
+  "held_out": [
+    {"id":"ho-1","version":"fixture-v1","query":"pre-hospitalization expenses before admission","relevant_clause_ids":["4 Pre-hospitalization expenses"],"expected_status":"candidates_found"},
+    {"id":"ho-2","version":"fixture-v1","query":"room rent limit schedule amount","relevant_clause_ids":["2 Room rent limit","5 Room rent sublimit"],"expected_status":"ambiguous"},
+    {"id":"ho-3","version":"fixture-v2","query":"inpatient medical expenses hospital treatment","relevant_clause_ids":["1 Hospitalisation expenses"],"expected_status":"candidates_found"},
+    {"id":"ho-4","version":"fixture-v1","query":"orbital telepathy quantum relay","relevant_clause_ids":[],"expected_status":"evidence_gap"},
+    {"id":"ho-5","version":"fixture-v3-missing","query":"inpatient medical expenses","relevant_clause_ids":[],"expected_status":"evidence_gap"}
+  ]
+}

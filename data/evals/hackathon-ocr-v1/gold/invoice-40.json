@@ -1,0 +1,123 @@
+{
+  "schema": "claimsathi-ocr-gold-v1",
+  "synthetic_only": true,
+  "independently_annotated": false,
+  "authored_before_ocr": true,
+  "invoice_id": "invoice-40",
+  "stratum": "difficult_financial_table",
+  "language": "English",
+  "physical_pages": 1,
+  "line_items": [
+    {
+      "description": "DRESSING",
+      "quantity": 2,
+      "unit_rate_paise": 36651,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 73302,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 1
+    },
+    {
+      "description": "PHYSIOTHERAPY",
+      "quantity": 1,
+      "unit_rate_paise": 81413,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 81413,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 2
+    },
+    {
+      "description": "PHYSIOTHERAPY",
+      "quantity": 2,
+      "unit_rate_paise": 12861,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 25722,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 3
+    },
+    {
+      "description": "ECG TEST",
+      "quantity": 1,
+      "unit_rate_paise": 84555,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 84555,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 4
+    },
+    {
+      "description": "CT SCAN",
+      "quantity": 2,
+      "unit_rate_paise": 84409,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 168818,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 5
+    },
+    {
+      "description": "OR PROCEDURE",
+      "quantity": 1,
+      "unit_rate_paise": 72717,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 72717,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 6
+    }
+  ],
+  "source_total_paise": 506527,
+  "printed_total_paise": 506527,
+  "scoring_note": "Generator truth for software evaluation only; not human or real-world billing gold."
+}

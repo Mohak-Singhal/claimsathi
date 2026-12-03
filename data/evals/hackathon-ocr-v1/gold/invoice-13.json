@@ -1,0 +1,123 @@
+{
+  "schema": "claimsathi-ocr-gold-v1",
+  "synthetic_only": true,
+  "independently_annotated": false,
+  "authored_before_ocr": true,
+  "invoice_id": "invoice-13",
+  "stratum": "dense_columns",
+  "language": "English",
+  "physical_pages": 1,
+  "line_items": [
+    {
+      "description": "LAB TEST",
+      "quantity": 1,
+      "unit_rate_paise": 41523,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 41523,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 1
+    },
+    {
+      "description": "OR PROCEDURE",
+      "quantity": 1,
+      "unit_rate_paise": 91674,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 91674,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 2
+    },
+    {
+      "description": "MEDICINES",
+      "quantity": 1,
+      "unit_rate_paise": 61676,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 61676,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 3
+    },
+    {
+      "description": "OR PROCEDURE",
+      "quantity": 2,
+      "unit_rate_paise": 48592,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 97184,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 4
+    },
+    {
+      "description": "DRESSING",
+      "quantity": 2,
+      "unit_rate_paise": 21104,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 42208,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 5
+    },
+    {
+      "description": "LAB TEST",
+      "quantity": 1,
+      "unit_rate_paise": 73432,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 73432,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 6
+    }
+  ],
+  "source_total_paise": 407697,
+  "printed_total_paise": 407697,
+  "scoring_note": "Generator truth for software evaluation only; not human or real-world billing gold."
+}

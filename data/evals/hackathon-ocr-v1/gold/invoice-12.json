@@ -1,0 +1,85 @@
+{
+  "schema": "claimsathi-ocr-gold-v1",
+  "synthetic_only": true,
+  "independently_annotated": false,
+  "authored_before_ocr": true,
+  "invoice_id": "invoice-12",
+  "stratum": "rotated",
+  "language": "English",
+  "physical_pages": 1,
+  "line_items": [
+    {
+      "description": "OR PROCEDURE",
+      "quantity": 3,
+      "unit_rate_paise": 78370,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 235110,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 1
+    },
+    {
+      "description": "DRESSING",
+      "quantity": 2,
+      "unit_rate_paise": 18721,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 37442,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 2
+    },
+    {
+      "description": "CT SCAN",
+      "quantity": 3,
+      "unit_rate_paise": 100151,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 300453,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 3
+    },
+    {
+      "description": "OR PROCEDURE",
+      "quantity": 1,
+      "unit_rate_paise": 70594,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 70594,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 4
+    },
+    {
+      "description": "MEDICINES",
+      "quantity": 2,
+      "unit_rate_paise": 92092,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 184184,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 5
+    }
+  ],
+  "source_total_paise": 827783,
+  "printed_total_paise": 827783,
+  "scoring_note": "Generator truth for software evaluation only; not human or real-world billing gold."
+}

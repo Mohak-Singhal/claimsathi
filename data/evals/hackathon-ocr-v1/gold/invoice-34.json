@@ -1,0 +1,85 @@
+{
+  "schema": "claimsathi-ocr-gold-v1",
+  "synthetic_only": true,
+  "independently_annotated": false,
+  "authored_before_ocr": true,
+  "invoice_id": "invoice-34",
+  "stratum": "missing_or_conflicting_total",
+  "language": "English",
+  "physical_pages": 1,
+  "line_items": [
+    {
+      "description": "BANDAGES",
+      "quantity": 1,
+      "unit_rate_paise": 77733,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 77733,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 1
+    },
+    {
+      "description": "BANDAGES",
+      "quantity": 1,
+      "unit_rate_paise": 93693,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 93693,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 2
+    },
+    {
+      "description": "ECG TEST",
+      "quantity": 1,
+      "unit_rate_paise": 63709,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 63709,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 3
+    },
+    {
+      "description": "CT SCAN",
+      "quantity": 2,
+      "unit_rate_paise": 36563,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 73126,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 4
+    },
+    {
+      "description": "CT SCAN",
+      "quantity": 2,
+      "unit_rate_paise": 60341,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 120682,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 5
+    }
+  ],
+  "source_total_paise": 428943,
+  "printed_total_paise": null,
+  "scoring_note": "Generator truth for software evaluation only; not human or real-world billing gold."
+}

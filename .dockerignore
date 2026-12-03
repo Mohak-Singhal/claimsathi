@@ -8,6 +8,9 @@ tmp
 data/cases
 data/files
 data/evals
+!data/evals/
+!data/evals/m2/
+!data/evals/m2/**
 data/demo
 data/.DS_Store
 assets
@@ -15,4 +18,27 @@ outputs
 .relay
 GATES.md
 README.md
+.unlazy
+__pycache__
+*.pyc
 *.log
+data/policy-corpus
+
+# Keep locally uploaded/reference screenshots out of the build context,
+# including when a remote Docker builder is configured.
+/data/*.png
+/data/*.jpg
+/data/*.jpeg
+/data/*.webp
+/data/*.tif
+/data/*.tiff
+/data/*.pdf
+
+# Development-only files are not copied into the release image.
+.github
+docs
+external-eval
+.editorconfig
+CONTRIBUTING.md
+SECURITY.md
+test-*.js

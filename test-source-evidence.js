@@ -114,3 +114,46 @@ test("forged reviewer credential strings do not make a qualified insurance revie
   assert.equal(result.record.reviewer.credential_verified,false);
   assert.equal(summarizeEvidence(claim).qualified_insurance_signoff,false);
 });
+
+test("Phase 3 rejects partial monetary tokens while permitting exact INR values",()=>{
+ const {containsLiteralValue}=require("./source-evidence");
+ assert.equal(containsLiteralValue("daily room charge 1,400.00","400.00"),false);
+ assert.equal(containsLiteralValue("daily room charge 1400.00","400.00"),false);
+ assert.equal(containsLiteralValue("daily room charge 400.00","400"),false);
+ assert.equal(containsLiteralValue("daily room charge INR 400.00","400.00"),true);
+ assert.equal(containsLiteralValue("Bed Room Rent 600.00","Room Rent"),true);
+ assert.equal(containsLiteralValue("Bedroom Rent 600.00","Room Rent"),false);
+ assert.equal(containsLiteralValue("Doctor 600.00; Nursing 400.00","400.00"),true);
+ const c=fixture();
+ const payload={...billFact(),source_quote:"ROOM RENT 600.00",value:"00.00"};
+ assert.equal(store(c,payload).code,"VALUE_NOT_PRESENT_IN_QUOTE");
+ assert.equal(c.financial_context,undefined);
+});
+test("Phase 3 prevents reviewer crosscheck of a changed text origin or stale source",()=>{
+ const c=fixture();
+ store(c);
+ c.documents[0].text_content="SYNTHETIC BILL\nRoom Rent deleted 600.00";
+ const summary=summarizeEvidence(c);
+ assert.equal(summary.status,"INPUTS_SOURCE_STALE_REVIEW_REQUIRED");
+ assert.equal(summary.stale_source_record_count,1);
+ assert.equal(summary.items[0].source_anchor_state,"SOURCE_RECORD_STALE_REVIEW_REQUIRED");
+ const review=crosscheckFact(c,{fact_key:billFact().fact_key,record_id:"evt1",
+  decision:"matches_source",reviewer_role:"claimant",
+  reviewer_note:"I compared the words in my saved upload."},"evt2",event());
+ assert.equal(review.code,"EVIDENCE_CHANGED");
+ assert.equal(c.financial_context.facts[billFact().fact_key].status,"AWAITING_HUMAN_CROSSCHECK");
+ assert.equal(summary.estimated_payable_paise,null);
+});
+test("Phase 3 source-record summary marks a still-present quote only as unverified",()=>{
+ const c=fixture();
+ store(c);
+ let summary=summarizeEvidence(c);
+ assert.equal(summary.stale_source_record_count,0);
+ assert.equal(summary.items[0].source_anchor_state,
+  "LITERAL_SOURCE_TEXT_STILL_PRESENT_NOT_AUTHENTICATED");
+ c.documents[0].sha256=SHA("f");
+ summary=summarizeEvidence(c);
+ assert.equal(summary.stale_source_record_count,1);
+ assert.equal(summary.qualified_insurance_signoff,false);
+ assert.equal(summary.policy_adjudication_allowed,false);
+});

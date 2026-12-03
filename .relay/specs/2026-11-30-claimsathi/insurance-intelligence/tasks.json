@@ -58,7 +58,7 @@
       ],
       "verify": "npm test",
       "status": "verified_bounded",
-      "evidence": "104/104 integrated tests pass; hosted Chrome acceptance inspected four downloaded files, verified persistence and incomplete/locked case holds; hosted SIE expense pilot reports 88.1% held-out top-1."
+      "evidence": "105/105 integrated tests pass; hosted Chrome acceptance inspected four downloaded files, verified persistence and incomplete/locked case holds; hosted SIE expense pilot reports 88.1% held-out top-1."
     },
     {
       "id": "II-05",
@@ -116,7 +116,7 @@
       ],
       "verify": "node --test test-waiting-period.js test-e2e.js && DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke",
       "status": "verified_screen_only",
-      "evidence": "91/91 integrated tests pass; legacy UIN Excl03 calendar window, accident exception, continuity and sum-insured enhancements remain review-only. No exclusion or payable decision."
+      "evidence": "105/105 integrated tests pass; legacy UIN Excl03 calendar window, accident exception, continuity and sum-insured enhancements remain review-only. No exclusion or payable decision."
     },
     {
       "id": "II-08",
@@ -175,7 +175,7 @@
       ],
       "verify": "node --test test-source-evidence.js test-e2e.js && npm run verify && DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke",
       "status": "engineering_verified_no_domain_signoff",
-      "evidence": "Exact uploaded document ID/kind/hash and literal quote/value checks; explicit claimant acknowledgment and reviewer crosscheck/dispute with stale-revision controls; all payable and insurance signoff fields null. Latest full suite 92/92; Kiri HTTP smoke passed. Qualified domain signoff remains open."
+      "evidence": "Exact uploaded document ID/kind/hash and literal quote/value checks; explicit claimant acknowledgment and reviewer crosscheck/dispute with stale-revision controls; all payable and insurance signoff fields null. Latest full suite 105/105; Kiri HTTP smoke passed. Qualified domain signoff remains open."
     },
     {
       "id": "II-11",

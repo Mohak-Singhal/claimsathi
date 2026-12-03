@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClaimSathi | Five-case hackathon evidence</title>
+  <link rel="stylesheet" href="/hackathon-demo.css">
+</head>
+<body>
+<main>
+  <header><a class="logo" href="/">✳ claimsathi</a><span class="flag">SYNTHETIC DEMO DATA</span></header>
+  <div class="eyebrow">Hackathon requirement evidence · 5 cases</div>
+  <h1>Every claim starts with evidence.<br>Every decision stays reviewable.</h1>
+  <p class="intro">Inspect source formats, typed extraction, matching and abstention, rule/history holds,
+     guarded replies, and explicit human approval. The original hosted SIE work is <strong>recorded historical evidence</strong>;
+     the new decision runs locally on that verified output. No insurer submission or payment occurs here.</p>
+  <nav class="demo-shortcuts" aria-label="Jump to a demonstration">
+    <a href="#sie-policy-bridge">Start: bill to JSON</a>
+    <a href="#reviewer-workbench">Human corrections</a>
+    <a href="#synthetic-stress-lab">Error challenges</a>
+    <a href="#prospective-evidence-lab">Image OCR evidence</a>
+    <a href="#pdf-recovery">PDF recovery replay</a>
+    <a href="#five-cases">Five SIE cases</a>
+  </nav>
+  <section id="judge-route" class="judge-route" aria-labelledby="judge-route-title">
+    <div class="judge-route-intro">
+      <span class="eyebrow">START HERE · THE 60-SECOND JUDGE PATH</span>
+      <h2 id="judge-route-title">From hospital paperwork to a reviewable next step</h2>
+      <p>See the problem, inspect what the agent verified, challenge a failure, then download a <strong>fictional, human-confirmed</strong> review artifact. The recorded SIE results below are historical; interactive local rechecks are labeled separately.</p>
+      <a class="judge-primary-link" href="#sie-policy-bridge">Explore bill → evidence → decision</a>
+      <a class="judge-secondary-link" href="/">Try the claim workspace</a>
+    </div>
+    <ol class="judge-flow" aria-label="What the assistant actually does">
+      <li><span>01</span><strong>Understand</strong><small>PDF, photo, text and speech</small></li>
+      <li><span>02</span><strong>Cross-check</strong><small>Typed fields, source references and policy versions</small></li>
+      <li><span>03</span><strong>Abstain safely</strong><small>Ask questions or hold duplicates and uncertain extraction</small></li>
+      <li><span>04</span><strong>Ask for approval</strong><small>Guarded drafts; local-only export, no insurer submission</small></li>
+    </ol>
+  </section>
+  <section id="judge-agent-explanation" class="panel judge-agent-panel" aria-labelledby="judge-agent-title">
+    <div class="eyebrow">OBSERVABLE AGENT ACTIONS · RECORDED HISTORICAL EVIDENCE</div>
+    <h2 id="judge-agent-title">What did ClaimSathi do — and what did it refuse to guess?</h2>
+    <p class="muted">Selecting one of the five recorded cases updates these checkpoints using that case's stored evidence. This is not a live model thought trace or a newly paid inference.</p>
+    <ol id="judge-agent-trace" class="judge-agent-trace" aria-live="polite">
+      <li>Loading source-verified recorded activity…</li>
+    </ol>
+  </section>
+  <section id="judge-failures" class="panel judge-failure-panel" aria-labelledby="judge-failures-title">
+    <span class="eyebrow">ROBUSTNESS · THE IMPORTANT DEMO MOMENTS</span>
+    <h2 id="judge-failures-title">See how the assistant handles uncertainty</h2>
+    <p class="muted">Each example opens the corresponding recorded fictional case. A hold is a safe outcome, not a failed claim or a fraud finding.</p>
+    <div class="judge-failure-grid">
+      <article><strong>Messy abbreviation</strong><p>“RMO VIS CHG” is mapped as a suggestion, not coverage.</p><button type="button" data-judge-case-index="1">Review source mapping</button></article>
+      <article><strong>Missing policy version</strong><p>Clarify the schedule instead of inventing benefits.</p><button type="button" data-judge-case-index="2">Show clarification</button></article>
+      <article><strong>Possible duplicate</strong><p>Hold an invoice that may already be settled.</p><button type="button" data-judge-case-index="3">Inspect duplicate hold</button></article>
+      <article><strong>Partial settlement</strong><p>Calculate the difference and prepare a neutral query for review.</p><button type="button" data-judge-case-index="4">Inspect query draft</button></article>
+    </div>
+  </section>
+  <section id="sie-policy-bridge" class="panel bridge-hero" aria-labelledby="bridge-heading">
+    <div class="eyebrow">ONE CONTINUOUS JOURNEY · HISTORICAL HOSTED SIE OCR → FRESH LOCAL RULE EXECUTION</div>
+    <h2 id="bridge-heading">From photographed hospital bill to human-reviewable JSON</h2>
+    <p class="muted">We reuse an authentic recorded SIE OCR transcript of the original fictional photographed bill.
+      Each click re-parses the OCR rows, links every row to a versioned fictional clause, and evaluates the financial rules.
+      <strong>Not fresh hosted inference; no SIE credits consumed.</strong></p>
+    <div class="bridge-stage-grid" id="bridge-stages" aria-label="Processing stages"></div>
+    <div class="bridge-controls">
+      <div id="bridge-scenarios" class="fictional-actions" aria-label="Policy evidence scenarios"></div>
+      <label for="bridge-locale">Review language</label>
+      <select id="bridge-locale">
+        <option value="en">English</option><option value="hi">Hindi</option>
+        <option value="hinglish">Hinglish</option>
+      </select>
+    </div>
+    <p id="bridge-status" role="status" class="bridge-status">Verifying original SIE OCR evidence…</p>
+    <div id="bridge-outcome" class="summary"></div>
+    <div class="bridge-inspect">
+      <div class="bridge-source">
+        <h3>Original synthetic PNG · SHA-256 verified</h3>
+        <img id="bridge-source-image" src="" alt="Original entirely fictional photographed hospital invoice processed in historical hosted SIE run">
+        <p id="bridge-model-note" class="muted"></p>
+        <h3>Click a row to inspect invoice wording and its policy clause</h3>
+        <div id="bridge-evidence" class="bridge-evidence-table"></div>
+      </div>
+      <div id="bridge-evidence-detail" class="bridge-explanation" aria-live="polite"></div>
+    </div>
+    <div class="bridge-approval">
+      <h3>Human confirmation · local export only</h3>
+      <p class="muted">Any newly composed language is a <strong>draft for review, not an outgoing message</strong>.
+        No live SIE guard was run for this new decision, so message delivery remains disabled.
+        Reviewer confirmation only downloads fictional JSON; it does not submit a claim.</p>
+      <label for="bridge-reviewer">Fictional reviewer alias</label>
+      <input id="bridge-reviewer" type="text" placeholder="Demo reviewer" value="Demo reviewer" maxlength="40">
+      <button type="button" id="bridge-approve" disabled>Confirm fictional review &amp; download JSON</button>
+      <p id="bridge-feedback" class="muted" role="status"></p>
+    </div>
+    <details>
+      <summary>Inspect the complete typed JSON, source receipts, guards and audit digest</summary>
+      <pre id="bridge-json">Loading…</pre>
+    </details>
+  </section>
+  <section id="reviewer-workbench" class="panel" aria-labelledby="reviewer-workbench-heading">
+    <div class="eyebrow">NEW · HUMAN-IN-THE-LOOP · SOURCE-PRESERVING CORRECTIONS</div>
+    <h2 id="reviewer-workbench-heading">Correct uncertain extraction, then rerun the fictional decision</h2>
+    <p>This sandbox keeps the original SIE OCR immutable. A reviewer can attest a policy-category mapping
+      or propose an amount correction, and every revision gets a new SHA-256 review digest.
+      <strong>Amount changes cannot be exported without independently verified source evidence</strong>.
+      Category changes are marked human-attested—not a new model prediction or real policy coverage.</p>
+    <div class="review-controls">
+      <label for="review-scenario">Source scenario</label>
+      <select id="review-scenario">
+        <option value="without-alias">Unrecognized OR / PROC alias</option>
+        <option value="complete">Already-known fictional policy alias</option>
+        <option value="duplicate">Recorded fictional duplicate hold</option>
+        <option value="unverified-policy">Unknown fictional policy version</option>
+      </select>
+      <label for="review-kind">Proposed correction</label>
+      <select id="review-kind">
+        <option value="category">Attest exact fictional policy clause for OR / PROC</option>
+        <option value="amount">Propose OCR amount correction (will hold)</option>
+      </select>
+      <label for="review-amount">Revised amount (when applicable)</label>
+      <input id="review-amount" inputmode="decimal" value="8400.00" maxlength="18">
+      <label for="review-name">Fictional reviewer alias</label>
+      <input id="review-name" value="Demo Reviewer" maxlength="40">
+      <label for="review-note">Human evidence note</label>
+      <textarea id="review-note" rows="2" maxlength="350">Confirmed against the exact invented policy clause in this synthetic exercise; not proof of actual hospital or insurer coverage.</textarea>
+    </div>
+    <div class="fictional-actions">
+      <button type="button" id="review-preview">Rerun rules with proposed correction</button>
+      <button type="button" id="review-confirm" disabled>Confirm revised digest and download local JSON</button>
+    </div>
+    <p id="review-message" role="status" class="muted">Choose a correction and rerun the synthetic rule engine.</p>
+    <div id="review-result" class="fictional-result" aria-live="polite"></div>
+  </section>
+  <section id="synthetic-stress-lab" class="panel" aria-labelledby="stress-heading">
+    <div class="eyebrow">NEW · PREVIOUSLY UNTESTED FICTIONAL OCR TEXT · NO PAID MODEL CALLS</div>
+    <h2 id="stress-heading">Challenge the agent with unfamiliar bill layouts and errors</h2>
+    <p>Sixteen newly authored fictional OCR text samples test HTML tables, pipe and tab rows, comma-grouped rupees,
+      Devanagari digits, unfamiliar charges, double-counted caps, missing totals, invalid numbers, and malicious markup.
+      <strong>This tests parsing and refusal behavior—not the accuracy of a new SIE OCR run.</strong>
+      No patient files can be uploaded here.</p>
+    <div class="fictional-actions" style="align-items:center">
+      <label for="stress-sample">Synthetic challenge</label>
+      <select id="stress-sample" aria-label="Select a new fictional bill"></select>
+      <button id="stress-run" type="button">Run fresh local parsing and policy rules</button>
+    </div>
+    <p id="stress-status" role="status" class="muted">Loading the independent fictional stress suite…</p>
+    <div id="stress-results" class="fictional-result" aria-live="polite"></div>
+  </section>
+  <section id="prospective-evidence-lab" class="panel" aria-labelledby="prospective-evidence-heading">
+    <div class="eyebrow">NEW · ACTUAL OFFLINE IMAGE OCR · SOURCE-VERIFIED POLICY CONFLICTS</div>
+    <h2 id="prospective-evidence-heading">Previously unseen fictional bill images and conflicting policy evidence</h2>
+    <p>Unlike the text-only challenge suite above, these are genuine <strong>rendered PNG images</strong> that were
+      freshly recognized with local Apple Vision. The twelve held-out images were measured after
+      development and the one OCR failure was deliberately retained as a hold.
+      No Superlinked credits were spent. These are generated test images, not real patient bills.</p>
+    <p id="prospective-summary" class="muted" role="status">Loading independent-source disclosure and first-pass OCR results…</p>
+    <div class="review-controls">
+      <label for="prospective-image-case">Visual OCR example</label>
+      <select id="prospective-image-case" aria-label="Choose a synthetic PNG with observed OCR"></select>
+      <label for="prospective-policy-case">Invented policy-page evidence</label>
+      <select id="prospective-policy-case" aria-label="Choose a source-cited fictional policy question"></select>
+    </div>
+    <div id="prospective-example" class="bridge-inspect" aria-live="polite">
+      <div class="bridge-source">
+        <h3>Original verified fictional PNG</h3>
+        <img id="prospective-original-image" src="" alt="Locally generated fictional hospital-bill image, not a patient bill">
+        <p id="prospective-image-state" class="muted"></p>
+        <pre id="prospective-vision-ocr" class="prospective-pre"></pre>
+      </div>
+      <div id="prospective-policy-evidence" class="bridge-explanation" aria-live="polite"></div>
+    </div>
+    <p class="muted">The separate CC BY 4.0 IndicDLP public OCR evaluation uses independently transcribed
+      <em>general Indian-language text crops</em>, not hospital bills. It measures local Tesseract,
+      not Superlinked SIE. Policy pages are entirely fictional; no coverage/payable decision is made.</p>
+  </section>
+  <section id="pdf-recovery" class="panel" aria-labelledby="pdf-recovery-title">
+    <div class="eyebrow">FRESH LOCAL PROCESSING · OFFLINE · SOURCE HASH VERIFIED</div>
+    <h2 id="pdf-recovery-title">Recover settlement evidence from born-digital PDFs</h2>
+    <p class="muted">Native PDF text and exact-paise downstream rules are replayed locally from fictional Case 4/5 sources. This uses zero SIE calls. Every text-layer value still requires visual source review; coordinates are unavailable. The historical hosted rubric remains 40/48 BLOCKED.</p>
+    <p id="pdf-recovery-status" class="muted" role="status">Verifying saved local replay evidence…</p>
+    <div id="pdf-recovery-results" class="columns" aria-live="polite"></div>
+  </section>
+  <h2 class="case-title" id="five-cases">Five recorded hosted SIE acceptance cases</h2>
+  <p class="muted">These are snapshots of prior SIE processing, not inference triggered by opening this page.
+    Their recorded claimant messages carry guard receipts. The historical insurer draft without its own guard remains withheld.</p>
+  <p id="run-status" class="muted" role="status">Loading recorded evidence…</p>
+  <nav class="cases" id="case-tabs" role="tablist" aria-label="Synthetic claim cases"></nav>
+  <section id="details" class="panel" aria-live="polite">
+    <div class="empty">Run <code>npm run demo:hackathon</code> to create fresh verified evidence. The display does not synthesize missing results.</div>
+  </section>
+  <section id="fictional-live-policy" class="panel" aria-labelledby="fictional-policy-heading">
+    <div class="eyebrow">NEW · Live executable local rule engine · entirely fictional insurance plan</div>
+    <h2 id="fictional-policy-heading">Watch a policy decision execute, not just a recorded result.</h2>
+    <p>These are <strong>new calculations on deliberately invented source files</strong>, not fresh SIE OCR. The separate five cases above are recorded hosted SIE runs. No real insurer coverage or payable amount is asserted.</p>
+    <label for="fictional-policy-locale">Language of the claimant-side draft</label>
+    <select id="fictional-policy-locale">
+      <option value="en">English</option><option value="hi">Hindi</option>
+      <option value="hinglish">Hinglish</option>
+    </select>
+    <div id="fictional-policy-actions" class="fictional-actions" role="group" aria-label="Fictional live scenarios"></div>
+    <p id="fictional-policy-status" role="status" class="muted">Loading the fictional rule case...</p>
+    <div id="fictional-policy-result" class="fictional-result" aria-live="polite"></div>
+  </section>
+  <p class="muted">ClaimSathi prepares reviewable documents. It does not decide actual insurer coverage, authorize reimbursement, transmit claims, or certify professional conclusions.</p>
+</main>
+<script src="/hackathon-demo.js" defer></script>
+<script src="/hackathon-bridge.js" defer></script>
+<script src="/hackathon-review-workbench.js" defer></script>
+<script src="/hackathon-stress-lab.js" defer></script>
+<script src="/hackathon-prospective-evidence.js" defer></script>
+<script src="/fictional-policy-demo.js" defer></script>
+</body>
+</html>

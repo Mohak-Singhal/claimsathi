@@ -1,0 +1,30 @@
+# ClaimSathi — real Indian hospital-bill benchmark acquisition and privacy gate
+
+**Date:** 2026-12-01. **Result:** no appropriately authorized, independently adjudicated, de-identified corpus of genuine itemized Indian hospital bill images was available to run a production-level OCR benchmark in this task. This is an outstanding data-governance gate, not an engineering success.
+
+## Public dataset screening (no patient files downloaded or transmitted)
+
+| Public lead | Evidence | Why it cannot currently be accepted as the genuine Indian hospital-bill accuracy holdout |
+|---|---|---|
+| Government of India CGHS 2025 published tariff PDF, official ESIC/CGHS endpoint | Publicly available genuine Indian healthcare prices; exact rate data, **no patient invoices** | Excellent public cost-table/reading-order benchmark. It is not an itemized invoice issued to a patient. Used for budget-controlled hosted comparison with zero private patient data. |
+| IndicDLP original Indian-language document block benchmark (Hugging Face `onath/indicdlp-eval-set-22-sample`), CC BY 4.0 | Public Indian text blocks with transcriptions | General language OCR, **not hospital invoice lines**. Already evaluated locally in separate report. |
+| EkaCare Medical Records Parsing Validation Set (Hugging Face `ekacare/medical_records_parsing_validation_set`), MIT per publisher | Publisher says records are PII-redacted and clinician-annotated, 288 images | **Laboratory reports and prescriptions**, not genuine itemized patient bills. Cannot substitute for actual billing line-item/total gold labels. |
+| `shaluyadav/newdatabill` sample indexed on Hugging Face | Preview includes Indian itemized hospital bills and structured billing labels | The public preview includes **identifiable patient names, phone numbers and addresses**, and the processing/redistribution permission for identifiable data was **not established**. **Excluded** from downloads and hosted inference; public indexing is not consent. |
+| `DeepRead/Dataset` public preview | Appears to contain an Indian medical bill example and structured extraction values | Preview contains personally identifiable patient record fields; processing rights and de-identification not established. Excluded from download and external inference. |
+| `hmnshudhmn24/noisy-medical-document-images-ocr` | 500 line-labeled synthetic hospital bills plus 500 discharge summaries | Explicitly **synthetic**, and not shown to be Indian patient-bill samples. Useful for future adversarial engineering tests, not independent real-world acceptance. |
+
+Public lead URLs: https://huggingface.co/datasets/onath/indicdlp-eval-set-22-sample ; https://huggingface.co/datasets/ekacare/medical_records_parsing_validation_set ; https://huggingface.co/datasets/shaluyadav/newdatabill ; https://huggingface.co/datasets/DeepRead/Dataset ; https://huggingface.co/datasets/hmnshudhmn24/noisy-medical-document-images-ocr . Do **not** fetch the last two patient-example image sets without privacy, rights and approved-use checks. This document intentionally reproduces **no** patient details from dataset previews.
+
+## Required intake and authorization before any hosted real-bill benchmark
+
+1. Acquire genuine hospital-issued **Indian itemized bills** through an authorized clinical/billing institution or consented data partner. Keep agreement, permitted processing purposes, original licensing, provenance, and lawful basis. Publicly indexed pages and anonymized summaries alone do not establish rights.
+2. Complete appropriate de-identification **before** hosted inference. In addition to visible names/addresses/phone numbers, cover hospital-issued patient IDs, dates of birth, medical record numbers, QR/barcode/embedded PDF text, image EXIF and readable barcodes. Have privacy reviewers assess re-identification risk, especially for health and location details. A naive regex-based scrub is inadequate.
+3. Approve the exact model/vendor/region, encryption, retention, vendor processing agreements, tenancy and cross-border transfer terms before releasing even de-identified healthcare files to SIE. Do not infer existing user app consent also authorizes benchmark reuse.
+4. Create independent dual annotations from original source images: every page; service names, quantities, unit prices, discounts, taxes, reported line totals, printed final total; page/box evidence, currency and rate/payment semantics. Annotators must be blind to outputs and each other. Require adjudicated conflicts by a third reviewer.
+5. Pre-register stratified quality and geography sampling: public/private, Tier I/II/III hospitals, software vendor layout variation, multisheet scans, camera photos, rotated/blurred files, English/Hindi/regional-language formats, explicit GST, discounts, rounding, packages, surgical/pharmacy/lab and repeated line items. Include abstentions and low-quality holds in recall denominators.
+6. Lock input source SHA-256 files, annotation and adjudication hashes and evaluation code/config/model revisions **before running** a representative held-out batch. Set **explicit overall and per-request credit caps** and maintain a charged-credit ledger. No automatic repeat on failed/billing-unknown requests.
+7. Measure exact source row / field precision, recall, F1; exact totals and money amounts; duplicates, dropped pages, numeric substitutions, false positives, review holds and uncertainty strata. Produce confidence intervals sized for pre-registered 95% line metrics and 99% financial criteria; have an independent qualified reviewer sign off.
+
+## Current disposition
+
+**Actual hosted Indian public-document comparison: performed** and reported in `docs/ocr-phase1-hosted-benchmark-2026-12-01.md` (same-image Docling/GLM/LightOn). **Genuine patient invoice population: not evaluated**; no document consent, licence, redaction approval or independent annotation was established. No additional paid inference is justified by an unreviewed public patient dataset. Until these governance criteria are satisfied, Phase 1 real-world acceptance remains OPEN and production OCR accuracy targets are unproven.

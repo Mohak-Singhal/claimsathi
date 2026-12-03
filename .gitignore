@@ -9,3 +9,30 @@ assets/insurer-forms/*.pdf
 *.log
 work/
 tmp/
+data/policy-corpus/
+
+# Private user-supplied invoice photos preserved from the previous GitHub/claimsathi directory.
+# Only /data root-level files are excluded; tracked synthetic fixtures remain visible.
+/data/*.png
+/data/*.jpg
+/data/*.jpeg
+/data/*.webp
+/data/*.tif
+/data/*.tiff
+/data/*.pdf
+
+# Local agent/editor state and generated caches (not source or release assets)
+.unlazy/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+coverage/
+.nyc_output/
+.idea/
+.vscode/
+
+# Reproducible inputs/labels are versioned, but provider run output and
+# locally generated OCR replay results are not source artifacts.
+/data/evals/hackathon-ocr-v1/sie-runs/
+/data/evals/hackathon-ocr-v1/local-tesseract-results.json

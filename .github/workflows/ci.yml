@@ -1,16 +1,41 @@
-name: verify
+name: CI
+
 on:
   push:
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  node:
+  verify:
+    name: Node.js 22 · synthetic checks
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-      - run: npm ci
-      - run: npm run check
-      - run: npm test
-      - run: docker compose config --quiet
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies from lockfile
+        run: npm ci
+      - name: Syntax and lint
+        run: |
+          npm run check
+          npm run lint
+      - name: Portable synthetic regression tests
+        run: npm run test:portable
+      - name: Security regression tests
+        run: npm run security:verify
+      - name: Deliverables and deterministic evaluation
+        run: |
+          node scripts/verify-deliverables.js
+          npm run eval:insurance-intelligence
+      - name: Validate demo Compose configuration
+        run: docker compose config --quiet

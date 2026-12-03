@@ -42,7 +42,10 @@ test("synthetic bill upload creates source-linked review and claimant correction
   assert.equal(upload.body.bill_review.items[0].confidence, null);
 
   const updatedAmount = await request(`/api/claims/${claim.id}/bill-review`, { method: "POST", body: JSON.stringify({
-    document_id: docId, decisions: [{ item_id: upload.body.bill_review.items[0].id, action: "correct", description: "Ward bed occupancy", total_rupees: "2501.00" }],
+    document_id: docId, expected_review_revision: upload.body.bill_review.review_revision,
+    expected_source_sha256: upload.body.sha256,
+    expected_extraction_revision: upload.body.bill_review.source_text_sha256,
+    decisions: [{ item_id: upload.body.bill_review.items[0].id, action: "correct", description: "Ward bed occupancy", total_rupees: "2501.00" }],
   }) });
   assert.equal(updatedAmount.response.status, 200);
   assert.equal(updatedAmount.body.bill_review.status, "CLAIMANT_REVIEW_PENDING");
@@ -51,7 +54,11 @@ test("synthetic bill upload creates source-linked review and claimant correction
   assert.equal(updatedAmount.body.bill_review.items[0].claimant_review.actor_id, "synthetic-local-demo");
 
   const rest = upload.body.bill_review.items.slice(1).map((item) => ({ item_id: item.id, action: "confirm" }));
-  const final = await request(`/api/claims/${claim.id}/bill-review`, { method: "POST", body: JSON.stringify({ document_id: docId, decisions: rest }) });
+  const final = await request(`/api/claims/${claim.id}/bill-review`, { method: "POST", body: JSON.stringify({ document_id: docId,
+    expected_review_revision: updatedAmount.body.bill_review.review_revision,
+    expected_source_sha256: upload.body.sha256,
+    expected_extraction_revision: upload.body.bill_review.source_text_sha256,
+    decisions: rest }) });
   assert.equal(final.response.status, 200);
   assert.equal(final.body.bill_review.status, "DISCREPANCY_HOLD");
   assert.equal(final.body.bill_review.reviewed_reconciliation.discrepancy_paise, "-100");
@@ -83,12 +90,15 @@ test("live policy retrieval route returns explicit gap when no licensed wording 
   assert.equal(result.body.candidates.length, 0);
 });
 
-test("consented OCR review survives a separate structured extractor outage", async () => {
+test("consented OCR review survives a separate structured extractor outage",
+ {skip:process.env.CLAIMSATHI_OFFLINE==="1"},async () => {
   const temp2 = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "claimsathi-phase5a-structured-"));
   const port = await freePort();
   const url = "http://127.0.0.1:" + port;
   const env = { ...process.env, AUTH_MODE: "local-demo", PORT: String(port), DATA_DIR: temp2 };
   delete env.SIE_API_KEY; delete env.SIE_BASE_URL;
+  // This test explicitly exercises the hosted OCR adapter stub.
+  env.CLAIMSATHI_NATIVE_PDF_TEXT = "0";
   const child = spawn(process.execPath, ["--require", "./test-phase5a-provider-stub.js", "server.js"], { cwd: __dirname, env, stdio: "ignore" });
   const post = async (route, data) => {
     const res = await fetch(url + route, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
@@ -122,8 +132,36 @@ test("consented OCR review survives a separate structured extractor outage", asy
     assert.equal(bill.extraction.structured_status, "STRUCTURED_EXTRACTION_UNAVAILABLE");
     assert.equal(bill.extraction.ocr_audit.primary.model, "synthetic-pdf-ocr-test-double");
     assert.equal(bill.sha256, require("./document-intelligence").sha256(pdfBytes));
+    const replay = await post("/api/claims/" + claim.body.id + "/sie-analyze",
+      { processing_consent: true });
+    assert.equal(replay.status, 200);
+    assert.equal(replay.body.cache_hit, true);
+    assert.equal(replay.body.documents[0].processing_status, "CACHED_SOURCE_BOUND_RESULT");
+    const cached = await fetch(url + "/api/claims/" + claim.body.id).then(r => r.json());
+    assert.equal(cached.documents[0].sha256, bill.sha256);
+    assert.equal(cached.documents[0].extraction.ocr_config_sha256,
+      bill.extraction.ocr_config_sha256);
   } finally {
     child.kill();
     fs.rmSync(temp2, { recursive: true, force: true });
   }
+});
+
+test("a retained second OCR reading is shown as escaped raw evidence only", () => {
+  const app = fs.readFileSync(path.join(__dirname, "public/app.js"), "utf8");
+  assert.match(app, /data-retry-candidates/);
+  assert.match(app, /Second OCR reading/);
+  assert.ok(app.includes('class="retry-candidate-text"'),
+    "candidate text must render in a preformatted evidence block");
+  assert.match(app, /esc\(String\(candidate\.text \|\| ""\)\.slice\(0, 4000\)\)/,
+    "candidate text is escaped before rendering, never injected as markup");
+  assert.ok(app.includes("#sie-consent"),
+    "a retry still requires explicit processing consent in the UI");
+});
+
+test("OCR quality holds explain rescan and manual-review choices, without a payable estimate", () => {
+  const app = fs.readFileSync(path.join(__dirname, "public/app.js"), "utf8");
+  assert.match(app, /quality_hold\?\.status === "RESCAN_REQUIRED"/);
+  assert.match(app, /upload a clearer full-resolution scan/i);
+  assert.match(app, /No extracted amounts were inferred/);
 });

@@ -85,13 +85,37 @@ function buildDocumentRecord({ id, filename, mimeType, buffer, pages, extraction
   const pageRecords = pages.map((page, i) => ({
     page_number: i + 1,
     text: String(page.text || ""),
+    markdown: typeof page.markdown === "string" ? page.markdown : String(page.text || ""),
+    // OCR page ordinals are not proof of a physical PDF page. Only a native
+    // page mapping or provider-supplied physical page number may set this.
+    physical_page: Number.isInteger(page.physical_page) && page.physical_page > 0 ? page.physical_page : null,
+    source_sha256: page.source_sha256 || validated.sha256,
+    model: typeof page.model === "string" ? page.model : null,
+    usage: page.usage && typeof page.usage === "object" ? page.usage : null,
+    quote: page.quote && typeof page.quote === "object" ? page.quote : null,
+    raster_sha256: typeof page.raster_sha256 === "string" ? page.raster_sha256 : null,
+    raster_profile: page.raster_profile || null,
+    raster_width_px: Number.isInteger(page.raster_width_px) ? page.raster_width_px : null,
+    raster_height_px: Number.isInteger(page.raster_height_px) ? page.raster_height_px : null,
+    source_text_candidate: typeof page.unresolved_native_text_candidate === "string" ?
+      page.unresolved_native_text_candidate : null,
+    alternate_ocr_candidate: page.alternate_ocr_candidate || null,
+    candidate_conflict: page.candidate_conflict === true,
     rotation_degrees: Number.isFinite(page.rotation_degrees) ? ((page.rotation_degrees % 360) + 360) % 360 : null,
+    source_width: page.source_width ?? null, source_height: page.source_height ?? null,
+    coordinate_origin: page.coordinate_origin ?? null, coordinate_units: page.coordinate_units ?? null,
+    bbox_format: page.bbox_format ?? null, exif_orientation: page.exif_orientation ?? null,
+    pdf_raster_already_rotated: page.pdf_raster_already_rotated === true,
+    pdf_rotation_degrees: page.pdf_rotation_degrees ?? null,
     extraction_method: page.extraction_method || (mimeType === "application/pdf" ? "pdf_text" : "ocr"),
     confidence: Number.isFinite(page.confidence) ? Math.max(0, Math.min(1, page.confidence)) : null,
     blocks: (page.blocks || []).map((block) => ({
       text: String(block.text || ""),
       confidence: Number.isFinite(block.confidence) ? Math.max(0, Math.min(1, block.confidence)) : null,
       bbox: block.bbox || null,
+      bbox_format: block.bbox_format ?? null,
+      units: block.units ?? null,
+      origin: block.origin ?? null,
     })),
   }));
   return {
@@ -114,12 +138,85 @@ async function extractDocument({ id, filename, mimeType, buffer, provider, expec
     if (typeof provider.ocrImage !== "function") throw new Error("Image OCR adapter is unavailable");
     result = await provider.ocrImage(buffer, mimeType.split("/")[1]);
   }
-  const chunks = String(result.text || "").split(/\f|\n---\s*page\s+\d+\s*---\n/i).filter((x) => x.trim());
-  const pages = chunks.map((text) => ({ text, extraction_method: "hosted_ocr", confidence: null }));
+  const rawText = typeof result.markdown === "string" && result.markdown.trim()
+    ? result.markdown : String(result.text || "");
+  const chunks = rawText.split(/\f|\n---\s*page\s+\d+\s*---\n/i).filter((x) => x.trim());
+  const providerPages = Array.isArray(result.pages) && result.pages.length &&
+    result.pages.length <= 8 && result.pages.every(p => p && typeof p === "object")
+    ? result.pages : null;
+  const pages = providerPages ? providerPages.map(page => ({
+    text: String(page.text ?? page.markdown ?? ""),
+    markdown: String(page.markdown ?? page.text ?? ""),
+    extraction_method: "hosted_ocr", confidence: Number.isFinite(page.confidence) ?
+      page.confidence : null,
+    physical_page: Number.isInteger(page.physical_page) ? page.physical_page : null,
+    rotation_degrees: Number.isFinite(page.rotation_degrees) ? page.rotation_degrees : null,
+    source_width: page.source_width ?? null, source_height: page.source_height ?? null,
+    coordinate_origin: page.coordinate_origin ?? null, coordinate_units: page.coordinate_units ?? null,
+    bbox_format: page.bbox_format ?? null, exif_orientation: page.exif_orientation ?? null,
+    pdf_raster_already_rotated: page.pdf_raster_already_rotated === true,
+    pdf_rotation_degrees: page.pdf_rotation_degrees ?? null,
+    blocks: Array.isArray(page.blocks) ? page.blocks.slice(0, 10000) : []
+  })) : chunks.map(text => ({ text, markdown: text,
+    extraction_method: "hosted_ocr", confidence: null, physical_page: null }));
   const document = buildDocumentRecord({ id, filename, mimeType, buffer, pages: pages.length ? pages : [{ text: "", confidence: null }], extraction: { engine: result.model || "hosted-ocr", version: null } });
   return { ...document, latency_ms: Number.isFinite(result.latency_ms) ? result.latency_ms : null,
     usage: result.usage || null, ocr_audit: result.ocr_audit || null, quality_hold: result.quality_hold || null,
     page_count_check: expectedPageCount == null ? null : detectMissingPages(expectedPageCount, document.page_count) };
+}
+
+// Conservative fields for validated born-digital PDF text. This returns only
+// literal, label-anchored source values; it is not OCR and never repairs or
+// infers a missing financial field. Callers must retain review status.
+function parseNativePdfFields(text) {
+  const lines = String(text || "").split(/\f|\r?\n/).map(line => line.trim()).filter(Boolean);
+  const field = (labels) => {
+    const re = new RegExp("^(?:" + labels + ")\\s*[:#-]\\s*(.+?)\\s*$", "i");
+    const matches = lines.map(line => line.match(re)).filter(Boolean).map(m => m[1].trim());
+    const distinct = [...new Set(matches)];
+    return distinct.length === 1 ? distinct[0] : null;
+  };
+  const money = (labels) => {
+    const value = field(labels);
+    if (!value) return null;
+    const m = value.match(/^(?:INR|Rs\.?|₹)?\s*((?:\d{1,3}(?:,\d{2})*,\d{3}|\d+)(?:\.\d{1,2})?)$/i);
+    if (!m) return null;
+    try { return paiseToString(moneyToPaise(m[1])); } catch { return null; }
+  };
+  return {
+    patient_name: field("patient|patient name|insured person|policyholder"),
+    hospital: field("hospital|provider"),
+    invoice_number: field("invoice|invoice number|bill number|bill ref|reference"),
+    policy_number: field("policy number|policy no"),
+    uin: field("uin|product uin"),
+    total_bill_rupees: money("grand total|bill total|total amount|total|amount payable"),
+    reimbursed_rupees: money("amount reimbursed|reimbursed amount|settled amount|amount settled|paid by insurer"),
+    paid_rupees: money("amount paid|paid amount|paid by patient"),
+  };
+}
+
+function nativePdfFieldEvidence(text, { sourceSha256, model = "native-pdftotext" } = {}) {
+  const labels = {
+    patient_name: "patient|patient name|insured person|policyholder",
+    hospital: "hospital|provider", invoice_number: "invoice|invoice number|bill number|bill ref|reference",
+    policy_number: "policy number|policy no", uin: "uin|product uin",
+    total_bill_rupees: "grand\\s+total|bill total|total amount|total|amount payable",
+    reimbursed_rupees: "amount reimbursed|reimbursed amount|settled amount|amount settled|paid by insurer",
+    paid_rupees: "amount paid|paid amount|paid by patient",
+  };
+  const parsed = parseNativePdfFields(text);
+  return Object.fromEntries(Object.entries(labels).map(([field, labelPattern]) => {
+    const line = parsed[field] == null ? null : String(text || "").split(/\f|\r?\n/).find(value =>
+      new RegExp("^\\s*(?:" + labelPattern + ")\\s*[:#-]\\s*.+$", "i").test(value));
+    if (!line) return [field, null];
+    const value = parsed[field];
+    if (value == null) return [field, null];
+    const page = String(text || "").slice(0, String(text || "").indexOf(line)).split("\f").length;
+    return [field, { value, source_quote: line.trim(), page,
+      physical_page: page, source_sha256: sourceSha256 || null,
+      model_id: model, coordinates: null,
+      verification_status: "NATIVE_TEXT_OCCURRENCE_REQUIRES_VISIBLE_SOURCE_REVIEW" }];
+  }));
 }
 
 function parseBillText(document) {
@@ -256,4 +353,4 @@ function detectMissingPages(expectedPageCount, actualPageCount) {
   return { expected_page_count: expectedPageCount, actual_page_count: actualPageCount, missing_page_count: Math.max(0, expectedPageCount - actualPageCount), status: expectedPageCount === actualPageCount ? "PAGE_COUNT_MATCH" : "PAGE_COUNT_REVIEW_REQUIRED" };
 }
 
-module.exports = { ALLOWED_MIME_TYPES, MAX_DOCUMENT_BYTES, inspectImageQuality, buildDocumentRecord, detectMissingPages, extractDocument, moneyToPaise, paiseToString, parseBillText, sha256, validateDocument };
+module.exports = { ALLOWED_MIME_TYPES, MAX_DOCUMENT_BYTES, inspectImageQuality, buildDocumentRecord, detectMissingPages, extractDocument, moneyToPaise, paiseToString, parseBillText, parseNativePdfFields, nativePdfFieldEvidence, sha256, validateDocument };

@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "fixture_status": "synthetic_engineering_only",
+  "source_note": "Invented sample clauses are retrieval fixtures only; they are not insurer wording or benefit rules.",
+  "policies": [
+    {
+      "insurer": "Synthetic Sample Insurer",
+      "policy_name": "Sample Medical Text",
+      "uin": "SYNTH-HOSP-0001",
+      "version": "fixture-v1",
+      "source_url": "https://example.invalid/claimsathi/synthetic-v1",
+      "pages": [
+        {"page_number": 1, "text": "1. Hospitalisation expenses\nThis invented clause contains the terms inpatient medical expenses and hospital treatment. It does not state a real benefit.\n\n2. Room rent limit\nThis invented clause uses the terms room rent limit schedule amount for retrieval testing only. It does not describe a real benefit."},
+        {"page_number": 2, "text": "3. Waiting period\nThis invented clause contains the terms waiting period named condition for retrieval testing only.\n\n4. Pre-hospitalization expenses\nThis invented clause labels expenses before admission for retrieval testing only.\n\n5. Room rent sublimit\nThis invented clause also uses the terms room rent limit schedule amount for retrieval testing only. It exists to make the query ambiguous."}
+      ]
+    },
+    {
+      "insurer": "Synthetic Sample Insurer",
+      "policy_name": "Sample Medical Text",
+      "uin": "SYNTH-HOSP-0001",
+      "version": "fixture-v2",
+      "source_url": "https://example.invalid/claimsathi/synthetic-v2",
+      "pages": [
+        {"page_number": 1, "text": "1. Hospitalisation expenses\nVersion two synthetic wording uses inpatient medical expenses and hospital treatment terminology for isolation tests only."},
+        {"page_number": 2, "text": "2. Room rent limit\nVersion two synthetic wording uses a different room rent and schedule phrase. This remains a fictional retrieval example."}
+      ]
+    }
+  ],
+  "queries": [
+    {"id":"fixture-q1","version":"fixture-v1","query":"inpatient medical expenses hospital treatment","relevant_clause_ids":["1 Hospitalisation expenses"],"expected_status":"candidates_found"},
+    {"id":"fixture-q2","version":"fixture-v1","query":"room rent limit schedule amount","relevant_clause_ids":["2 Room rent limit","5 Room rent sublimit"],"expected_status":"ambiguous"},
+    {"id":"fixture-q3","version":"fixture-v1","query":"waiting period named condition","relevant_clause_ids":["3 Waiting period"],"expected_status":"candidates_found"},
+    {"id":"fixture-q4","version":"fixture-v1","query":"pre-hospitalization expenses before admission","relevant_clause_ids":["4 Pre-hospitalization expenses"],"expected_status":"candidates_found"},
+    {"id":"fixture-q5","version":"fixture-v1","query":"orbital telepathy quantum relay","relevant_clause_ids":[],"expected_status":"evidence_gap"},
+    {"id":"fixture-q6","version":"fixture-v3-missing","query":"inpatient medical expenses","relevant_clause_ids":[],"expected_status":"evidence_gap"}
+  ]
+}

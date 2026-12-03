@@ -1,0 +1,243 @@
+{
+  "schema": "claimsathi-prospective-evidence-preview-v1",
+  "synthetic_image_and_policy_data_only": true,
+  "actual_source_image_ocr_executed": true,
+  "invoice_image_engine": "Offline Apple Vision (not Superlinked SIE)",
+  "heldout_image_ocr_summary": {
+    "image_count": 12,
+    "image_sha256_verified": 12,
+    "exact_references": 11,
+    "exact_totals": 11,
+    "exact_description_amount_pairs": 51,
+    "expected_description_amount_pairs": 57,
+    "fully_exact_images": 11,
+    "structured_for_human_review": 11,
+    "unsafe_automatically_approved_export_count": 0,
+    "structured_with_undetected_label_difference": 0,
+    "image_field_strict_exact_rate": 0.9166666666666666,
+    "line_pair_exact_rate": 0.8947368421052632,
+    "automatic_insurer_submission_count": 0
+  },
+  "heldout_image_first_pass": true,
+  "image_dataset_independently_sourced": false,
+  "image_ground_truth_externally_annotated": false,
+  "image_cases": [
+    {
+      "id": "heldout-01-clean-mono",
+      "status": "EXTRACTION_HOLD",
+      "reason": "IMAGE_OCR_TOTAL_MISMATCH",
+      "image_path": "/vision-evidence/heldout-01-clean-mono.png",
+      "source_sha256": "67a008b7a80b05c23d0efd2b9017f78ff18547dc10ef87b508773288681a64bc",
+      "actual_local_vision_ocr_transcript": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/H/26-101\nDESCRIPTION  INR\nROOM CHARGE  889.00\nRMO VIS CHG  1009.00\nCONS FEE  3547.00\nDRESSING  1462.00\nLAB TESTS  1518 .00\nECG TEST  241.00\nTOTAL  8666.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "metrics": {
+        "field_invoice_reference_exact": false,
+        "field_total_exact": false,
+        "line_descriptions_recognized": 0,
+        "line_description_amount_pairs_exact": 0,
+        "expected_line_count": 6,
+        "observed_line_count": 0,
+        "all_image_fields_exact": false,
+        "structured_but_not_exact": false
+      },
+      "insurer_export_permitted": false
+    },
+    {
+      "id": "heldout-02-two-column",
+      "status": "HUMAN_OCR_REVIEW_REQUIRED",
+      "reason": null,
+      "image_path": "/vision-evidence/heldout-02-two-column.png",
+      "source_sha256": "278004da3a5586420a7b68d81e9b4f9ef61cd46ee933bbf8789f1e553afd01f2",
+      "actual_local_vision_ocr_transcript": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/H/26-102\nDESCRIPTION  INR\nBANDAGES  4059.00\nRMO VIS CHG  3023.00\nCT SCAN  1163.00\nECG TEST  3427.00\nTOTAL  11672.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "metrics": {
+        "field_invoice_reference_exact": true,
+        "field_total_exact": true,
+        "line_descriptions_recognized": 4,
+        "line_description_amount_pairs_exact": 4,
+        "expected_line_count": 4,
+        "observed_line_count": 4,
+        "all_image_fields_exact": true,
+        "structured_but_not_exact": false
+      },
+      "insurer_export_permitted": false
+    },
+    {
+      "id": "heldout-04-low-res",
+      "status": "HUMAN_OCR_REVIEW_REQUIRED",
+      "reason": null,
+      "image_path": "/vision-evidence/heldout-04-low-res.png",
+      "source_sha256": "22fdbd4cc0ff90c66b675ce8fa7683719649e636ffb1174bb347d931a1990dca",
+      "actual_local_vision_ocr_transcript": "FICTIONAL HOSPITAL BILL\nSYNTHETIC TEST ONLY - NO PATIENT DATA\nBill ref FS/H/26-104\nDESCRIPTION  INR\nROOM CHARGE  4198.00\nBANDAGES  4717.00\nLAB TESTS  2138.00\nECG TEST  3614.00\nRMO VIS CHG  831.00\nTOTAL  15498.00\nNOT AN INSURER CLAIM OR REAL BILL\n",
+      "metrics": {
+        "field_invoice_reference_exact": true,
+        "field_total_exact": true,
+        "line_descriptions_recognized": 5,
+        "line_description_amount_pairs_exact": 5,
+        "expected_line_count": 5,
+        "observed_line_count": 5,
+        "all_image_fields_exact": true,
+        "structured_but_not_exact": false
+      },
+      "insurer_export_permitted": false
+    }
+  ],
+  "fictional_policy_summary": {
+    "reviewed_queries": 15,
+    "authored_expected_matches": 15,
+    "citation_invalid_count": 0,
+    "wrong_edition_candidates": 0,
+    "conflict_hold_count": 1,
+    "real_insurer_policy_accuracy_measured": false
+  },
+  "policy_cases": [
+    {
+      "id": "B2",
+      "selected_version": "2026-B",
+      "question": "home oxygen concentrator equipment eligible after discharge",
+      "status": "CONFLICTING_SOURCE_EVIDENCE_HOLD",
+      "source_pages": [
+        {
+          "page_number": 2,
+          "source_version": "2026-B",
+          "clause_id": "2 Home oxygen concentrator equipment inclusion",
+          "document_sha256": "80378dbb145e65dde55072c4e6fa8ec817349a31306dc5cb73d80b37a056299b",
+          "quote": "2. Home oxygen concentrator equipment inclusion\nEdition B says home oxygen concentrator equipment is eligible for a fictional reimbursement up to INR 1200, if prescribed after inpatient discharge, but only after the exact schedule is independently verified.",
+          "exact_page_start_offset": 0,
+          "exact_page_end_offset": 257,
+          "citation_verified": true
+        },
+        {
+          "page_number": 3,
+          "source_version": "2026-B",
+          "clause_id": "3 Home oxygen concentrator equipment exclusion",
+          "document_sha256": "80378dbb145e65dde55072c4e6fa8ec817349a31306dc5cb73d80b37a056299b",
+          "quote": "3. Home oxygen concentrator equipment exclusion\nEdition B also says home oxygen concentrator equipment is excluded after discharge and is not reimbursable. This is intentionally contradictory to page two and mandates a human policy-authority clarification.",
+          "exact_page_start_offset": 0,
+          "exact_page_end_offset": 256,
+          "citation_verified": true
+        },
+        {
+          "page_number": 6,
+          "source_version": "2026-B",
+          "clause_id": "6 Orthopedic waiting period",
+          "document_sha256": "80378dbb145e65dde55072c4e6fa8ec817349a31306dc5cb73d80b37a056299b",
+          "quote": "6. Orthopedic waiting period\nUnder edition B, non-emergency orthopedic treatment has a fictional nine-month waiting period after initial policy purchase. No admission date can be invented from an OCR source that lacks one.",
+          "exact_page_start_offset": 0,
+          "exact_page_end_offset": 222,
+          "citation_verified": true
+        }
+      ],
+      "all_sources_verified": true,
+      "conflicting_evidence": true,
+      "human_review_required": true,
+      "coverage_decision": null,
+      "insurer_payable_paise": null
+    },
+    {
+      "id": "A1",
+      "selected_version": "2026-A",
+      "question": "hospital accommodation room rent limit per admission",
+      "status": "HUMAN_REVIEW_REQUIRED",
+      "source_pages": [
+        {
+          "page_number": 1,
+          "source_version": "2026-A",
+          "clause_id": "1 Hospital room accommodation limit",
+          "document_sha256": "0e46cf43018aaafa2cff7ed956f92bc67c67442aa2e817ec9dec1ea9de1f0d7d",
+          "quote": "1. Hospital room accommodation limit\nUnder fictional edition A, room accommodation charges are eligible only during a documented inpatient stay. The combined accommodation cap is INR 4500 per admission; the actual number of room nights must be independently verified.",
+          "exact_page_start_offset": 0,
+          "exact_page_end_offset": 267,
+          "citation_verified": true
+        },
+        {
+          "page_number": 3,
+          "source_version": "2026-A",
+          "clause_id": "3 CT scan diagnostics sublimit",
+          "document_sha256": "0e46cf43018aaafa2cff7ed956f92bc67c67442aa2e817ec9dec1ea9de1f0d7d",
+          "quote": "3. CT scan diagnostics sublimit\nEdition A allows documented inpatient CT scan diagnostic charges up to a fictional INR 3500 per admission. A scanned referral without a date is insufficient evidence to approve a benefit.",
+          "exact_page_start_offset": 0,
+          "exact_page_end_offset": 219,
+          "citation_verified": true
+        },
+        {
+          "page_number": 4,
+          "source_version": "2026-A",
+          "clause_id": "4 Resident medical officer visit fee",
+          "document_sha256": "0e46cf43018aaafa2cff7ed956f92bc67c67442aa2e817ec9dec1ea9de1f0d7d",
+          "quote": "4. Resident medical officer visit fee\nEdition A limits documented resident medical officer visit fees to INR 850 per inpatient stay. A bare RMO abbreviation without authenticated policy terminology requires human clarification.",
+          "exact_page_start_offset": 0,
+          "exact_page_end_offset": 227,
+          "citation_verified": true
+        }
+      ],
+      "all_sources_verified": true,
+      "conflicting_evidence": false,
+      "human_review_required": true,
+      "coverage_decision": null,
+      "insurer_payable_paise": null
+    },
+    {
+      "id": "N2",
+      "selected_version": "2026-B",
+      "question": "room rent limit",
+      "status": "EVIDENCE_GAP",
+      "source_pages": [],
+      "all_sources_verified": true,
+      "conflicting_evidence": false,
+      "human_review_required": true,
+      "coverage_decision": null,
+      "insurer_payable_paise": null
+    }
+  ],
+  "independently_labeled_public_text_blocks": {
+    "source": "https://huggingface.co/datasets/onath/indicdlp-eval-set-22-sample",
+    "license": "CC BY 4.0",
+    "dataset_revision": "a290507d248c6fab61fcf64bbd9f7a7f3c3384f7",
+    "local_engine": "Tesseract OCR (PSM 6, English/Hindi)",
+    "is_hospital_bill_data": false,
+    "dataset_sample_count": 20,
+    "by_language": {
+      "English": {
+        "sample_count": 10,
+        "exact_text_count": 1,
+        "reference_characters": 366,
+        "character_errors": 31,
+        "character_error_rate": 0.08469945355191257,
+        "reference_words": 56,
+        "word_errors": 21,
+        "word_error_rate": 0.375,
+        "records_with_any_ocr_error": 9
+      },
+      "Hindi": {
+        "sample_count": 10,
+        "exact_text_count": 2,
+        "reference_characters": 4558,
+        "character_errors": 207,
+        "character_error_rate": 0.045414655550680125,
+        "reference_words": 825,
+        "word_errors": 111,
+        "word_error_rate": 0.13454545454545455,
+        "records_with_any_ocr_error": 8
+      }
+    },
+    "overall": {
+      "sample_count": 20,
+      "exact_text_count": 3,
+      "reference_characters": 4924,
+      "character_errors": 238,
+      "character_error_rate": 0.04833468724614135,
+      "reference_words": 881,
+      "word_errors": 132,
+      "word_error_rate": 0.14982973893303064,
+      "records_with_any_ocr_error": 17
+    }
+  },
+  "new_hosted_superlinked_calls": 0,
+  "real_patient_records_used": false,
+  "automatic_insurer_submission": false,
+  "caveats": [
+    "A visible OCR failure is intentionally preserved: one native Apple Vision image produced an unreconciled bill and was held.",
+    "The 12 new prospective image samples are generated by this project and not representative real hospital photos.",
+    "The two synthetic policy versions and 15 queries were authored for this test; quote offsets are verified but no real insurer policy has been adjudicated.",
+    "The independently labeled public IndicDLP sample is generic text crops, not medical bills, and tests Tesseract rather than SIE."
+  ]
+}

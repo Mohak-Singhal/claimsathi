@@ -136,7 +136,8 @@ test("more complete reconciled PDF raster OCR is a review-only candidate with bo
   const alternate = {text:"ITEM | Ward | qty=1 | unit=10.00 | discount=0.00 | tax=0.00 | total=10.00\nITEM | Lab | qty=1 | unit=20.00 | discount=0.00 | tax=0.00 | total=20.00\nGRAND TOTAL 30.00"};
   const before = structuredClone(original);
   const selected = choosePdfOcrReviewCandidate({pdfSha256:"a".repeat(64),primary:original,secondary:alternate});
-  assert.equal(selected.selected,"raster_review");
+  assert.equal(selected.selected,"primary");
+  assert.equal(selected.review_candidate,"raster_review");
   assert.equal(selected.review_required,true);
   assert.deepEqual(original,before);
   const suspect = {text:alternate.text.replace("GRAND TOTAL 30.00","GRAND TOTAL 31.00")};
@@ -152,7 +153,11 @@ test("low-quality hosted image preflight abstains before spending provider credi
     return b;
   };
   let calls = 0;
-  const client = { extract: async () => { calls++; return { data: { text: "SYNTHETIC" } }; } };
+  const client = {
+    async getModel() { return { state: "available", inputs: ["image"] }; },
+    async estimate() { return { estimated_credits_decimal: "186.000000" }; },
+    extract: async () => { calls++; return { data: { text: "SYNTHETIC" } }; }
+  };
   const provider = createSIEProvider({
     env: { SIE_BASE_URL: "https://api.superlinked.com", SIE_API_KEY: "synthetic-not-a-secret" },
     client,

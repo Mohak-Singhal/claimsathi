@@ -1,0 +1,159 @@
+{
+  "schema": "claimsathi-ocr-gold-v1",
+  "synthetic_only": true,
+  "independently_annotated": false,
+  "authored_before_ocr": true,
+  "invoice_id": "invoice-32",
+  "stratum": "discount_tax_decimals",
+  "language": "English",
+  "physical_pages": 1,
+  "line_items": [
+    {
+      "description": "OR PROCEDURE",
+      "quantity": 1,
+      "unit_rate_paise": 61428,
+      "discount_paise": 3071,
+      "tax_paise": 1535,
+      "amount_paise": 59892,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 1
+    },
+    {
+      "description": "ECG TEST",
+      "quantity": 1,
+      "unit_rate_paise": 37787,
+      "discount_paise": 1889,
+      "tax_paise": 944,
+      "amount_paise": 36842,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 2
+    },
+    {
+      "description": "BANDAGES",
+      "quantity": 2,
+      "unit_rate_paise": 50658,
+      "discount_paise": 5065,
+      "tax_paise": 2532,
+      "amount_paise": 98783,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 3
+    },
+    {
+      "description": "CT SCAN",
+      "quantity": 3,
+      "unit_rate_paise": 80566,
+      "discount_paise": 12084,
+      "tax_paise": 6042,
+      "amount_paise": 235656,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 4
+    },
+    {
+      "description": "BANDAGES",
+      "quantity": 1,
+      "unit_rate_paise": 22319,
+      "discount_paise": 1115,
+      "tax_paise": 557,
+      "amount_paise": 21761,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 5
+    },
+    {
+      "description": "MEDICINES",
+      "quantity": 1,
+      "unit_rate_paise": 99595,
+      "discount_paise": 4979,
+      "tax_paise": 2489,
+      "amount_paise": 97105,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 6
+    },
+    {
+      "description": "MEDICINES",
+      "quantity": 3,
+      "unit_rate_paise": 93653,
+      "discount_paise": 14047,
+      "tax_paise": 7023,
+      "amount_paise": 273935,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 7
+    },
+    {
+      "description": "CT SCAN",
+      "quantity": 2,
+      "unit_rate_paise": 50979,
+      "discount_paise": 5097,
+      "tax_paise": 2548,
+      "amount_paise": 99409,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 8
+    }
+  ],
+  "source_total_paise": 923383,
+  "printed_total_paise": 923383,
+  "scoring_note": "Generator truth for software evaluation only; not human or real-world billing gold."
+}

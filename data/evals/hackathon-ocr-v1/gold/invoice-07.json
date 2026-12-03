@@ -1,0 +1,85 @@
+{
+  "schema": "claimsathi-ocr-gold-v1",
+  "synthetic_only": true,
+  "independently_annotated": false,
+  "authored_before_ocr": true,
+  "invoice_id": "invoice-07",
+  "stratum": "low_resolution",
+  "language": "English",
+  "physical_pages": 1,
+  "line_items": [
+    {
+      "description": "OR PROCEDURE",
+      "quantity": 3,
+      "unit_rate_paise": 82606,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 247818,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 1
+    },
+    {
+      "description": "NURSING",
+      "quantity": 3,
+      "unit_rate_paise": 13954,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 41862,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 2
+    },
+    {
+      "description": "RMO VIS CHG",
+      "quantity": 3,
+      "unit_rate_paise": 22524,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 67572,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 3
+    },
+    {
+      "description": "RMO VIS CHG",
+      "quantity": 1,
+      "unit_rate_paise": 90601,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 90601,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 4
+    },
+    {
+      "description": "PHYSIOTHERAPY",
+      "quantity": 2,
+      "unit_rate_paise": 87036,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 174072,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 5
+    }
+  ],
+  "source_total_paise": 621925,
+  "printed_total_paise": 621925,
+  "scoring_note": "Generator truth for software evaluation only; not human or real-world billing gold."
+}

@@ -8,6 +8,13 @@ const provider={
   status:async()=>({ready:true,mode:"synthetic-test-double"}),
   ocrPdf:async()=>({text,model:"synthetic-pdf-ocr-test-double",latency_ms:3,
     ocr_audit:{primary:{model:"synthetic-pdf-ocr-test-double",text},selection:{selected:"primary",review_required:true}}}),
+  // Use the same page-aware contract as the production PDF pipeline.
+  ocrPdfPages:async(_bytes,pageNumbers)=>({
+    model:"synthetic-pdf-ocr-test-double",latency_ms:3,
+    pages:pageNumbers.map(number=>({text,markdown:text,physical_page:number})),
+    ocr_audit:{primary:{model:"synthetic-pdf-ocr-test-double",text},
+      selection:{selected:"primary",review_required:true}}
+  }),
   ocrImage:async()=>({text,model:"synthetic-image-ocr-test-double",latency_ms:3}),
   extract:async()=>{throw Object.assign(Error("Intentional synthetic structured extractor failure"),{name:"SyntheticExtractionUnavailable"})},
   embedAndRank:async()=>({candidates:[],scores:[]}),

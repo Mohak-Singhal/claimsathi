@@ -20,16 +20,25 @@ function buildPolicyClausePool(policyChecks, selectedProfile) {
       Array.isArray(item.evidence_refs) && item.evidence_refs.some((ref) =>
         ref.source_url === selectedProfile.source_url &&
         ref.source_sha256 === selectedProfile.source_sha256))
-    .map((item) => ({
-      rule_id: item.rule_id,
-      policy_uin: item.policy_uin,
-      policy_version: item.policy_version,
-      condition: item.condition,
-      candidate_text: `${item.rule_id}: ${item.condition} Source clause: ${item.evidence_refs[0]?.clause || "reviewed policy comparison"}.`,
-      candidate_kind: "reviewed_policy_comparison",
-      applicability: "candidate_only_requires_human_review",
-      evidence_refs: item.evidence_refs,
-    }));
+    .map((item) => {
+      // Never show a source citation from an unrelated policy edition. A
+      // candidate with several references must cite the exact matched hash,
+      // not the first reference supplied by an untrusted prior component.
+      const matched = item.evidence_refs.filter((ref) =>
+        ref?.source_url === selectedProfile.source_url &&
+        ref?.source_sha256 === selectedProfile.source_sha256);
+      return {
+        rule_id: item.rule_id,
+        policy_uin: item.policy_uin,
+        policy_version: item.policy_version,
+        condition: item.condition,
+        candidate_text: `${item.rule_id}: ${item.condition} Source clause: ${matched[0]?.clause || "reviewed policy comparison"}.`,
+        candidate_kind: "reviewed_policy_comparison",
+        applicability: "candidate_only_requires_human_review",
+        source_identity_matched_not_applicability_verified: true,
+        evidence_refs: matched,
+      };
+    });
 
   if (!exactLegacyProfile(selectedProfile)) return checks;
   const financial = contracts.rules.map((rule) => ({

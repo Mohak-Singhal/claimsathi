@@ -178,11 +178,72 @@ async function main() {
     await dev.send("Page.navigate", { url: `http://127.0.0.1:${serverPort}/` });
     await appReady(dev);
     assert.equal(await evalJs(dev, 'document.querySelector("#approve-btn").disabled'), true);
+    assert.equal(await evalJs(dev,
+      'document.querySelectorAll("[data-start-locale]").length'),3);
+    assert.equal(await evalJs(dev,
+      'typeof window.ClaimSathiJourney?.derive'),"function");
     // Drive the actual app's click handlers and browser fetches, not the API directly.
     await evalJs(dev, 'document.querySelector("#sample-claim").click()');
     await waitValue(dev, 'state.claim?.status === "READY_FOR_REVIEW"', "synthetic case ready");
     const claimId = await evalJs(dev, 'state.claim.id');
+    assert.equal(await evalJs(dev,
+      'document.querySelector("#journey-steps [aria-current=step]")?.textContent.includes("Review")'),true);
+    assert.equal(await evalJs(dev,'document.querySelector("#journey-progress").value'),75);
+    assert.equal(await evalJs(dev,
+      'document.querySelectorAll("#agent-activity li").length>0'),true);
+    assert.equal(await evalJs(dev,
+      'document.querySelector("#recovery-guidance").textContent.includes("Review")'),true);
+    await dev.send("Emulation.setDeviceMetricsOverride",{
+      width:390,height:844,deviceScaleFactor:1,mobile:true
+    });
+    assert.equal(await evalJs(dev,`(()=>{
+      const viewport=document.documentElement.clientWidth;
+      const nodes=[...document.querySelectorAll(".journey-stage"),document.querySelector("#journey-next")];
+      return nodes.length===6&&nodes.every(node=>{
+        const r=node.getBoundingClientRect();
+        return r.width>20&&r.left>=-1&&r.right<=viewport+1;
+      });
+    })()`),true);
+    await dev.send("Emulation.clearDeviceMetricsOverride");
+    console.log("CLAIM_JOURNEY_390PX_PASS: progress labels and primary next action reachable");
+    // The new readiness/translation panel is exercised through actual Chrome
+    // handlers and local HTTP requests, without any SIE key or paid dispatch.
+    await evalJs(dev, 'document.querySelector("#claim-readiness-refresh").click()');
+    await waitValue(dev,
+      'document.querySelectorAll("#claim-readiness-result li").length > 0',
+      "local readiness checklist populated");
+    assert.equal(await evalJs(dev,
+      'document.querySelector("#claim-readiness-panel").dataset.sourceHash.length === 64'),true);
+    await evalJs(dev, 'document.querySelector("#claim-readiness-locale").value="hi"; document.querySelector("#claim-readiness-locale").dispatchEvent(new Event("change",{bubbles:true}))');
+    await waitValue(dev,
+      '/[\u0900-\u097F]/.test(document.querySelector("#claim-readiness-result").textContent)',
+      "Hindi local checklist");
+    assert.equal(await evalJs(dev,
+      'document.querySelector("#claim-readiness-model-result").textContent.trim()'),"");
+    // Exercise Hinglish on the same real synthetic claim, and fail closed for
+    // SIE advice when no consent or paid models are available.
+    await evalJs(dev, 'document.querySelector("#claim-readiness-locale").value="hinglish"; document.querySelector("#claim-readiness-locale").dispatchEvent(new Event("change",{bubbles:true}))');
+    await waitValue(dev,
+      'document.querySelector("#claim-readiness-result").textContent.includes("upload karein") || document.querySelector("#claim-readiness-result").textContent.includes("review")',
+      "Hinglish local checklist");
+    assert.equal(await evalJs(dev,
+      'document.querySelector("#claim-readiness-model-result").textContent.trim()'),"");
+    await evalJs(dev, 'document.querySelector("#claim-readiness-decide").click()');
+    await waitValue(dev,
+      'document.querySelector("#claim-readiness-model-result").textContent === ""',
+      "SIE Decide does not change the panel without consent");
+    const localReadiness = await evalJs(dev,
+      'document.querySelector("#claim-readiness-panel").dataset.sourceHash');
+    assert.match(localReadiness,/^[a-f0-9]{64}$/);
+    console.log("BROWSER_READINESS_HINGLISH_PASS: English/Hindi/Hinglish switch, no paid SIE output");
+    console.log("BROWSER_READINESS_HINDI_PASS: interactive local checklist translated without SIE credits");
     assert.equal(await evalJs(dev, 'document.querySelector("#approve-btn").disabled'), true);
+    // Claimant-facing Q&A must be mediated by the backend safety guard,
+    // not answered directly in the untrusted browser.
+    await evalJs(dev, 'document.querySelector("#claim-question").value = "How much is payable?"');
+    await evalJs(dev, 'document.querySelector("#claim-question-form").requestSubmit()');
+    await waitValue(dev, 'document.querySelector("#claim-answer").dataset.guardVerdict === "unavailable"', "unguarded Q&A fail-closed");
+    assert.match(await evalJs(dev, 'document.querySelector("#claim-answer").textContent'), /समीक्षा आवश्यक है|needs review/i);
     assert.equal(await evalJs(dev, 'state.claim.financial_rule_readiness.estimated_payable_paise'), null);
     assert.equal(await evalJs(dev,
       'document.querySelector("#insurance-intelligence").textContent.includes("human review required")'), true);
@@ -195,6 +256,8 @@ async function main() {
     await evalJs(dev, 'document.querySelector("#approve-check").click()');
     await evalJs(dev, 'document.querySelector("#approve-btn").click()');
     await waitValue(dev, 'state.claim?.status === "PACKAGE_EXPORTED"', "approved package exported");
+    assert.equal(await evalJs(dev,'document.querySelector("#journey-progress").value'),100);
+    assert.equal(await evalJs(dev,'document.querySelector("#journey-next").dataset.target'),"#export-links");
     assert.equal(await evalJs(dev, 'document.querySelector("#export-links").classList.contains("hidden")'), false);
     assert.equal(await evalJs(dev,
       'document.querySelector("#export-links").textContent.includes("No insurer submission was made")'), true);
@@ -242,8 +305,13 @@ async function main() {
     // Negative new-claim journey: incomplete input cannot be approved/exported.
     await evalJs(dev, 'document.querySelector("#nav-home").click()');
     await waitValue(dev, '!document.querySelector("#home-screen").classList.contains("hidden")', "home");
+    await evalJs(dev, 'document.querySelector("[data-start-locale=hinglish]").click()');
+    assert.equal(await evalJs(dev,'document.querySelector("#language-select").value'),"hinglish");
+    assert.equal(await evalJs(dev,'document.querySelector("[data-start-locale=hinglish]").getAttribute("aria-pressed")'),"true");
     await evalJs(dev, 'document.querySelector("#start-claim").click()');
     await waitValue(dev, 'state.claim?.status === "INTAKE"', "new empty claim");
+    assert.equal(await evalJs(dev, 'state.claim.locale'),"hinglish");
+    assert.equal(await evalJs(dev,'document.querySelector("#journey-progress").value'),0);
     const emptyId = await evalJs(dev, 'state.claim.id');
     await evalJs(dev, 'document.querySelector("#process-btn").click()');
     await waitValue(dev, 'state.claim?.status === "NEEDS_CLARIFICATION"', "missing-documents hold");
@@ -261,6 +329,45 @@ async function main() {
       body: JSON.stringify({ hospital: "Changed after approval" }),
     });
     assert.equal(immutable.status, 409);
+    const evidenceDir = path.join(__dirname, "../work/hackathon-final-evidence");
+    fs.mkdirSync(evidenceDir, { recursive: true });
+    const capture = async (name) => {
+      const screenshot = await dev.send("Page.captureScreenshot", {
+        format: "png", captureBeyondViewport: true,
+      });
+      const screenshotFile = path.join(evidenceDir, name);
+      fs.writeFileSync(screenshotFile, Buffer.from(screenshot.data, "base64"), { mode: 0o600 });
+      console.log("BROWSER_SCREENSHOT:", screenshotFile);
+    };
+    await capture("browser-acceptance.png");
+    await dev.send("Page.navigate", { url: `http://127.0.0.1:${serverPort}/hackathon-demo.html` });
+    await waitValue(dev, 'document.readyState === "complete" && Boolean(document.querySelector("#case-tabs"))', "guided demo page");
+    await waitValue(dev, 'document.querySelectorAll("#case-tabs button").length === 5 || document.querySelector("#run-status").textContent.includes("No recorded live run")', "guided demo evidence loaded");
+    const recordedCaseCount = await evalJs(dev, 'document.querySelectorAll("#case-tabs button").length');
+    if (recordedCaseCount > 0) {
+      assert.equal(recordedCaseCount, 5);
+      assert.equal(await evalJs(dev, 'document.querySelector("#run-status").textContent.includes("Recorded hosted evaluation")'), true);
+      assert.equal(await evalJs(dev, 'document.querySelector("#details").textContent.includes("Structured typed JSON")'), true);
+      assert.equal(await evalJs(dev,'document.querySelectorAll("#judge-agent-trace li").length'),6);
+      await evalJs(dev,'document.querySelectorAll("[data-judge-case-index]")[2].click()');
+      assert.equal(await evalJs(dev,
+        'document.querySelectorAll("#case-tabs button")[3].getAttribute("aria-selected")'),"true");
+      assert.equal(await evalJs(dev,
+        'document.querySelector("#judge-agent-trace").textContent.includes("duplicate")'),true);
+      await dev.send("Emulation.setDeviceMetricsOverride",{
+        width:390,height:844,deviceScaleFactor:1,mobile:true
+      });
+      assert.equal(await evalJs(dev,`(()=>{
+        const viewport=document.documentElement.clientWidth;
+        const nodes=[...document.querySelectorAll(".judge-flow li,.judge-failure-grid article,.judge-trace-step")];
+        return nodes.length>=14 && nodes.every(n=>{
+          const r=n.getBoundingClientRect();return r.width>80&&r.left>=-1&&r.right<=viewport+1;
+        });
+      })()`),true);
+      console.log("JUDGE_390PX_BROWSER_PASS: action timeline, source-based hold and touch navigation");
+    }
+    await capture("browser-five-case.png");
+    console.log("GUIDED_DEMO_BROWSER_CASES:", recordedCaseCount);
     console.log("BROWSER_ACCEPTANCE_PASS: actual Chrome synthetic source review, explicit approval toggle, 4 local downloads, reload persistence, incomplete-case rejection, locked-case edit hold.");
     console.log("BROWSER_DOWNLOADS_VERIFIED:", downloadIds.map(([, name]) => name).join(", "));
     console.log("INSURER_PAYABLE_ESTIMATE: not calculated; NO_EXTERNAL_SUBMISSION: true");
@@ -280,8 +387,10 @@ async function main() {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 }
-// Native WebSocket teardown can retain an event-loop handle after Chrome exits.
- // All assertions and synchronous artifacts are finished before this CLI exits.
+// The native WebSocket can retain a Node event-loop handle after Chrome has
+// been terminated. This standalone acceptance CLI has completed every awaited
+// assertion, synchronous screenshot write and child teardown by this point.
+// Exit deliberately so automated browser verification does not hang forever.
 main().then(() => process.exit(0)).catch((error) => {
   console.error(error.stack || error);
   process.exit(1);

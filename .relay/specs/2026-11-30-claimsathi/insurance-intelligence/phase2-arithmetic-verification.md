@@ -50,3 +50,7 @@ DOCKER_CONTEXT=kiri CLAIMSATHI_HOST_PORT=3001 npm run docker:smoke
 ```
 
 **Do not interpret the field `illustrative_remaining_paise` as a claim estimate, admissible total, remaining policy benefit or approved settlement.** It is a mathematical scenario based solely on unverified assumptions.
+
+## Phase 2 claimant UI integration — 2026-12-01 (additive)
+
+The original 2026-11-30 backend arithmetic contract and 15 independent synthetic oracles are unchanged. The main `public/app.js` insurance-intelligence panel now adds an **assumption-only, source-ID/SHA-256 bound form** for `POST /api/claims/:id/financial-scenario`, with manually entered base/cap/deductible/co-payment, two explicitly labeled stage orders and required acknowledgment. It is hidden when policy identity is held, a bill/schedule reference is missing or a claim is approved; the backend still independently rejects the same unsafe states. **No input is populated from OCR, financial ledger, policy benefits or an SIE extraction.** Displayed illustrative INR arithmetic never represents a payment estimate. `test-phase2-scenario-ui.js` invokes the actual UI function in a deterministic isolated harness, checks input provenance, omission/invalid ordering, source kinds, HTML escaping and readable outputs, and calls the existing exact-paise engine. Additional evidence and limitations: `docs/phase2-assumption-workflow-2026-12-01.md`. Real insurer-specific stage ordering, financial rule applicability and verified/approved payout remain **not implemented and not authorized**.

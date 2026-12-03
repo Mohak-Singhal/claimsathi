@@ -1,0 +1,113 @@
+{
+  "schema": "claimsathi-ocr-gold-v1",
+  "synthetic_only": true,
+  "independently_annotated": false,
+  "authored_before_ocr": true,
+  "invoice_id": "invoice-23",
+  "stratum": "multi_page",
+  "language": "English",
+  "physical_pages": 2,
+  "line_items": [
+    {
+      "description": "LAB TEST",
+      "quantity": 2,
+      "unit_rate_paise": 33052,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 66104,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 1
+    },
+    {
+      "description": "PHYSIOTHERAPY",
+      "quantity": 1,
+      "unit_rate_paise": 101207,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 101207,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 2
+    },
+    {
+      "description": "CONSULTATION",
+      "quantity": 2,
+      "unit_rate_paise": 36930,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 73860,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 3
+    },
+    {
+      "description": "NURSING",
+      "quantity": 3,
+      "unit_rate_paise": 98578,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 295734,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 4
+    },
+    {
+      "description": "ROOM CHARGE",
+      "quantity": 3,
+      "unit_rate_paise": 31217,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 93651,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 2,
+      "source_row": 5
+    },
+    {
+      "description": "DRESSING",
+      "quantity": 3,
+      "unit_rate_paise": 39834,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 119502,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 2,
+      "source_row": 6
+    },
+    {
+      "description": "RMO VIS CHG",
+      "quantity": 2,
+      "unit_rate_paise": 62191,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 124382,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 2,
+      "source_row": 7
+    }
+  ],
+  "source_total_paise": 874440,
+  "printed_total_paise": 874440,
+  "scoring_note": "Generator truth for software evaluation only; not human or real-world billing gold."
+}

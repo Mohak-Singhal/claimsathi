@@ -1,0 +1,85 @@
+{
+  "schema": "claimsathi-ocr-gold-v1",
+  "synthetic_only": true,
+  "independently_annotated": false,
+  "authored_before_ocr": true,
+  "invoice_id": "invoice-35",
+  "stratum": "missing_or_conflicting_total",
+  "language": "English",
+  "physical_pages": 1,
+  "line_items": [
+    {
+      "description": "DRESSING",
+      "quantity": 2,
+      "unit_rate_paise": 40886,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 81772,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 1
+    },
+    {
+      "description": "CT SCAN",
+      "quantity": 2,
+      "unit_rate_paise": 76646,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 153292,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 2
+    },
+    {
+      "description": "NURSING",
+      "quantity": 2,
+      "unit_rate_paise": 25234,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 50468,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 3
+    },
+    {
+      "description": "CT SCAN",
+      "quantity": 1,
+      "unit_rate_paise": 14562,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 14562,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 4
+    },
+    {
+      "description": "BANDAGES",
+      "quantity": 3,
+      "unit_rate_paise": 79352,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 238056,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 5
+    }
+  ],
+  "source_total_paise": 538150,
+  "printed_total_paise": 539850,
+  "scoring_note": "Generator truth for software evaluation only; not human or real-world billing gold."
+}

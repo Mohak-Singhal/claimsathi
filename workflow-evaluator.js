@@ -1,6 +1,7 @@
 "use strict";
 
 const expenseCatalog = require("./data/expense-catalog/catalog.json");
+const { typedRecord } = require("./typed-claim-record");
 const sourceById = new Map(expenseCatalog.sources.map((source) => [source.id, source]));
 const catalogCategoryIds = new Set(expenseCatalog.categories.map((category) => category.id));
 const aliasIndex = new Map();
@@ -156,6 +157,7 @@ function evaluateWorkflow(row, locale = "en") {
     policy_decision: null,
     submission_allowed: false,
     human_approval_required: true,
+    typed_record: typedRecord(sources),
     extracted_record: {
       patient_name: fact(targetBill, "patient_name"),
       hospital: fact(targetBill, "hospital"),
@@ -200,6 +202,27 @@ function evaluateWorkflow(row, locale = "en") {
     for (const match of row.matching.rows.filter((r) => r.present_in_source)) {
       const normalization = normalizeExpensePhrase(match.alias_phrase || match.source_phrase);
       const normalized = normalization.normalized_category;
+      const sourceNormalized = normalizeExpenseText(match.source_phrase);
+      const aliasNormalized = normalizeExpenseText(match.alias_phrase || "");
+      // If OCR/matching supplies a whole invoice paragraph but the local row
+      // finder has independently isolated an exact catalogue alias, retain
+      // that deterministic terminology hit. A hosted ranker's abstention on
+      // the surrounding paragraph cannot erase the literal alias; the result
+      // still requires human confirmation and has no coverage semantics.
+      const literalAliasGrounded = Boolean(normalized && aliasNormalized &&
+        sourceNormalized.split(" ").some((_, i, words) =>
+          words.slice(i, i + aliasNormalized.split(" ").length).join(" ") === aliasNormalized));
+      const terminologySelection = literalAliasGrounded &&
+        match.terminology_selection?.status === "NEEDS_HUMAN_TERMINOLOGY_REVIEW" &&
+        match.terminology_selection?.evidence_kind !== "dense_reranker_disagree"
+        ? { ...match.terminology_selection, status: "SUGGESTED_FOR_HUMAN_CONFIRMATION",
+          suggested_category: normalized, selected_catalogue_id: normalized,
+          category_label: normalization.category_label, match_status: "EXACT_ALIAS_MATCH",
+          matching_method: "literal_source_alias_after_invoice_row_detection",
+          confidence_interpretation: "exact_alias_terminology_only_human_confirmation_required",
+          human_confirmation_required: true, insurance_coverage_decision: null,
+          estimated_payable_paise: null }
+        : match.terminology_selection || null;
       const sieLabel = normalizeExpenseText(match.sie?.category);
       const semantic = catalogCategoryIds.has(match.sie?.category)
         ? match.sie.category
@@ -217,11 +240,13 @@ function evaluateWorkflow(row, locale = "en") {
         sie_candidate: semantic,
         sie_candidate_label: match.sie?.category ?? null,
         sie_score: match.sie?.score ?? null,
-        terminology_selection: match.terminology_selection || null,
+        terminology_selection: terminologySelection,
         score_kind: "raw_model_score_not_calibrated_probability",
         requires_human_confirmation: true,
         mapping_conflict: Boolean((semantic && normalized && semantic !== normalized) ||
-          match.terminology_selection?.status === "NEEDS_HUMAN_TERMINOLOGY_REVIEW"),
+          terminologySelection?.status === "MODEL_DISAGREEMENT" ||
+          (match.terminology_selection?.status === "NEEDS_HUMAN_TERMINOLOGY_REVIEW" &&
+            (!literalAliasGrounded || match.terminology_selection?.evidence_kind === "dense_reranker_disagree"))),
         reason: normalized
           ? "Expense wording was mapped as a terminology suggestion only; policy coverage remains unassessed."
           : "No exact catalog alias was verified; lexical candidates are discovery hints and require confirmation.",
@@ -295,10 +320,15 @@ function evaluateWorkflow(row, locale = "en") {
     output.extracted_record.unexplained_balance_paise = difference;
     output.status = difference !== null && invoiceMatch && BigInt(difference) > 0n ? "review_query_draft" : "review_required";
     const rupees = difference === null ? null : (BigInt(difference) / 100n).toString() + "." + String(BigInt(difference) % 100n).padStart(2, "0");
+    // The recipient-specific insurer query must not be a copy of the
+    // claimant-facing status message. Both require their own Qwen guard
+    // receipt and human approval; neither is ever sent automatically.
     output.query_draft = output.status === "review_query_draft"
-      ? "Aapke bill aur settlement mein ₹" + rupees + " ka unexplained difference hai. Kripya itemized explanation ke liye is draft ko review karein. Yeh galat denial ka nishkarsh nahi hai."
+      ? "Namaste insurer claims team, invoice aur prior settlement ke beech ₹" + rupees + " ka difference hai. Kripya item-wise deductions, adjustments aur pending amount ka source-backed breakup share karein. Yeh galat denial ka aarop nahi hai."
       : null;
-    output.outgoing_message = output.query_draft || "The amounts need manual review because a matching bill and settlement could not be established.";
+    output.outgoing_message = output.status === "review_query_draft"
+      ? "Aapke bill aur settlement mein ₹" + rupees + " ka unexplained difference review ke liye flag hua hai. Insurer ke liye alag neutral query draft taiyar hai; aapki approval ke bina kuch submit nahi kiya jayega."
+      : "The amounts need manual review because a matching bill and settlement could not be established.";
     output.rule_results.push({
       rule_id: "POLICY-MEMBER-SOURCE-MATCH-01",
       status: memberMatch ? "matched" : "unresolved",

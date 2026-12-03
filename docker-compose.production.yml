@@ -1,0 +1,74 @@
+# Secure deployment template only. Do NOT use docker-compose.yml for real patients.
+# An authorized operator must provide reviewed TLS, OIDC and retention settings.
+# This template does not authorize production use or satisfy acceptance evidence.
+services:
+  claimsathi:
+    build: .
+    read_only: true
+    user: "node"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - "127.0.0.1:${CLAIMSATHI_HOST_PORT:-3443}:3000"
+    volumes:
+      - claimsathi_production_data:/app/runtime
+      - type: bind
+        source: ${CLAIMSATHI_SECRETS_DIR:?Set protected local secrets directory}
+        target: /run/claimsathi-secrets
+        read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=128m,mode=1777
+    environment:
+      NODE_ENV: "production"
+      AUTH_MODE: "oidc"
+      CLAIMSATHI_ALLOW_NETWORK_DEMO: "false"
+      PORT: "3000"
+      DATA_DIR: /app/runtime
+      CLAIMSATHI_STORAGE_KEY_FILE: /run/claimsathi-secrets/storage.key
+      CLAIMSATHI_AUDIT_KEY_FILE: /run/claimsathi-secrets/audit.key
+      CLAIMSATHI_TLS_CERT_FILE: /run/claimsathi-secrets/tls-cert.pem
+      CLAIMSATHI_TLS_KEY_FILE: /run/claimsathi-secrets/tls-key.pem
+      OIDC_CLIENT_SECRET_FILE: /run/claimsathi-secrets/oidc-client-secret
+      OIDC_SESSION_STORE_DIR: /app/runtime/oidc-sessions
+      OIDC_ISSUER: ${OIDC_ISSUER:?Configure reviewed HTTPS OIDC issuer}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:?Configure OIDC client}
+      OIDC_ROLE_CLAIM: ${OIDC_ROLE_CLAIM:?Configure role claim}
+      OIDC_TENANT_CLAIM: ${OIDC_TENANT_CLAIM:?Configure tenant claim}
+      OIDC_ROLE_MAP: ${OIDC_ROLE_MAP:?Configure reviewed role map}
+      CLAIMSATHI_PUBLIC_ORIGIN: ${CLAIMSATHI_PUBLIC_ORIGIN:?Configure HTTPS public origin}
+      CLAIMSATHI_RETENTION_POLICY_ID: ${CLAIMSATHI_RETENTION_POLICY_ID:?Configure reviewed retention policy}
+      CLAIMSATHI_RETENTION_DAYS: ${CLAIMSATHI_RETENTION_DAYS:?Configure retention days}
+      CLAIMSATHI_RETENTION_REVIEWED: "true"
+      CLAIMSATHI_CONSENT_COPY_VERSION: ${CLAIMSATHI_CONSENT_COPY_VERSION:?Configure approved consent copy}
+      CLAIMSATHI_CONSENT_COPY_REVIEWED: "true"
+      SIE_BASE_URL: "https://api.superlinked.com"
+      # Mount a mode-0600/0400 owner-readable key from the protected secrets dir.
+      # Never inject the hosted key via docker environment or compose config.
+      SIE_API_KEY_FILE: /run/claimsathi-secrets/sie-api-key
+      # In production the SIE client forcibly sends X-SIE-Remote: forbid.
+      # Relay-only models fail closed; an override is rejected at startup.
+      SIE_OCR_RETRY_RELAY_ALLOWED: "0"
+      # Disabled by default. Never enable before the signed independent release
+      # gates, exact provider billing reconciliation, and operator budget signoff.
+      CLAIMSATHI_SIE_PRODUCTION_DISPATCH_ENABLED: ${CLAIMSATHI_SIE_PRODUCTION_DISPATCH_ENABLED:-false}
+      CLAIMSATHI_SIE_BUDGET_APPROVAL_REFERENCE: ${CLAIMSATHI_SIE_BUDGET_APPROVAL_REFERENCE:-}
+      SIE_EXTRACTION_MODEL: "fastino/gliner2-base-v1"
+      SIE_EMBEDDING_MODEL: "BAAI/bge-m3"
+      SIE_RERANKER_MODEL: "Qwen/Qwen3-Reranker-0.6B"
+      SIE_TRANSCRIPTION_MODEL: "openai/whisper-large-v3-turbo"
+      SIE_GUARD_MODEL: "Qwen/Qwen3Guard-Gen-4B"
+      # Explicit independent production budget, NOT the old two-crop pilot cap.
+      CLAIMSATHI_SIE_CALL_MAX_CREDITS: ${CLAIMSATHI_SIE_CALL_MAX_CREDITS:?Approve per-dispatch maximum}
+      CLAIMSATHI_SIE_USER_MAX_CREDITS: ${CLAIMSATHI_SIE_USER_MAX_CREDITS:?Approve lifetime user maximum}
+      CLAIMSATHI_SIE_TENANT_MAX_CREDITS: ${CLAIMSATHI_SIE_TENANT_MAX_CREDITS:?Approve lifetime tenant maximum}
+      CLAIMSATHI_SIE_GLOBAL_MAX_CREDITS: ${CLAIMSATHI_SIE_GLOBAL_MAX_CREDITS:?Approve lifetime global maximum}
+      SIE_OCR_IMAGE_MODEL: "docling:ocr"
+      SIE_OCR_PDF_MODEL: "docling:ocr"
+      SIE_OCR_IMAGE_MAX_ESTIMATED_CREDITS: "200"
+      SIE_OCR_PDF_MAX_ESTIMATED_CREDITS: "200"
+      SIE_PDF_RASTER_REVIEW: "0"
+    restart: unless-stopped
+volumes:
+  claimsathi_production_data:

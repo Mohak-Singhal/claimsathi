@@ -1,0 +1,159 @@
+{
+  "schema": "claimsathi-ocr-gold-v1",
+  "synthetic_only": true,
+  "independently_annotated": false,
+  "authored_before_ocr": true,
+  "invoice_id": "invoice-29",
+  "stratum": "discount_tax_decimals",
+  "language": "English",
+  "physical_pages": 1,
+  "line_items": [
+    {
+      "description": "BANDAGES",
+      "quantity": 3,
+      "unit_rate_paise": 81969,
+      "discount_paise": 12295,
+      "tax_paise": 6147,
+      "amount_paise": 239759,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 1
+    },
+    {
+      "description": "DRESSING",
+      "quantity": 2,
+      "unit_rate_paise": 88927,
+      "discount_paise": 8892,
+      "tax_paise": 4446,
+      "amount_paise": 173408,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 2
+    },
+    {
+      "description": "OR PROCEDURE",
+      "quantity": 2,
+      "unit_rate_paise": 76082,
+      "discount_paise": 7608,
+      "tax_paise": 3804,
+      "amount_paise": 148360,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 3
+    },
+    {
+      "description": "NURSING",
+      "quantity": 2,
+      "unit_rate_paise": 56570,
+      "discount_paise": 5657,
+      "tax_paise": 2828,
+      "amount_paise": 110311,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 4
+    },
+    {
+      "description": "ROOM CHARGE",
+      "quantity": 3,
+      "unit_rate_paise": 55285,
+      "discount_paise": 8292,
+      "tax_paise": 4146,
+      "amount_paise": 161709,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 5
+    },
+    {
+      "description": "BANDAGES",
+      "quantity": 3,
+      "unit_rate_paise": 19675,
+      "discount_paise": 2951,
+      "tax_paise": 1475,
+      "amount_paise": 57549,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 6
+    },
+    {
+      "description": "OR PROCEDURE",
+      "quantity": 3,
+      "unit_rate_paise": 23166,
+      "discount_paise": 3474,
+      "tax_paise": 1737,
+      "amount_paise": 67761,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 7
+    },
+    {
+      "description": "CT SCAN",
+      "quantity": 2,
+      "unit_rate_paise": 36333,
+      "discount_paise": 3633,
+      "tax_paise": 1816,
+      "amount_paise": 70849,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 8
+    }
+  ],
+  "source_total_paise": 1029706,
+  "printed_total_paise": 1029706,
+  "scoring_note": "Generator truth for software evaluation only; not human or real-world billing gold."
+}

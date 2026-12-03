@@ -43,10 +43,10 @@ const { PDFDocument, StandardFonts, rgb } = require("pdf-lib");
   const hosted = [
     "Three policy UINs identified; one legacy profile has two checks",
     "38 synthetic cases; 229 assertions; 18 partial measurements",
-    "5/5 exact expense aliases; every mapping needs human confirmation",
-    "Historical M2 SIE ranker: 5/6 on six alias rows",
+    "Hosted expense SIE: 37/42 top-one (88.1%); 95% target missed",
+    "Rule-contract retrieval: 36/36 recall@5; synthetic labels only",
+    "Post-hoc expense selector: 91.9% precision; exposed set only",
     "No payable estimate; policy benefit limits remain unknown",
-    "No new SIE inference in this offline evaluation",
   ];
   hosted.forEach((line, i) => { rect(502, 363 - i * 27, 5, 5, C.teal); text(line, 516, 361 - i * 27, 8.7); });
 
@@ -99,7 +99,7 @@ const { PDFDocument, StandardFonts, rgb } = require("pdf-lib");
     "HDFC ERGO reimbursement process: hdfcergo.com/claim/register-health-insurance-claim/reimbursement",
     "HDFC ERGO document checklist: hdfcergo.com/claim/track-health-insurance-claim/document-check-list",
     "IRDAI Health Insurance Business Master Circular (29 May 2024): irda.gov.in; confirm current amendments before production.",
-    "Superlinked SIE docs: superlinked.com/docs · Historical hosted M2 results used synthetic files; see slide 4.",
+    "Superlinked SIE docs: superlinked.com/docs · Hosted SIE results used synthetic files; see slide 4.",
   ];
   sources.forEach((line, i) => {
     evidence.drawCircle({ x: 58, y: 136 - i * 14, size: 1.8, color: C.teal });

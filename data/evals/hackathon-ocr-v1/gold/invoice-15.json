@@ -1,0 +1,123 @@
+{
+  "schema": "claimsathi-ocr-gold-v1",
+  "synthetic_only": true,
+  "independently_annotated": false,
+  "authored_before_ocr": true,
+  "invoice_id": "invoice-15",
+  "stratum": "dense_columns",
+  "language": "English",
+  "physical_pages": 1,
+  "line_items": [
+    {
+      "description": "DRESSING",
+      "quantity": 1,
+      "unit_rate_paise": 57829,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 57829,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 1
+    },
+    {
+      "description": "ECG TEST",
+      "quantity": 1,
+      "unit_rate_paise": 57581,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 57581,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 2
+    },
+    {
+      "description": "LAB TEST",
+      "quantity": 3,
+      "unit_rate_paise": 74727,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 224181,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 3
+    },
+    {
+      "description": "OR PROCEDURE",
+      "quantity": 2,
+      "unit_rate_paise": 94589,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 189178,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 4
+    },
+    {
+      "description": "MEDICINES",
+      "quantity": 3,
+      "unit_rate_paise": 59126,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 177378,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 5
+    },
+    {
+      "description": "BANDAGES",
+      "quantity": 1,
+      "unit_rate_paise": 66712,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 66712,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 6
+    }
+  ],
+  "source_total_paise": 772859,
+  "printed_total_paise": 772859,
+  "scoring_note": "Generator truth for software evaluation only; not human or real-world billing gold."
+}

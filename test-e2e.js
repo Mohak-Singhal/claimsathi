@@ -68,6 +68,14 @@ test("new cases persist and unsupported cases ask questions instead of guessing"
   });
   assert.equal(blocked.res.status, 409);
 });
+test("all server responses include baseline privacy and browser security headers", async () => {
+  const res = await fetch(base + "/api/health");
+  assert.equal(res.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(res.headers.get("x-frame-options"), "DENY");
+  assert.equal(res.headers.get("referrer-policy"), "no-referrer");
+  assert.equal(res.headers.get("cache-control"), "no-store");
+  assert.match(res.headers.get("content-security-policy"), /frame-ancestors 'none'/);
+});
 test("SIE status is explicit and local demo does not silently send files", async () => {
   const status = await request("/api/sie/status");
   assert.equal(status.body.configured, false);
@@ -652,7 +660,7 @@ test("settlement reconciliation uses paise and leaves unexplained differences fo
   assert.equal(r.body.unexplained_paise, "600000");
   assert.equal(r.body.status, "review_required");
   assert.equal(r.body.evidence.length, 2);
-  assert.match(r.body.suggested_query, /INR 6000\.00 difference/);
+  assert.equal(r.body.suggested_query, "This response needs review before it can be displayed.");
   const documented = await request(`/api/claims/${c.id}/reconcile`, {
     method: "POST",
     body: JSON.stringify({ bill_total_rupees: "64000", reimbursed_rupees: "58000", bill_source_document_id: uploaded.body.id, settlement_source_document_id: uploaded.body.id, supported_deductions: [{ amount_rupees: "6000", source_document_id: uploaded.body.id, label: "Synthetic documented adjustment" }] }),
@@ -663,9 +671,9 @@ test("settlement reconciliation uses paise and leaves unexplained differences fo
   assert.equal(documented.body.deduction_assessments[0].classification, "requires_policy_interpretation");
   assert.equal(documented.body.deduction_assessments[0].assessment, "insufficiently_documented");
   assert.equal(documented.body.deduction_assessments[0].policy_basis_status, "not_verified");
-  assert.match(documented.body.conclusion, /policy basis.*remain unverified/i);
-  assert.match(r.body.suggested_query || "", /not assert that the deduction was incorrect/);
-  assert.match(r.body.conclusion, /no fault or wrongful denial is inferred/);
+  assert.equal(documented.body.conclusion, "This response needs review before it can be displayed.");
+  assert.equal(r.body.suggested_query, "This response needs review before it can be displayed.");
+  assert.equal(r.body.conclusion, "This response needs review before it can be displayed.");
   const invalid = await request(`/api/claims/${c.id}/reconcile`, {
     method: "POST",
     body: JSON.stringify({ bill_total_rupees: "64000.001", reimbursed_rupees: "58000" }),

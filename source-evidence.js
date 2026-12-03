@@ -11,6 +11,29 @@ const MAX_FACTS = 100;
 function canonical(s) {
   return String(s || "").normalize("NFKC").replace(/\s+/gu, " ").trim();
 }
+// Match the *entire* claimed source token. Substring matching incorrectly
+// accepted a claimed "400" inside "1400" or "Room" inside "Bedroom".
+// This is still only textual anchoring, not invoice/source authenticity.
+const WORD = /[\p{L}\p{N}]/u;
+function containsLiteralValue(quote, value) {
+  const text = canonical(quote), needle = canonical(value);
+  if (!needle) return false;
+  let index = text.indexOf(needle);
+  while (index >= 0) {
+    const before = index ? text[index - 1] : "";
+    const after = text[index + needle.length] || "";
+    const leadingNumeric = /\p{N}/u.test(needle[0]);
+    const trailingNumeric = /\p{N}/u.test(needle[needle.length - 1]);
+    const leftInvalid = before && (WORD.test(before) && WORD.test(needle[0]) ||
+      leadingNumeric && /[.,]/.test(before));
+    const rightInvalid = after && (WORD.test(after) && WORD.test(needle[needle.length - 1]) ||
+      trailingNumeric && /[.,]/.test(after));
+    if (!leftInvalid && !rightInvalid)
+      return true;
+    index = text.indexOf(needle, index + 1);
+  }
+  return false;
+}
 const contracts = new Map(registry.rules.flatMap((rule) =>
   rule.required_facts.map((fact) => [fact.key, fact])));
 function allowedKinds(spec) {
@@ -56,8 +79,8 @@ function recordFact(claim, submitted, eventId, at) {
   const exact = canonical(quote);
   if (!canonical(source.text).includes(exact))
     return hold("QUOTE_NOT_FOUND_IN_SOURCE", "The excerpt is not present in the saved source text.");
-  if (!exact.includes(canonical(value)))
-    return hold("VALUE_NOT_PRESENT_IN_QUOTE", "The asserted value must appear literally in the matched excerpt.");
+  if (!containsLiteralValue(exact, value))
+    return hold("VALUE_NOT_PRESENT_IN_QUOTE", "The asserted value must appear as a complete textual value in the matched excerpt.");
   const previous = claim.financial_context?.facts || {};
   if (!Object.hasOwn(previous, factKey) && Object.keys(previous).length >= MAX_FACTS)
     return hold("TOO_MANY_FACTS", "Review evidence in batches of up to 100 fact contracts.");
@@ -101,8 +124,11 @@ function crosscheckFact(claim, input, eventId, at) {
   const doc = (claim.documents || []).find((d) => d.id === record.source_document_id &&
     d.kind === record.source_kind && d.sha256 === record.source_sha256);
   const currentText = documentText(doc);
-  if (!currentText || !canonical(currentText.text).includes(canonical(record.source_quote)))
-    return hold("EVIDENCE_CHANGED", "Original saved document and excerpt must still match.");
+  if (!currentText ||
+      currentText.origin !== record.source_text_origin ||
+      !canonical(currentText.text).includes(canonical(record.source_quote)) ||
+      !containsLiteralValue(record.source_quote, record.value))
+    return hold("EVIDENCE_CHANGED", "Original saved document, text origin, excerpt and value must still match.");
   record.reviewer = {
     claimed_role: input.reviewer_role, decision,
     note: input.reviewer_note.trim(), reviewed_at: at,
@@ -123,15 +149,33 @@ function summarizeEvidence(claim) {
   };
   const facts = claim.financial_context?.facts || {};
   const items = Object.entries(facts).filter(([key]) => contracts.has(key))
-    .map(([key, fact]) => ({
+    .map(([key, fact]) => {
+      const doc = (claim.documents || []).find((d) =>
+        d.id === fact.source_document_id &&
+        d.kind === fact.source_kind &&
+        d.sha256 === fact.source_sha256);
+      const text = documentText(doc);
+      const sourceCurrent = Boolean(text &&
+        text.origin === fact.source_text_origin &&
+        canonical(text.text).includes(canonical(fact.source_quote)) &&
+        containsLiteralValue(fact.source_quote,fact.value));
+      return {
       fact_key: key, value: fact.value, source_document_id: fact.source_document_id,
       source_kind: fact.source_kind, source_sha256: fact.source_sha256,
       source_quote: fact.source_quote, source_text_origin: fact.source_text_origin,
       source_text_anchor: fact.source_text_anchor, status: fact.status,
       record_id: fact.record_id, reviewer: fact.reviewer || null,
-    }));
+      source_anchor_state: sourceCurrent ?
+        "LITERAL_SOURCE_TEXT_STILL_PRESENT_NOT_AUTHENTICATED" :
+        "SOURCE_RECORD_STALE_REVIEW_REQUIRED",
+    };
+    });
+  const stale = items.filter((item) =>
+    item.source_anchor_state === "SOURCE_RECORD_STALE_REVIEW_REQUIRED").length;
   return {
-    status: items.length ? "INPUTS_IN_HUMAN_REVIEW" : "AWAITING_SOURCE_INPUTS",
+    status: stale ? "INPUTS_SOURCE_STALE_REVIEW_REQUIRED" :
+      items.length ? "INPUTS_IN_HUMAN_REVIEW" : "AWAITING_SOURCE_INPUTS",
+    stale_source_record_count: stale,
     policy_uin: ready.policy_uin, items,
     remaining_contract_count: ready.rules.flatMap((rule) => rule.missing_or_unverified_facts).length,
     qualified_insurance_signoff: false,
@@ -142,4 +186,4 @@ function summarizeEvidence(claim) {
     explanation: "Exact text anchors and self-declared human crosschecks are not independent document authentication or qualified insurance-domain decisions.",
   };
 }
-module.exports = { recordFact, crosscheckFact, summarizeEvidence };
+module.exports = { recordFact, crosscheckFact, summarizeEvidence, containsLiteralValue };

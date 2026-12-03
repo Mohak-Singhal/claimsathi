@@ -1,0 +1,159 @@
+{
+  "schema": "claimsathi-ocr-gold-v1",
+  "synthetic_only": true,
+  "independently_annotated": false,
+  "authored_before_ocr": true,
+  "invoice_id": "invoice-30",
+  "stratum": "discount_tax_decimals",
+  "language": "English",
+  "physical_pages": 1,
+  "line_items": [
+    {
+      "description": "DRESSING",
+      "quantity": 2,
+      "unit_rate_paise": 45122,
+      "discount_paise": 4512,
+      "tax_paise": 2256,
+      "amount_paise": 87988,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 1
+    },
+    {
+      "description": "OR PROCEDURE",
+      "quantity": 1,
+      "unit_rate_paise": 71880,
+      "discount_paise": 3594,
+      "tax_paise": 1797,
+      "amount_paise": 70083,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 2
+    },
+    {
+      "description": "LAB TEST",
+      "quantity": 3,
+      "unit_rate_paise": 37607,
+      "discount_paise": 5641,
+      "tax_paise": 2820,
+      "amount_paise": 110000,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 3
+    },
+    {
+      "description": "NURSING",
+      "quantity": 3,
+      "unit_rate_paise": 34569,
+      "discount_paise": 5185,
+      "tax_paise": 2592,
+      "amount_paise": 101114,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 4
+    },
+    {
+      "description": "OR PROCEDURE",
+      "quantity": 1,
+      "unit_rate_paise": 74296,
+      "discount_paise": 3714,
+      "tax_paise": 1857,
+      "amount_paise": 72439,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 5
+    },
+    {
+      "description": "DRESSING",
+      "quantity": 1,
+      "unit_rate_paise": 16315,
+      "discount_paise": 815,
+      "tax_paise": 407,
+      "amount_paise": 15907,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 6
+    },
+    {
+      "description": "MEDICINES",
+      "quantity": 3,
+      "unit_rate_paise": 76661,
+      "discount_paise": 11499,
+      "tax_paise": 5749,
+      "amount_paise": 224233,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 7
+    },
+    {
+      "description": "CT SCAN",
+      "quantity": 2,
+      "unit_rate_paise": 71215,
+      "discount_paise": 7121,
+      "tax_paise": 3560,
+      "amount_paise": 138869,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 8
+    }
+  ],
+  "source_total_paise": 820633,
+  "printed_total_paise": 820633,
+  "scoring_note": "Generator truth for software evaluation only; not human or real-world billing gold."
+}

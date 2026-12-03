@@ -1,0 +1,69 @@
+{
+  "synthetic_only": true,
+  "policy_id": "DEMO-SHIELD-2026",
+  "issuer": "Fictional Aster Vale Sample Plan — NOT AN ACTUAL INSURER",
+  "policy_version": "2026-demo-v1",
+  "source_reference": "fictional-aster-vale-policy-v1",
+  "local_aliases": [
+    {
+      "phrase": "OR / PROC",
+      "category": "fictional_operating_procedures",
+      "basis": "exact_fictional_policy_defined_alias",
+      "evidence_text": "For this fictional sample only, the invoice phrase OR / PROC is defined as a procedure/theatre charge. This wording is not an authoritative hospital or insurer mapping."
+    }
+  ],
+  "clauses": [
+    {
+      "id": "FS2-RMO-01",
+      "category": "resident_medical_officer_visits",
+      "rule": "cap_total",
+      "cap_rupees": "1000.00",
+      "evidence_text": "Fictional sample only: RMO visits are limited to INR 1,000.00 per admission."
+    },
+    {
+      "id": "FS2-PROC-02",
+      "category": "fictional_operating_procedures",
+      "rule": "cap_total",
+      "cap_rupees": "8000.00",
+      "evidence_text": "Fictional sample only: operating-procedure and theatre items are limited to INR 8,000.00 per admission."
+    },
+    {
+      "id": "FS2-CONS-03",
+      "category": "medical_practitioner_fees",
+      "rule": "cap_total",
+      "cap_rupees": "1400.00",
+      "evidence_text": "Fictional sample only: consultant fees are limited to INR 1,400.00 per admission."
+    },
+    {
+      "id": "FS2-LAB-04",
+      "category": "diagnostics",
+      "rule": "cap_total",
+      "cap_rupees": "3000.00",
+      "evidence_text": "Fictional sample only: laboratory diagnostics are limited to INR 3,000.00 per admission."
+    },
+    {
+      "id": "FS2-ROOM-05",
+      "category": "room_accommodation",
+      "rule": "cap_total",
+      "cap_rupees": "6000.00",
+      "evidence_text": "Fictional sample only: the aggregate room charge is limited to INR 6,000.00 per admission. The original OCR image does not specify per-day room nights."
+    },
+    {
+      "id": "FS2-MED-06",
+      "category": "medicines",
+      "rule": "cap_total",
+      "cap_rupees": "3500.00",
+      "evidence_text": "Fictional sample only: inpatient medication expenses are limited to INR 3,500.00 per admission."
+    }
+  ],
+  "deductible": {
+    "id": "FS2-DEDUCT-07",
+    "amount_rupees": "1000.00",
+    "evidence_text": "For this fictional sample only, the deductible is INR 1,000.00 after category caps."
+  },
+  "copay": {
+    "id": "FS2-COPAY-08",
+    "percent": "10.00",
+    "evidence_text": "For this fictional sample only, claimant copay is ten percent of the amount remaining after the deductible."
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "claimsathi-ocr-gold-v1",
+  "synthetic_only": true,
+  "independently_annotated": false,
+  "authored_before_ocr": true,
+  "invoice_id": "invoice-14",
+  "stratum": "dense_columns",
+  "language": "English",
+  "physical_pages": 1,
+  "line_items": [
+    {
+      "description": "ROOM CHARGE",
+      "quantity": 3,
+      "unit_rate_paise": 94676,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 284028,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 1
+    },
+    {
+      "description": "ROOM CHARGE",
+      "quantity": 2,
+      "unit_rate_paise": 74627,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 149254,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 2
+    },
+    {
+      "description": "OR PROCEDURE",
+      "quantity": 2,
+      "unit_rate_paise": 23202,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 46404,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 3
+    },
+    {
+      "description": "OR PROCEDURE",
+      "quantity": 1,
+      "unit_rate_paise": 26591,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 26591,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 4
+    },
+    {
+      "description": "CONSULTATION",
+      "quantity": 2,
+      "unit_rate_paise": 40115,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 80230,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 5
+    },
+    {
+      "description": "CONSULTATION",
+      "quantity": 3,
+      "unit_rate_paise": 70072,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 210216,
+      "visible_cell_fields": [
+        "description",
+        "amount",
+        "quantity",
+        "unit_rate",
+        "discount",
+        "tax"
+      ],
+      "source_page": 1,
+      "source_row": 6
+    }
+  ],
+  "source_total_paise": 796723,
+  "printed_total_paise": 796723,
+  "scoring_note": "Generator truth for software evaluation only; not human or real-world billing gold."
+}

@@ -1,0 +1,53 @@
+{
+  "synthetic_only": true,
+  "policy_id": "DEMO-SHIELD-2026",
+  "issuer": "Fictional Sample Shield — NOT AN ACTUAL INSURER",
+  "policy_version": "2026-demo-v1",
+  "source_reference": "fictional-policy-v1",
+  "clauses": [
+    {
+      "id": "FS-ROOM-01",
+      "category": "room_accommodation",
+      "rule": "cap_per_unit",
+      "cap_rupees": "3000.00",
+      "evidence_text": "For this fictional scenario only, a standard room is allowed up to INR 3,000.00 per day, for at most 2 days."
+    },
+    {
+      "id": "FS-DOCTOR-02",
+      "category": "medical_practitioner_fees",
+      "rule": "cap_total",
+      "cap_rupees": "4000.00",
+      "evidence_text": "For this fictional scenario only, medical practitioner fees have a total limit of INR 4,000.00 per admission."
+    },
+    {
+      "id": "FS-LAB-03",
+      "category": "diagnostics",
+      "rule": "cap_total",
+      "cap_rupees": "5000.00",
+      "evidence_text": "For this fictional scenario only, inpatient diagnostics have a total limit of INR 5,000.00 per admission."
+    },
+    {
+      "id": "FS-MED-04",
+      "category": "medicines",
+      "rule": "cap_total",
+      "cap_rupees": "6000.00",
+      "evidence_text": "For this fictional scenario only, inpatient medicines have a total limit of INR 6,000.00 per admission."
+    },
+    {
+      "id": "FS-FOOD-05",
+      "category": "attendant_expenses",
+      "rule": "exclude",
+      "evidence_text": "For this fictional scenario only, attendant meals and guest food are excluded from the illustrative assessment."
+    }
+  ],
+  "deductible": {
+    "id": "FS-DEDUCT-06",
+    "amount_rupees": "1000.00",
+    "evidence_text": "In this fictional scenario, the deductible is INR 1,000.00 per admission after per-category limits."
+  },
+  "copay": {
+    "id": "FS-COPAY-07",
+    "percent": "10.00",
+    "evidence_text": "In this fictional scenario, the person pays 10 percent of the amount after deductible and limits."
+  }
+}

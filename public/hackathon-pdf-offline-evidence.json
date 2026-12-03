@@ -1,0 +1,300 @@
+{
+  "schema": "claimsathi-hackathon-pdf-offline-evidence-v1",
+  "synthetic_only": true,
+  "mode": "OFFLINE_SAVED_EVIDENCE_REPLAY",
+  "inference_calls": 0,
+  "hosted_inference_replayed": false,
+  "historical_live_rubric": {
+    "passed": 40,
+    "total": 48,
+    "status": "BLOCKED"
+  },
+  "cases": [
+    {
+      "id": "case-04-duplicate-settlement",
+      "source_hashes_verified": 2,
+      "checks": {
+        "source_text_replayed": true,
+        "duplicate_rule_present": true,
+        "duplicate_hold_from_exact_sources": true,
+        "no_automatic_submission": true
+      },
+      "source_recovery": {
+        "workflow_status": "duplicate_possible_hold",
+        "duplicate_rule": {
+          "rule_id": "DUPLICATE-HISTORY-EXACT-01",
+          "status": "hold",
+          "explanation": "Invoice number, hospital and settled amount match the supplied prior settlement record.",
+          "evidence": [
+            {
+              "source_ref": "e2ddd6999b8241c7acfb480de063519bd0197f33a420a4fc4872ce7b90d2fcd8",
+              "page": 1,
+              "field": "invoice_number",
+              "value": "WPH-7781",
+              "excerpt": "SYNTHETIC HOSPITAL BILL\n\nPatient: Dev Iyer\n\nHospital: Willow Park Hospital\n\nInvoice: WPH-7781\n\nDate: 10 Oct 2026\n\nTotal: INR 21,750.00\n\nPaid in full\n\f"
+            },
+            {
+              "source_ref": "15200eea7882cd6728383ee2bf462f669e5105e6573e822000d9bea96ba95bbb",
+              "page": 1,
+              "field": "invoice_number",
+              "value": "WPH-7781",
+              "excerpt": "SYNTHETIC SETTLEMENT STATEMENT\n\nClaim: CL-2026-0188\n\nInvoice: WPH-7781\n\nHospital: Willow Park Hospital\n\nSettled amount: INR 21,750.00\n\nStatus: reimbursed\n\nSettlement date: 25 Oct 2026\n\f"
+            },
+            {
+              "source_ref": "15200eea7882cd6728383ee2bf462f669e5105e6573e822000d9bea96ba95bbb",
+              "page": 1,
+              "field": "reimbursed_rupees",
+              "value": "21,750.00",
+              "excerpt": "SYNTHETIC SETTLEMENT STATEMENT\n\nClaim: CL-2026-0188\n\nInvoice: WPH-7781\n\nHospital: Willow Park Hospital\n\nSettled amount: INR 21,750.00\n\nStatus: reimbursed\n\nSettlement date: 25 Oct 2026\n\f"
+            }
+          ]
+        },
+        "submission_allowed": false,
+        "documents": [
+          {
+            "name": "current-bill.pdf",
+            "kind": "hospital_bill",
+            "source_sha256": "e2ddd6999b8241c7acfb480de063519bd0197f33a420a4fc4872ce7b90d2fcd8",
+            "extraction_method": "pdftotext -layout (local)",
+            "physical_page": 1,
+            "fields": {
+              "patient_name": "Dev Iyer",
+              "hospital": "Willow Park Hospital",
+              "invoice_number": "WPH-7781",
+              "total_bill_rupees": "21,750.00"
+            },
+            "field_quotes": {
+              "patient_name": {
+                "source_quote": "Patient: Dev Iyer",
+                "page": 1,
+                "source_sha256": "e2ddd6999b8241c7acfb480de063519bd0197f33a420a4fc4872ce7b90d2fcd8",
+                "coordinates": null,
+                "verification_status": "NATIVE_TEXT_REQUIRES_VISIBLE_SOURCE_REVIEW"
+              },
+              "hospital": {
+                "source_quote": "Hospital: Willow Park Hospital",
+                "page": 1,
+                "source_sha256": "e2ddd6999b8241c7acfb480de063519bd0197f33a420a4fc4872ce7b90d2fcd8",
+                "coordinates": null,
+                "verification_status": "NATIVE_TEXT_REQUIRES_VISIBLE_SOURCE_REVIEW"
+              },
+              "invoice_number": {
+                "source_quote": "Invoice: WPH-7781",
+                "page": 1,
+                "source_sha256": "e2ddd6999b8241c7acfb480de063519bd0197f33a420a4fc4872ce7b90d2fcd8",
+                "coordinates": null,
+                "verification_status": "NATIVE_TEXT_REQUIRES_VISIBLE_SOURCE_REVIEW"
+              },
+              "total_bill_rupees": {
+                "source_quote": "Total: INR 21,750.00",
+                "page": 1,
+                "source_sha256": "e2ddd6999b8241c7acfb480de063519bd0197f33a420a4fc4872ce7b90d2fcd8",
+                "coordinates": null,
+                "verification_status": "NATIVE_TEXT_REQUIRES_VISIBLE_SOURCE_REVIEW"
+              }
+            }
+          },
+          {
+            "name": "previous-settlement.pdf",
+            "kind": "prior_settlement",
+            "source_sha256": "15200eea7882cd6728383ee2bf462f669e5105e6573e822000d9bea96ba95bbb",
+            "extraction_method": "pdftotext -layout (local)",
+            "physical_page": 1,
+            "fields": {
+              "hospital": "Willow Park Hospital",
+              "invoice_number": "WPH-7781",
+              "reimbursed_rupees": "21,750.00"
+            },
+            "field_quotes": {
+              "hospital": {
+                "source_quote": "Hospital: Willow Park Hospital",
+                "page": 1,
+                "source_sha256": "15200eea7882cd6728383ee2bf462f669e5105e6573e822000d9bea96ba95bbb",
+                "coordinates": null,
+                "verification_status": "NATIVE_TEXT_REQUIRES_VISIBLE_SOURCE_REVIEW"
+              },
+              "invoice_number": {
+                "source_quote": "Invoice: WPH-7781",
+                "page": 1,
+                "source_sha256": "15200eea7882cd6728383ee2bf462f669e5105e6573e822000d9bea96ba95bbb",
+                "coordinates": null,
+                "verification_status": "NATIVE_TEXT_REQUIRES_VISIBLE_SOURCE_REVIEW"
+              },
+              "reimbursed_rupees": {
+                "source_quote": "Settled amount: INR 21,750.00",
+                "page": 1,
+                "source_sha256": "15200eea7882cd6728383ee2bf462f669e5105e6573e822000d9bea96ba95bbb",
+                "coordinates": null,
+                "verification_status": "NATIVE_TEXT_REQUIRES_VISIBLE_SOURCE_REVIEW"
+              }
+            }
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "case-05-partial-settlement",
+      "source_hashes_verified": 4,
+      "checks": {
+        "native_source_text_replayed": true,
+        "exact_paise_difference": true,
+        "recipient_draft_is_separate_and_neutral": true,
+        "offline_replay_did_not_dispatch_or_release_draft": true,
+        "historical_guard_not_misrepresented": true
+      },
+      "source_recovery": {
+        "extracted_record": {
+          "patient_name": "Mira Das",
+          "hospital": "Juniper Bay Hospital",
+          "invoice_number": "JB-55102",
+          "total_bill_paise": "6400000",
+          "policy_number": "SYN-POL-MD-0005",
+          "policy_uin": "SYN-UIN-2026-005",
+          "source_ref": "91a9adc9c0ad7366d0ef6de662528cadbdc0b1f33c219c84ed0032c3b6eb7062",
+          "reimbursed_paise": "5800000",
+          "unexplained_balance_paise": "600000"
+        },
+        "settlement_rule": {
+          "rule_id": "SETTLEMENT-RECONCILE-01",
+          "status": "review_required",
+          "inputs": {
+            "bill_total_paise": "6400000",
+            "reimbursed_paise": "5800000",
+            "invoice_match": true
+          },
+          "calculation": "6400000 - 5800000 = 600000",
+          "unexplained_paise": "600000",
+          "explanation": "Unexplained amount is calculated arithmetically; no wrongful-denial conclusion is made.",
+          "evidence": [
+            {
+              "source_ref": "91a9adc9c0ad7366d0ef6de662528cadbdc0b1f33c219c84ed0032c3b6eb7062",
+              "page": 1,
+              "field": "total_bill_rupees",
+              "value": "64,000.00",
+              "excerpt": "SYNTHETIC HOSPITAL BILL\n\nPatient: Mira Das\n\nHospital: Juniper Bay Hospital\n\nAdmission: 3 Nov 2026\n\nDischarge: 6 Nov 2026\n\nInvoice: JB-55102\n\nTotal: INR 64,000.00\n\nPaid in full\n\f"
+            },
+            {
+              "source_ref": "cb507a08382cc14896239d7bffdd5f3c5b85e0a585af65790a5b9f17a7d451f8",
+              "page": 1,
+              "field": "reimbursed_rupees",
+              "value": "58,000.00",
+              "excerpt": "SYNTHETIC SETTLEMENT STATEMENT\n\nClaim: CL-2026-0241\n\nInvoice: JB-55102\n\nClaim amount: INR 64,000.00\n\nAmount reimbursed: INR 58,000.00\n\nBalance not explained in supplied statement: INR 6,000.00\n\f"
+            }
+          ]
+        },
+        "policy_decision": null,
+        "estimated_payable_paise": null,
+        "submission_allowed": false,
+        "recipient_drafts": {
+          "claimant": "Aapke bill aur settlement mein ₹6000.00 ka unexplained difference review ke liye flag hua hai. Insurer ke liye alag neutral query draft taiyar hai; aapki approval ke bina kuch submit nahi kiya jayega.",
+          "insurer": "Namaste insurer claims team, invoice aur prior settlement ke beech ₹6000.00 ka difference hai. Kripya item-wise deductions, adjustments aur pending amount ka source-backed breakup share karein. Yeh galat denial ka aarop nahi hai.",
+          "insurer_guard_receipt": null
+        },
+        "documents": [
+          {
+            "name": "bill.pdf",
+            "kind": "hospital_bill",
+            "source_sha256": "91a9adc9c0ad7366d0ef6de662528cadbdc0b1f33c219c84ed0032c3b6eb7062",
+            "extraction_method": "pdftotext -layout (local)",
+            "physical_page": 1,
+            "fields": {
+              "patient_name": "Mira Das",
+              "hospital": "Juniper Bay Hospital",
+              "invoice_number": "JB-55102",
+              "total_bill_rupees": "64,000.00"
+            },
+            "field_quotes": {
+              "patient_name": {
+                "source_quote": "Patient: Mira Das",
+                "page": 1,
+                "source_sha256": "91a9adc9c0ad7366d0ef6de662528cadbdc0b1f33c219c84ed0032c3b6eb7062",
+                "coordinates": null,
+                "verification_status": "NATIVE_TEXT_REQUIRES_VISIBLE_SOURCE_REVIEW"
+              },
+              "hospital": {
+                "source_quote": "Hospital: Juniper Bay Hospital",
+                "page": 1,
+                "source_sha256": "91a9adc9c0ad7366d0ef6de662528cadbdc0b1f33c219c84ed0032c3b6eb7062",
+                "coordinates": null,
+                "verification_status": "NATIVE_TEXT_REQUIRES_VISIBLE_SOURCE_REVIEW"
+              },
+              "invoice_number": {
+                "source_quote": "Invoice: JB-55102",
+                "page": 1,
+                "source_sha256": "91a9adc9c0ad7366d0ef6de662528cadbdc0b1f33c219c84ed0032c3b6eb7062",
+                "coordinates": null,
+                "verification_status": "NATIVE_TEXT_REQUIRES_VISIBLE_SOURCE_REVIEW"
+              },
+              "total_bill_rupees": {
+                "source_quote": "Total: INR 64,000.00",
+                "page": 1,
+                "source_sha256": "91a9adc9c0ad7366d0ef6de662528cadbdc0b1f33c219c84ed0032c3b6eb7062",
+                "coordinates": null,
+                "verification_status": "NATIVE_TEXT_REQUIRES_VISIBLE_SOURCE_REVIEW"
+              }
+            }
+          },
+          {
+            "name": "policy-schedule.pdf",
+            "kind": "policy_schedule",
+            "source_sha256": "6880150bfd97e2299920f4235b66a8e4a13a07b3ce35aba912d3dd504cf5c862",
+            "extraction_method": "pdftotext -layout (local)",
+            "physical_page": 1,
+            "fields": {
+              "patient_name": "Mira Das",
+              "policy_number": "SYN-POL-MD-0005",
+              "uin": "SYN-UIN-2026-005"
+            },
+            "field_quotes": {
+              "patient_name": {
+                "source_quote": "Policyholder: Mira Das",
+                "page": 1,
+                "source_sha256": "6880150bfd97e2299920f4235b66a8e4a13a07b3ce35aba912d3dd504cf5c862",
+                "coordinates": null,
+                "verification_status": "NATIVE_TEXT_REQUIRES_VISIBLE_SOURCE_REVIEW"
+              },
+              "policy_number": null,
+              "uin": {
+                "source_quote": "UIN: SYN-UIN-2026-005",
+                "page": 1,
+                "source_sha256": "6880150bfd97e2299920f4235b66a8e4a13a07b3ce35aba912d3dd504cf5c862",
+                "coordinates": null,
+                "verification_status": "NATIVE_TEXT_REQUIRES_VISIBLE_SOURCE_REVIEW"
+              }
+            }
+          },
+          {
+            "name": "settlement-statement.pdf",
+            "kind": "settlement_statement",
+            "source_sha256": "cb507a08382cc14896239d7bffdd5f3c5b85e0a585af65790a5b9f17a7d451f8",
+            "extraction_method": "pdftotext -layout (local)",
+            "physical_page": 1,
+            "fields": {
+              "invoice_number": "JB-55102",
+              "reimbursed_rupees": "58,000.00"
+            },
+            "field_quotes": {
+              "invoice_number": {
+                "source_quote": "Invoice: JB-55102",
+                "page": 1,
+                "source_sha256": "cb507a08382cc14896239d7bffdd5f3c5b85e0a585af65790a5b9f17a7d451f8",
+                "coordinates": null,
+                "verification_status": "NATIVE_TEXT_REQUIRES_VISIBLE_SOURCE_REVIEW"
+              },
+              "reimbursed_rupees": {
+                "source_quote": "Amount reimbursed: INR 58,000.00",
+                "page": 1,
+                "source_sha256": "cb507a08382cc14896239d7bffdd5f3c5b85e0a585af65790a5b9f17a7d451f8",
+                "coordinates": null,
+                "verification_status": "NATIVE_TEXT_REQUIRES_VISIBLE_SOURCE_REVIEW"
+              }
+            }
+          }
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "all_scenario_checks_pass": true
+}

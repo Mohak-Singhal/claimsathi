@@ -53,6 +53,22 @@ test("RMO invoice shorthand maps to an RMO visit suggestion and exposes ranking 
   assert.ok(result.expense_mappings[0].catalog_candidates[0].source_note.includes("user-provided invoice example"));
 });
 
+test("whole OCR invoice line retains grounded exact alias despite hosted abstention", () => {
+  const source = "SYNTHETIC ITEMIZED BILL Aster Vale Hospital RMO VIS CHG 1,200.00 OR/ PROC 8,500.00";
+  const result = evaluateWorkflow({ id: "messy-whole-line", sources: [
+    src("bill.png", "hospital_bill", {}, source),
+  ], matching: { rows: [{ source_phrase: source, alias_phrase: "RMO VIS CHG", present_in_source: true,
+    terminology_selection: { status: "NEEDS_HUMAN_TERMINOLOGY_REVIEW", selected_catalogue_id: null,
+      human_confirmation_required: true }, sie: null }] } });
+  const mapping = result.expense_mappings[0];
+  assert.equal(mapping.terminology_selection.match_status, "EXACT_ALIAS_MATCH");
+  assert.equal(mapping.terminology_selection.selected_catalogue_id, "resident_medical_officer_visits");
+  assert.equal(mapping.requires_human_confirmation, true);
+  assert.equal(mapping.mapping_conflict, false);
+  assert.equal(result.policy_decision, null);
+  assert.equal(result.submission_allowed, false);
+});
+
 test("an explicit alias phrase normalizes while the original bill line stays in the evidence", () => {
   const result = evaluateWorkflow({ id: "alias-input", sources: [src("bill.pdf", "hospital_bill", {}, "RMO VIS CHG : 2 x Rs 900")], matching: { rows: [
     { source_phrase: "RMO VIS CHG : 2 x Rs 900", alias_phrase: "RMO VIS CHG", present_in_source: true, sie: { category: "resident_medical_officer_visits", score: 0.81 } },
@@ -126,6 +142,11 @@ test("partial settlement uses integer paise and a neutral Hinglish query draft",
   assert.equal(result.extracted_record.unexplained_balance_paise, "600000");
   assert.match(result.query_draft, /₹6000\.00/);
   assert.match(result.query_draft, /galat denial/);
+  assert.match(result.query_draft, /insurer claims team/i);
+  assert.match(result.outgoing_message, /₹6000\.00/);
+  assert.notEqual(result.query_draft,result.outgoing_message,
+    "claimant update and insurer query must use distinct recipient-specific text");
+  assert.doesNotMatch(result.outgoing_message,/galat denial ka aarop/i);
 });
 
 test("unsupported evidence holds instead of guessing", () => {

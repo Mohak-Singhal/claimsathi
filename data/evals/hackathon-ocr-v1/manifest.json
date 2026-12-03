@@ -1,0 +1,779 @@
+{
+  "schema": "claimsathi-hackathon-ocr-benchmark-v1",
+  "seed": 202612021202,
+  "synthetic_only": true,
+  "independently_sourced": false,
+  "independently_annotated": false,
+  "private_patient_data_used": false,
+  "hosted_sie_calls": 0,
+  "challenge_strata": [
+    "clean",
+    "low_resolution",
+    "rotated",
+    "dense_columns",
+    "mixed_hindi_english",
+    "multi_page",
+    "repeated_items",
+    "discount_tax_decimals",
+    "missing_or_conflicting_total",
+    "difficult_financial_table"
+  ],
+  "invoice_count": 40,
+  "label_location": "gold/<invoice-id>.json",
+  "input_location": "inputs/<invoice-id>-p<physical-page>.png",
+  "development_use": "offline OCR engineering only; not validated hospital-bill accuracy",
+  "invoices": [
+    {
+      "id": "invoice-01",
+      "stratum": "clean",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-01-p1.png",
+          "sha256": "1b2d4e1f13437a09120d9087e3d5d1cc1468c924151862ed6d5739f2672156e2",
+          "bytes": 45874,
+          "width": 1000,
+          "height": 807,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 968885,
+      "printed_total_paise": 968885
+    },
+    {
+      "id": "invoice-02",
+      "stratum": "clean",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-02-p1.png",
+          "sha256": "86ae7b209d95064e14e852b402b09e7378c5796c3714fb21b4fb8b6f3e31a202",
+          "bytes": 45578,
+          "width": 1000,
+          "height": 807,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 1032647,
+      "printed_total_paise": 1032647
+    },
+    {
+      "id": "invoice-03",
+      "stratum": "clean",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-03-p1.png",
+          "sha256": "1a952ca3b4270da72b180386d86d65e01be282023c67e74969817cb39c8bc2ca",
+          "bytes": 44706,
+          "width": 1000,
+          "height": 807,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 1086548,
+      "printed_total_paise": 1086548
+    },
+    {
+      "id": "invoice-04",
+      "stratum": "clean",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-04-p1.png",
+          "sha256": "9f8060f860d30187ff126ed1d50215101ef33b1c92efd34e62b21a99706b52b5",
+          "bytes": 45109,
+          "width": 1000,
+          "height": 807,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 806215,
+      "printed_total_paise": 806215
+    },
+    {
+      "id": "invoice-05",
+      "stratum": "low_resolution",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-05-p1.png",
+          "sha256": "07fe8addfb2d10afd7b993f2575ecbf97334fe47412233f2972f0bd3f65e3d96",
+          "bytes": 44841,
+          "width": 1000,
+          "height": 807,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 1024348,
+      "printed_total_paise": 1024348
+    },
+    {
+      "id": "invoice-06",
+      "stratum": "low_resolution",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-06-p1.png",
+          "sha256": "bd0bd8b995892469f679a94e20c3f1fd6df79fba9ca25ef69110a032f6de6860",
+          "bytes": 36338,
+          "width": 1000,
+          "height": 645,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 424160,
+      "printed_total_paise": 424160
+    },
+    {
+      "id": "invoice-07",
+      "stratum": "low_resolution",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-07-p1.png",
+          "sha256": "84dad8667911fcc2540c2eb807a5a043d7d6080a1b577cc2a71c735f355e4b18",
+          "bytes": 36868,
+          "width": 1000,
+          "height": 645,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 621925,
+      "printed_total_paise": 621925
+    },
+    {
+      "id": "invoice-08",
+      "stratum": "low_resolution",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-08-p1.png",
+          "sha256": "a3ce85ac14026035921ec3cdb9b4fe5ed052dc1e5cf01876c871da1f8e40807c",
+          "bytes": 35956,
+          "width": 1000,
+          "height": 645,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 478964,
+      "printed_total_paise": 478964
+    },
+    {
+      "id": "invoice-09",
+      "stratum": "rotated",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-09-p1.png",
+          "sha256": "1d928330b05aac1b19e1e3dd20691b9f3c1c6a022aa055db55dc30358ef6c104",
+          "bytes": 78235,
+          "width": 1024,
+          "height": 683,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 723523,
+      "printed_total_paise": 723523
+    },
+    {
+      "id": "invoice-10",
+      "stratum": "rotated",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-10-p1.png",
+          "sha256": "794d9afddd3f57287ab3eef3bc03c25c9afc3096207bc7fa276649b202bf733e",
+          "bytes": 77558,
+          "width": 1024,
+          "height": 683,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 532254,
+      "printed_total_paise": 532254
+    },
+    {
+      "id": "invoice-11",
+      "stratum": "rotated",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-11-p1.png",
+          "sha256": "305e40800496f8cd7ff6a369caff572ed8cfce55e31c4b4d55403db162631e6d",
+          "bytes": 76780,
+          "width": 1024,
+          "height": 683,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 557227,
+      "printed_total_paise": 557227
+    },
+    {
+      "id": "invoice-12",
+      "stratum": "rotated",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-12-p1.png",
+          "sha256": "6897425e48d1a55ced293839b450c8f5809dddec64cea816e6ab10e6232c8968",
+          "bytes": 76600,
+          "width": 1024,
+          "height": 683,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 827783,
+      "printed_total_paise": 827783
+    },
+    {
+      "id": "invoice-13",
+      "stratum": "dense_columns",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-13-p1.png",
+          "sha256": "d95003e548487fbd83eb8d1d288a026bbef021c3e2d5dab9550221aab475644e",
+          "bytes": 44022,
+          "width": 1000,
+          "height": 640,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 407697,
+      "printed_total_paise": 407697
+    },
+    {
+      "id": "invoice-14",
+      "stratum": "dense_columns",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-14-p1.png",
+          "sha256": "2f88ec943cae252ea7f3ee50c986d130cbd06b732b2c91b2b9b6553d032cd389",
+          "bytes": 46540,
+          "width": 1000,
+          "height": 640,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 796723,
+      "printed_total_paise": 796723
+    },
+    {
+      "id": "invoice-15",
+      "stratum": "dense_columns",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-15-p1.png",
+          "sha256": "730f6ddeddbc2d6000f670ac57f59d0e6f8fb7ab74f6a66b59c6699a9182ebc5",
+          "bytes": 44407,
+          "width": 1000,
+          "height": 640,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 772859,
+      "printed_total_paise": 772859
+    },
+    {
+      "id": "invoice-16",
+      "stratum": "dense_columns",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-16-p1.png",
+          "sha256": "de70e5ca9ba46c853363ae3f504d9aca96721a288cd34fc588bc83eb6cb370c8",
+          "bytes": 45529,
+          "width": 1000,
+          "height": 640,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 738168,
+      "printed_total_paise": 738168
+    },
+    {
+      "id": "invoice-17",
+      "stratum": "mixed_hindi_english",
+      "language": "Hindi-English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-17-p1.png",
+          "sha256": "7ea004db230174dcb5a2cd8133451f29b93b487acc503c18d2837b60315b3697",
+          "bytes": 40218,
+          "width": 1000,
+          "height": 699,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 629174,
+      "printed_total_paise": 629174
+    },
+    {
+      "id": "invoice-18",
+      "stratum": "mixed_hindi_english",
+      "language": "Hindi-English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-18-p1.png",
+          "sha256": "b9a998ac609bfd6492ee3153cc8167c3a5bda9ae6d1e63f4e15a3061ec1d234e",
+          "bytes": 38926,
+          "width": 1000,
+          "height": 699,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 736984,
+      "printed_total_paise": 736984
+    },
+    {
+      "id": "invoice-19",
+      "stratum": "mixed_hindi_english",
+      "language": "Hindi-English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-19-p1.png",
+          "sha256": "1e1b5b43a860f4a4e26ff9d1a6be7c32c3ff5fa60ba4b1702eea14c8ceb2576c",
+          "bytes": 40304,
+          "width": 1000,
+          "height": 699,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 691743,
+      "printed_total_paise": 691743
+    },
+    {
+      "id": "invoice-20",
+      "stratum": "mixed_hindi_english",
+      "language": "Hindi-English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-20-p1.png",
+          "sha256": "b9e2630e0ba2cc07774663ddde6ae3f2600888d64e73e2fd24255622c059b82e",
+          "bytes": 43190,
+          "width": 1000,
+          "height": 753,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 906106,
+      "printed_total_paise": 906106
+    },
+    {
+      "id": "invoice-21",
+      "stratum": "multi_page",
+      "language": "English",
+      "physical_pages": 2,
+      "source_pages": [
+        {
+          "file": "invoice-21-p1.png",
+          "sha256": "803d7be1d0c28b7a5bca9cee1df2cdbcd3708384dbd65cdf45258e058412c6e8",
+          "bytes": 32455,
+          "width": 1000,
+          "height": 640,
+          "physical_page": 1
+        },
+        {
+          "file": "invoice-21-p2.png",
+          "sha256": "8e347954914dc37a0539d7b0fb5a6e0627ec4937cd02d509ae785245326759da",
+          "bytes": 32190,
+          "width": 1000,
+          "height": 640,
+          "physical_page": 2
+        }
+      ],
+      "source_total_paise": 589545,
+      "printed_total_paise": 589545
+    },
+    {
+      "id": "invoice-22",
+      "stratum": "multi_page",
+      "language": "English",
+      "physical_pages": 2,
+      "source_pages": [
+        {
+          "file": "invoice-22-p1.png",
+          "sha256": "01203de7575be1b14b875a62eb2875cd51e9b881c1760d6c942d16883f9d4e3f",
+          "bytes": 33478,
+          "width": 1000,
+          "height": 640,
+          "physical_page": 1
+        },
+        {
+          "file": "invoice-22-p2.png",
+          "sha256": "35e2598b3cac9f6047bbe9ff86354e2a33f2c31ee509ccb8cb3fcc01ddfad150",
+          "bytes": 31427,
+          "width": 1000,
+          "height": 640,
+          "physical_page": 2
+        }
+      ],
+      "source_total_paise": 881618,
+      "printed_total_paise": 881618
+    },
+    {
+      "id": "invoice-23",
+      "stratum": "multi_page",
+      "language": "English",
+      "physical_pages": 2,
+      "source_pages": [
+        {
+          "file": "invoice-23-p1.png",
+          "sha256": "f8a25ab1bc128eb7c78e64405781eac27ec77b7069727179ad682cac3ad73deb",
+          "bytes": 33480,
+          "width": 1000,
+          "height": 640,
+          "physical_page": 1
+        },
+        {
+          "file": "invoice-23-p2.png",
+          "sha256": "7af191095d70ff6f478aa174589c8ee7d2eeccaeaa13f9e3d80574aee702f4ad",
+          "bytes": 31515,
+          "width": 1000,
+          "height": 640,
+          "physical_page": 2
+        }
+      ],
+      "source_total_paise": 874440,
+      "printed_total_paise": 874440
+    },
+    {
+      "id": "invoice-24",
+      "stratum": "multi_page",
+      "language": "English",
+      "physical_pages": 2,
+      "source_pages": [
+        {
+          "file": "invoice-24-p1.png",
+          "sha256": "b92a768a4ad6f73bd1f5fa37e5beeba5ecf09d46682f3551aed249f3c3e809a0",
+          "bytes": 33839,
+          "width": 1000,
+          "height": 640,
+          "physical_page": 1
+        },
+        {
+          "file": "invoice-24-p2.png",
+          "sha256": "d0ccbd9ade6a2079eb9dbfdd7b4fa9a1b9fade6aeea62fd014ebdefb25249e01",
+          "bytes": 31259,
+          "width": 1000,
+          "height": 640,
+          "physical_page": 2
+        }
+      ],
+      "source_total_paise": 1053274,
+      "printed_total_paise": 1053274
+    },
+    {
+      "id": "invoice-25",
+      "stratum": "repeated_items",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-25-p1.png",
+          "sha256": "b121f3dcf7244fa42d906c83ac6a939967d432c03de24c66ad2d47654fa7ac27",
+          "bytes": 41867,
+          "width": 1000,
+          "height": 753,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 718549,
+      "printed_total_paise": 718549
+    },
+    {
+      "id": "invoice-26",
+      "stratum": "repeated_items",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-26-p1.png",
+          "sha256": "bf619aabef4c136cab8bfbebc2fbcf31906e4cf084a585ccb431c8716c58c707",
+          "bytes": 45352,
+          "width": 1000,
+          "height": 807,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 739748,
+      "printed_total_paise": 739748
+    },
+    {
+      "id": "invoice-27",
+      "stratum": "repeated_items",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-27-p1.png",
+          "sha256": "18db0693f04e71d2aaac5f58b219120213afb1f3ccca94753c0d872666c72c93",
+          "bytes": 45931,
+          "width": 1000,
+          "height": 807,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 1093500,
+      "printed_total_paise": 1093500
+    },
+    {
+      "id": "invoice-28",
+      "stratum": "repeated_items",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-28-p1.png",
+          "sha256": "cbc0f744498838edc4477eba3fc31001a1df50ef1be88186e5d6a858908de3be",
+          "bytes": 43419,
+          "width": 1000,
+          "height": 807,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 735191,
+      "printed_total_paise": 735191
+    },
+    {
+      "id": "invoice-29",
+      "stratum": "discount_tax_decimals",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-29-p1.png",
+          "sha256": "c224429cf0863d98546e1501b73bdec3305aad4cf12fafbec31e44bef7ed1b59",
+          "bytes": 57184,
+          "width": 1000,
+          "height": 711,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 1029706,
+      "printed_total_paise": 1029706
+    },
+    {
+      "id": "invoice-30",
+      "stratum": "discount_tax_decimals",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-30-p1.png",
+          "sha256": "b4eefb0fada385395548efe3c1e320b003c7375b6446c74e858f365b04e63ce7",
+          "bytes": 55801,
+          "width": 1000,
+          "height": 711,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 820633,
+      "printed_total_paise": 820633
+    },
+    {
+      "id": "invoice-31",
+      "stratum": "discount_tax_decimals",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-31-p1.png",
+          "sha256": "63542367d5ce344994e7a00bcd22ec545419f2736e2e1a2c66d435442741326e",
+          "bytes": 54781,
+          "width": 1000,
+          "height": 711,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 771251,
+      "printed_total_paise": 771251
+    },
+    {
+      "id": "invoice-32",
+      "stratum": "discount_tax_decimals",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-32-p1.png",
+          "sha256": "5ed4a3e124b802d6bc0ca2d8de283a4418e060d55ce685f3e6c9bba24f015304",
+          "bytes": 56186,
+          "width": 1000,
+          "height": 711,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 923383,
+      "printed_total_paise": 923383
+    },
+    {
+      "id": "invoice-33",
+      "stratum": "missing_or_conflicting_total",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-33-p1.png",
+          "sha256": "c90eda7a26147f82a035eed457a5d8e648867b75d4494efee2deb438188d6ba4",
+          "bytes": 36260,
+          "width": 1000,
+          "height": 645,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 538413,
+      "printed_total_paise": 538413
+    },
+    {
+      "id": "invoice-34",
+      "stratum": "missing_or_conflicting_total",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-34-p1.png",
+          "sha256": "37b075ab7bb37bb6b95d6a9270ca2b9bb96a1f1a4d842be29ae5325d8323f678",
+          "bytes": 32415,
+          "width": 1000,
+          "height": 645,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 428943,
+      "printed_total_paise": null
+    },
+    {
+      "id": "invoice-35",
+      "stratum": "missing_or_conflicting_total",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-35-p1.png",
+          "sha256": "4bcd32fcd2ede599bbca8426fe2ae5e246ee016df80fc5c966ad811c727f1bef",
+          "bytes": 35713,
+          "width": 1000,
+          "height": 645,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 538150,
+      "printed_total_paise": 539850
+    },
+    {
+      "id": "invoice-36",
+      "stratum": "missing_or_conflicting_total",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-36-p1.png",
+          "sha256": "0a4380113208d7f5a210fb6ac8a3d9d1b5546768533911289964959b9ccfb5f9",
+          "bytes": 33454,
+          "width": 1000,
+          "height": 645,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 1032206,
+      "printed_total_paise": null
+    },
+    {
+      "id": "invoice-37",
+      "stratum": "difficult_financial_table",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-37-p1.png",
+          "sha256": "29ef664adf1cb3e421babb251f0221eabbd5716f0bec6872cdd55e7c236ec7b7",
+          "bytes": 41941,
+          "width": 1000,
+          "height": 640,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 432188,
+      "printed_total_paise": 432188
+    },
+    {
+      "id": "invoice-38",
+      "stratum": "difficult_financial_table",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-38-p1.png",
+          "sha256": "ae64e0e3756a38a567679e0324dce853d63689be052a17cf5f7b389cc9b5c9c6",
+          "bytes": 42359,
+          "width": 1000,
+          "height": 640,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 351104,
+      "printed_total_paise": 351104
+    },
+    {
+      "id": "invoice-39",
+      "stratum": "difficult_financial_table",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-39-p1.png",
+          "sha256": "e9ebcbfb1f93bd21370d7673d596f9a0417ba3a95664c09385e0ef3293274cce",
+          "bytes": 42600,
+          "width": 1000,
+          "height": 640,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 703347,
+      "printed_total_paise": 703347
+    },
+    {
+      "id": "invoice-40",
+      "stratum": "difficult_financial_table",
+      "language": "English",
+      "physical_pages": 1,
+      "source_pages": [
+        {
+          "file": "invoice-40-p1.png",
+          "sha256": "d1265da76988804ba1865a21e32ea3a4b1b2d70d4d700c8b8450bd7f923c3bd2",
+          "bytes": 44771,
+          "width": 1000,
+          "height": 640,
+          "physical_page": 1
+        }
+      ],
+      "source_total_paise": 506527,
+      "printed_total_paise": 506527
+    }
+  ]
+}

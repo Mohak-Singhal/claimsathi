@@ -59,10 +59,12 @@ for (const phrase of [
   "6.01 crore",
   "M1 LOCAL DEMONSTRATION",
   "38 synthetic cases; 229 assertions",
+  "Hosted expense SIE: 37/42 top-one (88.1%); 95% target missed",
+  "Rule-contract retrieval: 36/36 recall@5; synthetic labels only",
   "No payable estimate; policy benefit limits remain unknown",
   "LAUNCH PLAN",
   "Kiri 0.3.0 beta built and smoke-tested on host port 3000",
-  "Historical hosted M2 results used synthetic files",
+  "Hosted SIE results used synthetic files",
 ])
   assert(
     text.stdout.includes(phrase),

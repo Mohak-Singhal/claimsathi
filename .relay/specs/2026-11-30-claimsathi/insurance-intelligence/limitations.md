@@ -3,7 +3,7 @@
 Verification date: 2026-11-30. Status: engineering prototype, **not** production ready or qualified insurance-domain validated.
 
 ## Independently observed gates
-- `npm run verify` (2026-11-30): 105/105 Node tests passed, syntax and deliverable checks passed, and 229 offline assertions ran across 38 registered synthetic scenarios.
+- `npm run verify` (2026-11-30): 153/153 Node tests passed, syntax and deliverable checks passed, and 229 offline assertions ran across 38 registered synthetic scenarios.
 - Split: 20 development scenarios assessed for their declared assertions; 18 held-out scenarios only partially measured.
 - Offline alias evidence remains limited and is not a generalization claim. In a separate hosted SIE pilot on 42 synthetic held-out expense phrases, dense top-1 reached 36/42 (85.7%), reranker top-1 37/42 (88.1%), and reranker recall@5 42/42 (100%). The 95% top-1 target was not met; no policy clause recall@5 was measured. 52 synthetic calls (42 held-out, 10 dev) had 0 request failures, median latency 895 ms, p95 1640 ms, and 52 reported credits. The pilot makes no coverage or clause accuracy claim.
 - Hosted SIE rule-contract retrieval was separately evaluated on 36 held-out synthetic source-mapped queries on 2026-11-30: reranker recall@5 36/36 (100%), top-1 32/36 (88.9%), zero failures, median 867 ms, p95 1341 ms, and 36 reported credits. Candidates are paraphrased title/scope contracts linked to cited official clauses, not full policy wording. Labels have not been independently qualified; this result does not establish clause interpretation, applicability, coverage accuracy, or policy benefit accuracy. See `phase4b-clause-retrieval.md`.
@@ -42,3 +42,19 @@ Verification date: 2026-11-30. Status: engineering prototype, **not** production
 5. Conduct insurer-domain, privacy, security and regulatory review before real-patient use.
 
 No P2 insurer integration, automated submission or real-patient onboarding has been implemented.
+
+## Phases 5A, 5B, 7A and 8A — implementation limits
+
+The Phase 5A, 5B, 7A and 8A code was integrated and included in the 153-test verification run above. The four focused suites also passed **27/27** tests (`test-document-intelligence.js`, `test-policy-fulltext.js`, `test-security-foundation.js`, and `test-phase8a-ui.js`). Actual headless Chrome acceptance passed; it used synthetic records and made no external submission. These are engineering checks, not independent insurance, extraction, security, privacy or accessibility validation.
+
+- **Phase 5A:** a narrow bill-text parser and explicit OCR adapter exist, with exact-paise totals, page/source provenance, review flags and no silent discrepancy repair. The upload/reviewer flow does not call this module yet. No hosted OCR request or real-patient document was used. General invoice layout coverage, rotation/degraded-scan handling, calibrated OCR confidence, field-level correction UX and extraction accuracy remain unverified.
+- **Phase 5B:** exact-version, source-hash-bound page-text indexing, clause chunking, lexical candidate retrieval, and source-resolving excerpts exist as an isolated module. Its SHA-256 binds extracted page text, not original PDF bytes. No PDF extraction adapter, licensed full-text policy corpus, production resolver integration, or independent held-out clause labels exist. The requested 95% recall@5 target has not been measured.
+- **Phase 7A:** browser security headers, process-local API/expensive-route limits and testable authorization/path/audit/cookie helpers exist. Authentication and route-level authorization are not implemented; there is no persisted owner/tenant identity model. Session/CSRF controls, distributed or proxy-aware limiting, encryption at rest, tamper-resistant audit, retention/deletion and professional security/privacy review remain open. No regulatory or production-readiness claim is made.
+- **Phase 8A:** keyboard skip navigation, upload-stage announcements, control names, and small-screen/focus/touch-target improvements are implemented. Headless Chrome verified the synthetic source-review/export flow and four local output files. Firefox, WebKit, screen readers, rendered mobile viewports, screenshots and language-quality validation remain outstanding.
+
+## Required next engineering and review gates
+
+1. Integrate the Phase 5A extraction and human correction flow behind ownership/access controls; assemble a synthetic layout-stratified corpus before reporting extraction accuracy.
+2. Secure rights to a versioned policy corpus, implement a PDF-to-page-text adapter that retains original document hashes, then independently annotate and score clause recall@5 without tuning on the evaluation set.
+3. Select and integrate a maintained authentication/session system, define tenant/ownership data and migration, authorize every case/document/export route, and complete professional threat/privacy review.
+4. Run Firefox/WebKit, screen-reader and real mobile viewport checks; capture evidence and test upload progress if a progress-capable transport is introduced.

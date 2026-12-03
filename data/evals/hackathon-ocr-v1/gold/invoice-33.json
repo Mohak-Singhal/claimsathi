@@ -1,0 +1,85 @@
+{
+  "schema": "claimsathi-ocr-gold-v1",
+  "synthetic_only": true,
+  "independently_annotated": false,
+  "authored_before_ocr": true,
+  "invoice_id": "invoice-33",
+  "stratum": "missing_or_conflicting_total",
+  "language": "English",
+  "physical_pages": 1,
+  "line_items": [
+    {
+      "description": "LAB TEST",
+      "quantity": 2,
+      "unit_rate_paise": 24580,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 49160,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 1
+    },
+    {
+      "description": "OR PROCEDURE",
+      "quantity": 2,
+      "unit_rate_paise": 20740,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 41480,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 2
+    },
+    {
+      "description": "DRESSING",
+      "quantity": 3,
+      "unit_rate_paise": 102183,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 306549,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 3
+    },
+    {
+      "description": "CT SCAN",
+      "quantity": 1,
+      "unit_rate_paise": 58564,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 58564,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 4
+    },
+    {
+      "description": "RMO VIS CHG",
+      "quantity": 2,
+      "unit_rate_paise": 41330,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 82660,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 5
+    }
+  ],
+  "source_total_paise": 538413,
+  "printed_total_paise": 538413,
+  "scoring_note": "Generator truth for software evaluation only; not human or real-world billing gold."
+}

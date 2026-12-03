@@ -1,0 +1,127 @@
+{
+  "schema": "claimsathi-ocr-gold-v1",
+  "synthetic_only": true,
+  "independently_annotated": false,
+  "authored_before_ocr": true,
+  "invoice_id": "invoice-01",
+  "stratum": "clean",
+  "language": "English",
+  "physical_pages": 1,
+  "line_items": [
+    {
+      "description": "CT SCAN",
+      "quantity": 1,
+      "unit_rate_paise": 33688,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 33688,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 1
+    },
+    {
+      "description": "CT SCAN",
+      "quantity": 3,
+      "unit_rate_paise": 26234,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 78702,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 2
+    },
+    {
+      "description": "CONSULTATION",
+      "quantity": 3,
+      "unit_rate_paise": 73372,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 220116,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 3
+    },
+    {
+      "description": "RMO VIS CHG",
+      "quantity": 2,
+      "unit_rate_paise": 42609,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 85218,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 4
+    },
+    {
+      "description": "PHYSIOTHERAPY",
+      "quantity": 3,
+      "unit_rate_paise": 62968,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 188904,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 5
+    },
+    {
+      "description": "BANDAGES",
+      "quantity": 2,
+      "unit_rate_paise": 23750,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 47500,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 6
+    },
+    {
+      "description": "BANDAGES",
+      "quantity": 3,
+      "unit_rate_paise": 55285,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 165855,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 7
+    },
+    {
+      "description": "RMO VIS CHG",
+      "quantity": 3,
+      "unit_rate_paise": 49634,
+      "discount_paise": 0,
+      "tax_paise": 0,
+      "amount_paise": 148902,
+      "visible_cell_fields": [
+        "description",
+        "amount"
+      ],
+      "source_page": 1,
+      "source_row": 8
+    }
+  ],
+  "source_total_paise": 968885,
+  "printed_total_paise": 968885,
+  "scoring_note": "Generator truth for software evaluation only; not human or real-world billing gold."
+}

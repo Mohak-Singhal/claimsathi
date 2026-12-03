@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ClaimSathi fictional five-case historical SIE evidence; no live API, real patient data, insurance decisions or insurer submission.">
+<title>ClaimSathi | Recorded evidence, human decisions</title>
+<link rel="stylesheet" href="./hackathon-demo.css">
+</head>
+<body data-static-evidence="true">
+<main>
+ <header><span class="logo">✳ claimsathi</span><span class="flag">FICTIONAL · RECORDED EVIDENCE</span></header>
+ <div class="eyebrow">Standalone reviewer package · no server, secrets or SIE calls required</div>
+ <h1>Your claim, clearly prepared.<br>Never approved by a guess.</h1>
+ <p class="intro">ClaimSathi organizes health-claim documents in Hindi, Hinglish and English,
+ connects extracted fields to source evidence, holds incomplete or conflicting cases and prepares
+ documents only for human review. <strong>This standalone page shows verified historical synthetic SIE evidence.</strong>
+ It is not the live claim workspace, a new inference run, or an insurance decision.</p>
+ <section class="judge-route" aria-labelledby="standalone-title">
+  <div class="judge-route-intro">
+   <span class="eyebrow">THE 60-SECOND JUDGE PATH</span>
+   <h2 id="standalone-title">See exactly what the agent checked, and where it stopped</h2>
+   <p>Watch the continuous browser recording, explore four important failure modes,
+   then inspect all five recorded cases with source references, rules and safety holds.</p>
+   <a class="judge-primary-link" href="#judge-agent-explanation">Inspect agent actions</a>
+   <a class="judge-secondary-link" href="#five-cases">See all five cases</a>
+   <a class="judge-secondary-link" href="#pdf-recovery">Open local PDF replay</a>
+  </div>
+  <ol class="judge-flow" aria-label="Reviewable agent journey">
+   <li><span>01</span><strong>Understand</strong><small>Fictional PDF, PNG, TXT and voice</small></li>
+   <li><span>02</span><strong>Verify</strong><small>Source hashes, typed facts and policy references</small></li>
+   <li><span>03</span><strong>Abstain</strong><small>Missing policy, ambiguous OCR or a possible duplicate</small></li>
+   <li><span>04</span><strong>Human review</strong><small>Recipient guard and explicit local approval</small></li>
+  </ol>
+ </section>
+ <section class="panel" aria-labelledby="standalone-video">
+  <span class="eyebrow">NEW RECORDING · HISTORICAL HOSTED SIE DATA · FRESH LOCAL INTERACTIONS</span>
+  <h2 id="standalone-video">One continuous, synthetic Chrome walkthrough</h2>
+  <p class="muted">No cuts in the captured browser footage. Narration was added afterward.
+   Original hosted SIE OCR was recorded earlier; clicking the page runs no new paid inference.
+   The full source-processing app is intentionally not exposed by this static package.</p>
+  <video controls preload="metadata" playsinline style="width:100%;max-height:530px;background:#142b20;border-radius:13px"
+    src="./claimsathi-judge-journey-continuous-v5.mp4"
+    aria-label="ClaimSathi fictional continuous demonstration with historical hosted SIE evidence">
+   Your browser does not support this video. The five recorded cases are described below.
+  </video>
+ </section>
+ <section id="judge-agent-explanation" class="panel judge-agent-panel" aria-labelledby="judge-agent-title">
+  <span class="eyebrow">OBSERVABLE AGENT ACTIONS · HISTORICAL SIE EVIDENCE</span>
+  <h2 id="judge-agent-title">What did ClaimSathi do, and what would it refuse to guess?</h2>
+  <p class="muted">Pick a case below to update these checkpoints. This is a summary of recorded evidence, not hidden model reasoning.</p>
+  <ol id="judge-agent-trace" class="judge-agent-trace" aria-live="polite"><li>Loading verified recorded evidence…</li></ol>
+ </section>
+ <section id="judge-failures" class="panel judge-failure-panel" aria-labelledby="judge-failures-title">
+  <span class="eyebrow">RECOVERY · WHEN A CLAIM NEEDS A HUMAN</span>
+  <h2 id="judge-failures-title">Four uncertainty challenges</h2>
+  <div class="judge-failure-grid">
+   <article><strong>Messy RMO abbreviation</strong><p>Original line maps to a provisional terminology candidate, not to coverage.</p><button type="button" data-judge-case-index="1">Inspect source mapping</button></article>
+   <article><strong>Missing policy version</strong><p>The agent asks for the exact schedule rather than inventing a policy benefit.</p><button type="button" data-judge-case-index="2">View clarification</button></article>
+   <article><strong>Possible duplicate</strong><p>A previously settled matching invoice triggers a review hold, not a fraud finding.</p><button type="button" data-judge-case-index="3">Inspect the hold</button></article>
+   <article><strong>Partial settlement</strong><p>Arithmetic is exact, but an insurer query still needs its own guard and human approval.</p><button type="button" data-judge-case-index="4">Inspect guarded status</button></article>
+  </div>
+ </section>
+ <section id="pdf-recovery" class="panel" aria-labelledby="pdf-recovery-title">
+  <div class="eyebrow">FRESH LOCAL PROCESSING · OFFLINE · SOURCE HASH VERIFIED</div>
+  <h2 id="pdf-recovery-title">Recover settlement evidence from born-digital PDFs</h2>
+  <p class="muted">Native PDF text and exact-paise downstream rules are replayed locally from fictional Case 4/5 sources. This uses zero SIE calls. Every text-layer value still requires visual source review; coordinates are unavailable. The historical hosted rubric remains 40/48 BLOCKED.</p>
+  <p id="pdf-recovery-status" class="muted" role="status">Verifying saved local replay evidence…</p>
+  <div id="pdf-recovery-results" class="columns" aria-live="polite"></div>
+ </section>
+ <h2 id="five-cases" class="case-title">Five source-linked, recorded hosted SIE cases</h2>
+ <p class="muted">Historical snapshot: 47/47 original checks. The original insurer-directed
+ draft did not have a separate guard, so it is withheld in this published snapshot.
+ A later private live recheck used stronger checks; that is not silently substituted here.</p>
+ <p id="run-status" class="muted" role="status">Loading source-hashed fictional evidence…</p>
+ <nav class="cases" id="case-tabs" role="tablist" aria-label="Fictional historical SIE cases"></nav>
+ <section id="details" class="panel" aria-live="polite">
+  <p class="muted">Verify the historical five-case snapshot before drawing conclusions.</p>
+ </section>
+ <p class="muted">No real patient files, real insurance decisions, insurer transmissions,
+ medical advice or financial payouts. Run the original ClaimSathi repository locally for
+ interactive document ingestion and human-review workflows; do not submit actual claims here.</p>
+</main>
+<script src="./hackathon-demo.js" defer></script>
+</body>
+</html>
