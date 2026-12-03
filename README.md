@@ -18,7 +18,7 @@ ClaimSathi **does not** submit claims to insurers, adjudicate coverage, determin
 
 ## Run locally
 
-**Requirements:** Node.js 22 or later and npm. No hosted inference credentials are needed for the local demo.
+**Requirements:** Node.js 22 or later and npm. No hosted inference credentials are needed for the local demo. The OCR/PDF tests also require Poppler utilities (`pdfinfo`, `pdftotext`, and `pdftoppm`); install `poppler` with Homebrew on macOS or `poppler-utils` with apt on Ubuntu. CI and the Docker image install the required package.
 
 ```sh
 npm ci

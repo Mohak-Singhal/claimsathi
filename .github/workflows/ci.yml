@@ -25,6 +25,13 @@ jobs:
           cache: npm
       - name: Install dependencies from lockfile
         run: npm ci
+      - name: Install Poppler PDF utilities
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          command -v pdfinfo
+          command -v pdftotext
+          command -v pdftoppm
       - name: Syntax and lint
         run: |
           npm run check
